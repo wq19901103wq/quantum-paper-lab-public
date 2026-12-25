@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-329 项运行记录；完整复现 21 篇。共享基线运行不代表论文方法已实现。
+329 项运行记录；完整复现 22 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`7d3544a2e45ee86560a6e09146332dd3002bcc6c697c8352c7a5c45b441b1a8f`
+清单 SHA256：`1bb3fe2d78f7c5e58ec78e1146729411095840ecd1a5b0d1d3e200333022f286`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2107,11 +2107,11 @@
 
 平台：连续变量双模高斯态的加性与乘性 EPR steering 判据，以及 Werner 态的线性 steering 不等式阈值。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。
+当前状态：**论文复现已核对**。完整复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值为 0.919239。式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界按 arXiv 源文件 2-CV_mu.eps 栅格数字化逐点对照全部通过（加性导引 603 段、纠缠边界 455 段、EPR-Reid 导引 381 段，均在解析曲线 x±3 像素窗口带 ±4 像素内）。
 
 运行记录：
 
-- [Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？](results/cavalcanti-steering-criteria-20261220/metrics.json)：式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。 限制：普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。
+- [Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？](results/cavalcanti-steering-criteria-20261220/metrics.json)：完整复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值为 0.919239。式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界按 arXiv 源文件 2-CV_mu.eps 栅格数字化逐点对照全部通过（加性导引 603 段、纠缠边界 455 段、EPR-Reid 导引 381 段，均在解析曲线 x±3 像素窗口带 ±4 像素内）。 限制：普通导引理论界 μ=1/2 为原文引用 Wiseman 2007 的值，未独立推导。
 
 可复用源码：
 
@@ -2119,9 +2119,9 @@
 
 可实现部分：EPR 导引的协方差边界和 Werner 阈值。
 
-缺少的条件：普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。
+缺少的条件：普通导引理论界 μ=1/2 为原文引用 Wiseman 2007 的值，未独立推导。
 
-比较方式与限制：普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。
+比较方式与限制：完整复现。详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。
 
 来源与版本：
 

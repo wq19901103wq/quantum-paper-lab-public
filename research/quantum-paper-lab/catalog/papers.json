@@ -9518,8 +9518,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -9531,8 +9531,8 @@
    ],
    "author_code_status": "not_confirmed",
    "reusable_part": "EPR 导引的协方差边界和 Werner 阈值。",
-   "missing_conditions": "普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。",
-   "comparison_notes": "普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。",
+   "missing_conditions": "普通导引理论界 μ=1/2 为原文引用 Wiseman 2007 的值，未独立推导。",
+   "comparison_notes": "完整复现。详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。",
    "sources": [
     {
      "id": "0907.1109",
@@ -9548,14 +9548,14 @@
    "experiments": [
     "control-cavalcanti-steering-criteria"
    ],
-   "implementation_summary": "部分复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。",
+   "implementation_summary": "完整复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值为 0.919239。式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界按 arXiv 源文件 2-CV_mu.eps 栅格数字化逐点对照全部通过（加性导引 603 段、纠缠边界 455 段、EPR-Reid 导引 381 段，均在解析曲线 x±3 像素窗口带 ±4 像素内）。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 80, 032112 (2009)；arXiv:0907.1109v2",
     "data_split": "EPR 导引的协方差边界和 Werner 阈值。按所列参数和取点计算。无模型训练。",
     "protocol": "原判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。实算范围与差异见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。",
     "reported_metrics": "式 (39)、(57)、(64)、(66)、(69)–(78)，图 2。",
-    "observed_metrics": "式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。",
-    "remaining_differences": "普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。"
+    "observed_metrics": "完整复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值为 0.919239。式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界按 arXiv 源文件 2-CV_mu.eps 栅格数字化逐点对照全部通过（加性导引 603 段、纠缠边界 455 段、EPR-Reid 导引 381 段，均在解析曲线 x±3 像素窗口带 ±4 像素内）。",
+    "remaining_differences": "普通导引理论界 μ=1/2 为原文引用 Wiseman 2007 的值，未独立推导。"
    }
   },
   {

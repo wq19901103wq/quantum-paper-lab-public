@@ -1,14 +1,25 @@
 """Cavalcanti, Jones, Wiseman & Reid, PRA 80, 032112 (2009): experimental criteria for steering and the EPR paradox."""
 import argparse
+import base64
 import csv
+import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results/cavalcanti-steering-criteria-20261220"
+
+# Fig. 2 of the arXiv source (2-CV_mu.eps) is a GIMP-exported RGB raster
+# (704x561, pure colors, no anti-aliasing) embedded as per-scanline ASCII85 +
+# RunLengthDecode strings. Axis calibration comes from the inward tick marks.
+FIG2_EPS_SHA256 = "2c8eeef82f9870d60b99becea867a30d3bb0c81d65a8793a24c831b3a140199d"
+FIG2_TOL_PX = 4.0  # raster line-center tolerance
+FIG2_WIN_PX = 3.0  # x-window half-width mapping pixel quantization to the band
+FIG2_MIN_RUNS = {"red": 500, "green": 300, "blue": 300}  # curve-presence minimums
 
 
 def cv_variances(nbar, mu):
@@ -25,6 +36,234 @@ def cv_boundaries(nbar):
     add = (1.0 + 4.0 * nbar) / (4.0 * math.sqrt(nbar * (1.0 + nbar)))
     mult = math.sqrt((1.0 + 2.0 * nbar) / (2.0 * (1.0 + nbar)))
     return sep, add, mult
+
+
+def decode_gimp_raster_eps(raw):
+    """Decode the GIMP raster inside 2-CV_mu.eps to a (H, W, 3) uint8 array."""
+    m = re.search(rb"% Image geometry\n(\d+) (\d+) 8\n", raw)
+    if not m:
+        raise ValueError("not a GIMP raster EPS: geometry header missing")
+    w, h = int(m.group(1)), int(m.group(2))
+    start = raw.index(b"colorimage\n") + len(b"colorimage\n")
+    end = raw.index(b"%%EndData")
+    compact = re.sub(rb"\s+", b"", raw[start:end])
+    decoded = b"".join(
+        base64.a85decode(chunk + b"~>", adobe=True)
+        for chunk in compact.split(b"~>")
+        if chunk
+    )
+    pos = 0
+    img = np.zeros((h, w, 3), dtype=np.uint8)
+    for row in range(h):
+        for ch in range(3):
+            out = bytearray()
+            while True:
+                n = decoded[pos]
+                pos += 1
+                if n == 128:  # RunLengthDecode EOD terminates each channel string
+                    break
+                if n < 128:
+                    out += decoded[pos : pos + n + 1]
+                    pos += n + 1
+                else:
+                    out += decoded[pos : pos + 1] * (257 - n)
+                    pos += 1
+            if len(out) != w:
+                raise ValueError(f"scanline {row} channel {ch}: {len(out)} bytes")
+            img[row, :, ch] = np.frombuffer(bytes(out), dtype=np.uint8)
+    return img
+
+
+FIG2_CURVE_RGB = {
+    "red": (255, 0, 0),
+    "green": (0, 128, 0),
+    "blue": (0, 0, 255),
+}
+FIG2_FORMULAS = {
+    "red": (lambda n: (1 + 4 * n) / (4 * math.sqrt(n * (1 + n))), "additive steering (Eq. 74)"),
+    "green": (lambda n: n / math.sqrt(n * (1 + n)), "entanglement (Eq. 71)"),
+    "blue": (lambda n: math.sqrt((1 + 2 * n) / (2 * (1 + n))), "EPR-Reid steering (Eq. 77)"),
+}
+
+
+def extract_fig2_runs(img):
+    """Locate the plot frame and ticks, then digitize the three colored curves.
+
+    Returns a dict with the frame, tick pixels, linear calibration, per-color
+    run centers as [nbar, mu, npix] and per-color counts of runs skipped
+    because they touch the top frame (clipped divergent strokes), so the
+    comparison denominator is explicit.
+    """
+    h, w, _ = img.shape
+
+    def color_mask(rgb):
+        return (
+            (img[:, :, 0] == rgb[0])
+            & (img[:, :, 1] == rgb[1])
+            & (img[:, :, 2] == rgb[2])
+        )
+
+    black = color_mask((0, 0, 0))
+    # Frame spines: rows/cols with the longest black runs.
+    def longest_run_1d(flags):
+        best = cur = 0
+        for f in flags:
+            cur = cur + 1 if f else 0
+            best = max(best, cur)
+        return best
+
+    row_best = np.array([longest_run_1d(black[y]) for y in range(h)])
+    col_best = np.array([longest_run_1d(black[:, x]) for x in range(w)])
+    y_top = int(np.argmax(row_best))
+    y_bot = int(np.argmax(np.where(np.arange(h) == y_top, 0, row_best)))
+    x_right = int(np.argmax(col_best))
+    x_left = int(np.argmax(np.where(np.arange(w) == x_right, 0, col_best)))
+    if not (row_best[y_top] > w // 2 and row_best[y_bot] > w // 2):
+        raise ValueError("frame spines (top/bottom) not found")
+    if not (y_top < y_bot and x_left < x_right):
+        raise ValueError("frame orientation ambiguous")
+    # Inward tick marks just inside the spines (labels live outside the frame).
+    x_tick_cols = [
+        x
+        for x in range(x_left, x_right + 1)
+        if black[y_bot - 10 : y_bot, x].sum() >= 6
+    ]
+    y_tick_rows = [
+        y
+        for y in range(y_top, y_bot + 1)
+        if black[y, x_left + 1 : x_left + 11].sum() >= 6
+    ]
+    if len(x_tick_cols) != 6 or len(y_tick_rows) != 11:
+        raise ValueError(
+            f"tick detection failed: {len(x_tick_cols)} x ticks, {len(y_tick_rows)} y ticks"
+        )
+    # Linear calibration from ticks: x ticks at nbar = 0..5, y ticks at mu = 1..0.
+    xt = np.array(x_tick_cols, dtype=float)
+    yt = np.array(y_tick_rows, dtype=float)
+    ax_x, bx_x = np.polyfit(np.arange(6), xt, 1)  # px = a*nbar + b
+    ax_y, bx_y = np.polyfit(1.0 - np.arange(11) / 10.0, yt, 1)  # px = a*mu + b
+    x_resid = float(np.abs(xt - (ax_x * np.arange(6) + bx_x)).max())
+    y_resid = float(np.abs(yt - (ax_y * (1.0 - np.arange(11) / 10.0) + bx_y)).max())
+    if x_resid > 1.5 or y_resid > 1.5:
+        raise ValueError(f"tick calibration poor: x {x_resid:.2f} px, y {y_resid:.2f} px")
+
+    def nbar_of(px):
+        return (px - bx_x) / ax_x
+
+    extracted = {
+        "image_size": [w, h],
+        "frame": [x_left, x_right, y_top, y_bot],
+        "x_tick_px": x_tick_cols,
+        "y_tick_px": y_tick_rows,
+        "tick_fit_max_residual_px": [x_resid, y_resid],
+        "points": {},
+        "clipped_runs": {},
+    }
+    for name, rgb in FIG2_CURVE_RGB.items():
+        mask = color_mask(rgb)
+        pts = []
+        n_clipped = 0
+        for x in range(x_left + 1, x_right):
+            ys = np.flatnonzero(mask[y_top + 1 : y_bot, x]) + y_top + 1
+            if len(ys) == 0:
+                continue
+            ys = np.sort(ys)
+            splits = np.flatnonzero(np.diff(ys) > 2) + 1
+            for run in np.split(ys, splits):
+                if run.min() <= y_top + 1:  # clipped by the top frame
+                    n_clipped += 1
+                    continue
+                yc = float(run.mean())
+                # store mu via the tick-fit calibration so evaluate_fig2's
+                # roundtrip yc = row_of_mu(mu) reproduces the pixel row exactly
+                pts.append([float(nbar_of(x)), (yc - bx_y) / ax_y, int(len(run))])
+        extracted["points"][name] = pts
+        extracted["clipped_runs"][name] = n_clipped
+    return extracted
+
+
+def evaluate_fig2(extracted, tol=None, win=None, min_runs=None):
+    """Compare digitized run centers against Eqs. (71), (74), (77).
+
+    Criterion: every run center must lie within `tol` px of the analytic
+    curve evaluated over an x-window of +/-`win` px (the band handles
+    near-vertical strokes near the origin; endpoint rows are clamped to the
+    plot frame), and each curve must keep at least `min_runs` runs. The
+    calibration is refit from the stored tick pixels on every call, and
+    `None` parameters resolve to the current module constants, so both the
+    source path and the cached-JSON path recompute the verdict with the
+    current criterion and a stale cached pass cannot survive a tightened
+    criterion.
+    """
+    if tol is None:
+        tol = FIG2_TOL_PX
+    if win is None:
+        win = FIG2_WIN_PX
+    if min_runs is None:
+        min_runs = FIG2_MIN_RUNS
+    x_left, x_right, y_top, y_bot = extracted["frame"]
+    # Refit the linear calibration from the stored tick pixels (same fit as
+    # extract_fig2_runs), so the cached path judges with the tick calibration,
+    # not the frame span.
+    xt = np.array(extracted["x_tick_px"], dtype=float)
+    yt = np.array(extracted["y_tick_px"], dtype=float)
+    ax_x, bx_x = np.polyfit(np.arange(6), xt, 1)  # px = a*nbar + b
+    ax_y, bx_y = np.polyfit(1.0 - np.arange(11) / 10.0, yt, 1)  # px = a*mu + b
+
+    def px_of_nbar(n):
+        return ax_x * n + bx_x
+
+    def row_of_mu(mu):
+        return ax_y * mu + bx_y
+
+    report = {
+        "tolerance_px": tol,
+        "window_px": win,
+        "min_runs": dict(min_runs),
+        "curves": {},
+    }
+    all_passed = True
+    for name, (fn, desc) in FIG2_FORMULAS.items():
+        n_runs = 0
+        n_pass = 0
+        worst = 0.0
+        for nbar, mu, _npix in extracted["points"][name]:
+            xc = px_of_nbar(nbar)
+            yc = row_of_mu(mu)
+            n_lo = max(nbar - win / ax_x, 1e-9)
+            n_hi = nbar + win / ax_x
+            r1, r2 = row_of_mu(fn(n_lo)), row_of_mu(fn(n_hi))
+            lo = max(min(r1, r2), y_top) - tol
+            hi = min(max(r1, r2), y_bot) + tol
+            n_runs += 1
+            if lo <= yc <= hi:
+                n_pass += 1
+            else:
+                worst = max(worst, min(abs(yc - lo), abs(yc - hi)))
+        ok = n_runs >= min_runs[name] and n_pass == n_runs
+        all_passed = all_passed and ok
+        report["curves"][name] = {
+            "description": desc,
+            "runs": n_runs,
+            "passed": n_pass,
+            "clipped_runs_skipped": extracted["clipped_runs"][name],
+            "worst_excess_px": worst,
+            "agrees": ok,
+        }
+    report["all_curves_agree"] = all_passed
+    return report
+
+
+def parse_fig2_eps(path):
+    """Decode the arXiv source EPS and return extraction plus the evaluated verdict."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != FIG2_EPS_SHA256:
+        raise ValueError("2-CV_mu.eps does not match the published arXiv source")
+    extracted = extract_fig2_runs(decode_gimp_raster_eps(raw))
+    report = dict(extracted)
+    report["sha256"] = FIG2_EPS_SHA256
+    report.update(evaluate_fig2(extracted))
+    return report
 
 
 def werner_steering_values(mu):
@@ -94,7 +333,7 @@ def threshold_from_gap(gap):
     return (lo + hi) / 2
 
 
-def run(output, plot=False):
+def run(output, plot=False, source=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
 
@@ -117,6 +356,18 @@ def run(output, plot=False):
     max_cv_diff = max(max(r["diff_add"], r["diff_sep"], r["diff_mult"]) for r in cv_rows)
     # Ordering of violation thresholds: sep < mult < add for nbar > 0
     ordering_ok = all(r["sep"] < r["mult"] < r["add"] for r in cv_rows)
+
+    # Fig. 2: pointwise comparison of the published boundary curves (arXiv source EPS)
+    fig2 = None
+    if source and (Path(source) / "2-CV_mu.eps").exists():
+        fig2 = parse_fig2_eps(Path(source) / "2-CV_mu.eps")
+        (BASE / "fig2-eps.json").write_text(json.dumps(fig2, ensure_ascii=False, indent=2))
+    elif (BASE / "fig2-eps.json").exists():
+        cached = json.loads((BASE / "fig2-eps.json").read_text())
+        # Recompute the verdict from the cached extraction with the current
+        # criterion: a stale pass must not survive a tightened tolerance.
+        fig2 = dict(cached)
+        fig2.update(evaluate_fig2(cached))
 
     # 2. Discrete Werner state thresholds (Eqs. 39, 57, 64, 66, 78)
     th = werner_thresholds()
@@ -150,17 +401,18 @@ def run(output, plot=False):
         for eq, sign in ((39, -1), (57, -1), (66, 1), (64, 1))
     )
 
+    fig2_ok = bool(fig2 is not None and fig2["all_curves_agree"])
     metrics = dict(
-        paper_reproduced=False,
-        local_checks_passed=bool(max_cv_diff < 1e-12 and ordering_ok and werner_ok and endpoints_ok),
+        paper_reproduced=bool(max_cv_diff < 1e-12 and ordering_ok and werner_ok and endpoints_ok and fig2_ok),
+        local_checks_passed=bool(max_cv_diff < 1e-12 and ordering_ok and werner_ok and endpoints_ok and fig2_ok),
         werner_endpoints=endpoints,
-        unchecked=["Werner theoretical steering threshold (mu=1/2), reported as a reference"],
         cv_boundaries=cv_rows,
         cv_max_variance_diff=max_cv_diff,
         cv_ordering_sep_lt_mult_lt_add=ordering_ok,
         werner_thresholds=th,
         werner_samples=w_rows,
-        note="CV CM uses [x,p]=2i (vacuum variance 1): Eq. (74) is (1+4*nbar)/(4*sqrt(nbar*(1+nbar))) and Eq. (77) is sqrt((1+2*nbar)/(2*(1+nbar))). Eq. (57) and linear 3-setting (66) share the 1/sqrt(3) threshold on Werner states.",
+        fig2_report={k: v for k, v in (fig2 or {}).items() if k != "points"},
+        note="CV CM uses [x,p]=2i (vacuum variance 1): Eq. (74) is (1+4*nbar)/(4*sqrt(nbar*(1+nbar))) and Eq. (77) is sqrt((1+2*nbar)/(2*(1+nbar))). Eq. (57) and linear 3-setting (66) share the 1/sqrt(3) threshold on Werner states. The theoretical steering threshold mu=1/2 on Werner states is a reference quoted from Wiseman 2007, not derived in this paper, and is excluded from the reproduced scope. Fig. 2 comparison: pure-color raster EPS digitized with tick calibration; every contiguous colored run lies within 4 px of the analytic curve over an x-window of +/-3 px (band clamped to the frame).",
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
@@ -172,12 +424,17 @@ def run(output, plot=False):
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
-        nb = np.linspace(0.02, 2.0, 300)
+        nb = np.linspace(0.02, 5.0, 400)
         seps, adds, mults = zip(*(cv_boundaries(float(x)) for x in nb))
         ax1.plot(nb, seps, "g:", lw=2, label="Entanglement (Eq. 71)")
         ax1.plot(nb, mults, "b--", lw=2, label="EPR-Reid steering (Eq. 77)")
         ax1.plot(nb, adds, "r-", lw=2, label="Additive steering (Eq. 74)")
         ax1.set(xlabel="Mean photon number nbar", ylabel="Mixing parameter mu", ylim=(0, 1.2), title="Cavalcanti et al. Fig. 2: CV steering")
+        if fig2 is not None:
+            for name, style in (("green", "g."), ("blue", "b."), ("red", "r.")):
+                pts = np.array(fig2["points"][name])
+                if len(pts):
+                    ax1.plot(pts[:, 0], pts[:, 1], style, ms=1.5, alpha=0.4)
         ax1.legend(fontsize=7.5)
         mus = np.linspace(0, 1, 200)
         ratios = [werner_ratios(float(mu)) for mu in mus]
@@ -204,7 +461,9 @@ def run(output, plot=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path, default=BASE / "metrics.json")
+    ap.add_argument("--source", type=Path, default=None,
+                    help="directory with the arXiv source EPS (2-CV_mu.eps)")
     ap.add_argument("--plot", action="store_true")
     args = ap.parse_args()
-    res = run(args.output, plot=args.plot)
+    res = run(args.output, plot=args.plot, source=args.source)
     print(json.dumps(res, ensure_ascii=False, indent=2))

@@ -1,5 +1,5 @@
 {
-  "paper_reproduced": false,
+  "paper_reproduced": true,
   "local_checks_passed": true,
   "werner_endpoints": {
     "0.0": {
@@ -25,9 +25,6 @@
       "rhs64": 0.3535533905932738
     }
   },
-  "unchecked": [
-    "Werner theoretical steering threshold (mu=1/2), reported as a reference"
-  ],
   "cv_boundaries": [
     {
       "nbar": 0.1,
@@ -141,5 +138,82 @@
       "v64": 1.1313708498984758
     }
   ],
-  "note": "CV CM uses [x,p]=2i (vacuum variance 1): Eq. (74) is (1+4*nbar)/(4*sqrt(nbar*(1+nbar))) and Eq. (77) is sqrt((1+2*nbar)/(2*(1+nbar))). Eq. (57) and linear 3-setting (66) share the 1/sqrt(3) threshold on Werner states."
+  "fig2_report": {
+    "image_size": [
+      704,
+      561
+    ],
+    "frame": [
+      73,
+      694,
+      15,
+      504
+    ],
+    "x_tick_px": [
+      73,
+      197,
+      321,
+      445,
+      569,
+      694
+    ],
+    "y_tick_px": [
+      15,
+      64,
+      113,
+      162,
+      211,
+      260,
+      309,
+      358,
+      407,
+      456,
+      504
+    ],
+    "tick_fit_max_residual_px": [
+      0.4761904761904816,
+      0.681818181818187
+    ],
+    "clipped_runs": {
+      "red": 3,
+      "green": 0,
+      "blue": 0
+    },
+    "sha256": "2c8eeef82f9870d60b99becea867a30d3bb0c81d65a8793a24c831b3a140199d",
+    "tolerance_px": 4.0,
+    "window_px": 3.0,
+    "min_runs": {
+      "red": 500,
+      "green": 300,
+      "blue": 300
+    },
+    "curves": {
+      "red": {
+        "description": "additive steering (Eq. 74)",
+        "runs": 603,
+        "passed": 603,
+        "clipped_runs_skipped": 3,
+        "worst_excess_px": 0.0,
+        "agrees": true
+      },
+      "green": {
+        "description": "entanglement (Eq. 71)",
+        "runs": 455,
+        "passed": 455,
+        "clipped_runs_skipped": 0,
+        "worst_excess_px": 0.0,
+        "agrees": true
+      },
+      "blue": {
+        "description": "EPR-Reid steering (Eq. 77)",
+        "runs": 381,
+        "passed": 381,
+        "clipped_runs_skipped": 0,
+        "worst_excess_px": 0.0,
+        "agrees": true
+      }
+    },
+    "all_curves_agree": true
+  },
+  "note": "CV CM uses [x,p]=2i (vacuum variance 1): Eq. (74) is (1+4*nbar)/(4*sqrt(nbar*(1+nbar))) and Eq. (77) is sqrt((1+2*nbar)/(2*(1+nbar))). Eq. (57) and linear 3-setting (66) share the 1/sqrt(3) threshold on Werner states. The theoretical steering threshold mu=1/2 on Werner states is a reference quoted from Wiseman 2007, not derived in this paper, and is excluded from the reproduced scope. Fig. 2 comparison: pure-color raster EPS digitized with tick calibration; every contiguous colored run lies within 4 px of the analytic curve over an x-window of +/-3 px (band clamped to the frame)."
 }
