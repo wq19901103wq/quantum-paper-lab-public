@@ -8497,6 +8497,16 @@
    "paper_reproduced": false
   },
   {
+   "id": "qec-sivak-sensitivity-sweep",
+   "direction": "qec",
+   "title": "Sivak 等图 5c 学习速度差距的受控灵敏度均值单变量扫描",
+   "summary": "固定灵敏度批协议下的受控灵敏度均值扫描（18 组：7 完成、11 饱和失败）：已测区间内无均值重现两条红线。P=1 的 γ 随均值上升（锚 1.33e-4→0.340，8e-3→3.279，α=0.55），两点幂律外推红线 8.02 需 mean≈0.0403，高于三码距均成功的最大实测均值 8e-3，相邻更高均值检测器饱和；P=10 γ 方向相反（1.150→0.897）。外推为条件性结果，其他取值与协议交互未决。",
+   "limitations": "两点幂律未经额外汇点检验，(8e-3, 2e-2) 间无采样；判定限于固定批协议、既定种子、500 轮与 d=3,5,7。先导批名义均值 5.29e-4（含校准系数 1.32227），与固定批不同均值，协议成分影响未分离。剩余嫌疑：底噪标定、DEM/横轴口径、基线估计、作者取点规则及其交互。",
+   "metrics_path": "directions/qec/results/sivak-sensitivity-sweep-20261225/metrics.json",
+   "run_path": "directions/qec/results/sivak-sensitivity-sweep-20261225/run.json",
+   "paper_reproduced": false
+  },
+  {
    "id": "control-fujii-phase",
    "direction": "control",
    "title": "Fujii 与 Nakajima 图 4c 的自主生成相图",

@@ -1,0 +1,233 @@
+{
+  "paper_reproduced": false,
+  "checks": {
+    "sweep_pooled_ordering": true,
+    "p1_gamma_rises_with_sensitivity": true,
+    "p10_gamma_wrong_direction_in_range": true,
+    "red_line_not_reproduced_in_sampled_range": true,
+    "p1_extrapolated_mean_above_train_max": true,
+    "p10_gamma_decreases_with_sensitivity_in_range": true,
+    "train_max": {
+      "1": 0.008,
+      "10": 0.001
+    },
+    "fit_max": {
+      "1": 0.008,
+      "10": 0.001
+    }
+  },
+  "slopes": [
+    {
+      "P": 10,
+      "d": 3,
+      "mean_omega": 0.001,
+      "protocol": "sweep",
+      "n": 11,
+      "slope": 0.9412317206649614
+    },
+    {
+      "P": 10,
+      "d": 3,
+      "mean_omega": 0.002,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 10,
+      "d": 3,
+      "mean_omega": 0.004,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 10,
+      "d": 5,
+      "mean_omega": 0.001,
+      "protocol": "sweep",
+      "n": 11,
+      "slope": 0.891646893912661
+    },
+    {
+      "P": 10,
+      "d": 5,
+      "mean_omega": 0.002,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 10,
+      "d": 5,
+      "mean_omega": 0.004,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 10,
+      "d": 7,
+      "mean_omega": 0.001,
+      "protocol": "sweep",
+      "n": 10,
+      "slope": 0.8669252571718027
+    },
+    {
+      "P": 10,
+      "d": 7,
+      "mean_omega": 0.002,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 10,
+      "d": 7,
+      "mean_omega": 0.004,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 1,
+      "d": 3,
+      "mean_omega": 0.008,
+      "protocol": "sweep",
+      "n": 33,
+      "slope": 2.650144940521362
+    },
+    {
+      "P": 1,
+      "d": 3,
+      "mean_omega": 0.02,
+      "protocol": "sweep",
+      "n": 35,
+      "slope": 2.125395297868549
+    },
+    {
+      "P": 1,
+      "d": 3,
+      "mean_omega": 0.04,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 1,
+      "d": 5,
+      "mean_omega": 0.008,
+      "protocol": "sweep",
+      "n": 39,
+      "slope": 3.5320296922421317
+    },
+    {
+      "P": 1,
+      "d": 5,
+      "mean_omega": 0.02,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 1,
+      "d": 5,
+      "mean_omega": 0.04,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 1,
+      "d": 7,
+      "mean_omega": 0.008,
+      "protocol": "sweep",
+      "n": 38,
+      "slope": 3.5472883037958294
+    },
+    {
+      "P": 1,
+      "d": 7,
+      "mean_omega": 0.02,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 1,
+      "d": 7,
+      "mean_omega": 0.04,
+      "protocol": "sweep_failed",
+      "n": 0,
+      "slope": null
+    },
+    {
+      "P": 1,
+      "d": "all",
+      "mean_omega": 0.008,
+      "protocol": "sweep_pooled",
+      "n": 110,
+      "slope": 3.2785984877199614
+    },
+    {
+      "P": 10,
+      "d": "all",
+      "mean_omega": 0.001,
+      "protocol": "sweep_pooled",
+      "n": 32,
+      "slope": 0.8964887103521446
+    },
+    {
+      "P": 1,
+      "d": "all",
+      "mean_omega": 0.00013333333333333334,
+      "protocol": "fixed_batch",
+      "n": 146,
+      "slope": 0.3403227036541688
+    },
+    {
+      "P": 10,
+      "d": "all",
+      "mean_omega": 0.00013333333333333334,
+      "protocol": "fixed_batch",
+      "n": 122,
+      "slope": 1.1496717467178907
+    }
+  ],
+  "power_law": {
+    "1": {
+      "alpha": 0.5532697576966241,
+      "a0": 3.8587760122727732,
+      "points": [
+        [
+          0.00013333333333333334,
+          0.3403227036541688
+        ],
+        [
+          0.008,
+          3.2785984877199614
+        ]
+      ]
+    },
+    "10": {
+      "alpha": -0.1234531094051445,
+      "a0": -0.96205344724244,
+      "points": [
+        [
+          0.00013333333333333334,
+          1.1496717467178907
+        ],
+        [
+          0.001,
+          0.8964887103521446
+        ]
+      ]
+    }
+  },
+  "implied_mean_omega": {
+    "1": 0.040292361034818674,
+    "10": null
+  },
+  "implied_ratio_p1_over_p10": null,
+  "note": "Controlled sensitivity-mean sweep, limited claims: no sampled mean reproduces either red line. For P=1 the two-point power-law extrapolation needs mean~0.04, above the largest mean that trained at every distance (train_max); adjacent higher means saturate the detector model. For P=10 gamma trends the wrong way across the sampled fittable range. Other means and protocol interactions remain open; this does not by itself exclude sensitivity."
+}
