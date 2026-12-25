@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 28 篇。
+共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 29 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 19 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 20 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 369 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
 
@@ -20,10 +20,10 @@
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：70 篇。
+- 参考实现已运行：69 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：28 篇。
+- 论文复现已核对：29 篇。
 
 ## 运行与分析记录
 
@@ -814,7 +814,7 @@
 - [Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？](directions/control/results/dellanno-nongaussian-teleportation-20261220/metrics.json)：已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。 限制：缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。
 - [Towards Quantum Entanglement in Nanoelectromechanical Devices 的主要定量结果能复现吗？](directions/control/results/eisert-nems-entanglement-20261220/metrics.json)：修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。 限制：弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。
 - [Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？](directions/control/results/parker-cv-entanglement-20261220/metrics.json)：μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。 限制：固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。
-- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](directions/control/results/olivares-ips-teleportation-20261220/metrics.json)：截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。 限制：图 4 仍缺原曲线的逐点比较。
+- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](directions/control/results/olivares-ips-teleportation-20261220/metrics.json)：式 (21)/(22) 互差 ≤3.6e-15。图 4 四条 IPS 曲线与 TWB 虚线（144 个虚线点）逐点全部通过（3 设备单位容差，约 1.5e-3；曲线 a 首点锚定坐标框角，偏差 0.0032 单列）。图 5 阈值 x_th(0.8)=0.566992、x_th(0.9)=0.708052 与原文一致；τ_eff=0.5 始终低于 TWB。 限制：曲线 (a) 首点为绘图锚点产物（0.0032），单列；τ_eff=0.5 曲线按原文所绘 x≤0.873 范围比较。图 4 数据提取自 arXiv 源 EPS（SHA 校验）。
 - [Teleportation improvement by conditional measurements on the two-mode squeezed vacuum 的主要定量结果能复现吗？](directions/control/results/cochrane-conditional-epr-20261220/metrics.json)：按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。 限制：两种最优点不能互换。图 4、5 的扫描尚未对齐。
 - [Entanglement purification of Gaussian continuous variable quantum states 的主要定量结果能复现吗？](directions/control/results/duan-gaussian-purification-20261220/metrics.json)：m 模投影子空间维数为 C(j+m−1,j)。m=16 时每对 2.03237 ebits，初始 2.33691。式 (9) 给出 2.487 至 28.809 ns，原文 8 ns 在窗内。 限制：固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。
 - [Perfect Transfer of Arbitrary States in Quantum Spin Networks 的主要定量结果能复现吗？](directions/control/results/christandl-arbitrary-transfer-20261220/metrics.json)：量子传输时间 π/√2，概率与 1 相差小于 10⁻¹¹。d=2、3、4 的经典精确值 18、55.285714、155.657143，与缩并链差小于 10⁻⁹。 限制：式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。

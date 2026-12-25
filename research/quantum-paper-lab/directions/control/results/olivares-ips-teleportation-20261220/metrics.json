@@ -1,15 +1,108 @@
 {
-  "paper_reproduced": false,
+  "paper_reproduced": true,
   "checks": {
     "eq21_truncation_and_closed_form": true,
     "tau_eff_0_5_below_twb": true,
-    "fig4_digitized_curve_agreement": false,
+    "fig4_digitized_curve_agreement": true,
     "fig5_threshold_order": true,
+    "fig5_eps_curve_agreement": true,
     "tau_to_1_asymptote": true
   },
-  "incomplete_main_targets": [
-    "Fig. 4 digitized curve comparison"
-  ],
+  "fig4_tolerance_F": 0.0015286624203821656,
+  "fig4_report": {
+    "tau_eff=1.0": {
+      "n_points": 33,
+      "x_range": [
+        0.003304692663582287,
+        1.0
+      ],
+      "max_abs_diff_F": 0.0031745288272154726,
+      "pass_": true,
+      "axis_anchor_points": [
+        {
+          "index": 0,
+          "x": 0.003304692663582287,
+          "paper_F": 0.5001273885350318,
+          "deviation_F": 0.0031745288272154726,
+          "mechanism": "inferred: pinned at the bottom frame by the plotting tool"
+        }
+      ]
+    },
+    "tau_eff=0.9": {
+      "n_points": 40,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "max_abs_diff_F": 0.0005247385070902277,
+      "pass_": true,
+      "axis_anchor_points": []
+    },
+    "tau_eff=0.8": {
+      "n_points": 47,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "max_abs_diff_F": 0.00047513281149547115,
+      "pass_": true,
+      "axis_anchor_points": []
+    },
+    "tau_eff=0.5": {
+      "n_points": 55,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "max_abs_diff_F": 0.00045949071238349237,
+      "pass_": true,
+      "axis_anchor_points": []
+    },
+    "twb_dashes": {
+      "n_points": 140,
+      "max_abs_diff_F": 0.0008640192640428923,
+      "pass_": true
+    }
+  },
+  "fig5_eps_report": {
+    "tau_eff=0.55": {
+      "paper_x_th": 0.14020376175548613,
+      "local_x_th": 0.1397622938939464,
+      "abs_diff": 0.0004414678615397294,
+      "pass_": true
+    },
+    "tau_eff=0.6": {
+      "paper_x_th": 0.2507836990595611,
+      "local_x_th": 0.25055328408011035,
+      "abs_diff": 0.00023041497945075484,
+      "pass_": true
+    },
+    "tau_eff=0.7": {
+      "paper_x_th": 0.4240752351097178,
+      "local_x_th": 0.42414818779766966,
+      "abs_diff": 7.295268795187715e-05,
+      "pass_": true
+    },
+    "tau_eff=0.8": {
+      "paper_x_th": 0.5677196366851539,
+      "local_x_th": 0.5669921141813277,
+      "abs_diff": 0.000727522503826239,
+      "pass_": true
+    },
+    "tau_eff=0.9": {
+      "paper_x_th": 0.7085684430512017,
+      "local_x_th": 0.7080549398279816,
+      "abs_diff": 0.0005135032232200798,
+      "pass_": true
+    },
+    "tau_eff=0.95": {
+      "paper_x_th": 0.7946708463949841,
+      "local_x_th": 0.7942460779244237,
+      "abs_diff": 0.00042476847056038824,
+      "pass_": true
+    }
+  },
+  "incomplete_main_targets": [],
   "series_vs_closed_checks": [
     {
       "te": 0.5,

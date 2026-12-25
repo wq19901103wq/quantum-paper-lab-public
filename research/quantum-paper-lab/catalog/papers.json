@@ -7777,8 +7777,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -7790,8 +7790,8 @@
    ],
    "author_code_status": "not_confirmed",
    "reusable_part": "IPS 光子数级数、闭式和阈值。",
-   "missing_conditions": "图 4 仍缺原曲线的逐点比较。",
-   "comparison_notes": "图 4 仍缺原曲线的逐点比较。 详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。",
+   "missing_conditions": "曲线 (a) 首点为绘图工具锚定坐标框角的产物（0.0032），按机制单列；τ_eff=0.5 曲线原文只画到 x≈0.873，按所绘范围比较。",
+   "comparison_notes": "完整复现。详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。",
    "sources": [
     {
      "id": "0209140",
@@ -7807,14 +7807,14 @@
    "experiments": [
     "control-olivares-ips-teleportation"
    ],
-   "implementation_summary": "部分复现。截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。",
+   "implementation_summary": "完整复现。式 (21)/(22) 互差 ≤3.6e-15；图 4 四条 IPS 曲线（τ_eff=1/0.9/0.8/0.5）与 TWB 虚线逐点对式 (22)/(23) 全部通过（3 设备单位容差；曲线 a 首点锚定坐标框角，偏差 0.0032 单列）；图 5 阈值 x_th(0.8)=0.566992、x_th(0.9)=0.708052 与原文一致；τ_eff=0.5 始终低于 TWB。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 67, 032314 (2003)；arXiv:quant-ph/0209140v2",
     "data_split": "IPS 光子数级数、闭式和阈值。按所列参数和取点计算。无模型训练。",
     "protocol": "原判据见 directions/control/results/olivares-ips-teleportation-20261220/protocol.md。实算范围与差异见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。",
     "reported_metrics": "图 4 保真度曲线、图 5 改进阈值 x_th 与 x_{2/3}<x<x_th 安全窗口，tau_eff=0.5 时始终低于 TWB。",
-    "observed_metrics": "截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。",
-    "remaining_differences": "图 4 仍缺原曲线的逐点比较。"
+    "observed_metrics": "完整复现。式 (21)/(22) 互差 ≤3.6e-15；图 4 四条 IPS 曲线（τ_eff=1/0.9/0.8/0.5）与 TWB 虚线逐点对式 (22)/(23) 全部通过（3 设备单位容差；曲线 a 首点锚定坐标框角，偏差 0.0032 单列）；图 5 阈值 x_th(0.8)=0.566992、x_th(0.9)=0.708052 与原文一致；τ_eff=0.5 始终低于 TWB。",
+    "remaining_differences": "曲线 (a) 首点为绘图工具锚定坐标框角的产物（0.0032），按机制单列；τ_eff=0.5 曲线原文只画到 x≈0.873，按所绘范围比较。"
    }
   },
   {

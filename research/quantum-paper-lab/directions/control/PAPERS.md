@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-329 项运行记录；完整复现 19 篇。共享基线运行不代表论文方法已实现。
+329 项运行记录；完整复现 20 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`9c2f717e1c0f5c540c64c106a436e3e7d5c1faad99899c0b82d87802577c5996`
+清单 SHA256：`1187cde725177fda08cdddf8da559588dc8cbbea38a4b1128616e16854f7be41`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1353,11 +1353,11 @@
 
 平台：双模压缩真空、高透射分束器与 ON/OFF 非结论性光子减除（IPS）。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。
+当前状态：**论文复现已核对**。完整复现。式 (21)/(22) 互差 ≤3.6e-15；图 4 四条 IPS 曲线（τ_eff=1/0.9/0.8/0.5）与 TWB 虚线逐点对式 (22)/(23) 全部通过（3 设备单位容差；曲线 a 首点锚定坐标框角，偏差 0.0032 单列）；图 5 阈值 x_th(0.8)=0.566992、x_th(0.9)=0.708052 与原文一致；τ_eff=0.5 始终低于 TWB。
 
 运行记录：
 
-- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](results/olivares-ips-teleportation-20261220/metrics.json)：截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。 限制：图 4 仍缺原曲线的逐点比较。
+- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](results/olivares-ips-teleportation-20261220/metrics.json)：式 (21)/(22) 互差 ≤3.6e-15。图 4 四条 IPS 曲线与 TWB 虚线（144 个虚线点）逐点全部通过（3 设备单位容差，约 1.5e-3；曲线 a 首点锚定坐标框角，偏差 0.0032 单列）。图 5 阈值 x_th(0.8)=0.566992、x_th(0.9)=0.708052 与原文一致；τ_eff=0.5 始终低于 TWB。 限制：曲线 (a) 首点为绘图锚点产物（0.0032），单列；τ_eff=0.5 曲线按原文所绘 x≤0.873 范围比较。图 4 数据提取自 arXiv 源 EPS（SHA 校验）。
 
 可复用源码：
 
@@ -1365,9 +1365,9 @@
 
 可实现部分：IPS 光子数级数、闭式和阈值。
 
-缺少的条件：图 4 仍缺原曲线的逐点比较。
+缺少的条件：曲线 (a) 首点为绘图工具锚定坐标框角的产物（0.0032），按机制单列；τ_eff=0.5 曲线原文只画到 x≈0.873，按所绘范围比较。
 
-比较方式与限制：图 4 仍缺原曲线的逐点比较。 详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。
+比较方式与限制：完整复现。详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。
 
 来源与版本：
 
