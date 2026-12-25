@@ -1,0 +1,33 @@
+{
+  "experiment": {
+    "id": "qec-sivak-extend",
+    "direction": "qec",
+    "environment": ".deps/cmda",
+    "script": "scripts/sivak_extend.py + scripts/sivak_extend_analysis.py",
+    "scope": "图 5c 先导训练 500->2000 轮延长与轮数截断斜率扫描"
+  },
+  "date": "2026-12-25",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2511.08493",
+  "paper_reproduced": false,
+  "scope": "图 5c 先导训练 500->2000 轮延长与轮数截断斜率扫描",
+  "result": "九组先导训练（P∈{1,10,30} × d∈{3,5,7}）从 500 轮断点延长至 2000 轮。截断扫描（倒数坐标、三距合并、过原点拟合）：P=1 斜率 5.58(T=300)→4.29(T=500)→2.17(T=2000)，P=10 2.54→2.16→0.28，P=30 1.40→1.34→0.05；论文红线 8.02/3.03/1.36。在本地先导协议、固定随机种子与该累计拟合窗口下，延长训练未缩小差距，不支持仅靠延长训练消除差距的解释；部分轨迹后期显著远离最优点（末段回归）。排序 P=1>P=10>P=30 在全部共同有效截断保持。",
+  "limitations": "差距来源未定位：环境设定（灵敏度分布、底噪、逐门配置）、作者取点规则或其他训练预算与优化过程的交互均可能。延长只覆盖先导协议，不代表作者训练预算。P=1、10 的第 500 轮行以非末轮样本量重测。旧速度排序分析取点规则不同，数值不直接可比。",
+  "python": "3.11.15",
+  "dependencies": "Training: stim 1.16.0, pymatching 2.4.0, qec-sparse-exploration 0610fa0 (.upstream)。Analysis: numpy 1.26.4, matplotlib 3.11.2.",
+  "command": [
+    "env PYTHONPATH=scripts:.upstream/sivak-0610fa0 OMP_NUM_THREADS=1 .deps/cmda/bin/python -B scripts/sivak_extend.py results/sivak-extend-20261225 --epochs 2000 --workers 6",
+    "env PYTHONPATH=scripts:.upstream/sivak-0610fa0 .deps/cmda/bin/python -B scripts/sivak_extend_analysis.py results/sivak-extend-20261225 --output results/sivak-extend-20261225/metrics.json"
+  ],
+  "test_command": [
+    "env PYTHONPATH=scripts:.upstream/sivak-0610fa0 .deps/cmda/bin/python -B -m unittest discover -s tests -p test_sivak_extend.py"
+  ],
+  "reproduction_guide": "SIVAK_EXTEND_COMPARISON.md",
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}
