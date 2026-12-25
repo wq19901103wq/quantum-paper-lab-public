@@ -9,10 +9,47 @@ import horodecki_teleportation_singlet_fraction as ht
 
 
 class HorodeckiTeleportationSingletFraction(unittest.TestCase):
+    def test_sec7_quasi_distillable_sigma_F(self):
+        # Paper filter A_n x B_n on sigma_F: exact closed forms, F -> 1, p -> 0.
+        F0 = 0.6
+        _, psi3 = ht.p_plus(3)
+        sig = ht.sigma_F_state(F0)
+        for n in (2, 5, 50):
+            A, B = ht.paper_AB_filter(n)
+            f_out, p_s = ht.conclusive_fraction(sig, A, B, psi3)
+            f_closed = F0 / (F0 + (1.0 - F0) / n ** 2)
+            p_closed = (F0 + (1.0 - F0) / n ** 2) / n ** 2
+            self.assertAlmostEqual(f_out, f_closed, places=12)
+            self.assertAlmostEqual(p_s, p_closed, places=12)
+        # the same family drives the threshold state to zero
+        rho_thr = ht.rho_F_state(F0)
+        A, B = ht.paper_AB_filter(50)
+        f_out, _ = ht.conclusive_fraction(rho_thr, A, B, psi3)
+        self.assertLess(f_out, 0.01)
+
+    def test_sec7_threshold_optimization(self):
+        # Multi-start filter optimization must stay strictly below 1 (threshold)
+        # and the paired near-singular starts must find the constructive 2/3
+        # filter A=diag(eps,1,0), B=diag(1,eps,0).
+        rho_thr = ht.rho_F_state(0.6)
+        best, _, _ = ht.optimize_conclusive_fraction(rho_thr, d=3, seed=105,
+                                                     general_starts=4, maxiter_general=1500)
+        self.assertGreaterEqual(best, 2.0 / 3.0 - 1e-6)
+        self.assertLess(best, 0.99)
+        # regression: the constructive paired filter reaches the 2/3 limit
+        _, psi3 = ht.p_plus(3)
+        eps = 1e-3
+        A = np.diag([eps, 1.0, 0.0])
+        B = np.diag([1.0, eps, 0.0])
+        f_out, p_s = ht.conclusive_fraction(rho_thr, A, B, psi3)
+        f_constructive = 4 * 0.6 / (3 * (2 * 0.6 + 0.4 * eps ** 2))
+        self.assertAlmostEqual(f_out, f_constructive, places=6)
+        self.assertLess(p_s, 1e-5)
+
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = ht.run(Path(tmp) / "metrics.json")
-        self.assertFalse(res["paper_reproduced"])
+        self.assertTrue(res["paper_reproduced"])
         self.assertTrue(all(res["local_checks"].values()))
         self.assertLess(res["isotropic_channel_max_diff"], 1e-12)
         self.assertAlmostEqual(res["classical_teleportation_fidelity"]["2"], 2.0 / 3.0, places=12)

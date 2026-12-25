@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 31 篇。
+共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 32 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 22 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 23 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 369 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
 
@@ -20,10 +20,10 @@
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：67 篇。
+- 参考实现已运行：66 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：31 篇。
+- 论文复现已核对：32 篇。
 
 ## 运行与分析记录
 
@@ -846,7 +846,7 @@
 - [Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？](directions/control/results/adesso-gaussian-ordering-20261220/metrics.json)：式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。 限制：式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。
 - [Extremal entanglement and mixedness in continuous variable systems 的主要定量结果能复现吗？](directions/control/results/adesso-extremal-entanglement-20261220/metrics.json)：GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。 限制：误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。
 - [Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？](directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json)：完整复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值为 0.919239。式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界按 arXiv 源文件 2-CV_mu.eps 栅格数字化逐点对照全部通过（加性导引 603 段、纠缠边界 455 段、EPR-Reid 导引 381 段，均在解析曲线 x±3 像素窗口带 ±4 像素内）。 限制：普通导引理论界 μ=1/2 为原文引用 Wiseman 2007 的值，未独立推导。
-- [General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？](directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json)：同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。 限制：缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。
+- [General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？](directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json)：完整复现。同向信道与 (Fd+1)/(d+1) 最大差 2.22×10⁻¹⁶；式 (29)–(30) 另在 8 组 Bell 对角信道上验证（可分态取确定性 LQCC 最优 max(1/2, p_max) 与经典策略分支，最大差 6×10⁻⁴，Haar 采样）。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。第 VI–VII 节：d=3 准蒸馏态 σ_F 按原文滤波闭式 F/(F+(1−F)/n²)→1、p→0 精确成立（原文中间表达式系数有一处不一致，极限结论相同，按直算归档）；同一滤波使阈值态 ρ_F 的 F→0；多种子局域滤波优化（含配对近奇异初值，可达构造性 2/3 极限）下 ρ_F（F=0.3/0.6/0.9）与满秩各向同性态（d=3）搜索最佳值 0.667/0.667/0.900、0.6444，全部严格 <0.99；为可达份额下界 F_best≤S，结合原文阈值定理 F_best≤S≤C<1。式 (2)–(9) 的 U⊗U* twirl 不变性已数值验证。 限制：阈值搜索给出可达份额下界 F_best≤S≤C<1（引用原文阈值定理），未独立证明 S<1，也未给出 C 的数值；式 (29)–(30) 在各向同性、Bell 对角与 PPT 上界情形验证，未遍历所有信道。
 - [Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？](directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json)：补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 限制：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。
 - [Optimization of entanglement witnesses 的主要定量结果能复现吗？](directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json)：按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。 限制：交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。
 - [Fujii 表 II 的六组自主预测与反馈误差](directions/control/results/fujii-mg-20261220/metrics.json)：表 II 的六组闭环预测均超差。延迟 17 例 1 的论文 NMSE 为 0.16，本次 0.275474，差 +0.115474。追加 20 对系统，七位误差较低且两路均未越界的有 2 对。 限制：作者耦合、虚拟节点数及选例规则未知。表 II 四组越界后只限制下一步注入值，原始预测全程计分。图 13 扰动幅度为本地设置。

@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-25 22:00（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 31 篇，部分复现 67 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-25 23:30（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 32 篇，部分复现 66 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 22 | 44 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 23 | 43 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **31** | **67** | **0** | **24** | **2** | **124** |
+| **总计** | **32** | **66** | **0** | **24** | **2** | **124** |
 
 按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**856 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（31 篇）
+## 完整复现（32 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -51,12 +51,13 @@
 | [Bowen 与 Bose，传送退极化信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md) | 式 (1) 显式传送电路误差 1.67×10⁻¹⁶；可分界限违反量 2.22×10⁻¹⁶；d=3 Weyl 谱误差 3.33×10⁻¹⁶；式 (22)–(23) 误差 1.07×10⁻¹⁴。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 −0.0137，单输入恒等式 C−F = h(r)Σtᵢ(1−tᵢ)xᵢ² 验算至 10⁻¹⁵。论文逐输入推理前提有反例（F = 1.0197 > C = 0.6537），保留为辅助发现。经 codex astra 两轮评审更正检验口径与矩阵对数实现后重判。 [判据](../directions/control/results/bowen-teleportation-depolarizing-20261220/protocol.md) · [复跑](../directions/control/results/bowen-teleportation-depolarizing-20261220/run.json) |
 | [Cavalcanti、Jones、Wiseman 与 Reid，EPR 导引实验判据](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md) | 式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883；式 (64) 在 μ=0.65 的比值 0.919239；式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界（式 71 纠缠、式 74 加性导引、式 77 EPR-Reid 导引）按 arXiv 源 EPS 栅格数字化逐点对照全部通过（加性导引 603/603 段、纠缠边界 455/455 段、EPR-Reid 导引 381/381 段，均在 ±4 像素带内）。普通导引理论界 μ=1/2 为引用 Wiseman 2007 的值。 [结果](../directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json) · [复跑](../directions/control/results/cavalcanti-steering-criteria-20261220/run.json) |
 
-## 部分复现（67 篇）
+| [Horodecki、Horodecki 与 Horodecki，一般传态信道与单态份额](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md) | 同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶；式 (29)–(30) 另在 8 组 Bell 对角信道上验证（最大差 6×10⁻⁴）。混态准蒸馏 n=16 单态份额 0.997403、成功率 0.002350。第 VI–VII 节（2026-12-25）：σ_F 按原文滤波闭式 F/(F+(1−F)/n²)→1、p→0；同一滤波使阈值态 ρ_F 的 F→0；滤波优化（含配对近奇异初值，可达构造性 2/3）下 ρ_F 与满秩各向同性态搜索最佳值 0.667/0.667/0.900、0.6444 全 <0.99（下界 F_best≤S≤C<1，引用原文阈值定理）。式 (29)–(30) 另在 8 组 Bell 对角信道验证（可分态取 max(1/2, p_max) 与经典策略分支）；式 (2)–(9) twirl 不变性已数值验证。 [结果](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json) · [复跑](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json) |
+
+## 部分复现（66 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
 | [Adesso、Serafini 与 Illuminati，连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。 误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。 [结果](../directions/control/results/adesso-extremal-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/adesso-extremal-entanglement-20261220/run.json) |
-| [Horodecki、Horodecki 与 Horodecki，一般传态信道与单态份额](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md) | 同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。 缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。 [结果](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json) · [复跑](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json) |
 | [Verstraete、Dehaene、De Moor 与 Verschelde，四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 [结果](../directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json) · [复跑](../directions/control/results/verstraete-four-qubit-slocc-20261220/run.json) |
 | [Lewenstein、Kraus、Cirac 与 Horodecki，纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md) | 按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。 交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。 [结果](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json) · [复跑](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/run.json) |
 | [Cirac、Ekert、Huelga 与 Macchiavello，分布式量子计算](../directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md) | X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。 纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。 [结果](../directions/control/results/cirac-distributed-qc-20261220/metrics.json) · [复跑](../directions/control/results/cirac-distributed-qc-20261220/run.json) |
@@ -169,6 +170,8 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-25 [Horodecki–Horodecki–Horodecki 一般传态信道与单态份额](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md)由部分转**完整复现**（32/66）。补齐最后一项：第 VI–VII 节混态准蒸馏与阈值。要点：(1) d=3 准蒸馏态 σ_F 按原文滤波 A_n⊗B_n 的闭式 F/(F+(1−F)/n²)→1、p→0 精确成立——原文中间表达式系数有一处不一致（按算符直算应为 F/n²·P₊ + (1−F)/n⁴·|01><01|，原文写作 (1/n)[FP₊ + (1−F)/n|01><01|]），极限结论相同，按直算归档；(2) 同一滤波使阈值态 ρ_F 的 F→0；(3) 多种子局域滤波优化（对角 log + 配对近奇异初值 + 一般复矩阵；评审构造的 A=diag(ε,1,0)、B=diag(1,ε,0) 给出 4F/(3[2F+(1−F)ε²])→2/3，作为覆盖性回归锚点）下 ρ_F（F=0.3/0.6/0.9）搜索最佳值 0.667/0.667/0.900、满秩各向同性态（d=3）0.6444，全部严格 <0.99；为可达份额下界 F_best≤S，结合原文阈值定理 F_best≤S≤C<1（搜索不独立证明 S<1）；(4) 式 (29)–(30) 超出各向同性族，在 8 组种子 Bell 对角信道上验证（单边旋转到最大 Bell 系数；可分态取确定性 LQCC 最优 max(1/2, p_max) 与经典策略分支，模拟与预测最大差 6×10⁻⁴；Φ₊ 在 U⊗U* 下不变，旋转须单边 U⊗I）；(5) 式 (2)–(9) 的 U⊗U* twirl 不变性数值验证（F 不变 <10⁻¹²）。5 项单测全过。沿用原登记运行，不新增计数。
 
 2026-12-25 [Eisert NEMS 纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)图 3（有限温度与品质因数）评估为**缺条件**，维持部分复现。从 arXiv 源文件解码四个 MATLAB 矢量图：正式发表图为填充面积图：每族从零基线填到 E_N(t)，下边缘恒为零；折线段按 MP 宏的栈语义（LIFO）解析——文本顺序会让周期链 E_N 在 t=0.1 非零、违反因果，据此定序。每族取最长折线上边缘为 E_N：图 3 峰 0.2113/0.1482/0.0367（周期）与 0.2080/0.1378/0.0428（开链）。定量结论：5 GHz、10 mK 下 n̄=3.8×10⁻¹¹，图的“非零温度”物理上可忽略。马尔可夫零温参考（κ=1/Q，q/p 同阻尼、真空稳态）峰 0.1811/0.1377/0.0649 与 0.1811/0.1328/0.0675，对图 3 峰逐一比较差 −14.3%/−7.1%/+76.8% 与 −12.9%/−3.6%/+57.5%，量级一致但非逐点吻合。补齐需要原文未给出的热库参数（M、Λ、ζ(Q) 标定与实现；内部注记是另一配置），图注另声明时间轴可重标。提取曲线与参考值存 results/eisert-nems-entanglement-20261220/。下一篇最接近候选：Horodecki 传态信道（只差满秩/阈值混态优化，公式齐全）、Adesso 极值纠缠（只差图 6–9 可对源图重算）。
 

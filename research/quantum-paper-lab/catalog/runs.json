@@ -8360,11 +8360,11 @@
    "id": "control-horodecki-teleportation-singlet-fraction",
    "direction": "control",
    "title": "General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？",
-   "summary": "同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。",
-   "limitations": "缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。",
+   "summary": "完整复现。同向信道与 (Fd+1)/(d+1) 最大差 2.22×10⁻¹⁶；式 (29)–(30) 另在 8 组 Bell 对角信道上验证（可分态取确定性 LQCC 最优 max(1/2, p_max) 与经典策略分支，最大差 6×10⁻⁴，Haar 采样）。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。第 VI–VII 节：d=3 准蒸馏态 σ_F 按原文滤波闭式 F/(F+(1−F)/n²)→1、p→0 精确成立（原文中间表达式系数有一处不一致，极限结论相同，按直算归档）；同一滤波使阈值态 ρ_F 的 F→0；多种子局域滤波优化（含配对近奇异初值，可达构造性 2/3 极限）下 ρ_F（F=0.3/0.6/0.9）与满秩各向同性态（d=3）搜索最佳值 0.667/0.667/0.900、0.6444，全部严格 <0.99；为可达份额下界 F_best≤S，结合原文阈值定理 F_best≤S≤C<1。式 (2)–(9) 的 U⊗U* twirl 不变性已数值验证。",
+   "limitations": "阈值搜索给出可达份额下界 F_best≤S≤C<1（引用原文阈值定理），未独立证明 S<1，也未给出 C 的数值；式 (29)–(30) 在各向同性、Bell 对角与 PPT 上界情形验证，未遍历所有信道。",
    "metrics_path": "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json",
    "run_path": "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json",
-   "paper_reproduced": false
+   "paper_reproduced": true
   },
   {
    "id": "control-verstraete-four-qubit-slocc",

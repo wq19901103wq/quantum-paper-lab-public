@@ -1,10 +1,14 @@
 {
-  "paper_reproduced": false,
+  "paper_reproduced": true,
   "local_checks": {
     "isotropic": true,
     "ppt": true,
     "conclusive": true,
-    "quasidistillation": true
+    "quasidistillation": true,
+    "quasi_distillable_d3": true,
+    "threshold_d3": true,
+    "bell_diagonal": true,
+    "twirl_invariance": true
   },
   "quasidistillation": [
     {
@@ -40,10 +44,363 @@
       "F_formula": 0.9974025974025974
     }
   ],
-  "pending": [
-    "Full-rank and threshold mixed-state optimization (Secs. VI–VII)",
-    "General optimized teleportation identity beyond isotropic channels"
+  "sec7_quasi_distillable_d3": [
+    {
+      "n": 1,
+      "F_out": 0.6000000000000003,
+      "p_succ": 1.0,
+      "F_closed": 0.6,
+      "p_closed": 1.0,
+      "diff": 3.3306690738754696e-16
+    },
+    {
+      "n": 2,
+      "F_out": 0.8571428571428573,
+      "p_succ": 0.17500000000000004,
+      "F_closed": 0.8571428571428572,
+      "p_closed": 0.175,
+      "diff": 1.1102230246251565e-16
+    },
+    {
+      "n": 3,
+      "F_out": 0.9310344827586209,
+      "p_succ": 0.07160493827160495,
+      "F_closed": 0.9310344827586208,
+      "p_closed": 0.07160493827160493,
+      "diff": 1.1102230246251565e-16
+    },
+    {
+      "n": 10,
+      "F_out": 0.9933774834437089,
+      "p_succ": 0.006040000000000002,
+      "F_closed": 0.9933774834437086,
+      "p_closed": 0.00604,
+      "diff": 3.3306690738754696e-16
+    },
+    {
+      "n": 100,
+      "F_out": 0.9999333377774818,
+      "p_succ": 6.000400000000002e-05,
+      "F_closed": 0.9999333377774814,
+      "p_closed": 6.0004000000000004e-05,
+      "diff": 4.440892098500626e-16
+    },
+    {
+      "n": 1000,
+      "F_out": 0.9999993333337782,
+      "p_succ": 6.000004000000002e-07,
+      "F_closed": 0.9999993333337778,
+      "p_closed": 6.000003999999999e-07,
+      "diff": 4.440892098500626e-16
+    }
   ],
+  "sec7_paper_filter_on_rho_F": [
+    {
+      "n": 1,
+      "F_out": 0.6000000000000003,
+      "p_succ": 1.0
+    },
+    {
+      "n": 2,
+      "F_out": 0.4615384615384618,
+      "p_succ": 0.325
+    },
+    {
+      "n": 3,
+      "F_out": 0.3079847908745248,
+      "p_succ": 0.21646090534979426
+    },
+    {
+      "n": 10,
+      "F_out": 0.0426499857833381,
+      "p_succ": 0.14068
+    },
+    {
+      "n": 100,
+      "F_out": 0.00044975263155511873,
+      "p_succ": 0.13340666799999998
+    }
+  ],
+  "sec7_threshold_optimization": [
+    {
+      "state": "rho_F",
+      "F_init": 0.3,
+      "best_F_out": 0.666666666666667,
+      "starts": 26,
+      "best_filter": {
+        "A": [
+          [
+            0.9999999999999999,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.794912539561965e-18,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.128532722932462e-10
+          ]
+        ],
+        "B": [
+          [
+            4.1285327517202217e-10,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.161371319518751e-23,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "p_succ": 3.408956512635068e-20
+      }
+    },
+    {
+      "state": "rho_F",
+      "F_init": 0.6,
+      "best_F_out": 0.666666666666667,
+      "starts": 26,
+      "best_filter": {
+        "A": [
+          [
+            1.5819468657842343e-08,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "B": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.5819468898664176e-08,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "p_succ": 1.0010223697045189e-16
+      }
+    },
+    {
+      "state": "rho_F",
+      "F_init": 0.9,
+      "best_F_out": 0.9000000000000006,
+      "starts": 26,
+      "best_filter": {
+        "A": [
+          [
+            0.9999999920505367,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.999999992826005
+          ]
+        ],
+        "B": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999999952894264,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999999971219768
+          ]
+        ],
+        "p_succ": 0.9999999848586303
+      }
+    },
+    {
+      "state": "isotropic_d3_full_rank",
+      "F_weight": 0.6,
+      "F_initial": 0.6444444444444447,
+      "best_F_out": 0.6444444444444448,
+      "starts": 26,
+      "best_filter": {
+        "A": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999999956796024,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999999917502698
+          ]
+        ],
+        "B": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999999850309848,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999999871376143
+          ]
+        ],
+        "p_succ": 0.999999973065648
+      }
+    }
+  ],
+  "bell_diagonal_eq30": [
+    {
+      "k": 0,
+      "F_LU": 0.5137124128778172,
+      "separable": false,
+      "F_max_LQCC": 0.5137124128778172,
+      "f_pred": 0.6758082752518781,
+      "f_sim_rotated": 0.6756025708693253,
+      "f_best": 0.6756025708693253,
+      "diff": 0.0002057043825528515
+    },
+    {
+      "k": 1,
+      "F_LU": 0.5115338486841182,
+      "separable": false,
+      "F_max_LQCC": 0.5115338486841182,
+      "f_pred": 0.6743558991227454,
+      "f_sim_rotated": 0.6737641641413118,
+      "f_best": 0.6737641641413118,
+      "diff": 0.0005917349814336115
+    },
+    {
+      "k": 2,
+      "F_LU": 0.4071920632035103,
+      "separable": true,
+      "F_max_LQCC": 0.5,
+      "f_pred": 0.6666666666666666,
+      "f_sim_rotated": 0.6050908166946245,
+      "f_best": 0.6666666666666666,
+      "diff": 0.0
+    },
+    {
+      "k": 3,
+      "F_LU": 0.35555389250575276,
+      "separable": true,
+      "F_max_LQCC": 0.5,
+      "f_pred": 0.6666666666666666,
+      "f_sim_rotated": 0.5705107142932179,
+      "f_best": 0.6666666666666666,
+      "diff": 0.0
+    },
+    {
+      "k": 4,
+      "F_LU": 0.4525050666325505,
+      "separable": true,
+      "F_max_LQCC": 0.5,
+      "f_pred": 0.6666666666666666,
+      "f_sim_rotated": 0.6351226979316481,
+      "f_best": 0.6666666666666666,
+      "diff": 0.0
+    },
+    {
+      "k": 5,
+      "F_LU": 0.4875158787911188,
+      "separable": true,
+      "F_max_LQCC": 0.5,
+      "f_pred": 0.6666666666666666,
+      "f_sim_rotated": 0.6584989617431184,
+      "f_best": 0.6666666666666666,
+      "diff": 0.0
+    },
+    {
+      "k": 6,
+      "F_LU": 0.4875256001534478,
+      "separable": true,
+      "F_max_LQCC": 0.5,
+      "f_pred": 0.6666666666666666,
+      "f_sim_rotated": 0.658162240092524,
+      "f_best": 0.6666666666666666,
+      "diff": 0.0
+    },
+    {
+      "k": 7,
+      "F_LU": 0.7028915180608993,
+      "separable": false,
+      "F_max_LQCC": 0.7028915180608993,
+      "f_pred": 0.8019276787072661,
+      "f_sim_rotated": 0.8017512302138395,
+      "f_best": 0.8017512302138395,
+      "diff": 0.0001764484934265731
+    }
+  ],
+  "twirl_invariance": [
+    {
+      "n_unitaries": 8,
+      "cptp_ok": true,
+      "F_before": 0.18644655776420693,
+      "F_twirled": 0.18644655776420693,
+      "f_pred": 0.4576310385094713,
+      "f_sim_twirled": 0.45646632306217816,
+      "f_sim_before": 0.45767288068685275,
+      "diff": 0.0011647154472931298
+    },
+    {
+      "n_unitaries": 64,
+      "cptp_ok": true,
+      "F_before": 0.18644655776420693,
+      "F_twirled": 0.186446557764207,
+      "f_pred": 0.4576310385094713,
+      "f_sim_twirled": 0.457595102177119,
+      "f_sim_before": 0.45767288068685275,
+      "diff": 3.5936332352271005e-05
+    }
+  ],
+  "note": "PPT F_max and f_max are theoretical upper bounds for a qubit output. Sec. VII: the d=3 sigma_F state reaches F_out -> 1 with p -> 0 under the paper's A_n x B_n filters (closed form F/(F+(1-F)/n^2); the paper's intermediate expression has different finite-n coefficients, the limit conclusion is the same); the same filters drive the threshold state rho_F to F_out -> 0. Multi-start filter optimization (with paired near-singular starts covering the constructive 2/3 filter) finds best values 0.667/0.667/0.900 for rho_F (F=0.3/0.6/0.9) and 0.644 for the full-rank isotropic state, all strictly below 0.99. These are lower bounds F_best <= S (sup over filters); with the paper's threshold theorem F_best <= S <= C < 1 for the threshold states. The search does not by itself prove S < 1. Eq. (30) is additionally checked on 8 seeded Bell-diagonal channels (deterministic LQCC optimum max(1/2, p_max); classical strategy branch for separable states) and the U x U* twirl invariance of the Choi correspondence (Eqs. 2-9) is verified numerically.",
   "isotropic_channel_max_diff": 2.220446049250313e-16,
   "isotropic_rows": [
     {
@@ -184,6 +541,5 @@
       "F_filt": 0.9999999999999998,
       "f_filt": 0.9999999999999999
     }
-  ],
-  "note": "PPT F_max and f_max are theoretical upper bounds for a qubit output. The embedded Bell overlap is a direct measurement."
+  ]
 }
