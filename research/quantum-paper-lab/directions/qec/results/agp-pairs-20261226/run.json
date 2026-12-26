@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "id": "qec-agp-pairs",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/agp_pairs.py",
+    "scope": "第 8.2–8.3 节，对抗性与退极化噪声下 CNOT、辅助态的故障对矩阵及接受条件修正。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0504218",
+  "paper_reproduced": true,
+  "scope": "第 8.2–8.3 节，对抗性与退极化噪声下 CNOT、辅助态的故障对矩阵及接受条件修正。",
+  "result": "α、β、退极化矩阵共 84 格按印刷精度吻合。CNOT 35235 对，制备 2330 对。阈值下界 2.73894290×10⁻⁵ 支持定理 3，退极化一级临界率为 9.37647025×10⁻⁵。",
+  "limitations": "含推断设置，作者未确认。式 (35) 的倒数比式 (36) 印数低 5.71×10⁻¹⁰，放宽前的递推仍收缩。旧临界率容差 1/4。β 为保守计数，保留整支 X 未约化的对照。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/agp_pairs.py",
+    "--output",
+    "results/agp-pairs-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_agp*.py"
+  ],
+  "reproduction_guide": "AGP_THRESHOLD_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/agp_pairs.py": "82f186d8f968657e82b830e72fbfaa98bdbcc4e4ea29d6d5cd82ecd14704290e",
+    "tests/test_agp_pairs.py": "12c137f6f18b262099c68435ff9f1a0fa53536844ae531590eac05b3af8914fd",
+    "scripts/agp_threshold.py": "cd56b36e7d884a737c1a29b9fa83111bf438c6fe6c285ff2446026609f58f129",
+    "tests/test_agp_threshold.py": "25d7426485b2f2f4e90a52a1636864d614c18a1e665337afeb720bedfc245a78",
+    "results/agp-pairs-20261226/matrices.csv": "f81646894ba3f04bff337f7b67b6123468a2f686eded9008561d0eaaff895139",
+    "results/agp-pairs-20261226/metrics.json": "59eaeeddaa011d214bd0d8a36a85034e63d7df062e15fdade60f864104823ad1",
+    "results/agp-pairs-20261226/protocol.md": "54bc766940c07c85f15b49fe482e39d1369e8948d201258c103185710d9d2ad3",
+    "results/agp-pairs-20261226/thresholds.csv": "26999aa3a340da7b7d4bbfa9a2a966f2bcd14494c409aa33cac45adc11a45f33"
+  },
+  "archive_note": "arXiv:quant-ph/0504218v3，图 11–14。原图接线见脚本，比较目标按式 (31)、(39)、(44) 抄录。",
+  "source_sha256": {
+    "paper.pdf": "2df9a42e5094dac7bfc8356ceacd6e1ca9b777d7458efa75cc5120c0031fedea",
+    "source.tar.gz": "87a715c4eb067bb53384e4531af8df19cd314b0bd2c2423e932f44efa5cb6aa8",
+    "threshold_v3.tex": "8bb2dedaab431df70e94765d48104a0ad3bb85286732225beb1dad7d9fabf75d",
+    "cnot_exRec.eps": "011693f525acbdeb1dc2ffcd7553e3a60fb5aa239ac0b776866e9ac6d9511d7e",
+    "encoded_0.eps": "505e5f6d05591cc1c60861167df7f71d45b7db925efc54f5b847cc0534f23ea0",
+    "t_ancilla.eps": "b225bc3bb43f661920d23133f425ea3886175bafb154c3f46c6de96b944d86e5",
+    "cat_prep.eps": "1c4a5719052d8420fc7b292e3e827ccc59895e0f981470bd5df6b4a552dacb0f"
+  }
+}

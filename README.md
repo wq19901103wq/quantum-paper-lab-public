@@ -4,9 +4,11 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 49 篇，部分复现 49 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 884 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 50 篇，部分复现 48 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 885 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
 
 [HHPW 低空间开销魔态蒸馏](research/quantum-paper-lab/directions/qec/HHPW_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 5.1 九种电路的 27 项资源和阶数、9 项首项系数均与附表相符，曲线 53/54 点通过。协议 23 的最高噪声点 4.2710×10⁻⁹ 对原图 2.7939×10⁻⁹，重复十批仍超差。
+
+[AGP 距离三纠错码的阈值与辅助态制备](research/quantum-paper-lab/directions/qec/AGP_THRESHOLD_COMPARISON.md)。完整仿真复现（含推断设置，作者未确认）。三张矩阵 84 格按印刷精度吻合。CNOT 和辅助态分别为 35235、2330 对，定理 3 的下界成立。式 (35) 的倒数比式 (36) 低 5.71×10⁻¹⁰，旧临界率容差 1/4。
 
 [Knill、Laflamme 与 Zurek 的级联容错阈值](research/quantum-paper-lab/directions/qec/KLZ_THRESHOLDS_COMPARISON.md)。完整仿真复现。17 个计数和 4 个保守阈值按显示精度相符。32 种误差共轭保持封闭。表 II 严格相等 7/9，允许相位 8/9，图 1 下半 8/16 列符合。
 

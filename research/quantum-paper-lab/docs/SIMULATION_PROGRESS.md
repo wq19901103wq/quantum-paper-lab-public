@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 16:34（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 49 篇，部分复现 49 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 16:46（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 50 篇，部分复现 48 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 11 | 16 | 0 | 3 | 1 | 31 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 12 | 15 | 0 | 3 | 1 | 31 |
 | [控制与优化](../directions/control/PAPERS.md) | 38 | 28 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **49** | **49** | **0** | **24** | **2** | **124** |
+| **总计** | **50** | **48** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**884 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**885 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（49 篇）
+## 完整复现（50 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -68,8 +68,9 @@
 | [HHPW 低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 5.1 九种电路的 27 项资源和阶数、9 项首项系数均与附表相符，曲线 53/54 点通过。协议 23 的最高噪声点 4.2710×10⁻⁹ 对原图 2.7939×10⁻⁹，重复十批仍超差。 [逐点对照](../directions/qec/results/hhpw-circuits-20261226/curves.csv) · [复跑](../directions/qec/results/hhpw-circuits-20261226/run.json) |
 | [Macchiavello 的 Bell 态纯化与收敛域](../directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md) | 完整复现。6,160 个过半初态全部收敛。图 1 按原初值 0/22，事后推断初值 22/22，作者未确认。式 (7) 存在取等边，式 (9) 驻点为鞍点。 [逐点对照](../directions/control/results/bell-trajectories-20261226/curves.csv) · [复跑](../directions/control/results/bell-trajectories-20261226/run.json) |
 | [Knill、Laflamme 与 Zurek 的级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md) | 完整仿真复现。17 个计数和 4 个保守阈值按显示精度相符。32 种误差共轭保持封闭。表 II 严格相等 7/9，允许相位 8/9，图 1 下半 8/16 列符合。 [逐项计数](../directions/qec/results/klz-networks-20261226/counts.csv) · [复跑](../directions/qec/results/klz-networks-20261226/run.json) |
+| [AGP 距离三纠错码的阈值与辅助态制备](../directions/qec/AGP_THRESHOLD_COMPARISON.md) | 完整仿真复现（含推断设置，作者未确认）。三张矩阵 84 格按印刷精度吻合。CNOT 和辅助态分别为 35235、2330 对，定理 3 的下界成立。式 (35) 的倒数比式 (36) 低 5.71×10⁻¹⁰，旧临界率容差 1/4。 [逐项计数](../directions/qec/results/agp-pairs-20261226/matrices.csv) · [复跑](../directions/qec/results/agp-pairs-20261226/run.json) |
 
-## 部分复现（49 篇）
+## 部分复现（48 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -88,7 +89,6 @@
 | [Browne 等，高斯化与蒸馏](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | 部分复现。两版图 2、3 和 v5 图 4 吻合，含推断设置，作者未确认。v1 增益峰位置 λ=0.411760，高度超差。归一化态收敛有反例。 [两版对照](../directions/control/results/browne-iterations-20261226/curves.csv) · [复跑](../directions/control/results/browne-iterations-20261226/run.json) |
 | [Volya 与 Zelevinsky，开放多体系统超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md) | 本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。 单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 [结果](../directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json) · [复跑](../directions/control/results/volya-zelevinsky-superradiance-20261220/run.json) |
 |---|---|
-| [Aliferis、Gottesman 与 Preskill，级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md) | 从 EPS 还原 18 位置 Steane 编码器与 575 位置 CNOT 1-exRec。对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项一致（A=35,235，无存储 22,701），阈值 ε0=2.73894×10⁻⁵（原文 2.739×10⁻⁵），无存储时 4.18657×10⁻⁵。退极化加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。 [判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [矩阵对照](../directions/qec/results/agp-threshold-20261219/matrices.csv) · [复跑](../directions/qec/results/agp-threshold-20261219/run.json) |
 | [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测) | [表 II 同题限时](../directions/compilation/RLIONS_DEADLINE_COMPARISON.md)下，6 比特 1,839/5,000 次按时且更短，加一秒下限后为 5,000/5,000。图 4–6 的 84 个均值和表 III 的 5 个上限吻合。50 比特的 100 题上，本地学习组和固定组都按时完成，分别比原文启发式少 13.226% 和 11.875%。作者 RLIonS 最终方案少 36.286%，逐题截止时的结果仍未知。[逐题结果](../directions/compilation/results/rlions-50-20261221/comparison.csv) · [复跑](../directions/compilation/results/rlions-50-20261221/protocol.md) |
 | [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 [逐距重算](../directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md)发现排序随训练设置反转。[联合扫描](../directions/qec/SIVAK_JOINT_SWEEP_COMPARISON.md)的五种设置均低于红线，仍未确认七个码距的收敛规律。 |
 | [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_QUTRIT_COMPARISON.md) | 续训后零失谐转移率 94.19%，六段达标点均不含零。原报 45.4 MHz 已撤回。图 5 训练区 748 个数值均在原图笔画内，图 6 不保真度 59/179 点吻合。[修正结果](../directions/control/results/robust-qutrit-20261216/reviewed.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 16:46，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向最接近的 Schuld 仍缺表 II 原始划分和预处理。全池中 [AGP](../directions/qec/AGP_THRESHOLD_COMPARISON.md) 补齐对抗性噪声与退极化噪声的原电路位置对照。完整仿真复现（含推断设置，作者未确认）。三张矩阵 84 格按印刷精度吻合。CNOT 和辅助态分别为 35235、2330 对，定理 3 的下界成立。式 (35) 的倒数比式 (36) 低 5.71×10⁻¹⁰，旧临界率容差 1/4。
+
+## 12 月 26 日 16:34 的 KLZ 级联阈值
 
 2026-12-26 16:34，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向最接近的 Schuld 仍缺表 II 原始划分和预处理。全池中 [KLZ](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md) 补齐表 II 分歧对阈值的影响，复算 508 组开销。完整仿真复现。17 个计数和 4 个保守阈值按显示精度相符。32 种误差共轭保持封闭。表 II 严格相等 7/9，允许相位 8/9，图 1 下半 8/16 列符合。
 

@@ -6,6 +6,98 @@
 
 [方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)
 
+## [agp_pairs.py](scripts/agp_pairs.py)
+
+AGP v3, Sec. 8.2–8.3. Count fault pairs conditioned on the circuit checks.
+
+### `triangle()`
+
+
+
+### `cell(m, a, b, value)`
+
+
+
+### `total(m, skip=0)`
+
+
+
+### `bad(a, b)`
+
+Both decoded outputs of one CSS component, in propagation order.
+
+### `cnot()`
+
+Integer weights in units of 1/225. Require equal verifier flags on each axis.
+
+### `final_ec()`
+
+Target-order Fig. 13 EC plus final waits. CNOT frame propagated without recovery.
+
+### `final_ec.effect(i, axis, pattern)`
+
+
+
+### `cat()`
+
+Fig. 14 as drawn top to bottom; verifier 7, data block 8..14.
+
+### `cat_effects(ops, i)`
+
+Verification bit, parity flip and data errors just before the final T dagger.
+
+### `weight(x, z)`
+
+Distance from identity modulo the X and Z stabilizer supports of Steane.
+
+### `final_pairs()`
+
+
+
+### `harmful(x, z)`
+
+Sec. 8.2: allow any extra Z subset on the X support through T dagger.
+
+### `quotient(x)`
+
+
+
+### `cat_pairs()`
+
+
+
+### `auxiliary()`
+
+
+
+### `projection()`
+
+Optional coherent check of the unchanged and two residual X masks, z=0.
+
+### `projection.vector(sign)`
+
+
+
+### `projection.overlap(u, v)`
+
+
+
+### `thresholds(alpha, dep, beta)`
+
+
+
+### `direct_bound(row, p)`
+
+Eqs. (29), (33)-(34), (37), (40) before relaxing the input rate to 1/A'.
+
+### `write(path, rows)`
+
+
+
+### `run(output)`
+
+
+
 ## [agp_threshold.py](scripts/agp_threshold.py)
 
 AGP (arXiv:quant-ph/0504218v3, QIC 6, 2006), Sec. V.C: Steane CNOT 1-exRec malignant pairs.
