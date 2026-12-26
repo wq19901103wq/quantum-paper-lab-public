@@ -11321,6 +11321,158 @@ Exact 13-qubit pure-state simulation of Steane [[7,1,3]] EC under R_Z(theta) on 
 
 
 
+## [hhpw_circuits.py](scripts/hhpw_circuits.py)
+
+Haah et al., Quantum 1, 31. Uniform-angle trajectories for Fig. 5.1.
+
+### `original(source)`
+
+Cubic Bezier endpoints, not handles or samples of the fitted power law.
+
+### `original.coords(p)`
+
+
+
+### `span(rows)`
+
+
+
+### `dot(a, b)`
+
+
+
+### `checks()`
+
+Physical supports of stabilizers and logical X/Z representatives.
+
+### `supports(label)`
+
+
+
+### `subset_products(a)`
+
+Compute every square-free product of at most 12 columns in each row.
+
+### `projected(label, angles)`
+
+Project product rotations onto code space, retaining coherent signs.
+
+Angles are half-angles. Surviving J=XZ products are grouped by logical coset.
+A stabilizer J(s)=X(s)Z(s) acts as +I. Distinct normal logical generators
+commute and overlap evenly. Hyperbolic cross signs enter in bell_map.
+
+### `parity(bits)`
+
+
+
+### `normal(state, angles, label, wires)`
+
+One logical parity measurement in the magic basis, including both control branches.
+
+### `raw(angles)`
+
+
+
+### `tensor_states(states)`
+
+
+
+### `bk15(angles)`
+
+15-to-1. Sum the 16 phases on each logical orbit (complement gives conjugate).
+
+### `four_matrices()`
+
+Physical [[4,2,2]] encoding with the logical Paulis of Sec. 1.2.1.
+
+### `four_matrices.op(*ops)`
+
+
+
+### `rotate(state, angles)`
+
+
+
+### `four(angles)`
+
+
+
+### `bell_map(k)`
+
+Each logical pair maps J(a), J(b), J(a+b) to XX, ZZ, -XX ZZ.
+
+### `hyperbolic(state, angles, label, pair)`
+
+Two controlled swaps with common ancilla. Bell basis diagonalizes each half.
+
+### `circuit(label, angles)`
+
+Run one batch. Low-order bits index the earliest input states.
+
+### `circuit.draw(k)`
+
+
+
+### `circuit.steane()`
+
+
+
+### `estimate(state)`
+
+Use the orthogonal component instead of subtracting a fidelity near 1.
+
+### `sample(label, j, nt, theta, samples, repeat=None)`
+
+
+
+### `simulate(points, specs, samples)`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `code_distance(label)`
+
+
+
+### `resources()`
+
+Effective order is the lesser of a final logical fault and a masked input.
+
+The outer check incurs two faults per undetected parity violation. For
+pipelined pairs, a faulty input block costs at least the four-code distance.
+A last-check logical error attains the other bound, since it can be placed
+entirely after the last controlled Z layer.
+
+### `additional_checks()`
+
+Vary both added CSS checks with the measured hyperbolic pair fixed.
+
+### `stochastic23(p)`
+
+Exact conditional probability in the independent Y model, for Sec. 5.3.3.
+
+With any nonempty net support, swapping pre/post on one site pairs the
+control parities. For empty support count paired faults at common sites.
+
+### `check_outlier(rows)`
+
+Ten fresh replicates, never pooled into the primary comparison.
+
+### `summarize(rows, specs)`
+
+
+
+### `plot(rows, dest)`
+
+
+
+### `run(output, source=None, draw=False)`
+
+
+
 ## [hhpw_protocols.py](scripts/hhpw_protocols.py)
 
 HHPW (arXiv:1703.07847v3, QIC 17, 2018): inner codes, prefactors, and uniform-angle runs.

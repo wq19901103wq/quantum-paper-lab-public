@@ -7053,23 +7053,23 @@
   },
   {
    "id": "arxiv:1703.07847",
-   "title": "Magic State Distillation with Low Space Overhead and Optimal Asymptotic Input/Output Rate",
+   "title": "Magic State Distillation with Low Space Overhead and Optimal Asymptotic Input Count",
    "authors": [
     "Jeongwan Haah",
     "Matthew B. Hastings",
     "David Poulin",
     "Dave Wecker"
    ],
-   "paper_url": "https://doi.org/10.26421/QIC17.1-2-1",
+   "paper_url": "https://doi.org/10.22331/q-2017-10-03-31",
    "reading_url": "https://arxiv.org/abs/1703.07847",
-   "reading_version": "arXiv:1703.07847v3；Quantum Information & Computation 17, 1–30 (2018)",
+   "reading_version": "arXiv:1703.07847v3 (2017-09-29)，Quantum 1, 31 (2017)",
    "direction": "qec",
    "platform": "弱自对偶 CSS 码、三级 Clifford 层级与魔态蒸馏",
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -7080,32 +7080,70 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "蒸馏内码的低权错误枚举与 Steane 态矢量抽样。",
-   "missing_conditions": "距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。",
-   "comparison_notes": "距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 详见 directions/qec/HHPW_COMPARISON.md。",
+   "reusable_part": "图 5.1 九种魔态蒸馏电路的资源、抑制阶数、首项与整块错误率。按第 5 节均匀角度逐次做纯态后选择。",
+   "missing_conditions": "含推断设置，作者未确认。协议 20 的附加校验不唯一。协议 23 按第 5.3.3 节，图注所述前级与表中资源不符。最高噪声点 4.2710×10⁻⁹ 对原图约 2.7939×10⁻⁹，另十批仍超差。",
+   "comparison_notes": "含推断设置，作者未确认。协议 20 的附加校验不唯一。协议 23 按第 5.3.3 节，图注所述前级与表中资源不符。最高噪声点 4.2710×10⁻⁹ 对原图约 2.7939×10⁻⁹，另十批仍超差。 见 directions/qec/HHPW_COMPARISON.md。",
    "sources": [
     {
      "id": "arxiv-1703.07847v3",
      "type": "preprint",
      "url": "https://arxiv.org/pdf/1703.07847v3",
-     "version": "arXiv:1703.07847v3 (2017-09-29)；QIC 17, 1–30 (2018)",
-     "location": "第 II–III 节协议、第 VI 节数值模拟与图 1 附表、附录 Specific Small Inner and Outer Codes 与 Coincidence among protocols。"
+     "version": "arXiv:1703.07847v3 (2017-09-29)，Quantum 1, 31 (2017)",
+     "location": "第 1、5 节及图 5.1，附录 A–C。"
     }
    ],
    "document_ids": [
     "hhpw-comparison"
    ],
    "experiments": [
-    "qec-hhpw-protocols"
+    "qec-hhpw-protocols",
+    "qec-hhpw-circuits"
    ],
-   "implementation_summary": "部分复现。九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。按电路计算 27 项整数和 9 项首项系数，按原表精度均符合。九条曲线共 108 万次抽样，53/54 点通过，低噪声斜率最大差 0.01957 以内。协议 20 的六点错误率均低于 16。",
    "reproduction_validation": {
-    "paper_version": "arXiv:1703.07847v3；Quantum Information & Computation 17, 1–30 (2018)",
-    "data_split": "蒸馏内码的低权错误枚举与 Steane 态矢量抽样。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/qec/results/hhpw-protocols-20261219/protocol.md。实算范围与差异见 directions/qec/HHPW_COMPARISON.md。",
-    "reported_metrics": "图 1 附表九种协议的 d、n_T/n_out、n_out 与首项系数 C（45, 35, 35, 7.3e3, 1.4e3, 3.9e3, 2.5e3, 1.4e3, 49e3）。",
-    "observed_metrics": "九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。",
-    "remaining_differences": "距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。"
+    "paper_version": "arXiv:1703.07847v3 (2017-09-29)，Quantum 1, 31 (2017)",
+    "data_split": "均匀角度六档，每协议每档 20000 次。另十批最高噪声诊断。无训练。",
+    "protocol": "directions/qec/results/hhpw-circuits-20261226/protocol.md。",
+    "reported_metrics": "图 5.1 九种魔态蒸馏电路的资源、抑制阶数、首项与整块错误率。按第 5 节均匀角度逐次做纯态后选择。",
+    "observed_metrics": "按电路计算 27 项整数和 9 项首项系数，按原表精度均符合。九条曲线共 108 万次抽样，53/54 点通过，低噪声斜率最大差 0.01957 以内。协议 20 的六点错误率均低于 16。",
+    "remaining_differences": "含推断设置，作者未确认。协议 20 的附加校验不唯一。协议 23 按第 5.3.3 节，图注所述前级与表中资源不符。最高噪声点 4.2710×10⁻⁹ 对原图约 2.7939×10⁻⁹，另十批仍超差。",
+    "core_conclusions": [
+     {
+      "claim": "第 1、5 节及图 5.1 表，九种协议在列出的 T 成本与输出数下达到所列抑制阶数与首项。",
+      "runs": [
+       "qec-hhpw-circuits"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 5.4 节，图示范围首项主导，低噪声斜率接近抑制阶数。",
+      "runs": [
+       "qec-hhpw-circuits"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 5.1，协议 7 与 15 错误率接近。",
+      "runs": [
+       "qec-hhpw-circuits"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 5.4 节，同成本下协议 20 的错误率低于 16。",
+      "runs": [
+       "qec-hhpw-circuits"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 23 页，接受率接近无错误概率。",
+      "runs": [
+       "qec-hhpw-circuits"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

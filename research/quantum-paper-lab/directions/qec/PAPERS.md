@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-373 项运行记录；完整复现 9 篇。共享基线运行不代表论文方法已实现。
+374 项运行记录；完整复现 10 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`766a7d7fdaca9b0fe933139d05e7ad0f640a326c7a7b5de59e52d869655aa1e0`
+清单 SHA256：`8f16db73be72794acf3918765c95db44841d2cc37da5f9c5f395fdfcde82b193`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1005,31 +1005,32 @@
 
 - [arXiv:quant-ph/0703258v3，2008-02-27](https://arxiv.org/pdf/quant-ph/0703258v3)：第 3–5 页，表 III、IV 与第 IX 节、第 4 页表 III、IV 的 Unoptimized 行及第 5 页说明、第 3–4 页第 VIII 节表 I、II 与恢复优化例子、第 4 页表 III 五比特码第三级及第 IX 节
 
-## Magic State Distillation with Low Space Overhead and Optimal Asymptotic Input/Output Rate
+## Magic State Distillation with Low Space Overhead and Optimal Asymptotic Input Count
 
-[论文](https://doi.org/10.26421/QIC17.1-2-1) · `arxiv:1703.07847`
+[论文](https://doi.org/10.22331/q-2017-10-03-31) · `arxiv:1703.07847`
 
 平台：弱自对偶 CSS 码、三级 Clifford 层级与魔态蒸馏。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。按电路计算 27 项整数和 9 项首项系数，按原表精度均符合。九条曲线共 108 万次抽样，53/54 点通过，低噪声斜率最大差 0.01957 以内。协议 20 的六点错误率均低于 16。
 
 运行记录：
 
 - [HHPW 低空间开销魔态蒸馏的九种协议能复现吗？](results/hhpw-protocols-20261219/metrics.json)：九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。 限制：距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。
+- [HHPW 低空间开销魔态蒸馏](results/hhpw-circuits-20261226/metrics.json)：按电路计算 27 项整数和 9 项首项系数，按原表精度均符合。九条曲线共 108 万次抽样，53/54 点通过，低噪声斜率最大差 0.01957 以内。协议 20 的六点错误率均低于 16。 限制：含推断设置，作者未确认。协议 20 的附加校验不唯一。协议 23 按第 5.3.3 节，图注所述前级与表中资源不符。最高噪声点 4.2710×10⁻⁹ 对原图约 2.7939×10⁻⁹，另十批仍超差。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。蒸馏内码的低权错误枚举与 Steane 态矢量抽样。
 
-可实现部分：蒸馏内码的低权错误枚举与 Steane 态矢量抽样。
+可实现部分：图 5.1 九种魔态蒸馏电路的资源、抑制阶数、首项与整块错误率。按第 5 节均匀角度逐次做纯态后选择。
 
-缺少的条件：距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。
+缺少的条件：含推断设置，作者未确认。协议 20 的附加校验不唯一。协议 23 按第 5.3.3 节，图注所述前级与表中资源不符。最高噪声点 4.2710×10⁻⁹ 对原图约 2.7939×10⁻⁹，另十批仍超差。
 
-比较方式与限制：距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 详见 directions/qec/HHPW_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。协议 20 的附加校验不唯一。协议 23 按第 5.3.3 节，图注所述前级与表中资源不符。最高噪声点 4.2710×10⁻⁹ 对原图约 2.7939×10⁻⁹，另十批仍超差。 见 directions/qec/HHPW_COMPARISON.md。
 
 来源与版本：
 
-- [arXiv:1703.07847v3 (2017-09-29)；QIC 17, 1–30 (2018)](https://arxiv.org/pdf/1703.07847v3)：第 II–III 节协议、第 VI 节数值模拟与图 1 附表、附录 Specific Small Inner and Outer Codes 与 Coincidence among protocols。
+- [arXiv:1703.07847v3 (2017-09-29)，Quantum 1, 31 (2017)](https://arxiv.org/pdf/1703.07847v3)：第 1、5 节及图 5.1，附录 A–C。
 
 ## Quantum Accuracy Threshold for Concatenated Distance-3 Codes
 

@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "qec-hhpw-circuits",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/hhpw_circuits.py",
+    "scope": "图 5.1 九种魔态蒸馏电路的资源、抑制阶数、首项与整块错误率。按第 5 节均匀角度逐次做纯态后选择。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1703.07847",
+  "paper_reproduced": true,
+  "scope": "图 5.1 九种魔态蒸馏电路的资源、抑制阶数、首项与整块错误率。按第 5 节均匀角度逐次做纯态后选择。",
+  "result": "按电路计算 27 项整数和 9 项首项系数，按原表精度均符合。九条曲线共 108 万次抽样，53/54 点通过，低噪声斜率最大差 0.01957 以内。协议 20 的六点错误率均低于 16。",
+  "limitations": "含推断设置，作者未确认。协议 20 的附加校验不唯一。协议 23 按第 5.3.3 节，图注所述前级与表中资源不符。最高噪声点 4.2710×10⁻⁹ 对原图约 2.7939×10⁻⁹，另十批仍超差。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, Matplotlib 3.9.4",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/hhpw_circuits.py",
+    "--output",
+    "results/hhpw-circuits-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_hhpw*.py"
+  ],
+  "reproduction_guide": "HHPW_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/hhpw_circuits.py": "7873769e67ff7342030a6d04ae4b2ff8cf7d1d06801def5dc2eacf73f07a9f9a",
+    "tests/test_hhpw_circuits.py": "c272957d22e3473be201f21c327597886733858af8968060f59d782b3d95a086",
+    "scripts/hhpw_protocols.py": "3a9ee60b92a8e0fd55d8f6b5a16aff39033d960963378bc63f563e2d44cf4fee",
+    "scripts/bravyi_kitaev.py": "e3594ca3792d4a6008d253fdf92e146b24e393fc2fdf51e5848b25dcc2bd4407",
+    "results/hhpw-circuits-20261226/checks.csv": "89bde88da76612987167d268e5ea44d7c3886f1329f754a4a56266700df4d07b",
+    "results/hhpw-circuits-20261226/comparison.png": "5086c40e65b976973536964edaf66b66ebefa44ee3a69809a401dea0c3142cf1",
+    "results/hhpw-circuits-20261226/curves.csv": "ef78112ef7267041f3365ace19a70e694c8a529851bfdfc2df1b08117e19f82f",
+    "results/hhpw-circuits-20261226/metrics.json": "36483e2ab0ea0f94d09ee9057655dafe89de7624b6a2735e9bbe38ffcf6227be",
+    "results/hhpw-circuits-20261226/protocol.md": "43dc223ec06b0df05aea371a56278e7e2564a4c4107b976106cde3ecf522a5c2",
+    "results/hhpw-circuits-20261226/resources.csv": "5b1c5a40aab9101512fd9043ca435bc42a773464779cb831708610fb840e47f6",
+    "results/hhpw-circuits-20261226/vertices.csv": "2a6ffaf175d9a31a2cf717fba5f3ccc7ed06f797cb2b925d2740a98e47f4a415"
+  },
+  "archive_note": "arXiv:1703.07847v3，pdftocairo 26.06.0 提取 runs.pdf。默认读 vertices.csv。每点种子 [20261226, 协议号, 点号]，附加十批在末尾加批号 1 到 10。",
+  "source_sha256": {
+    "paper.pdf": "4141582b22b7ae553f4924b29ec6f790ff6854d5b3e44c4437afd312afd48ef7",
+    "source.tar": "5002e86e7c68457ec10e37ed7d1c5d1053033dfc9402b9ccc3ef926638c00adb",
+    "figures/runs.pdf": "c663afe801db68f804602d7c0979f9e4d48d688e5508438a2def998385be69bd"
+  }
+}
