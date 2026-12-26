@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "control-kitaev-splitting",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/kitaev_splitting.py",
+    "scope": "用奇偶宇称多体谱、闭环宇称和开链最低激发核对式 (13)–(15)、(17)、(26)–(28)，检验振荡包络的衰减长度。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1070/1063-7869/44/10S/S29",
+  "paper_reproduced": true,
+  "scope": "用奇偶宇称多体谱、闭环宇称和开链最低激发核对式 (13)–(15)、(17)、(26)–(28)，检验振荡包络的衰减长度。",
+  "result": "四个区间的劈裂包络长度均为 0.9102392266 个格距，与式 (15) 最大差 2.22×10⁻¹⁶。用 16–32 站预测 33–96 站，64 个能差最大相对误差 5.30×10⁻¹⁴。",
+  "limitations": "旧七点直接拟合仍偏高 7.95%。指数描述振荡包络，逐点恒定比例不成立。8、9 站的短链外推超出长链精度。限单带无相互作用模型。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, mpmath 1.3.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/kitaev_splitting.py",
+    "--output",
+    "results/kitaev-splitting-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_kitaev*.py"
+  ],
+  "reproduction_guide": "KITAEV_MAJORANA_WIRE_COMPARISON.md",
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/kitaev_splitting.py": "19818bded54332e6207ef4c7666a2fb6c3dd92624ed187dfc8a5d142f6a7c18d",
+    "scripts/kitaev_majorana_wire.py": "a2335f06a2007b60ae95a2da6b6f3a8d797b7de1cc076fe203e79d3abea70c07",
+    "tests/test_kitaev_splitting.py": "d6f86974b69813fd81890e5309dc7a2ce000633aff88780911b1a9a7692d39fc",
+    "tests/test_kitaev_majorana_wire.py": "8bf1fb6dce6ecee05b8fb60f6941ea9bc9fa1ada8adb306607d5663de0fa1431",
+    "results/kitaev-majorana-wire-20261220/metrics.json": "9945b94b9293b7f692d10b10041f561ec3aede550a587d1cf68f5d153c1c0103",
+    "results/kitaev-splitting-20261226/protocol.md": "649ed84dbc519f102069cb53eb2ef7856efe579326b9c50624d07fd99aef8f53",
+    "results/kitaev-splitting-20261226/metrics.json": "c743714197cc27be6fa0b079d30f328f58a876a10bed34b95f5123229cfa25a7",
+    "results/kitaev-splitting-20261226/splitting.csv": "484bbd4faa0dd8a437dde84b0dd139276dbede8fbd27d81471e73f0a74edd2e6",
+    "results/kitaev-splitting-20261226/splitting.png": "df7c43292cc788e9e45f7e7eafe6767fa9b69b902f540eb1fe79e3d1dbd9fba0"
+  }
+}

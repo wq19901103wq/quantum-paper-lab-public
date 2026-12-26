@@ -7468,6 +7468,46 @@ Eq. (14): x_pm = (-mu +- sqrt(mu^2 - 4w^2 + 4 Delta^2)) / (2(w + Delta)).
 
 
 
+## [kitaev_splitting.py](scripts/kitaev_splitting.py)
+
+Finite open Kitaev wire, Eqs. (4)–(15), and closed-ring parity checks.
+
+### `block(n, w=1, mu=0.5, delta=0.8, ring=False)`
+
+Odd rows, even columns of A. Excitations are the singular values of B.
+
+### `splitting(n, mu)`
+
+Exact integer continuant for 10 B, using only the input matrix entries.
+
+### `direct_svd(n)`
+
+High precision cross-check without any determinant or characteristic roots.
+
+### `log_fit(lengths, gaps)`
+
+
+
+### `fit(lengths, gaps)`
+
+Estimate the envelope and the folded frequency from the gaps alone.
+
+### `sector_check(n, mu=0.5, delta=0.8)`
+
+Eq. (4) on occupation bits. Adjacent 01↔10 hops, 00↔11 pairs.
+
+### `bulk_check(w, mu, delta)`
+
+
+
+### `run(output, plot=False)`
+
+
+
+### `draw(output, lengths, gaps, envelope, predicted, plain)`
+
+
+
 ## [klm_linear_optics.py](scripts/klm_linear_optics.py)
 
 Knill, Laflamme & Milburn, Nature 409, 46 (2001): efficient linear optics quantum computation.

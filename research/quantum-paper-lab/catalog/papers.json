@@ -8817,8 +8817,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -8830,31 +8830,62 @@
    ],
    "author_code_status": "not_confirmed",
    "reusable_part": "Majorana 链的体谱、边缘波形和劈裂。",
-   "missing_conditions": "有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。",
-   "comparison_notes": "有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。 详见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。",
+   "missing_conditions": "单带模型的核心仿真已完成。",
+   "comparison_notes": "旧七点直接拟合仍偏高 7.95%。指数描述振荡包络，逐点恒定比例不成立。8、9 站的短链外推超出长链精度。限单带无相互作用模型。",
    "sources": [
     {
      "id": "0010440",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/cond-mat/0010440",
      "version": "Physics-Uspekhi 44, 131 (2001)；arXiv:cond-mat/0010440v2",
-     "location": "式 (1)–(16)、(26)。"
+     "location": "第 4–12 页，式 (4)–(15)、(17)、(19)、(26)–(28)。"
     }
    ],
    "document_ids": [
     "kitaev-majorana-wire-comparison"
    ],
    "experiments": [
-    "control-kitaev-majorana-wire"
+    "control-kitaev-majorana-wire",
+    "control-kitaev-splitting"
    ],
-   "implementation_summary": "部分复现。拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。",
+   "implementation_summary": "完整仿真复现。四个区间的劈裂包络长度均为 0.9102392266 个格距，与式 (15) 最大差 2.22×10⁻¹⁶。用 16–32 站预测 33–96 站，64 个能差最大相对误差 5.30×10⁻¹⁴。",
    "reproduction_validation": {
     "paper_version": "Physics-Uspekhi 44, 131 (2001)；arXiv:cond-mat/0010440v2",
-    "data_split": "Majorana 链的体谱、边缘波形和劈裂。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/kitaev-majorana-wire-20261220/protocol.md。实算范围与差异见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。",
-    "reported_metrics": "Majorana 零模存在的体谱条件、零模空间波形与有限链指数劈裂。",
-    "observed_metrics": "拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。",
-    "remaining_differences": "有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。"
+    "data_split": "开链 8–96 站全取，用 16–32 站参数预测 33–96 站。闭环取 24、25、49 站。无训练。",
+    "protocol": "directions/control/results/kitaev-splitting-20261226/protocol.md。保留旧七点及其偏差。",
+    "reported_metrics": "体谱相界、两端零模、不同宇称低能态与由式 (14) 根给定的式 (15) 衰减长度。",
+    "observed_metrics": "四个区间的劈裂包络长度均为 0.9102392266 个格距，与式 (15) 最大差 2.22×10⁻¹⁶。用 16–32 站预测 33–96 站，64 个能差最大相对误差 5.30×10⁻¹⁴。",
+    "remaining_differences": "旧七点直接拟合仍偏高 7.95%。指数描述振荡包络，逐点恒定比例不成立。8、9 站的短链外推超出长链精度。限单带无相互作用模型。",
+    "core_conclusions": [
+     {
+      "claim": "式 (13)、(17)、(26)–(28) 的体谱相界、环宇称和费米点判据。",
+      "runs": [
+       "control-kitaev-splitting"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (7)–(9)、(14) 的端点零模和波形。",
+      "runs": [
+       "control-kitaev-splitting"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (8)–(12)、(15) 两最低态的宇称相反，能差等于最低激发。",
+      "runs": [
+       "control-kitaev-splitting"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (15) 的劈裂指数长度与式 (14) 的根一致。",
+      "runs": [
+       "control-kitaev-splitting"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

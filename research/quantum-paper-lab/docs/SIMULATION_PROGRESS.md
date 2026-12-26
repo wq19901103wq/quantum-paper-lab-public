@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 10:45（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 33 篇，部分复现 65 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 11:07（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 34 篇，部分复现 64 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 24 | 42 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 25 | 41 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **33** | **65** | **0** | **24** | **2** | **124** |
+| **总计** | **34** | **64** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**861 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**862 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（33 篇）
+## 完整复现（34 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -52,8 +52,9 @@
 | [Cavalcanti、Jones、Wiseman 与 Reid，EPR 导引实验判据](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md) | 式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883；式 (64) 在 μ=0.65 的比值 0.919239；式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界（式 71 纠缠、式 74 加性导引、式 77 EPR-Reid 导引）按 arXiv 源 EPS 栅格数字化逐点对照全部通过（加性导引 603/603 段、纠缠边界 455/455 段、EPR-Reid 导引 381/381 段，均在 ±4 像素带内）。普通导引理论界 μ=1/2 为引用 Wiseman 2007 的值。 [结果](../directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json) · [复跑](../directions/control/results/cavalcanti-steering-criteria-20261220/run.json) |
 | [Horodecki、Horodecki 与 Horodecki，一般传态信道与单态份额](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md) | 同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶；式 (29)–(30) 另在 8 组 Bell 对角信道上验证（最大差 6×10⁻⁴）。混态准蒸馏 n=16 单态份额 0.997403、成功率 0.002350。第 VI–VII 节（2026-12-25）：σ_F 按原文滤波闭式 F/(F+(1−F)/n²)→1、p→0；同一滤波使阈值态 ρ_F 的 F→0；滤波优化（含配对近奇异初值，可达构造性 2/3）下 ρ_F 与满秩各向同性态搜索最佳值 0.667/0.667/0.900、0.6444 全 <0.99（下界 F_best≤S≤C<1，引用原文阈值定理）。式 (29)–(30) 另在 8 组 Bell 对角信道验证（可分态取 max(1/2, p_max) 与经典策略分支）；式 (2)–(9) twirl 不变性已数值验证。 [结果](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json) · [复跑](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json) |
 | [Wootters，双量子比特形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md) | 完整复现。12 个原输入和 6 个对照的显式分解均达到闭式下界，最大误差 3.37×10⁻¹⁵ bit。360 个随机分解均符合下界。旧 BFGS 与旧闭式的最大差 1.25×10⁻⁸ bit 仍保留。[逐态结果](../directions/control/results/wootters-optimal-20261226/comparison.csv) · [复跑](../directions/control/results/wootters-optimal-20261226/run.json) |
+| [Kitaev，量子线未配对 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md) | 完整仿真复现。四个区间的劈裂包络长度均为 0.9102392266 个格距，与式 (15) 最大差 2.22×10⁻¹⁶。用 16–32 站预测 33–96 站，64 个能差均符合容差。旧七点直接拟合仍偏高 7.95%。 [逐点表](../directions/control/results/kitaev-splitting-20261226/splitting.csv) · [复跑](../directions/control/results/kitaev-splitting-20261226/run.json) |
 
-## 部分复现（65 篇）
+## 部分复现（64 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -86,7 +87,6 @@
 | [Browne 等，线性光学驱动非高斯态高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。 该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 [结果](../directions/control/results/browne-gaussification-20261220/metrics.json) · [复跑](../directions/control/results/browne-gaussification-20261220/run.json) |
 | [Fiurášek，高斯完全正映射与蒸馏](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。 旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 [结果](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json) · [复跑](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json) |
 | [Volya 与 Zelevinsky，开放多体系统超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md) | 本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。 单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 [结果](../directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json) · [复跑](../directions/control/results/volya-zelevinsky-superradiance-20261220/run.json) |
-| [Kitaev，量子线未配对 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md) | 拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。 有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。 [结果](../directions/control/results/kitaev-majorana-wire-20261220/metrics.json) · [复跑](../directions/control/results/kitaev-majorana-wire-20261220/run.json) |
 |---|---|
 | [Aliferis、Gottesman 与 Preskill，级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md) | 从 EPS 还原 18 位置 Steane 编码器与 575 位置 CNOT 1-exRec。对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项一致（A=35,235，无存储 22,701），阈值 ε0=2.73894×10⁻⁵（原文 2.739×10⁻⁵），无存储时 4.18657×10⁻⁵。退极化加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。 [判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [矩阵对照](../directions/qec/results/agp-threshold-20261219/matrices.csv) · [复跑](../directions/qec/results/agp-threshold-20261219/run.json) |
 | [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测) | [表 II 同题限时](../directions/compilation/RLIONS_DEADLINE_COMPARISON.md)下，6 比特 1,839/5,000 次按时且更短，加一秒下限后为 5,000/5,000。图 4–6 的 84 个均值和表 III 的 5 个上限吻合。50 比特的 100 题上，本地学习组和固定组都按时完成，分别比原文启发式少 13.226% 和 11.875%。作者 RLIonS 最终方案少 36.286%，逐题截止时的结果仍未知。[逐题结果](../directions/compilation/results/rlions-50-20261221/comparison.csv) · [复跑](../directions/compilation/results/rlions-50-20261221/protocol.md) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 11:07，新增完整复现 1 篇，首次部分达标 0 篇。AI 方向仍缺决定性设置，例如 [Schuld 表 II](../directions/control/SCHULD_POPULATION_COMPARISON.md)的特征处理与划分、[Lahiri 与 Marquardt](../directions/qec/LAHIRI_TOOLS_COMPARISON.md)的原搜索预算。转查全池后，[Kitaev 量子线](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)补齐式 (15) 的衰减长度对照，由部分转完整。长链 64 个预测点的最大相对误差为 5.30×10⁻¹⁴。8、9 站的短链外推超出长链容差，原失败保留。新增 1 条运行，共 862 条。
+
+## 12 月 26 日 10:45 的两项对照
 
 2026-12-26 新增完整复现 1 篇，首次部分达标 0 篇。AI 方向未找到资料齐全且只差一项核心对照的候选。[Lahiri 与 Marquardt](../directions/qec/LAHIRI_TOOLS_COMPARISON.md)仍缺自主搜索的提示、工具预算和调度。转查全部部分复现论文后，补齐了 [Wootters 的最优分解](../directions/control/WOOTTERS_EOF_COMPARISON.md)，由部分转完整。保留旧优化器输出，只换闭式计算，最大差降至 6.16×10⁻¹³ bit。
 

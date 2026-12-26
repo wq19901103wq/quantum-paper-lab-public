@@ -1,28 +1,62 @@
-# Kitaev 量子线未配对 Majorana 费米子：拓扑相判据、零模波形与指数劈裂对照
+# Kitaev 量子线的端点零模和有限链能量劈裂
 
-**部分复现**　拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。
+**完整仿真复现，限原文的单带、无相互作用量子线。** 两种宇称最低态的能量差随链长增加而振荡，振幅按指数衰减。四个区间分别算出的衰减长度都为 **0.9102392266 个格距**，与式 (15) 的最大差为 2.22×10⁻¹⁶。若把式 (15) 理解成每增加一站能量差都按同一比例缩小，这个更强的说法不成立。由 10 站加到 11 站，能量差反而增至约 19.87 倍。
 
-有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。
+[计算前写下的判据](results/kitaev-splitting-20261226/protocol.md) · [89 个链长的能量差](results/kitaev-splitting-20261226/splitting.csv) · [全部指标](results/kitaev-splitting-20261226/metrics.json) · [运行记录与文件摘要](results/kitaev-splitting-20261226/run.json)
 
-## 原文和比较范围
+![上图为能量差和指数包络，灰叉为双精度直接计算。下图为能量差除以包络。绿色区间内估计参数，虚线右边为未参与拟合的预测。](results/kitaev-splitting-20261226/splitting.png)
 
-[Unpaired Majorana fermions in quantum wires](https://arxiv.org/abs/cond-mat/0010440)，Physics-Uspekhi 44, 131 (2001)，arXiv:cond-mat/0010440v2。式 (1)–(16)、(26)。
+## 原文与实际条件
 
-原文目标包括 Majorana 零模存在的体谱条件、零模空间波形与有限链指数劈裂。
+Alexei Yu. Kitaev，[Unpaired Majorana fermions in quantum wires](https://ufn.ru/en/articles/2001/13/ac/)，Physics-Uspekhi **44**, 131–136 (2001)。稳定 ID 为 `doi:10.1070/1063-7869/44/10S/S29`。公式编号按 [cond-mat/0010440v2](https://arxiv.org/pdf/cond-mat/0010440v2)，2000-10-30 版。原文给出解析条件，没有数值表、训练、抽样、选模或作者指定的拟合区间。下表中的数值参照由原式代入本地参数求得。
 
-Majorana 链的体谱、边缘波形和劈裂。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/kitaev-majorana-wire-20261220/protocol.md)。
+按标题、作者和预印本号查了原文、期刊页及 GitHub，未确认配套作者程序。检索到的[第三方 Majorana 示例](https://github.com/marekyggdrasil/majorana/blob/main/mzms.py)未确认能按此处的精度计算长链劈裂，未采用。直接复用本地 `ff3e258c`（[公开版 12877e16](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/12877e16ffde222ed6a58375ba19a3e3183bf85f)）的[式 (6) 矩阵和式 (14) 根](scripts/kitaev_majorana_wire.py)，沿用[原协议](results/kitaev-majorana-wire-20261220/protocol.md)的开链、无自旋 p 波配对和容差。[新计算](scripts/kitaev_splitting.py)另用式 (4) 的占据态求宇称分辨的多体能量。
 
-[本次图](results/kitaev-majorana-wire-20261220/comparison.png) · [逐项数据](results/kitaev-majorana-wire-20261220/comparison.csv) · [计算结果](results/kitaev-majorana-wire-20261220/metrics.json) · [运行记录](results/kitaev-majorana-wire-20261220/run.json)
+主对照取跃迁 w=1、化学势 μ=0.5、配对幅度 Δ=0.8。能量以 |w| 为单位，长度以格距为单位。每个长度都取最低激发，无删点。体谱对照包含正负跃迁、弱配对与相界。有限环仅取偶数站时必有动量 π，故用 24 站判断两个闭隙点。25、49 站的有限尺寸间隙另存。
+
+## 核心主张逐项对照
+
+本表均来自 `control-kitaev-splitting`。差值取实算减解析，整组误差列绝对值的最大值。符号和计数要求完全一致。
+
+| 主张与出处 | 原式与判据 | 实算 | 差值 | 判断及结果字段 |
+|---|---|---|---|---|
+| [第 7、9、12 页](https://arxiv.org/pdf/cond-mat/0010440v2#page=7)式 (13)、(17)、(26)–(28)，体谱与拓扑相 | Δ 非零时相界在 μ=±2。内侧 M=−1，外侧 +1。谱差小于 10⁻¹² | 三个环长各 24 组。8 组拓扑、8 组平庸，另 8 组相界。Δ=0 正常态在费米点闭隙 | 谱差 3.82×10⁻¹⁴，16 个有隙点符号全部相符。正常态残差 2.22×10⁻¹⁶ | 支持。由三环基态宇称求 M，与体谱及正常态费米点奇偶比较。见 bulk、metal_gap |
+| [第 5、7–8 页](https://arxiv.org/pdf/cond-mat/0010440v2#page=5)式 (7)–(9)、(14)，两端各一个实零模 | 特殊点 μ=0、Δ=1 精确为 2 个。主参数下两端重叠各距 1 小于 10⁻⁹。平庸对照 μ=3 的最低激发大于 0.1 | 20 站特殊点只余首、末两个实模。14 站两端重叠 0.9999999999999987、0.9999999999999988。平庸对照 1.043847 | 模数差 0，重叠差最大 1.34×10⁻¹⁵，平庸点高于下限 0.943847 | 支持。见 nullity、free_indices_zero_based、overlaps、trivial_gap |
+| [第 5–8 页](https://arxiv.org/pdf/cond-mat/0010440v2#page=6)式 (8)–(12)、(15)，两最低态宇称相反 | 奇偶能差的绝对值等于最低单粒子激发，差小于 10⁻¹² | 6 至 10 站和 8 站特殊点共 6/6 对。特殊点两态能量均为 −7 | 最大差 1.58×10⁻¹⁵ | 支持。见 sectors 中每个扇区的两最低能级 |
+| [第 8 页](https://arxiv.org/pdf/cond-mat/0010440v2#page=8)式 (15)，有限链劈裂的指数长度 | 由两根模长得到 1/ln 3 = 0.9102392266268373。四窗长度绝对差及留出能差相对误差均小于 10⁻⁹ | 四窗见下表。只用 16–32 站预测 33–96 站，64/64 达标 | 长度最大差 2.22×10⁻¹⁶，预测最大相对误差 5.30×10⁻¹⁴，在 90 站 | 支持指数包络。见 windows、held_out_max_relative_error |
+
+## 为什么七点拟合会偏高
+
+[旧运行](results/kitaev-majorana-wire-20261220/metrics.json)把 8–14 站的能差取对数后直接拟合直线，得到 0.9826035649，偏高 0.0723643382（7.95%）。新旧七个能差最大只差 7.49×10⁻¹⁶，用新谱照旧拟合仍得 0.9826035650。旧误差不能归给对角化精度。
+
+式 (14) 的共轭根可写成 $r e^{\pm ik}$。左端边界要求两根相减，右端越界一格的残差就含 $r^{L+1}\sin((L+1)k)$。所以用 $A r^L |\sin((L+1)k)|$ 检查长链能差。振荡项是本地从边界条件导出的渐近形式。论文式 (15) 只给指数长度。频率取折叠后的值，因为取绝对值后 k 与 π−k 等价。
+
+从数值能差直接求参数。平方后的序列含三个指数底 $r^2$ 和 $r^2 e^{\pm 2ik}$。用四个相邻点组成一行，除以行内最大值，再用最小二乘解三阶递推。最旧项的系数是三个底的乘积 $r^6$，最新项系数是 $r^2(1+2\cos(2k))$。据此求 r 和 k，逐点除去衰减与振荡，取平均得 A。拟合函数只接收链长和能差。各窗有重叠，用于看稳定性。
+
+| 链长 | 直接对数拟合 | 含振荡的包络长度 | 包络长度减式 (15) |
+|---|---:|---:|---:|
+| 16–32 | 0.888679420 | 0.9102392266268371 | −2.22×10⁻¹⁶ |
+| 32–64 | 0.922306666 | 0.9102392266268375 | +2.22×10⁻¹⁶ |
+| 64–96 | 0.914026169 | 0.9102392266268371 | −2.22×10⁻¹⁶ |
+| 16–96 | 0.911564906 | 0.9102392266268373 | 0 |
+
+16–32 站估得 r=0.33333333333333326、k=1.14102089549、A=1.83339699406。把这一组参数用回旧七个长度，只保留包络，直线拟合得 0.9102392266。乘上振荡项再拟合同一批点，结果回到 0.9826035699。第 10 站能差仅为包络的 1.51%。向短链外推时，第 8、9 站相对误差为 −3.81×10⁻⁸、−1.29×10⁻⁸，超过长链限值，保留在 short_relative_errors。另把 μ 改为 1.5，式 (14) 给两个不同实根，64–96 站直接拟合得 2.466303462376432，与式 (15) 在双精度下差为 0。
+
+## 怎样分辨极小能差和浮点误差
+
+将式 (6) 的矩阵按奇、偶指标分块，非对角块 B 的奇异值就是激发能。对给定十进制输入，10B 是整数三对角矩阵，可用整数递推精确算行列式。用 |det B| 除以其余奇异值的乘积，单独恢复最小值。另用 80 位精度直接求 10、32、64、96 站的奇异值，最大相对差 3.34×10⁻¹⁵。96 站普通双精度直接求得 1.59×10⁻¹⁷，高精度与乘积法都得到 1.90711×10⁻⁴⁶。原 Δ=0 的 401 点网格最小值 0.002620 也保留，精确到费米动量后闭隙。
+
+上述计算支持原协议内的核心结论。没有模拟式 (16) 的绝热操作、相互作用或第 3 节器件。这些离散点不能证明任意带数和任意弱配对下的分类定理。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/kitaev_majorana_wire.py)及[测试](tests/test_kitaev_majorana_wire.py)。
+在 `directions/control` 运行。Python 3.11.15，NumPy 1.26.4，SciPy 1.12.0，mpmath 1.3.0，Matplotlib 3.7.2。脚本读取旧版 metrics.json，在新目录输出指标、逐点表和图。[本次测试](tests/test_kitaev_splitting.py)另含不同衰减率、零值、秩不足与无法精确整数化的输入。
 
 ~~~sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 out=$(mktemp -d)
-.venv/bin/python -B scripts/kitaev_majorana_wire.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_kitaev_majorana_wire.py
+.venv/bin/python -B scripts/kitaev_splitting.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p 'test_kitaev*.py'
 ~~~
 
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/kitaev-majorana-wire-20261220/metrics.json)用于追溯，旧结论已由本页更新。
+旧版 `control-kitaev-majorana-wire` 的[脚本](scripts/kitaev_majorana_wire.py)、[运行命令](results/kitaev-majorana-wire-20261220/run.json)、[图](results/kitaev-majorana-wire-20261220/comparison.png)、[七点表](results/kitaev-majorana-wire-20261220/comparison.csv)和[第一次复核前的结论](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)均保留。旧运行的整篇标记仍为 false。
