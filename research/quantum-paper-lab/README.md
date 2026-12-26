@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Vedral 与 Plenio 的纠缠度量](directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)仍为部分复现。例 1–4 的十个原输入在全部双量子比特可分态上优化，相对熵最大差 1.46×10⁻⁹ nat。图 2 的 482 个折点均吻合。最大纠缠态按定义得到 0.585786，式 (42) 给 1。
+
 [Kitaev 量子线](directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)由部分转为完整仿真复现。链长从 10 站增至 11 站时，两种宇称的能量差反而增大到约 19.87 倍。分离振荡后，四个区间的衰减长度都符合原式。
 
 [Wootters 的最优分解](directions/control/WOOTTERS_EOF_COMPARISON.md)由部分转为完整仿真复现，18 个输入的平均纠缠与闭式最大相差 3.37×10⁻¹⁵ bit。[Sivak 图 5c](directions/qec/SIVAK_JOINT_SWEEP_COMPARISON.md)的五种底噪和灵敏度组合均未达到原图学习速度，仍为部分复现。

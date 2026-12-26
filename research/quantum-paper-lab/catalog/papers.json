@@ -9079,38 +9079,90 @@
     {
      "project_id": "scipy",
      "relationship": "tool",
-     "reason": "使用 SciPy 与 NumPy。相对熵的实 X 态约束优化与 Werner 曲线。",
+     "reason": "用 SciPy 进行 79 参数搜索。另用 PICOS 与 QICS 独立求解，依赖详见复跑说明。",
      "source_url": "https://github.com/scipy/scipy",
      "code_url": "https://github.com/scipy/scipy"
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "相对熵的实 X 态约束优化与 Werner 曲线。",
-   "missing_conditions": "搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。",
-   "comparison_notes": "搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。",
+   "reusable_part": "复乘积态混合的 79 参数搜索、PPT 锥优化与图 2 折点提取。",
+   "missing_conditions": "最大纠缠态按第 17 页定义得到 0.585786，式 (42) 给 1。式 (46) 有三点违反。例 2、3 的印刷公式给出负值。首次复数换基只通过 5/10。",
+   "comparison_notes": "最大纠缠态按第 17 页定义得到 0.585786，式 (42) 给 1。式 (46) 有三点违反。例 2、3 的印刷公式给出负值。首次复数换基只通过 5/10。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。",
    "sources": [
     {
      "id": "9707035",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/9707035",
      "version": "Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2",
-     "location": "式 (42)–(46)、(54)–(73)，图 2。"
+     "location": "第 17–18、21–25、33、44 页，式 (42)–(49)、(52)–(73)，图 2。"
     }
    ],
    "document_ids": [
     "vedral-plenio-relative-entropy-comparison"
    ],
    "experiments": [
-    "control-vedral-plenio-relative-entropy"
+    "control-vedral-plenio-relative-entropy",
+    "control-vedral-ppt"
    ],
-   "implementation_summary": "部分复现。修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。",
+   "implementation_summary": "部分复现。例 1–4 的十个原输入在全可分态上优化，PPT 最小值与按密度矩阵求得的相对熵最大差 1.46×10⁻⁹ nat。图 2 两条曲线 482 个折点全部吻合。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2",
-    "data_split": "相对熵的实 X 态约束优化与 Werner 曲线。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。实算范围与差异见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。",
+    "data_split": "四组纯态、十个原例及换基、可分态、61 个 Werner 输入。三初值，种子 20261226。",
+    "protocol": "directions/control/results/vedral-ppt-20261226/protocol.md",
     "reported_metrics": "纯态 E_R 与 E_B、例 1–4 的相对熵纠缠闭式与数值解、Werner 态 E_R 下界与图 2。",
-    "observed_metrics": "修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。",
-    "remaining_differences": "搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。"
+    "observed_metrics": "例 1–4 的十个原输入在全可分态上优化，PPT 最小值与按密度矩阵求得的相对熵最大差 1.46×10⁻⁹ nat。图 2 两条曲线 482 个折点全部吻合。",
+    "remaining_differences": "最大纠缠态按第 17 页定义得到 0.585786，式 (42) 给 1。式 (46) 有三点违反。例 2、3 的印刷公式给出负值。首次复数换基只通过 5/10。",
+    "core_conclusions": [
+     {
+      "claim": "定理 3 的纯态相对熵等于约化熵。",
+      "runs": [
+       "control-vedral-ppt"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (42) 的纯态 Bures 距离。",
+      "runs": [
+       "control-vedral-ppt"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "式 (45) 的 Bures 上界在四个纯态成立。",
+      "runs": [
+       "control-vedral-ppt"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (46) 的多项式不超过自然对数熵。",
+      "runs": [
+       "control-vedral-ppt"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "例 1–4 给出的最近态达到原例相对熵最小值。",
+      "runs": [
+       "control-vedral-ppt"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (61)、(62)、(66) 的印刷结果等于所给矩阵谱的计算值。",
+      "runs": [
+       "control-vedral-ppt"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "式 (73) 的 Werner 纠缠区与图 2 曲线次序。",
+      "runs": [
+       "control-vedral-ppt"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

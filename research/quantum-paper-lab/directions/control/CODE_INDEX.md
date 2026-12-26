@@ -15072,6 +15072,66 @@ Search real PPT X states from generic starts, independent of rho_init.
 
 
 
+## [vedral_ppt.py](scripts/vedral_ppt.py)
+
+Vedral and Plenio v2. Full two-qubit separable search and checks against the printed formulas.
+
+### `pt(rho)`
+
+
+
+### `cone(sigma, fidelity=False, explicit_psd=False)`
+
+Full complex PPT set. The QRE cone enforces positivity of its second argument.
+
+### `states(angles)`
+
+Eqs. (47)–(49). Each row has 15 weight angles and four vectors of 16 angles.
+
+### `gradient_search(sigma, start)`
+
+
+
+### `gradient_search.objective(x)`
+
+
+
+### `examples()`
+
+
+
+### `printed(name, sigma, reference)`
+
+Literal v2 Eq. (56) and Eqs. (61)–(62), (65)–(66), including the repeated term in (61).
+
+### `compare(rng, name, sigma, rho, reference)`
+
+
+
+### `pure(alpha)`
+
+
+
+### `werner(f)`
+
+
+
+### `extract(svg, csv_path)`
+
+Read the page-44 plot box and both polylines from Poppler's SVG.
+
+### `extract.points(p)`
+
+
+
+### `fig2(source, target)`
+
+
+
+### `run(output, svg=None)`
+
+
+
 ## [verstraete_four_qubit_slocc.py](scripts/verstraete_four_qubit_slocc.py)
 
 Verstraete, Dehaene, De Moor & Verschelde, PRA 65, 052112 (2002): four qubits can be entangled in nine different ways.

@@ -1,30 +1,82 @@
-# Vedral 与 Plenio：纠缠度量与纯化程序
+# Vedral 与 Plenio 的双量子比特纠缠度量
 
-**部分复现**　修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。
+**部分复现。** 在全部双量子比特可分态上优化，例 1–4 的十组最近态给出的相对熵都得到支持，图 2 的两条曲线也吻合。但按第 17 页的 Bures 距离定义计算，最大纠缠态得到 **0.585786**，式 (42) 给出 **1**。例 2、3 的五个输入若逐字采用印刷公式，还会算出负的相对熵。
 
-搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。
+[事前判据](results/vedral-ppt-20261226/protocol.md) · [十组逐例结果](results/vedral-ppt-20261226/examples.csv) · [图 2 逐点差值](results/vedral-ppt-20261226/fig2.csv) · [全部求解记录](results/vedral-ppt-20261226/metrics.json) · [复跑配置](results/vedral-ppt-20261226/run.json)
 
-## 原文和比较范围
+## 版本和范围
 
-[Entanglement Measures and Purification Procedures](https://arxiv.org/abs/quant-ph/9707035)，Physical Review A 57, 1619 (1998)，arXiv:quant-ph/9707035v2。式 (42)–(46)、(54)–(73)，图 2。
+V. Vedral 与 M. B. Plenio，[Entanglement Measures and Purification Procedures](https://doi.org/10.1103/PhysRevA.57.1619)，Phys. Rev. A 57, 1619，1998-03-01。稳定 ID 为 `doi:10.1103/PhysRevA.57.1619`。以下页码以 [arXiv:quant-ph/9707035v2](https://arxiv.org/pdf/quant-ph/9707035v2) 为准。[作者网站的期刊版](https://users.physics.ox.ac.uk/~vedral/old/articles/vlatko2.pdf#page=7)第 1625、1627、1628 页也能看到式 (42)、(46)、(61)、(62)、(66) 的相同写法。本文只讨论核过的两版和双比特算例。
 
-原文目标包括纯态 E_R 与 E_B、例 1–4 的相对熵纠缠闭式与数值解、Werner 态 E_R 下界与图 2。
+按题名、作者与预印本号未找到配套作者程序。沿用本地 `ff3e258c`（[公开版 12877e16](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/12877e16ffde222ed6a58375ba19a3e3183bf85f)）的[输入、谱计算和 Werner 基线](scripts/vedral_plenio_relative_entropy.py)。旧运行 `control-vedral-plenio-relative-entropy` 的[实 X 态限定优化](results/vedral-plenio-relative-entropy-20261220/metrics.json)最大误差为 4.67×10⁻¹² nat，曾修正图 2 横轴，F=0.5 的形成纠缠由 0.117619 bit 回到 0。旧 [图](results/vedral-plenio-relative-entropy-20261220/comparison.png)、[表](results/vedral-plenio-relative-entropy-20261220/comparison.csv)、[命令](results/vedral-plenio-relative-entropy-20261220/run.json)均保留。
 
-相对熵的实 X 态约束优化与 Werner 曲线。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/vedral-plenio-relative-entropy-20261220/protocol.md)。
+本次 `control-vedral-ppt` 用[新脚本](scripts/vedral_ppt.py)独立运行两种求法。文中没有指定训练、迭代预算、取点和选模。数值参数按[协议](results/vedral-ppt-20261226/protocol.md)固定。
 
-横轴是 Bell 保真度 F，按 max(0,2F−1) 取并发度。用不同初始值搜索两个正半定块同时满足 PPT 的实 X 态，同时检查可分边界。
+- **原方法**按第 21–22 页式 (47)–(49)，用 16 个复乘积态混合，79 个角按种子 20261226 连续随机抽取。每例 3 次，前向差分步长 10⁻⁷，搜索步由本地 L-BFGS-B 决定。每次最多 1000 步，625 批各 80 次目标计算，实用 206880 次。搜索期间对数本征值下限为 10⁻¹⁴，终点用旧脚本的支撑检验重算无此下限的目标。取可行且正常结束的最小值。角参数化并不保证梯度法找到全局最小值。
+- **独立对照**采用 [QICS 的相对熵示例](https://qics.readthedocs.io/en/stable/examples/qrep/nearest.html)，以 PICOS 建模。对任意 4×4 复厄米矩阵施加迹一、正半定和部分转置正半定约束。这里 PPT 等价于可分性。相对熵锥已包含原矩阵正半定条件。对两种矩阵的最小本征值取较小者 m，终点加上 (2×10⁻¹⁴−min(m,0))I 再归一，重新算原输入的目标。保留原谱与改变量。没有输入闭式解。另查了 [CVXQUAD](https://github.com/hfawzi/cvxquad)，未使用 MATLAB 近似实现。
 
-[本次图](results/vedral-plenio-relative-entropy-20261220/comparison.png) · [逐项数据](results/vedral-plenio-relative-entropy-20261220/comparison.csv) · [计算结果](results/vedral-plenio-relative-entropy-20261220/metrics.json) · [运行记录](results/vedral-plenio-relative-entropy-20261220/run.json)
+## 哪些原文主张得到支持
 
-## 复跑
+| 原文与判据 | 原文目标 | 实算及差值 | 判断 |
+|---|---|---|---|
+| 定理 3、式 (52)–(53)，绝对差 ≤10⁻⁵ nat | 纯态相对熵等于约化熵 | 四点最大差 3.96×10⁻¹⁰ nat | 支持 |
+| 式 (42)，绝对差 ≤10⁻⁵ | 4α²(1−α²) | 四点全部低于原式，差 −0.415600 至 −0.113192 | 矛盾 |
+| 式 (45)、(46)，违反量 ≤10⁻⁸ | Bures 最小值及所列多项式分别不超过自然对数熵 | 按定义四点均满足 (45)，按多项式三点违反 (46)，最大超出 0.306853 | (45) 在四点支持，(46) 矛盾 |
+| 式 (54)–(72) 最近态，绝对差 ≤10⁻⁵ nat | 用论文给出的最近态求相对熵 | 79 参数搜索最大差 6.69×10⁻¹³，PPT 最大差 1.46×10⁻⁹ nat。PPT 输出与给定态的 Frobenius 距离最大 1.84×10⁻⁸ | 支持十组输入的目标值，不断言唯一性 |
+| 式 (61)、(62)、(66) 的印刷值 | 应与相应矩阵谱一致 | 五个结果为负，与矩阵法反向 | 矛盾 |
+| 第 25 页可分态检验，绝对值 ≤10⁻⁶ nat | diag(0.4,0,0,0.6) 为 0 | +6.75×10⁻¹⁰ nat | 支持 |
+| 式 (73)，下界违反量 ≤10⁻⁸ nat | Werner 纠缠区相对熵等于 ln 2−H(F) | 61 点含可分区，差 −2.22×10⁻¹⁶ 至 +2.32×10⁻¹⁰ nat | 在 Werner 族支持，未证明任意态下界 |
+| [图 2](https://arxiv.org/pdf/quant-ph/9707035v2#page=44) 与第 33 页 | 0.5<F<1 时形成纠缠更高 | 49/49 个内部网格点方向一致，最小差 0.001185 bit。虚线 243/243、实线 239/239 个折点通过 | 支持图中范围。图注另写 0<F<1，F=0.4 两者皆零，反驳该扩大范围 |
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/vedral_plenio_relative_entropy.py)及[测试](tests/test_vedral_plenio_relative_entropy.py)。
+## 为什么 Bures 结果不同
+
+[式 (42) 上方](https://arxiv.org/pdf/quant-ph/9707035v2#page=17)定义的量是 2−2√F。旧协议漏掉根号，旧实现直接取多项式，又把比较用的约化熵从 nat 换成 bit。这会把最大纠缠态的 1≤ln 2 改成 1≤1。本次保留自然对数，直接在全可分集上最大化纯态的保真度。
+
+| α | 论文式 (42) | 最小距离 | 实算减原式 | 约化熵，nat |
+|---:|---:|---:|---:|---:|
+| 0.2 | 0.153600 | 0.040408 | −0.113192 | 0.167944 |
+| 0.4 | 0.537600 | 0.166970 | −0.370630 | 0.439670 |
+| 1/√2 | 1 | 0.585786 | −0.414214 | 0.693147 |
+| 0.9 | 0.615600 | 0.200000 | −0.415600 | 0.486223 |
+
+纯态和乘积态的最大重叠平方等于最大 Schmidt 概率。对可分混合态，保真度是各乘积态保真度的加权平均，不能超过该值。α=0.4 时，直接取 |11⟩ 就有 F=0.84，高于论文所取混合态的 0.7312。最大纠缠态的两种取法虽然都是 F=0.5，代回定义仍是 2−√2。
+
+## 十组最小化和原式
+
+单位均为 nat。“矩阵”列用原文给定的两个密度矩阵直接算相对熵。差值列以矩阵对应的正确谱为参照，矩阵直算与谱公式最大差 3.89×10⁻¹⁶。例 4 原文只给矩阵，未另列相对熵数值。两行的印刷式和对应差值留空。印刷式只比较例 1–3 的八个输入，其中例 1 三个输入符合。
+
+| 例与参数 | 印刷式 | 矩阵 | 79 参数差 | PPT 差 |
+|---|---:|---:|---:|---:|
+| 1，0.3 | 0.026609719 | 0.026609719 | +2.97e-13 | +1.92e-11 |
+| 1，0.6 | 0.132828629 | 0.132828629 | +3.04e-13 | +2.79e-11 |
+| 1，0.9 | 0.427362192 | 0.427362192 | +2.60e-13 | +8.02e-12 |
+| 2，0.3 | -0.146426908 | 0.057358388 | +2.30e-13 | +8.13e-11 |
+| 2，0.6 | -0.111519381 | 0.206909816 | +3.63e-13 | +8.05e-10 |
+| 2，0.9 | -0.030518113 | 0.497859655 | +9.71e-14 | +1.45e-09 |
+| 3，0.6，0.2 | -0.020135514 | 0.083497181 | +2.39e-13 | +5.25e-10 |
+| 3，0.7，0.25 | -0.032708077 | 0.139707769 | +2.22e-13 | +5.54e-10 |
+| 4，0.3，0.1 | — | 0.014334706 | +6.68e-13 | +2.68e-12 |
+| 4，0.4，0.15 | — | 0.037900731 | +1.66e-13 | +2.10e-14 |
+
+[第 23–24 页](https://arxiv.org/pdf/quant-ph/9707035v2#page=23)式 (61) 的最后两项重复，式 (60) 的第二个非零权重为 λ/2。式 (62) 根号内印为 1−2λ(1−λ/2)，直接对角化式 (59) 得 (1−λ)²+λ²。式 (66) 写作 1−4A(1−A)−|B|²，而由式 (63) 的行列式得到 1−4A(1−A)+4|B|²。这些差异单独计入判断。
+
+30 次梯度搜索中 26 次被接纳。例 2 的 λ=0.3 第 1、3 次及 λ=0.6 第 3 次，例 3 的 A=0.7 第 1 次虽报告收敛，终点相对熵按支撑阈值返回无穷，记为 null。独立复跑共 208960 次目标计算，十个最优值最大变化 2.95×10⁻¹³ nat。有限差分路径及终点支撑判断可能随数值环境变化。
+
+**换基对照仍保留首次失败。** 以脚本中的固定局域酉 U 将十个输入旋转到带复数相干项的基底，例 2、3 的五项 QICS 返回 near_optimal，故两种基底都达标的只有 5/10，最大对偶可行误差 1.69×10⁻⁸。事后给全部十组显式增加一次原矩阵正半定约束，十组均为 optimal，与原谱最大差 1.29×10⁻⁹ nat。此项只用于诊断求解稳定性。
+
+## 图 2 与复跑
+
+[原图折点](results/vedral-ppt-20261226/fig2-points.csv)用 PDF 第 44 页坐标框四边标定，横轴 0.5 到 1，纵轴 0 到 1 bit。保留虚线和实线路径的所有折点。两个方向允许各一线宽，保真度约为 0.000311，纠缠约为 0.000710 bit。用横坐标区间两端的理论值扩展纵坐标允许范围。仅按折点中心比较，形成纠缠最大绝对差 0.000963 bit，相对熵最大差 0.001559 bit。图 2 的折点对照与独立 PPT 网格分开计算。
+
+在 directions/control 下用 Python 3.11.15 和[依赖清单](results/vedral-ppt-20261226/requirements.txt)。默认复用折点。重新提取时用 Poppler 26.06.0 执行最后两行，输入为 v2 原文，SHA256 为 `334480a3a1d49d1e5fe3a02e36479a775ad8a0ed592bc920a1e83c588c7ea86b`。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+uv venv --python 3.11 .deps/vedral-ppt
+uv pip install --python .deps/vedral-ppt/bin/python -r results/vedral-ppt-20261226/requirements.txt
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 out=$(mktemp -d)
-.venv/bin/python -B scripts/vedral_plenio_relative_entropy.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_vedral_plenio_relative_entropy.py
+.deps/vedral-ppt/bin/python -B scripts/vedral_ppt.py --output "$out/metrics.json"
+.deps/vedral-ppt/bin/python -B -m unittest discover -s tests -p 'test_vedral*.py'
+pdftocairo -svg -f 44 -l 44 9707035v2.pdf "$out/fig2.svg"
+.deps/vedral-ppt/bin/python -B scripts/vedral_ppt.py --svg "$out/fig2.svg" --output "$out/reextract/metrics.json"
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json)用于追溯，旧结论已由本页更新。

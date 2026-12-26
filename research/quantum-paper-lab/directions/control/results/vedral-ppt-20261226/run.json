@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "control-vedral-ppt",
+    "direction": "control",
+    "environment": ".deps/vedral-ppt",
+    "script": "scripts/vedral_ppt.py",
+    "scope": "复算式 (47)–(49) 的 79 参数搜索、一般双比特 PPT 优化、纯态 Bures 度量与图 2。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.57.1619",
+  "paper_reproduced": false,
+  "scope": "复算式 (47)–(49) 的 79 参数搜索、一般双比特 PPT 优化、纯态 Bures 度量与图 2。",
+  "result": "例 1–4 的十个原输入在全可分态上优化，PPT 最小值与按密度矩阵求得的相对熵最大差 1.46×10⁻⁹ nat。图 2 两条曲线 482 个折点全部吻合。",
+  "limitations": "最大纠缠态按第 17 页定义得到 0.585786，式 (42) 给 1。式 (46) 有三点违反。例 2、3 的印刷公式给出负值。首次复数换基只通过 5/10。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, QICS 1.1.3, PICOS 2.6.2, CVXOPT 1.3.3, Numba 0.68.1, llvmlite 0.50.0",
+  "command": [
+    ".deps/vedral-ppt/bin/python",
+    "-B",
+    "scripts/vedral_ppt.py",
+    "--output",
+    "results/vedral-ppt-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".deps/vedral-ppt/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_vedral*.py"
+  ],
+  "reproduction_guide": "VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md",
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/vedral_ppt.py": "62c420de7ff113fc2467a8de6e5208019bc0dbf7d5c1cb77ee7f464ab165ca0e",
+    "scripts/vedral_plenio_relative_entropy.py": "917ac110646e9569530ed528b20f85f5540837a42a84e956efa3ba35a6dc3a6a",
+    "tests/test_vedral_ppt.py": "1f0958ce9a7eceb63ec4d4bf1b245824a4e17cf77fd92b5705037026df5029e8",
+    "tests/test_vedral_plenio_relative_entropy.py": "89d5542847d0479fc1e15bedffda7a6876278257394a397c0b5f0fff572a833f",
+    "results/vedral-ppt-20261226/protocol.md": "e09868a2ebcd068ef57d71f569eeaabfd90bb5d563f852ce9ad6bc9c53d17830",
+    "results/vedral-ppt-20261226/requirements.txt": "bfecea155536021b92197821e5649fccd7739912e522a70cd98453a918238c7b",
+    "results/vedral-ppt-20261226/metrics.json": "2b0aa70e5dd4c24d1cf7320d64057f5b705dc7b24c3ac92951fd9e8feb056466",
+    "results/vedral-ppt-20261226/examples.csv": "4ec16971e6b6cda1c44b5fb001ebc3199489b74af34809d1c973b21b0be87eec",
+    "results/vedral-ppt-20261226/fig2-points.csv": "935a504a946f7d2d72cf8d18d7b568a6e83a9179076b069879a93f487f50fcb0",
+    "results/vedral-ppt-20261226/fig2.csv": "73042f5b6d4ce5df1fb61f725e612c1d3cae09608eca73f4f6d82c183adfa747"
+  },
+  "archive_note": "归档计算使用相同版本的独立环境并从第 44 页 SVG 提取折点。command 为用固定折点复跑的命令。有限差分的迭代数与最后几位可变。 复审时将例 4 两行误填的印刷公式值和差值清空，沿用初次归档的优化轨迹。"
+}

@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-331 项运行记录；完整复现 25 篇。共享基线运行不代表论文方法已实现。
+332 项运行记录；完整复现 25 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`abd6fd8695ebe809fcb838e87eaa58ffdee1e27c86e7f8d8054e04af66185fe2`
+清单 SHA256：`813ad2ba7f408db5997938c1d6478b3eba5b923872fe67a458156c3ce3f62019`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1905,25 +1905,26 @@
 
 平台：双量子比特量子相对熵纠缠与 Bures 度量纠缠的解析解和可分态凸优化。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。
+当前状态：**参考实现已运行**。部分复现。例 1–4 的十个原输入在全可分态上优化，PPT 最小值与按密度矩阵求得的相对熵最大差 1.46×10⁻⁹ nat。图 2 两条曲线 482 个折点全部吻合。
 
 运行记录：
 
 - [Entanglement Measures and Purification Procedures 的主要定量结果能复现吗？](results/vedral-plenio-relative-entropy-20261220/metrics.json)：修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。 限制：搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。
+- [Vedral 与 Plenio 的一般双比特可分态优化及 Bures 度量](results/vedral-ppt-20261226/metrics.json)：例 1–4 的十个原输入在全可分态上优化，PPT 最小值与按密度矩阵求得的相对熵最大差 1.46×10⁻⁹ nat。图 2 两条曲线 482 个折点全部吻合。 限制：最大纠缠态按第 17 页定义得到 0.585786，式 (42) 给 1。式 (46) 有三点违反。例 2、3 的印刷公式给出负值。首次复数换基只通过 5/10。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。相对熵的实 X 态约束优化与 Werner 曲线。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 进行 79 参数搜索。另用 PICOS 与 QICS 独立求解，依赖详见复跑说明。
 
-可实现部分：相对熵的实 X 态约束优化与 Werner 曲线。
+可实现部分：复乘积态混合的 79 参数搜索、PPT 锥优化与图 2 折点提取。
 
-缺少的条件：搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。
+缺少的条件：最大纠缠态按第 17 页定义得到 0.585786，式 (42) 给 1。式 (46) 有三点违反。例 2、3 的印刷公式给出负值。首次复数换基只通过 5/10。
 
-比较方式与限制：搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。
+比较方式与限制：最大纠缠态按第 17 页定义得到 0.585786，式 (42) 给 1。式 (46) 有三点违反。例 2、3 的印刷公式给出负值。首次复数换基只通过 5/10。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2](https://arxiv.org/abs/quant-ph/9707035)：式 (42)–(46)、(54)–(73)，图 2。
+- [Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2](https://arxiv.org/abs/quant-ph/9707035)：第 17–18、21–25、33、44 页，式 (42)–(49)、(52)–(73)，图 2。
 
 ## Unconditional Continuous Variable Dense Coding
 

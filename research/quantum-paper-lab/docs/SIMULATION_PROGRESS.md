@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 11:07（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 34 篇，部分复现 64 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 11:31（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 34 篇，部分复现 64 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **34** | **64** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**862 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**863 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -68,7 +68,7 @@
 | [Adesso 与 Illuminati，高斯纠缠度量与负性排序](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md) | 式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。 式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。 [结果](../directions/control/results/adesso-gaussian-ordering-20261220/metrics.json) · [复跑](../directions/control/results/adesso-gaussian-ordering-20261220/run.json) |
 | [Dür、Briegel、Cirac 与 Zoller，量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md) | 递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。 A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。 [结果](../directions/control/results/dur-quantum-repeaters-20261220/metrics.json) · [复跑](../directions/control/results/dur-quantum-repeaters-20261220/run.json) |
 | [Murao、Plenio、Popescu、Vedral 与 Knight，多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md) | 表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。 间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。 [结果](../directions/control/results/murao-multiparticle-purification-20261220/metrics.json) · [复跑](../directions/control/results/murao-multiparticle-purification-20261220/run.json) |
-| [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。 搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。 [结果](../directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json) · [复跑](../directions/control/results/vedral-plenio-relative-entropy-20261220/run.json) |
+| [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 部分复现。例 1–4 的十个原输入在全部双量子比特可分态上优化，相对熵最大差 1.46×10⁻⁹ nat。图 2 的 482 个折点均吻合。最大纠缠态按定义得到 0.585786，式 (42) 给 1。 [逐例结果](../directions/control/results/vedral-ppt-20261226/examples.csv) · [复跑](../directions/control/results/vedral-ppt-20261226/run.json) |
 | [Ralph 与 Huntington，无条件连续变量密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。 平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。 [结果](../directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json) · [复跑](../directions/control/results/ralph-unconditional-dense-coding-20261220/run.json) |
 | [Gutiérrez 等，非相干与相干噪声的伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。 超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 [结果](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json) · [复跑](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json) |
 | [HHPW，低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。 距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 [结果](../directions/qec/results/hhpw-protocols-20261219/metrics.json) · [复跑](../directions/qec/results/hhpw-protocols-20261219/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 11:31，新增完整及首次部分达标均为 0 篇。[Vedral 与 Plenio](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)补齐一般 PPT 优化和图 2。式 (42) 与定义不符，式 (46) 在四个纯态中有三个违反，例 2、3 的印刷公式给出负值。仍计部分，累计 34 篇完整、64 篇部分，新增运行 1 条。AI 方向上轮记录的关键条件仍缺。
+
+## 12 月 26 日 11:07 的量子线
 
 2026-12-26 11:07，新增完整复现 1 篇，首次部分达标 0 篇。AI 方向仍缺决定性设置，例如 [Schuld 表 II](../directions/control/SCHULD_POPULATION_COMPARISON.md)的特征处理与划分、[Lahiri 与 Marquardt](../directions/qec/LAHIRI_TOOLS_COMPARISON.md)的原搜索预算。转查全池后，[Kitaev 量子线](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)补齐式 (15) 的衰减长度对照，由部分转完整。长链 64 个预测点的最大相对误差为 5.30×10⁻¹⁴。8、9 站的短链外推超出长链容差，原失败保留。新增 1 条运行，共 862 条。
 
