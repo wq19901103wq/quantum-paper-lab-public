@@ -5,7 +5,7 @@
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`4bc0f0408cce348b0a38f56808cdbabb042f31f48d40f551d96b40ee78ad8ab9`
+清单 SHA256：`4501f2b091fbde1f3378810fdccb4e9651b422e2e7d26fe751720d04e192b598`
 
 ## Learning high-accuracy error decoding for quantum processors
 

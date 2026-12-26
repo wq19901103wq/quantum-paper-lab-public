@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-365 项运行记录；完整复现 38 篇。共享基线运行不代表论文方法已实现。
+366 项运行记录；完整复现 39 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`4bc0f0408cce348b0a38f56808cdbabb042f31f48d40f551d96b40ee78ad8ab9`
+清单 SHA256：`4501f2b091fbde1f3378810fdccb4e9651b422e2e7d26fe751720d04e192b598`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2392,3 +2392,30 @@
 
 - [arXiv:2008.08605v2，Phys. Rev. A 103, 032430 (2021)](https://arxiv.org/pdf/2008.08605v2)：第 5–7 页图 3–5，附录 B。
 - [fe3ad0044b61c3a7ef81a50145aae1c690936bcf](https://github.com/XanaduAI/expressive_power_of_quantum_models/blob/fe3ad0044b61c3a7ef81a50145aae1c690936bcf/tutorial_expressivity_fourier_series.ipynb)：单元 13、18–33、49–57、60–71。
+
+## An Artificial Neuron Implemented on an Actual Quantum Processor
+
+[论文](https://arxiv.org/abs/1811.02266v1) · `arxiv:1811.02266`
+
+平台：符号相位编码与单量子感知机。材料：预印本全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。v1 核心仿真完整复现。两种电路的 256 组概率都符合平方内积，图 4 八项采样和分类均通过。十字权重下共有 274 个正例，分类无误。
+
+运行记录：
+
+- [Tacchino 等 v1 的量子感知机与二值图案识别](results/tacchino-perceptron-20261227/metrics.json)：两种电路的 256 组概率都符合平方内积，图 4 八项采样和分类均通过。十字权重下共有 274 个正例，分类无误。 限制：图 3d 按 ±0.005 只通过 216/256。128 项精确等于 0.25，与文字严格小于矛盾。8,192 次仅为图 3d 的事后诊断，含推断设置，作者未确认。期刊版图 5 另有训练，不在 v1 范围。
+
+可复用源码：
+
+- [Qiskit](https://github.com/Qiskit/qiskit/tree/2.1.2)（可借用工具；许可：Apache-2.0）：沿用原文指定的 Qiskit，独立构造符号翻转与超图门序列，使用 Aer 无噪声采样。
+
+可实现部分：v1 图 2、3c–d 和图 4 的理想量子感知机与固定权重图案识别，另验 65,536 种输入。
+
+缺少的条件：图 3d 未注明采样次数。期刊版训练集和自定义脚本需向作者索取。
+
+比较方式与限制：[逐图比较与复跑](TACCHINO_PERCEPTRON_COMPARISON.md)。图 3d 按 ±0.005 只通过 216/256。128 项精确等于 0.25，与文字严格小于矛盾。8,192 次仅为图 3d 的事后诊断，含推断设置，作者未确认。期刊版图 5 另有训练，不在 v1 范围。
+
+来源与版本：
+
+- [arXiv:1811.02266v1（2018），不含期刊版新增训练](https://arxiv.org/pdf/1811.02266v1)：第 2–7 页，图 2、3、4 和结论。
+- [npj Quantum Information 5, 26 (2019)](https://doi.org/10.1038/s41534-019-0140-4)：图 5、代码与数据说明，只核对版本差异。

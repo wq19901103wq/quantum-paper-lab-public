@@ -1,0 +1,93 @@
+{
+  "experiment": {
+    "id": "control-tacchino-perceptron",
+    "direction": "control",
+    "environment": ".venv-tacchino",
+    "script": "scripts/tacchino_perceptron.py",
+    "scope": "v1 图 2、3c–d 和图 4 的理想量子感知机与固定权重图案识别，另验 65,536 种输入。"
+  },
+  "date": "2026-12-27",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1811.02266",
+  "paper_reproduced": false,
+  "scope": "v1 图 2、3c–d 和图 4 的理想量子感知机与固定权重图案识别，另验 65,536 种输入。",
+  "result": "两种电路的 256 组概率都符合平方内积，图 4 八项采样和分类均通过。十字权重下共有 274 个正例，分类无误。",
+  "limitations": "图 3d 按 ±0.005 只通过 216/256。128 项精确等于 0.25，与文字严格小于矛盾。8,192 次仅为图 3d 的事后诊断，含推断设置，作者未确认。期刊版图 5 另有训练，不在 v1 范围。",
+  "python": "3.11.15",
+  "dependencies": "requirements-tacchino.txt",
+  "command": [
+    "python",
+    "-B",
+    "scripts/tacchino_perceptron.py",
+    "--output",
+    "results/tacchino-perceptron-20261227/metrics.json"
+  ],
+  "source_command": "python -B scripts/tacchino_figures.py <v1-directory> <output>/reference.json",
+  "plot_command": "python -B scripts/tacchino_plot.py --directory <output>",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_tacchino_perceptron.py"
+  ],
+  "reproduction_guide": "TACCHINO_PERCEPTRON_COMPARISON.md",
+  "environment_variables": {
+    "QISKIT_PARALLEL": "FALSE",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "inputs": {
+    "arxiv": "https://arxiv.org/src/1811.02266v1",
+    "article_sha256": "85838aa59fa34283a5fe0c21625a02f7ee6e56b10e96c67fd7e9a91f31acec31"
+  },
+  "seeds": {
+    "figure4": "20261227+j, j=1..8",
+    "figure3_diagnostic": "20262227+16*i+w"
+  },
+  "core_conclusions": [
+    {
+      "claim": "图 2 和图 3c–d 的两种电路均实现归一化平方内积，只有输入等于权重或其反色时满激活。",
+      "runs": [
+        "control-tacchino-perceptron"
+      ],
+      "consistent": true
+    },
+    {
+      "claim": "图 4 的八个理想结果和每项 8,192 次测量符合线性代数，分类一致。",
+      "runs": [
+        "control-tacchino-perceptron"
+      ],
+      "consistent": true
+    },
+    {
+      "claim": "第 7 页的严格半数分类界对应距十字或反色至多两格。",
+      "runs": [
+        "control-tacchino-perceptron"
+      ],
+      "consistent": true
+    }
+  ],
+  "strict_comparison": "保留逐柱判据失败与严格小于的反例。单次运行不标全过。整篇按 papers.json 的核心结论判定。",
+  "replay": "从源图重新提取并在空目录复跑，输入、三张 CSV、指标和图共六个文件逐字节相同。",
+  "sha256": {
+    "TACCHINO_PERCEPTRON_PROTOCOL.md": "392be00c446619ad1c3469b3db8cf21c678122c1168e79eb9d5db25edcdaba1b",
+    "requirements-tacchino.txt": "821acb6d707209dc868d1f6b970d75518867bdac079a63406a90818cdcf7d092",
+    "results/tacchino-perceptron-20261227/classifier.png": "50706668c75b10f7319a681744560c1fea0791ddc612d18262ad5d94b0ab8220",
+    "results/tacchino-perceptron-20261227/distance.csv": "b6b6d0b171a39535c3c88fe35dee76c02f84719e6768fb05e1ce11cdea6dc363",
+    "results/tacchino-perceptron-20261227/fig3.csv": "56e4335753773bdc7fcc8f2a46c69cd4bc674e4b4c6941992b9ab32dac62e51c",
+    "results/tacchino-perceptron-20261227/fig4.csv": "16a49df067f89fddedab2d144ee1984347fad027e9cbc968ccc6299a3e05fb75",
+    "results/tacchino-perceptron-20261227/metrics.json": "8b72cd9230ddfaf2862a2a7d65f61d722e2885947978b0ca8e96628f8b7a5b50",
+    "results/tacchino-perceptron-20261227/reference.json": "a3bd7aa028ab291569a3b1305e9a729d0d0efe34d99bed1879a9f1c091e26592",
+    "scripts/tacchino_figures.py": "bdad1b64b6bb9cea7bfb315b0d9b7a11ee64cf1476a18b6c53ce3657a1bb2ffe",
+    "scripts/tacchino_perceptron.py": "3a9a8004cc0311844614d275236c9de528cc55d23978c0982765b3a019e66699",
+    "scripts/tacchino_plot.py": "e70f9d3f751b8db1cba29a1c828dde6a77b6ec7366381c2a51e1b6f73bcb1449",
+    "tests/test_tacchino_perceptron.py": "68fcf8dff3164b4cc3c059beed414957c4f21fc8de8a8caf9ed5439e660a7485"
+  }
+}

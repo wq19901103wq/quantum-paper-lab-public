@@ -16208,6 +16208,98 @@ Eq. (fidheat): exact binomial double sum for N ions.
 
 
 
+## [tacchino_figures.py](scripts/tacchino_figures.py)
+
+Read the ideal panel and binary patterns directly from arXiv:1811.02266v1 artwork.
+
+### `bars(page)`
+
+Fig. 3d. Pair projected top and bottom by common x and opposite winding.
+
+### `patterns(page)`
+
+Fig. 4. Sort filled cells geometrically, independently of printed probabilities.
+
+### `extract(directory)`
+
+
+
+## [tacchino_perceptron.py](scripts/tacchino_perceptron.py)
+
+Tacchino et al., arXiv:1811.02266v1. SF and HSGS circuits, Figs. 2–4.
+
+### `bits(label, n)`
+
+
+
+### `classical(x, w)`
+
+
+
+### `hyperedges(word)`
+
+Greedily fix phases by increasing Hamming weight, modulo global sign.
+
+### `phase(qc, mask)`
+
+
+
+### `encode(qc, word, method)`
+
+
+
+### `circuit(x, w, method='HSGS')`
+
+
+
+### `ideal(qc)`
+
+
+
+### `sample(qc, backend, seed)`
+
+
+
+### `interval(p, comparisons)`
+
+
+
+### `save(path, rows)`
+
+
+
+### `compare(x, w)`
+
+
+
+### `figure3(ref, out, backend)`
+
+
+
+### `figure4(ref, out, backend)`
+
+
+
+### `all_patterns(weight, out)`
+
+Batched HSGS phase gates and Walsh-Hadamard layer for all 2^16 images.
+
+### `run(ref, out)`
+
+
+
+## [tacchino_plot.py](scripts/tacchino_plot.py)
+
+Display the two-sided distance rule and the eight fixed inputs from Fig. 4.
+
+### `plot(directory)`
+
+
+
+### `plot.rows(name)`
+
+
+
 ## [takeno_dynamics.py](scripts/takeno_dynamics.py)
 
 Takeno quant-ph/0702139v1. SI rates, degrees, shot-noise variances.

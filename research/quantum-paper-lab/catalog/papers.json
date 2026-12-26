@@ -11190,6 +11190,94 @@
      }
     ]
    }
+  },
+  {
+   "id": "arxiv:1811.02266",
+   "title": "An Artificial Neuron Implemented on an Actual Quantum Processor",
+   "authors": [
+    "Francesco Tacchino",
+    "Chiara Macchiavello",
+    "Dario Gerace",
+    "Daniele Bajoni"
+   ],
+   "doi": "10.1038/s41534-019-0140-4",
+   "paper_url": "https://arxiv.org/abs/1811.02266v1",
+   "reading_url": "https://arxiv.org/pdf/1811.02266v1",
+   "reading_version": "arXiv:1811.02266v1（2018），不含期刊版新增训练",
+   "direction": "control",
+   "platform": "符号相位编码与单量子感知机",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext-preprint",
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
+   "code": [
+    {
+     "project_id": "qiskit",
+     "relationship": "tool",
+     "reason": "沿用原文指定的 Qiskit，独立构造符号翻转与超图门序列，使用 Aer 无噪声采样。",
+     "source_url": "https://arxiv.org/pdf/1811.02266v1",
+     "code_url": "https://github.com/Qiskit/qiskit/tree/2.1.2"
+    }
+   ],
+   "author_code_status": "available_on_request",
+   "reusable_part": "v1 图 2、3c–d 和图 4 的理想量子感知机与固定权重图案识别，另验 65,536 种输入。",
+   "missing_conditions": "图 3d 未注明采样次数。期刊版训练集和自定义脚本需向作者索取。",
+   "comparison_notes": "[逐图比较与复跑](TACCHINO_PERCEPTRON_COMPARISON.md)。图 3d 按 ±0.005 只通过 216/256。128 项精确等于 0.25，与文字严格小于矛盾。8,192 次仅为图 3d 的事后诊断，含推断设置，作者未确认。期刊版图 5 另有训练，不在 v1 范围。",
+   "sources": [
+    {
+     "id": "arxiv:1811.02266",
+     "type": "preprint-source",
+     "url": "https://arxiv.org/pdf/1811.02266v1",
+     "version": "arXiv:1811.02266v1（2018），不含期刊版新增训练",
+     "location": "第 2–7 页，图 2、3、4 和结论。"
+    },
+    {
+     "id": "tacchino-journal",
+     "type": "journal",
+     "url": "https://doi.org/10.1038/s41534-019-0140-4",
+     "version": "npj Quantum Information 5, 26 (2019)",
+     "location": "图 5、代码与数据说明，只核对版本差异。"
+    }
+   ],
+   "document_ids": [
+    "tacchino-perceptron-comparison"
+   ],
+   "experiments": [
+    "control-tacchino-perceptron"
+   ],
+   "implementation_summary": "v1 核心仿真完整复现。两种电路的 256 组概率都符合平方内积，图 4 八项采样和分类均通过。十字权重下共有 274 个正例，分类无误。",
+   "reproduction_validation": {
+    "paper_version": "arXiv:1811.02266v1（2018），不含期刊版新增训练",
+    "data_split": "固定权重推理，无训练和测试划分。2×2 全矩阵，4×4 原图八个输入并另外穷举全部输入。",
+    "protocol": "双电路与归一化平方内积对照，图 4 每项 8192 shots，无重选。概率误差 ≤1e−10，按二项区间核对原图和本次采样。",
+    "reported_metrics": "图 3d 每个权重仅两个满激活。图 4 精确值为 0.7656、0.7656、0.5625、0.7656、0.0156、0.0625、0、0.1406，阈值 >0.5。",
+    "observed_metrics": "两种电路的 256 组概率都符合平方内积，图 4 八项采样和分类均通过。十字权重下共有 274 个正例，分类无误。两位距离最低正例概率 0.5625，三位距离最高负例概率 0.390625。",
+    "remaining_differences": "图 3d 按 ±0.005 只通过 216/256。128 项精确等于 0.25，与文字严格小于矛盾。8,192 次仅为图 3d 的事后诊断，含推断设置，作者未确认。期刊版图 5 另有训练，不在 v1 范围。",
+    "core_conclusions": [
+     {
+      "claim": "图 2 和图 3c–d 的两种电路均实现归一化平方内积，只有输入等于权重或其反色时满激活。",
+      "runs": [
+       "control-tacchino-perceptron"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 4 的八个理想结果和每项 8,192 次测量符合线性代数，分类一致。",
+      "runs": [
+       "control-tacchino-perceptron"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 7 页的严格半数分类界对应距十字或反色至多两格。",
+      "runs": [
+       "control-tacchino-perceptron"
+      ],
+      "consistent": true
+     }
+    ]
+   }
   }
  ]
 }

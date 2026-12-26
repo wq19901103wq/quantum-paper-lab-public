@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Tacchino 等 v1 的量子感知机与二值图案识别](directions/control/TACCHINO_PERCEPTRON_COMPARISON.md)。预印本核心仿真完整复现。图 4 的八个样本和全部 65,536 个输入的分类都符合，十字和反色共有 274 个正例。图 3d 柱高只通过 216/256，128 个概率恰为 0.25，反驳正文的严格小于。附加采样解释含推断设置，作者未确认。期刊版的训练另列。
+
 [Schuld 等的量子模型数据编码与频谱](directions/control/SCHULD_ENCODING_COMPARISON.md)。新增部分复现。单次编码只拟合匹配的一阶目标。重复五次后，串行和并行都有五阶频率。原图两条曲线的均方根误差约为 0.02221、0.02682，固定末步的五次训练中位数为 0.15978、0.02241。另取 100 个种子，串行 22 次、并行 73 次达到 0.05 以内。
 
 [Yan 图 3a 的两个码距与两档训练规模](directions/qec/YAN_MLP_SCALE_D5_COMPARISON.md)。码距 3 的两档均值跨过了匹配，码距 5 的两档都未跨过。码距 5 的 Large MLP 从十万条扩到五十万条，选模错误率均值从 8.86933% 降到 3.24400%，分别比原图高 1.35265、0.67611 个百分点。独立测试从 9.24200% 降至 3.38533%，仍高于匹配的 1.46800%。
@@ -222,7 +224,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 **125 篇**，按论文去重，**99 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 47 篇**。当前部分复现 47 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
+五个方向共登记 **126 篇**，按论文去重，**100 篇已有仿真成果**。**累计完整复现 53 篇，部分复现 47 篇**。当前部分复现 47 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
 
 [Sanders 初版](directions/control/SNAP_STUDENT_COMPARISON.md)按核心仿真结论计入完整复现，**含推断设置，作者未确认**。4 位首轮 0.010273，五次均值 0.008267。[Reinschmidt 磁光阱控制](directions/control/MOT_PAIRED_COMPARISON.md)列为部分复现。固定噪声分别比较反馈和转冷时机，[持续学习](directions/control/MOT_FIG5A_COMPARISON.md)未重现快漂移后的恢复。
 

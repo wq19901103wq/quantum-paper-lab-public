@@ -10165,6 +10165,17 @@
     "quantum-machine-learning",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "tacchino-perceptron-comparison",
+   "path": "directions/control/TACCHINO_PERCEPTRON_COMPARISON.md",
+   "title": "Tacchino 等的量子感知机与二值图案分类",
+   "category": "implementation",
+   "summary": "用平方内积对照两种相位制备电路，比较十字和反色的激活概率、采样与分类边界。",
+   "topic_ids": [
+    "quantum-machine-learning",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -12789,6 +12800,24 @@
       "section": "重复次数与末步误差",
       "run_id": "control-schuld-encoding"
      }
+    },
+    {
+     "catalog": "papers",
+     "id": "arxiv:1811.02266",
+     "reason": "用量子感知机识别二值图案，检验反色对称性与十字分类范围。",
+     "task_ids": [
+      "quantum-machine-learning"
+     ],
+     "document_ids": [
+      "tacchino-perceptron-comparison"
+     ],
+     "answer": {
+      "question": "一个量子感知机能分辨十字图案和反色附近的哪些输入？",
+      "page": 6,
+      "document_id": "tacchino-perceptron-comparison",
+      "section": "八个图案的测量结果",
+      "run_id": "control-tacchino-perceptron"
+     }
     }
    ]
   },
@@ -13354,7 +13383,8 @@
     "schuld-iris-comparison",
     "schuld-population-comparison",
     "fujii-lag-comparison",
-    "schuld-encoding-comparison"
+    "schuld-encoding-comparison",
+    "tacchino-perceptron-comparison"
    ],
    "relations": [
     {
@@ -13503,6 +13533,16 @@
      "catalog": "runs",
      "id": "control-schuld-encoding",
      "reason": "图 3–5 的全量训练、抽样和原图对照。"
+    },
+    {
+     "catalog": "papers",
+     "id": "arxiv:1811.02266",
+     "reason": "符号编码、平方内积和图案反色对称。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-tacchino-perceptron",
+     "reason": "逐个检查图 3d 全矩阵与图 4 输入。"
     }
    ]
   },
@@ -18644,7 +18684,8 @@
     "yan-lookup-comparison",
     "yan-mlp-scale-comparison",
     "yan-mlp-scale-d5-comparison",
-    "schuld-encoding-comparison"
+    "schuld-encoding-comparison",
+    "tacchino-perceptron-comparison"
    ],
    "relations": [
     {
@@ -40550,6 +40591,44 @@
     "schuld-encoding-comparison"
    ],
    "read_scope": "单元 13、18–33、49–57、60–71。",
+   "workspace_cache_path": null
+  },
+  {
+   "id": "arxiv:1811.02266",
+   "paper_id": "arxiv:1811.02266",
+   "kind": "research-paper",
+   "title": "An Artificial Neuron Implemented on an Actual Quantum Processor",
+   "authors": [
+    "Francesco Tacchino",
+    "Chiara Macchiavello",
+    "Dario Gerace",
+    "Daniele Bajoni"
+   ],
+   "url": "https://arxiv.org/abs/1811.02266v1",
+   "version": "arXiv:1811.02266v1（2018），不含期刊版新增训练",
+   "reading_url": "https://arxiv.org/pdf/1811.02266v1",
+   "reading_level": "fulltext-preprint",
+   "read_scope": "原始预印本的量子电路、图 2–4、分类边界和资源讨论。",
+   "reading_date": "2026-12-27",
+   "document_ids": [
+    "tacchino-perceptron-comparison"
+   ],
+   "workspace_cache_path": null
+  },
+  {
+   "id": "tacchino-journal",
+   "kind": "research-paper",
+   "title": "An artificial neuron implemented on an actual quantum processor",
+   "url": "https://doi.org/10.1038/s41534-019-0140-4",
+   "doi": "10.1038/s41534-019-0140-4",
+   "version": "npj Quantum Information 5, 26 (2019)",
+   "related_source_ids": [
+    "arxiv:1811.02266"
+   ],
+   "document_ids": [
+    "tacchino-perceptron-comparison"
+   ],
+   "read_scope": "核对正式版新增图 5 训练与代码可用性，未合并到预印本。",
    "workspace_cache_path": null
   }
  ],
