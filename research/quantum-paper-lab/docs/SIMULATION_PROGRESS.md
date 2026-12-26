@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 12:17（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 36 篇，部分复现 62 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 12:32（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 36 篇，部分复现 62 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **36** | **62** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**866 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**867 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -73,7 +73,7 @@
 | [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 部分复现。例 1–4 的十个原输入在全部双量子比特可分态上优化，相对熵最大差 1.46×10⁻⁹ nat。图 2 的 482 个折点均吻合。最大纠缠态按定义得到 0.585786，式 (42) 给 1。 [逐例结果](../directions/control/results/vedral-ppt-20261226/examples.csv) · [复跑](../directions/control/results/vedral-ppt-20261226/run.json) |
 | [Gutiérrez 等，非相干与相干噪声的伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。 超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 [结果](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json) · [复跑](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json) |
 | [HHPW，低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。 距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 [结果](../directions/qec/results/hhpw-protocols-20261219/metrics.json) · [复跑](../directions/qec/results/hhpw-protocols-20261219/run.json) |
-| [Adesso 与 Illuminati，最优连续变量传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。 插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。 [结果](../directions/control/results/adesso-optimal-teleportation-20261219/metrics.json) · [复跑](../directions/control/results/adesso-optimal-teleportation-20261219/run.json) |
+| [Adesso 与 Illuminati，最优传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 部分复现。图 1 九条曲线的 304 个顶点在横纵各 5 单位内。三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，论文网络的最优保真度为 0.498671，未超过 0.5。 [九条曲线](../directions/control/results/adesso-teleportation-20261226/figure.csv) · [复跑](../directions/control/results/adesso-teleportation-20261226/run.json) |
 | [Sørensen 与 Mølmer，热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) | 表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。 图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。 [结果](../directions/control/results/sorensen-molmer-gate-20261219/metrics.json) · [复跑](../directions/control/results/sorensen-molmer-gate-20261219/run.json) |
 | [Knill–Laflamme–Zurek，级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md) | 17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。 按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。 [结果](../directions/qec/results/klz-thresholds-20261219/metrics.json) · [复跑](../directions/qec/results/klz-thresholds-20261219/run.json) |
 | [Dell'Anno 等，非高斯资源连续变量传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md) | 已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。 缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。 [结果](../directions/control/results/dellanno-nongaussian-teleportation-20261220/metrics.json) · [复跑](../directions/control/results/dellanno-nongaussian-teleportation-20261220/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 12:32，新增完整和首次部分达标均为 0 篇，新增 1 条运行。AI 主题 31 篇已有实验的未完整论文仍未找到资料齐备且只差一项的候选。全池中[Adesso 与 Illuminati 的最优传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)补齐插图两种非最优制备。三模混态有真正三方纠缠却未在指定网络中超过经典阈值，整篇保留部分复现。
+
+## 12 月 26 日 12:17 的多模纠缠标度
 
 2026-12-26 12:17，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向暂未发现资料齐全且仅差一项的论文，继续从其他部分复现篇目中补齐原图比较。[Adesso 等的多模纠缠标度](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)从部分转为完整。两图全部可读点通过，190 组大压缩结果符合极限公式。
 

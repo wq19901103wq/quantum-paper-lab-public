@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-335 项运行记录；完整复现 27 篇。共享基线运行不代表论文方法已实现。
+336 项运行记录；完整复现 27 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`146210dd2d52b25d85f9650da66063998e01b1dfea3b7dd68c2101e2798821b3`
+清单 SHA256：`c7cfc4a837171bb033d47ae48770fa59df93be64a1884be2ad0a5c8f76c7adbf`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1201,21 +1201,22 @@
 
 平台：连续变量高斯纠缠资源、分束器网络与相干态传态。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。
+当前状态：**参考实现已运行**。部分复现。图 1 的 304 个顶点在横纵各 5 单位内。5 dB 时最优、无偏、等压缩保真度为 0.725708、0.724965、0.723416。
 
 运行记录：
 
 - [Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation 的主要定量结果能复现吗？](results/adesso-optimal-teleportation-20261219/metrics.json)：真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。 限制：插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。
+- [Adesso 与 Illuminati 的传态网络及三模混态](results/adesso-teleportation-20261226/metrics.json)：图 1 的 304 个顶点在横纵各 5 单位内。5 dB 时最优、无偏、等压缩保真度为 0.725708、0.724965、0.723416。 限制：三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，式 (11) 最优保真度为 0.498671。该例限于 v4 传态网络。式 (8) 分母与分束器不一致。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。高斯传态最优增益与熵函数。
 
-可实现部分：高斯传态最优增益与熵函数。
+可实现部分：复算图 1 九条路径，比较分束器方差、条件辛谱、三种制备和真正三方纠缠。
 
-缺少的条件：插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。
+缺少的条件：v4 的三模混态必要性与实际网络结果冲突，未核定期刊版是否修改表述。
 
-比较方式与限制：插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。 详见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。
+比较方式与限制：三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，式 (11) 最优保真度为 0.498671。该例限于 v4 传态网络。式 (8) 分母与分束器不一致。 见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。
 
 来源与版本：
 

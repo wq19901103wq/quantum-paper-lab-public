@@ -8,6 +8,14 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 从原图分开相近的制备方案
+
+[Adesso 与 Illuminati 图 1](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md#九条线怎样复算)的插图有实线、虚线和点线。旧程序按区域提取短线，既把两个参照合并，还混入实线最前两个点，并把底框当成 0.72 的刻度。按绘制顺序和图注拆开，再按原引文的方差条件重建无偏态，5 dB 时得到 0.724965，与等压缩的 0.723416 可以分辨。这个方法要求原图保留独立路径或有其他方法辨认各条曲线。
+
+同一篇的式 (8) 把分母印成 4，旧程序只按它求最优增益。把方差乘常数不会改变增益最优点，却会改变保真度。令全部输入真空并取 g=0，三个用户时印刷式得 1.5，网络应为 2。四用户两者恰好一致，所以要测不同规模，保留印刷值并与原网络对照。[测试](../directions/control/tests/test_adesso_teleportation.py)覆盖六个 N。
+
+[三模混态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md#为什么这个三模混态能区分两种纠缠)的最优 F=0.498671。检验必要性应独立判断资源是否纠缠，不能用 F 自己定义的 E_T 来检验。文中的双尾下界只在一个集体模式经局域变换后严格为真空时成立，不能直接套用到一般有损态。
+
 ## 先固定母态，再按分区取子矩阵
 
 [Adesso 等图 2](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)中，十模纯态丢掉一个模式后得到九模混态，1×8 纠缠为 0.594597 nat。直接重新生成九模纯态会得到 0.962424。旧实现曾随分区改变母态，12 月 20 日已改为先构造母态再取子矩阵。现在用[回归测试](../directions/control/tests/test_adesso_scaling.py)同时计算这两种做法，检查能否分辨。

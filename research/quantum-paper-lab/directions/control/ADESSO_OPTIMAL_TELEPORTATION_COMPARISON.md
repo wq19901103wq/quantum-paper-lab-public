@@ -1,30 +1,71 @@
-# Adesso 与 Illuminati 连续变量最优传态：纠缠与最优保真度等价对照
+# Adesso 与 Illuminati 的最优传态保真度及其纠缠判据
 
-**部分复现**　真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。
+**部分复现。图 1 的九条曲线已全部分开复算。** 三用户、平均压缩 5 dB 时，最优制备的保真度为 0.725708，无偏制备为 0.724965，等压缩为 0.723416。更值得注意的是第 3 页对混态的必要性说法。在原文给定的网络里，一组三模对称混态具有真正三方纠缠，但式 (11) 的最优保真度只有 0.498671，低于经典阈值 0.5。
 
-插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。
+[论文及 DOI](https://doi.org/10.1103/PhysRevLett.95.150503) · [quant-ph/0412125v4](https://arxiv.org/abs/quant-ph/0412125v4)（2005-06-27） · [协议与检索](results/adesso-teleportation-20261226/protocol.md) · [运行记录](results/adesso-teleportation-20261226/run.json) · [计算汇总](results/adesso-teleportation-20261226/metrics.json)
 
-## 原文和比较范围
+稳定 ID 为 `doi:10.1103/PhysRevLett.95.150503`。本次对照 v4 正文、TeX 和矢量图。相干态输入，真空方差 1，固定两种噪声 n₁、n₂ 和平均压缩 r=(r₁+r₂)/2。用原文无损分束器阵列生成协方差，选前两路收发，其余用户测动量。沿用式 (5) 的单位增益传态保真度，在论文的助手增益 g 和制备差 d=(r₁−r₂)/2 上求最优。无训练、随机抽样和选模。原图为纯态，热态例子是按其一般公式新增的本地对照。
 
-[Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation](https://arxiv.org/abs/quant-ph/0412125)，Physical Review Letters 95, 150503 (2005)，arXiv:quant-ph/0412125v4。式 (eta)–(et)、图 1 及 finopt.eps。
+![原文图 1 的六条主线和三个制备方案。圆圈为原图顶点，线为计算结果](results/adesso-teleportation-20261226/figure.png)
 
-原文目标包括图 1 主图 N=2,3,4,8,20,50 最优保真度曲线，N=3 插图最优实线，以及 E_F、f(eta)、E_T、E_tau 的解析关系。 插图还包括两条非最优参照线。
+## 逐项判定
 
-高斯传态最优增益与熵函数。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/adesso-optimal-teleportation-20261219/protocol.md)。
+| 核心主张与原文位置 | 目标及判据 | 实算与差值 | 判断和数据 |
+|---|---|---|---|
+| 第 2–4 页式 (4)、(7)、(9)–(12)，F 由局域双模转置辛值决定 | F=1/(1+η)，E_T=max(0,2F−1)，差≤10⁻¹¹ | 主图 152 点和附加 72 组的 η、F、E_T 最大绝对差分别为 6.67×10⁻¹⁶、7.55×10⁻¹⁴、1.51×10⁻¹³。g 与 d 分别差至多 5.56×10⁻¹⁵、8.22×10⁻¹³ | 支持。[主图求解](results/adesso-teleportation-20261226/network.csv)及[热源与纯态](results/adesso-teleportation-20261226/thermal.csv) |
+| 第 3 页图 1，纯态最优制备超过经典阈值，插图最优线高于两种参照 | 主图六线，插图三线，横纵各允许 5 个 EPS 单位 | 304/304。插图 4.9–5.1 dB 的 201 个共同位置，最优方案比无偏和等压缩至少高 0.000722 和 0.002272（取近似值） | 支持。[原图逐点差值](results/adesso-teleportation-20261226/figure.csv)及[同横坐标比较](results/adesso-teleportation-20261226/inset.csv) |
+| 第 3 页等压缩 N≥30 时有低于 1/2 的区间 | 先检查 29、30 的分界，再求交点 | 临界值 29.856406，最小整数 30，与原文差 0。30 用户 3 dB 为 0.500008，3.5 dB 为 0.499877 | 支持。[交点及极限](results/adesso-teleportation-20261226/metrics.json) |
+| 第 2、4 页形成纠缠与三模纯态剩余纠缠 | E_F 取引用定义的物理分支，E_τ 由部分转置谱独立算，差≤10⁻¹¹ | E_F 最大差 1.67×10⁻¹²。201 组 E_τ 严格递增，50 位代入最大差 2.51×10⁻¹²，直接双精度有 1 点超差 | 支持物理分支。[剩余纠缠](results/adesso-teleportation-20261226/tau.csv)，分离区逐字代入的问题另列 |
+| 第 3 页式 (8) 的总动量方差 | 对照实际网络的真空和纯态图 | N=3、真空、g=0，印刷式给 1.5，网络给 2，差 +0.5。直接代入式 (5)，印刷式仅 26/304 点在纵向 5 单位内 | **矛盾**。[逐点列 via_eq8](results/adesso-teleportation-20261226/figure.csv)。网络和式 (11) 一致 |
+| 摘要及第 3 页右栏，任意对称资源具有真正多方纠缠就能使最优 F>1/2 | 对混态独立判断真正三方纠缠，不能拿 F 自身来定义 | 下述三模资源的 F−1/2=−0.0013286234。局域双模 η=1.005329，E_T=0 | **必要性矛盾**。[参数、各切分辛谱及尾概率](results/adesso-teleportation-20261226/metrics.json)。不据此否定充分方向 |
 
-本地复跑读取[矢量原图坐标](results/adesso-optimal-teleportation-20261219/reference.csv)。
+## 为什么这个三模混态能区分两种纠缠
 
-[本次图](results/adesso-optimal-teleportation-20261219/comparison.png) · [逐项数据](results/adesso-optimal-teleportation-20261219/comparison.csv) · [计算结果](results/adesso-optimal-teleportation-20261219/metrics.json) · [运行记录](results/adesso-optimal-teleportation-20261219/run.json)
+在原定的热源网格中取 N=3、n₁=1、n₂=2、r=0.25。式 (9)–(10) 给 g=0.747329、d=−0.093916，两个输入压缩量均为正。独立用协方差计算得到同一个最优值。总动量方差是 g 的严格凸二次式。消去 g 后，两项噪声分别正比于 exp(2d) 与 exp(−2d)，两者相等时式 (5) 全局最优。式 (11) 给 η²=6/(2e+0.5)=1.01068570>1。即使允许放弃资源改用经典策略也只能到阈值，不能严格超过。
 
-## 复跑
+**另从资源本身检验。** 每路都做相同的局域变换 x→exp(−r₁)x、p→exp(r₁)p。这不会改变原有纠缠。三个模式的归一化和正好来自第一路纯输入，此时是零均值真空。任一与它正交且归一化的位置分量方差都是 v=2 exp(−4r)=2/e。三个单独切分的最小转置辛值均为 0.869957。为排除不同切分的乘积态混合，追加了下面的独立检验。
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/adesso_optimal_teleportation.py)及[测试](tests/test_adesso_optimal_teleportation.py)。
+1. 如果整体是二可分态，就能分解为跨不同切分的乘积态混合，允许连续混合。集体模式的真空外投影期望为零且每项非负，所以几乎每个成分的集体模式也都只能是真空。有关闭凸包的乘积态积分表示可参见 [Yang 等预印本第 3 页式 (16)](https://arxiv.org/abs/2609.10984v1)。
+2. 以 A 对 BC 为例，令 D=(B+C)/√2。跨此切分的乘积成分中，集体模式的 x、p 方差和等于 A 的方差和乘 1/3 加上 D 的方差和乘 2/3。两者各自至少为 2，集体模式恰为 2，因而二者都达到真空方差和。去掉均值后光子数为零，两个边缘态都是相干态。
+3. 所以相对位置 (2x_A−x_B−x_C)/√6 在这一成分中是方差 1 的高斯量。无论均值怎么平移，落在 [−L,L] 外的概率都不会低于标准正态的双尾概率。其余两种切分相同。因此三个相对位置各自双尾概率之和，对任意这样的二可分混合至少是 erfc(L/√2)。
+4. 实际三项之和为 3 erfc(L/√(2v))。L=3 时得到 0.00140910，下界为 0.00269980，差 −0.00129069。数值积分一致。L=1、2 不能区分，3、4、5 均违反下界。因此这个态具有真正三方纠缠。另见上述预印本推论 1 对有限模式高斯态的判定，主计算没有依赖该推论。
+
+这一检验只用在集体模式能严格化成真空的理想态。固定同样的热噪声，r>ln(2)/4 时 v<1，故足够远处的高斯尾总能分辨。r≤ln(2.75)/4 时原文 η≥1。两条件重合在 (0.173287, 0.252900]（端点取近似值）。这说明原文的动量测量网络可能不能把已有的三方纠缠转成可用的双模纠缠。没有比较其他测量、非高斯协议或多副本操作。这个计算针对 v4，未核定期刊最终版是否修改了表述。
+
+## 九条线怎样复算
+
+[作者图源](https://arxiv.org/src/quant-ph/0412125v4)中，先画 36 段虚线，再画最优实线，最后画 41 段点线。旧程序按区域合并的 124 点中，有 2 个来自实线开头，余下 50 和 72 个顶点分别来自虚线、点线。旧插图用 y=1927 的下边框标定 0.72，实际刻度在 y=1868。两处均已纠正，旧计算留档。
+
+虚线采用 [Bowen 等式 (27)](https://arxiv.org/abs/quant-ph/0104108v2)的无偏态。令三路输出各自的 x、p 方差相等，解得 d=¼ ln[(1+2exp(4r))/(2+exp(4r))]。代回该式，201 个位置最大差 4.17×10⁻¹⁶。点线令 d=0，实线采用式 (10)。三条线均用原增益。下表给出固定横坐标时的最大保真度绝对差。
+
+| 图 1 曲线 | 顶点数 | 最大差 | 纵向 5 单位内 |
+|---|---:|---:|---:|
+| N=2、3、4 | 各 25 | 0.002046、0.001077、0.001321 | 24、25、25 |
+| N=8、20、50 | 25、25、27 | 0.001374、0.001565、0.001589 | 25、25、27 |
+| 实线、虚线、点线 | 30、50、72 | 0.0000811、0.0000901、0.0000705 | 30、50、72 |
+
+固定横坐标，1 个单位内 110/304，5 个单位内 303/304。N=2、4.210066 dB 时原图 0.722954，计算 0.725001，差 +0.002046，合 5.902 单位。允许横轴也有 5 单位量化误差时，该点纵向只差 0.0944 单位以内。改用全部标注刻度拟合两轴，同一方框判据仍是 304/304。旧程序的统一阈值 0.0035 会掩盖制备差异。
+
+令 z=exp(2r)>1。等压缩时 F<1/2 等价于 N>2(3z−1)(z+1)/(z−1)。右边最小为 16+8√3。N=30 两个根为 z=2 和 7/3，低谷在 3.010300 至 3.679768 dB 之间。最优纯态有 η<1，故任意 r>0 都超过 1/2。等噪声、r₁=0 时 r 趋于无穷，F 趋于 1/√(1+Nn₂/2)，另在 r=12 核对了六个 N 和两个噪声档。
+
+## 印刷式、误差和复跑
+
+- 式 (8) 及同版 TeX 均把总动量方差的分母写为 4。按原文分束器，第一路的输出系数均为 1/√N，其余列张成正交补，所以两项共同的分母为 N。这从网络直接导出，未用曲线拟合。N=4 时二者恰巧相同。
+- [引文 17 式 (2)、(17)](https://arxiv.org/abs/quant-ph/0304042v1)中 f 的自变量限定在 (0,1]。η≥1 的分离态按定义取 E_F=0。把式 (3) 的 max(0,f(η)) 在域外逐字延拓，会让 14 个补充算例产生非零值。三模例中为 0.00009081。熵均用自然对数。
+- 直接对条件矩阵乘积求谱，224 组中 η 和 E_F 分别有 2、22 组超差，最大差 1.89×10⁻¹¹、1.34×10⁻⁹。用输入基底上正交和差分量的范数求相同辛值，避免相近大数相减，全部通过。三模纯态 E_τ 以完整分区对数负性平方减两倍两模值平方计算。20 dB 处直接代入第 4 页印刷式差 −1.025×10⁻¹¹，保留原值。50 位代入同式及首项改写为 asinh² 后均达标。
+- 使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。在 directions/control 运行[脚本](scripts/adesso_teleportation.py)及[测试](tests/test_adesso_teleportation.py)。默认读取[原图顶点](results/adesso-teleportation-20261226/vertices.csv)。从 v4 源包重取时给第一条 Python 命令追加 `--eps 文件路径/finopt.eps`。
 
 ~~~sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 out=$(mktemp -d)
-.venv/bin/python -B scripts/adesso_optimal_teleportation.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_adesso_optimal_teleportation.py
+.venv/bin/python -B scripts/adesso_teleportation.py --plot --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_adesso*.py'
 ~~~
+
+## 早期结果
+
+沿用[旧脚本](scripts/adesso_optimal_teleportation.py)（本地 ff3e258c，公开 [12877e16](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/12877e16)）的解析函数和真空熵修正。早期报告中插图最优线最大差为 0.000963，非最优线未拆开。旧优化测试中的 n₂=0.5 不符合真空单位下的热源条件，已另取物理输入复核。
+
+[旧图](results/adesso-optimal-teleportation-20261219/comparison.png) · [逐项数据](results/adesso-optimal-teleportation-20261219/comparison.csv) · [计算结果](results/adesso-optimal-teleportation-20261219/metrics.json) · [运行记录](results/adesso-optimal-teleportation-20261219/run.json)
 
 2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/adesso-optimal-teleportation-20261219/metrics.json)用于追溯，旧结论已由本页更新。

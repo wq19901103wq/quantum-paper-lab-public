@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 124 篇，866 项运行记录（含本地模拟与分析）；完整复现 36 篇。
+共 124 篇，867 项运行记录（含本地模拟与分析）；完整复现 36 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 335 项运行记录；完整复现 27 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 336 项运行记录；完整复现 27 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 373 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
 
@@ -893,3 +893,4 @@
 - [Ralph 与 Huntington 的密集编码方差上界](directions/control/results/ralph-variance-20261226/metrics.json)：图 2–3 的 8523 个线段中心均吻合。n=5 时，方差 0.48、0.33 分别比压缩态和 Fock 基线高 0.016077、0.018345 bit/s，下一档均失效。 限制：含推断设置，作者未确认。两位小数按最大可行档理解。若直接比较连续上界，仍高 0.006446、0.005289，超过原 ±0.005。第 5 页式 (7) 前的象限方差描述与式 (8) 不符。
 - [Parker 等的双模猫态交换与有限宽测量](directions/control/results/parker-surfaces-20261226/metrics.json)：图 1、2、4 的 856 个点全部吻合。按门定义计算，μ=0 和 0.5 的峰值增益为 0.162749 和 0.129507 ebit。 限制：图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。
 - [Adesso 等的多模连续变量纠缠标度](directions/control/results/adesso-scaling-20261226/metrics.json)：图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合，最大差为 0.00076944、0.00031422 nat。 限制：无穷模的双模柱只画出底面，零值取自解析极限。16 个部分对称混态为本地对照，纯度区间最宽 0.073261 nat。
+- [Adesso 与 Illuminati 的传态网络及三模混态](directions/control/results/adesso-teleportation-20261226/metrics.json)：图 1 的 304 个顶点在横纵各 5 单位内。5 dB 时最优、无偏、等压缩保真度为 0.725708、0.724965、0.723416。 限制：三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，式 (11) 最优保真度为 0.498671。该例限于 v4 传态网络。式 (8) 分母与分束器不一致。

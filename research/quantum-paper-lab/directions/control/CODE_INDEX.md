@@ -258,6 +258,98 @@ Ref. [8]: a,c,d are inverse marginal and global purities of the equivalent pair.
 
 
 
+## [adesso_teleportation.py](scripts/adesso_teleportation.py)
+
+quant-ph/0412125v4. Compare the N-splitter, printed formulas and nine EPS paths.
+
+### `read_eps(path)`
+
+
+
+### `axis_map(ticks, limits, fit)`
+
+
+
+### `offset(n, r, resource)`
+
+
+
+### `splitter(n)`
+
+
+
+### `covariance(n, r, d, n1=1.0, n2=1.0)`
+
+
+
+### `covariance.quad(sign)`
+
+
+
+### `noise(x, p, g)`
+
+
+
+### `fidelity(vx, vp)`
+
+
+
+### `theory(n, r, resource)`
+
+
+
+### `compare(row, fit=False)`
+
+
+
+### `write_rows(path, rows)`
+
+
+
+### `pt_min(x, p)`
+
+
+
+### `network_case(n, r, n1=1.0, n2=1.0)`
+
+
+
+### `residual(db)`
+
+
+
+### `inset_case(db)`
+
+
+
+### `boundaries()`
+
+
+
+### `boundaries.level(db)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `summarize.group(pts)`
+
+
+
+### `thermal_example()`
+
+Special case with a pure collective mode. The tail bound requires exact vacuum support.
+
+### `make_plot(path, rows, inset)`
+
+
+
+### `run(output, eps=None, plot=False)`
+
+
+
 ## [analyze_nv_sensing.py](scripts/analyze_nv_sensing.py)
 
 Recount the three-model NV sensing benchmarks in arXiv:2607.25145v1.

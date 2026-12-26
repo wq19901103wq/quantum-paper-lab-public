@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "control-adesso-teleportation",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/adesso_teleportation.py",
+    "scope": "复算图 1 九条路径，比较分束器方差、条件辛谱、三种制备和真正三方纠缠。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.95.150503",
+  "paper_reproduced": false,
+  "scope": "复算图 1 九条路径，比较分束器方差、条件辛谱、三种制备和真正三方纠缠。",
+  "result": "图 1 的 304 个顶点在横纵各 5 单位内。5 dB 时最优、无偏、等压缩保真度为 0.725708、0.724965、0.723416。",
+  "limitations": "三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，式 (11) 最优保真度为 0.498671。该例限于 v4 传态网络。式 (8) 分母与分束器不一致。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/adesso_teleportation.py",
+    "--plot",
+    "--output",
+    "results/adesso-teleportation-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_adesso*.py"
+  ],
+  "reproduction_guide": "ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/adesso_teleportation.py": "8976721140b6d350105f7d8a4039ef7f0af341b97aa77cc8a75f48a5e882feab",
+    "scripts/adesso_optimal_teleportation.py": "68cdd11aa2923fda9c7435f10bebf512b7a81153c6ebd6b7bb4ba16a952e543a",
+    "tests/test_adesso_teleportation.py": "739b2b9eff0d14ca6052f2ab95070192bb43463f2c054620d0341cdb982c16be",
+    "tests/test_adesso_optimal_teleportation.py": "806313e250155c704a5593fb5d7eabbd8e3374423d343e60143538358455561e",
+    "results/adesso-teleportation-20261226/protocol.md": "0934eddc0f71e0f340a163a7065e4903353ca90691d35a83016edc9bf75380ea",
+    "results/adesso-teleportation-20261226/vertices.csv": "cf74a9d7702265237d1d68f445c226c6039516a85d6f6091c9fa160618f144ac",
+    "results/adesso-teleportation-20261226/figure.csv": "ca617ab496490b851e185751bde07725e43392814839e3b701e1b386a753f26f",
+    "results/adesso-teleportation-20261226/inset.csv": "11683920494f06733a3ec0c60c155b3613752116757522bbe189c03be1b7fb85",
+    "results/adesso-teleportation-20261226/network.csv": "79d23d482e53884b4e2daf8a8a640f7ba7efb584ed313806d0b075f7922eea35",
+    "results/adesso-teleportation-20261226/thermal.csv": "f1fc7452a3302d3839e68f41107263eefa532d9cf5230ac9c6135388482c16cb",
+    "results/adesso-teleportation-20261226/tau.csv": "506af1ea1069ec1facfe1a8c0c580e5c19db95e57817b2bbb6683815863693a5",
+    "results/adesso-teleportation-20261226/figure.png": "c75314feb1e8c87fca2cc5a51f631d6966c05ac95e221d20adbacc2cd21c6950",
+    "results/adesso-teleportation-20261226/metrics.json": "81699663070925a4c73c87ecf1e4fcf01218a5030a8d9c3dcc5de74b8e1883fb"
+  },
+  "archive_note": "首次用 --eps 读取 v4 源包的 finopt.eps。默认读 vertices.csv。",
+  "source_sha256": {
+    "paper.pdf": "c6bda4448d91745908ba30f6df97493a01387acb8fad6715d7fd534db768e619",
+    "source.tar": "95bf1b0e5a2aff9cb49bda7e08faa9bf49cd60beb0f6b2fa9f700c7f5d36dc6d",
+    "finopt.eps": "0a56943b873e57cf3d81e7d3472b3194c219241a67077147754fdbdbd2ad2427",
+    "bowen.pdf": "adb700f91a9af05131974a2274bf85f45cf1b62f4554e317ba00ab6c12e4c0bc"
+  }
+}
