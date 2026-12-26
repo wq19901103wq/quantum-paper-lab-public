@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Macchiavello 的 Bell 态纯化与收敛域](MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md)。完整复现。6,160 个过半初态全部收敛。图 1 按原初值 0/22，事后推断初值 22/22，作者未确认。式 (7) 存在取等边，式 (9) 驻点为鞍点。
+
 - [Douglas 等的光子晶体冷原子多体模型](DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md)。部分复现。图 2 的 11,175 个折点和图 3 主图的 380 个归一化形状点吻合。图 3 绝对值按 5、4.56 MHz 只通过 47、61 点。由原图重建 60 个修正后的 FDTD 点。
 
 - [Asenjo-Garcia 等的准一维原子与光相互作用](ASENJO_QUASI_1D_GREEN_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 3 规则反射 456/456，图 5 透明窗口 667/667。图 6 无耦合第一原子点线仅过 24/66，图 7 按共振处衰减率时四线吻合。

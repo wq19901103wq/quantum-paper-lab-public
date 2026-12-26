@@ -410,6 +410,62 @@ Eq. (29a): nearest-neighbor approximation eigenvalues.
 
 
 
+## [bell_trajectories.py](scripts/bell_trajectories.py)
+
+Bell trajectories in Macchiavello, quant-ph/9807074v1.
+
+### `step(state)`
+
+Arithmetic in the input type, including exact rational boundary states.
+
+### `value(state)`
+
+
+
+### `circuit(weights)`
+
+Opposite Rx rotations. Measure the target in each Bell product component.
+
+### `read_eps(path)`
+
+
+
+### `trajectory(initial, markers)`
+
+
+
+### `simplex(n)`
+
+
+
+### `infer(markers)`
+
+
+
+### `grid(n=40)`
+
+
+
+### `stationary()`
+
+
+
+### `compare_circuits()`
+
+
+
+### `plot(rows, path)`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `run(output, source=None, draw=False)`
+
+
+
 ## [bennett_entanglement_concentration.py](scripts/bennett_entanglement_concentration.py)
 
 Bennett, Bernstein, Popescu & Schumacher, PRA 53, 2046 (1996): concentrating partial entanglement by local operations.

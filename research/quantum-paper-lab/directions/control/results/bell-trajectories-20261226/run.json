@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "control-bell-trajectories",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/bell_trajectories.py",
+    "scope": "按 Bell 态迭代检验图 1、单步及两步增长和四个分量的收敛域。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9807074",
+  "paper_reproduced": true,
+  "scope": "按 Bell 态迭代检验图 1、单步及两步增长和四个分量的收敛域。",
+  "result": "分母 40 网格中 6160 个过半初态均在 16 步内达到指定纯态，5263 个全低于半数者无越界。图注初态下 a 首步下降、f 十步增加。",
+  "limitations": "图 1 按图注 0/22，推断初态 22/22，作者未确认。式 (7) 有取等边，式 (9) 根超出原限，驻点为鞍点。整篇按纯化收敛结论判定。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/bell_trajectories.py",
+    "--output",
+    "results/bell-trajectories-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bell_trajectories.py"
+  ],
+  "reproduction_guide": "MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/bell_trajectories.py": "db66837ccea4478de42844381b7db634fbeffc5ea28213b99906a3739ad95b9d",
+    "tests/test_bell_trajectories.py": "25f4693cb7eca8b668e526a767cabbe8dd005fe85829c2cd407b6fb074ed23b3",
+    "scripts/macchiavello_qpa_convergence.py": "8afd10ab6039b719cb0e19543f81e8d7b2273a14f270d5dd6681622b12bc1cf5",
+    "results/bell-trajectories-20261226/comparison.png": "73e0ce28be3c5a05c9d371f5485a4c8fdac810181f7aee1e2cd04adf1a50dc93",
+    "results/bell-trajectories-20261226/curves.csv": "6fbf4c77f35e15a73e60b778692aa5a294c8bc7da24cd8c52e131953513a8f3c",
+    "results/bell-trajectories-20261226/metrics.json": "ef28e9c3d9002331852723cf3e3e7ba687d7c07d90d7e0a89f933f71190ab617",
+    "results/bell-trajectories-20261226/protocol.md": "12087d39d8cb70beb42286edb9d15ccf2da4df28ac53b5a45638755191430041",
+    "results/bell-trajectories-20261226/rounds.csv": "289a9c351599ea9718c0d7e6d0a3f7cdaaec6839b9f7afd282641cf7c85bb2fa",
+    "results/bell-trajectories-20261226/vertices.csv": "80d45330f54857e4d41c9717b49f4166e0b3051b0bfab9f9eb78b18535fea910"
+  },
+  "archive_note": "quant-ph/9807074v1 的 fig1proof.eps。默认读 vertices.csv。密度矩阵输入种子 2026，网格无随机数。",
+  "source_sha256": {
+    "paper.pdf": "738faeec449c8c1d8cc933a5cfadb65fdf1cad8b8480bc41c96b7955443f85ce",
+    "source.tar": "a172fe87c2a36f3a8e47d90e4b3cd8faed85d18f0feeb7bc76332c69b505a27d"
+  }
+}

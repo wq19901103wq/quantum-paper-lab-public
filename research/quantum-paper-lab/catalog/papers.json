@@ -9849,8 +9849,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -9861,9 +9861,9 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "QPA 映射、区域内单调性与边界。",
-   "missing_conditions": "三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。",
-   "comparison_notes": "三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。 详见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。",
+   "reusable_part": "按 Bell 态迭代检验图 1、单步及两步增长和四个分量的收敛域。",
+   "missing_conditions": "图 1 按图注 0/22，推断初态 22/22，作者未确认。式 (7) 有取等边，式 (9) 根超出原限，驻点为鞍点。整篇按纯化收敛结论判定。",
+   "comparison_notes": "图 1 按图注 0/22，推断初态 22/22，作者未确认。式 (7) 有取等边，式 (9) 根超出原限，驻点为鞍点。整篇按纯化收敛结论判定。 见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。",
    "sources": [
     {
      "id": "9807074",
@@ -9877,16 +9877,47 @@
     "macchiavello-qpa-convergence-comparison"
    ],
    "experiments": [
-    "control-macchiavello-qpa-convergence"
+    "control-macchiavello-qpa-convergence",
+    "control-bell-trajectories"
    ],
-   "implementation_summary": "部分复现。四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。",
+   "implementation_summary": "完整复现。分母 40 网格中 6160 个过半初态均在 16 步内达到指定纯态，5263 个全低于半数者无越界。图注初态下 a 首步下降、f 十步增加。",
    "reproduction_validation": {
     "paper_version": "arXiv:quant-ph/9807074v1 (1998)",
-    "data_split": "QPA 映射、区域内单调性与边界。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。实算范围与差异见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。",
-    "reported_metrics": "QPA 映射、式 (6)–(11) 单调性与恒等式、图 1 轨迹、各边界分量 >0.5 与全 <0.5 的收敛行为。",
-    "observed_metrics": "四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。",
-    "remaining_differences": "三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。"
+    "data_split": "旧 100 和 5000 组抽样、分母 40 全网格、图 1 全部 22 点。无训练。",
+    "protocol": "directions/control/results/bell-trajectories-20261226/protocol.md。",
+    "reported_metrics": "按 Bell 态迭代检验图 1、单步及两步增长和四个分量的收敛域。",
+    "observed_metrics": "分母 40 网格中 6160 个过半初态均在 16 步内达到指定纯态，5263 个全低于半数者无越界。图注初态下 a 首步下降、f 十步增加。",
+    "remaining_differences": "图 1 按图注 0/22，推断初态 22/22，作者未确认。式 (7) 有取等边，式 (9) 根超出原限，驻点为鞍点。整篇按纯化收敛结论判定。",
+    "core_conclusions": [
+     {
+      "claim": "第 1 页式 (1)–(5)，Bell 分量和双侧电路相符。",
+      "runs": [
+       "control-bell-trajectories"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 2 页与图 1，a 可先降，f 非减，非固定点两步严格增大。",
+      "runs": [
+       "control-bell-trajectories"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 2 页，过半分量决定纯态收敛方向。",
+      "runs": [
+       "control-bell-trajectories"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 3 页，全部低于一半时保持在该域。",
+      "runs": [
+       "control-bell-trajectories"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {
