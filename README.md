@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 45 篇、正在运行 1 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 895 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 45 篇、正在运行 1 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 896 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[磁光阱快漂移下初训与末态策略的配对评估](research/quantum-paper-lab/directions/control/MOT_ADAPTATION_COMPARISON.md)。八组末态策略均优于初训，奖励为无漂移组的 1.82% 至 24.36%。与知道漂移终值的固定动作相比，胜两组、负五组，另一组逐回合相同。补充评估限于种子 42 的冻结策略。
 
 [Fujii 与 Nakajima 图 4c 的时间曲线与表 II](research/quantum-paper-lab/directions/control/FUJII_LAG_COMPARISON.md)。延迟 17 的案例 2 和 4，仅用前半段时间曲线得到的全段 NMSE 下界为 0.03351 和 0.02557，超过表 II 的 0.025 和 0.017。原图重算，假定各坐标误差不超过 0.002。图表取例和计分是否一致仍未决。
 

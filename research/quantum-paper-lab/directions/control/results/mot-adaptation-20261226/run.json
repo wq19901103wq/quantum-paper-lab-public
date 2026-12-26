@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "control-mot-adaptation",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/mot_adaptation.py",
+    "scope": "图 5a 两种偏移解释的快漂移与零漂移策略，每种条件 512 个配对输入。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "https://www.nature.com/articles/s41467-024-52775-8",
+  "paper_reproduced": false,
+  "scope": "图 5a 两种偏移解释的快漂移与零漂移策略，每种条件 512 个配对输入。",
+  "result": "八组末态策略均优于初训，奖励为无漂移组的 1.82% 至 24.36%。与知道漂移终值的固定动作相比，胜两组、负五组，另一组逐回合相同。",
+  "limitations": "补充评估限于种子 42 的冻结策略。",
+  "command": [
+    "python",
+    "-B",
+    "scripts/mot_adaptation.py",
+    "--source",
+    "<MOT_SOURCE>",
+    "--out",
+    "<out>",
+    "--infer"
+  ],
+  "inputs": [
+    "control-mot-fig5a-init",
+    "control-mot-fig5a-r0",
+    "control-mot-fig5a-r0.82",
+    "control-mot-fig5a-r1.6",
+    "control-mot-fig5a-r-0.82",
+    "control-mot-fig5a-r-1.6",
+    "control-mot-fig5a-rep-r0",
+    "control-mot-fig5a-rep-r0.82",
+    "control-mot-fig5a-rep-r1.6",
+    "control-mot-fig5a-rep-r-0.82",
+    "control-mot-fig5a-rep-r-1.6",
+    "control-mot-limits"
+  ],
+  "author_commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
+  "environment": "Python 3.11.15, NumPy 1.26.4, SciPy 1.12.0, PyTorch 2.7.1, h5py 3.16.0",
+  "sha256": {
+    "scripts/mot.py": "40e8f97bf47525ab1b92f9c7d9a5c3773b810539e967a2a520e45c26a50f5553",
+    "scripts/run_mot.py": "1917a135295932a406b86bcd2f9e87d087d1ab2da011e3c844a7e7ccab6089a4",
+    "scripts/mot_limits.py": "61bcc2711d4811343113dc8509556073c090f6771de84039fcdf8fa020f0ebc8",
+    "scripts/mot_fig5a_compare.py": "cfdd01537e86dd6d5e2f893a6a78ee59fb5d46f00dab514f70374ae3710e7426",
+    "results/mot-limits-20261226/metrics.json": "fa1c2f7d0c3c65c09c15fc6e5154f28279e3625f1f6bcb4e623eb7ac9c32f5da",
+    "scripts/mot_adaptation.py": "274de8f809211a7db93cb6fe4247b51887c2976357a2b291b41ba51c6660dbfe",
+    "tests/test_mot_adaptation.py": "f5cf04e77fb1c23c5b6c42936361b926c06e7780405bf6e83fc50c41c6552a89",
+    "results/mot-adaptation-20261226/actions.npz": "175163ba1acb886724b658f6ca827359618090738a6b09b4cead673c390054a7",
+    "results/mot-adaptation-20261226/checkpoints.json": "909e9b06c0a7fbc2e4481930c1cf9f2c5faec130fc907d95d0bd8d962912f292",
+    "results/mot-adaptation-20261226/metrics.json": "3f4ca81e0f920ba5ff142db6c9a8b6a0c702703c53e7e9f982dd0f68d93c9dbd",
+    "results/mot-adaptation-20261226/paired.csv": "ee623f3b70dbb8dfb51884e8679a0a944c4ff734de48f57a0d49d7152676bf38",
+    "results/mot-adaptation-20261226/protocol.md": "33d16ca9991180e13ff84e9dcf625d17d16232ce421f5b541cd513c2e1790f54"
+  },
+  "data_sha256": {
+    "LUT_L.npy": "d1c833910b426fed625795d14e0d715a0031a7c98ae58193c263c52b21909fac",
+    "LUT_T.npy": "e442dfe2e4d7f0ff7b0f1e3d5cc0bed94a87d541f99a8777f7e9d038e95c4c43",
+    "MOT_fluo_img_generator.h5": "cb43e86214a6af5d147a2640283e8b69466d28fbe14f24a667f878b44faaaac1",
+    "N_max.npy": "0c345ddaa46d8d3680eaf1a595ff7ff0769195c21c813a81f545194b78e0e0ee",
+    "det_L.npy": "0a284a3ec085ceee6f23442716a876d7600d98b6348b42068e6cdaa2c3c9418a",
+    "det_T.npy": "fa7e6d8c530c8dfef624bf0f11eb6cf78fcad8230d1b695757188599458a686c"
+  }
+}

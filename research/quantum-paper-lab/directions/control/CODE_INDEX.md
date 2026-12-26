@@ -9145,6 +9145,50 @@ can safely overwrite a partially written tail after interruption.
 
 
 
+## [mot_adaptation.py](scripts/mot_adaptation.py)
+
+Frozen Fig. 5a policies on matched offsets and loading draws, without training.
+
+### `digest(file)`
+
+
+
+### `inputs()`
+
+
+
+### `condition(mode, rate, offsets)`
+
+The initial policy and the fixed rule depend on drift sign, not approach speed.
+
+### `policy(folder, mode, rate, hashes)`
+
+Load only a trusted local snapshot produced by this project's training scripts.
+
+### `rollout(env, actor, offsets, draws)`
+
+Archive raw float32 actions and the three measured terminal values.
+
+### `infer(data, out)`
+
+Run the six distinct initial and ten final evaluations once each.
+
+### `initial_tag(mode, rate)`
+
+
+
+### `interval(diff)`
+
+Two-sided paired t interval, Bonferroni correction over eight groups by three contrasts.
+
+### `verify(env, array, offsets, draws)`
+
+
+
+### `compare(data, archive, out)`
+
+Recompute every terminal reward, even when the original weights are unavailable.
+
 ## [mot_fig5a.py](scripts/mot_fig5a.py)
 
 Fig. 5a continued-learning deployment for the MOT DDPG agent (Nat. Commun. 15, 8532 (2024)).
