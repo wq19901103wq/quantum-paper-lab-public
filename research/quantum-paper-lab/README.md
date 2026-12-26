@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Adesso 等的多模纠缠标度](directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)。完整复现。图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合。总模数增大时，双模纠缠趋于零，丢掉一模后的纠缠在 b=1.5 时趋于 0.632227 nat。
+
 [Parker、Bose 与 Plenio 的猫态交换](directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)仍为部分复现。图 1、2、4 的 856 个点吻合。图 5 按门定义积分，正增益从原图 32 个格点变为 26 个。去掉相位里的 h 能重现图线，但该改法与测量定义不一致。
 
 [Ralph 与 Huntington 的密集编码](directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 2–3 的 8523 个线段中心均吻合。n=5 时，0.48、0.33 都是两位小数下严格获胜的最大方差。连续上界仍比原文约数高 0.006446、0.005289，超出原 ±0.005。
@@ -146,7 +148,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 35 篇，部分复现 63 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
+五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 36 篇，部分复现 62 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
 
 [Sanders 初版](directions/control/SNAP_STUDENT_COMPARISON.md)按核心仿真结论计入完整复现，**含推断设置，作者未确认**。4 位首轮 0.010273，五次均值 0.008267。[Reinschmidt 磁光阱控制](directions/control/MOT_PAIRED_COMPARISON.md)列为部分复现。固定噪声分别比较反馈和转冷时机，仍缺持续学习对照。
 

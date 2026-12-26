@@ -190,6 +190,74 @@ Residual CV tangle E_tau as a function of E_T (three-mode pure symmetric states)
 
 
 
+## [adesso_scaling.py](scripts/adesso_scaling.py)
+
+Read both figures of quant-ph/0406053v2 and test the multipartite scaling laws.
+
+### `extract(source)`
+
+
+
+### `extract.points(i)`
+
+
+
+### `project(p, x, y, z)`
+
+
+
+### `calibrate(grid, ticks)`
+
+
+
+### `read_edge(p, base, top)`
+
+
+
+### `ghz_en(b, n, k)`
+
+N is the number of modes other than the first. Keep the same parent for each K.
+
+### `fig2_theory(modes, series, b=1.5)`
+
+
+
+### `read_bars(data)`
+
+
+
+### `purity_bounds(a, c, d)`
+
+Ref. [8]: a,c,d are inverse marginal and global purities of the equivalent pair.
+
+### `purity_bounds.negativity(delta)`
+
+
+
+### `mixed_case(n, b, bath)`
+
+
+
+### `mixed_case.spectrum(sign)`
+
+
+
+### `write_rows(out, name, rows)`
+
+
+
+### `plot_results(out, curves, bars)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
+### `run.summary(rows, tol)`
+
+
+
 ## [analyze_nv_sensing.py](scripts/analyze_nv_sensing.py)
 
 Recount the three-model NV sensing benchmarks in arXiv:2607.25145v1.

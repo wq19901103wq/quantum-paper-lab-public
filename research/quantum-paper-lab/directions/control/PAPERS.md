@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-334 项运行记录；完整复现 26 篇。共享基线运行不代表论文方法已实现。
+335 项运行记录；完整复现 27 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`7c21f9eccffeb0c5161dc628b950ad7990d289bc77ec30dd66cffb44a77a39ef`
+清单 SHA256：`146210dd2d52b25d85f9650da66063998e01b1dfea3b7dd68c2101e2798821b3`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1540,21 +1540,22 @@
 
 平台：$(N+1)$ 模全对称纯高斯 GHZ 型态（参数 $b=1/\mu_\beta$），辛谱 $\{\nu_-,\dots,\nu_-,\nu_+^{(K)}\}$ 与等价双模态部分转置。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。
+当前状态：**论文复现已核对**。完整复现。图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合，最大差为 0.00076944、0.00031422 nat。
 
 运行记录：
 
 - [Quantification and scaling of multipartite entanglement in continuous variable systems 的主要定量结果能复现吗？](results/adesso-multipartite-cv-entanglement-20261220/metrics.json)：从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。 限制：原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。
+- [Adesso 等的多模连续变量纠缠标度](results/adesso-scaling-20261226/metrics.json)：图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合，最大差为 0.00076944、0.00031422 nat。 限制：无穷模的双模柱只画出底面，零值取自解析极限。16 个部分对称混态为本地对照，纯度区间最宽 0.073261 nat。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。多模纯高斯态的约化协方差与纠缠层级。
 
-可实现部分：多模纯高斯态的约化协方差与纠缠层级。
+可实现部分：按同一 GHZ 母态约化，对照图 1、2、两种极限和等效双模辛谱。
 
-缺少的条件：原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。
+缺少的条件：v2 的核心仿真已完成。
 
-比较方式与限制：原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。 详见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：无穷模的双模柱只画出底面，零值取自解析极限。16 个部分对称混态为本地对照，纯度区间最宽 0.073261 nat。 见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 

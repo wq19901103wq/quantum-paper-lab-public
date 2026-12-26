@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 12:04（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 35 篇，部分复现 63 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 12:17（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 36 篇，部分复现 62 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 26 | 40 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 27 | 39 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **35** | **63** | **0** | **24** | **2** | **124** |
+| **总计** | **36** | **62** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**865 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**866 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（35 篇）
+## 完整复现（36 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -54,8 +54,9 @@
 | [Wootters，双量子比特形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md) | 完整复现。12 个原输入和 6 个对照的显式分解均达到闭式下界，最大误差 3.37×10⁻¹⁵ bit。360 个随机分解均符合下界。旧 BFGS 与旧闭式的最大差 1.25×10⁻⁸ bit 仍保留。[逐态结果](../directions/control/results/wootters-optimal-20261226/comparison.csv) · [复跑](../directions/control/results/wootters-optimal-20261226/run.json) |
 | [Kitaev，量子线未配对 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md) | 完整仿真复现。四个区间的劈裂包络长度均为 0.9102392266 个格距，与式 (15) 最大差 2.22×10⁻¹⁶。用 16–32 站预测 33–96 站，64 个能差均符合容差。旧七点直接拟合仍偏高 7.95%。 [逐点表](../directions/control/results/kitaev-splitting-20261226/splitting.csv) · [复跑](../directions/control/results/kitaev-splitting-20261226/run.json) |
 | [Ralph 与 Huntington，无条件连续变量密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 2–3 的 8523 个线段中心均吻合。n=5 时，0.48、0.33 都是两位小数下严格获胜的最大方差。连续上界仍比原文约数高 0.006446、0.005289，超出原 ±0.005。 [方差扫描](../directions/control/results/ralph-variance-20261226/variance.csv) · [复跑](../directions/control/results/ralph-variance-20261226/run.json) |
+| [Adesso、Serafini 与 Illuminati，多模连续变量纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md) | 完整复现。图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合。总模数增大时，双模纠缠趋于零，丢掉一模后的纠缠在 b=1.5 时趋于 0.632227 nat。 [逐柱读数](../directions/control/results/adesso-scaling-20261226/fig2.csv) · [复跑](../directions/control/results/adesso-scaling-20261226/run.json) |
 
-## 部分复现（63 篇）
+## 部分复现（62 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -81,7 +82,6 @@
 | [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md) | 按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。 两种最优点不能互换。图 4、5 的扫描尚未对齐。 [结果](../directions/control/results/cochrane-conditional-epr-20261220/metrics.json) · [复跑](../directions/control/results/cochrane-conditional-epr-20261220/run.json) |
 | [Opatrný、Kurizki 与 Welsch，光子减除传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) | 图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。 原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。 [结果](../directions/control/results/opatrny-photon-subtraction-20261220/metrics.json) · [复跑](../directions/control/results/opatrny-photon-subtraction-20261220/run.json) |
 | [Wolf 等，高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) | 修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。 可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。 [结果](../directions/control/results/wolf-gaussian-eof-20261220/metrics.json) · [复跑](../directions/control/results/wolf-gaussian-eof-20261220/run.json) |
-| [Adesso、Serafini 与 Illuminati，多部位 CV 纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md) | 从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。 原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。 [结果](../directions/control/results/adesso-multipartite-cv-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/adesso-multipartite-cv-entanglement-20261220/run.json) |
 | [Osborne 与 Nielsen，量子相变中的纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) | 临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。 缺完整 XY 参数族和原文有限温度比较。 [结果](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/run.json) |
 | [Dennis、Kitaev、Landahl 与 Preskill，拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。 小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。 [结果](../directions/qec/results/dennis-topological-memory-20261220/metrics.json) · [复跑](../directions/qec/results/dennis-topological-memory-20261220/run.json) |
 | [Browne 等，线性光学驱动非高斯态高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。 该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 [结果](../directions/control/results/browne-gaussification-20261220/metrics.json) · [复跑](../directions/control/results/browne-gaussification-20261220/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 12:17，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向暂未发现资料齐全且仅差一项的论文，继续从其他部分复现篇目中补齐原图比较。[Adesso 等的多模纠缠标度](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)从部分转为完整。两图全部可读点通过，190 组大压缩结果符合极限公式。
+
+## 12 月 26 日 12:04 的双模猫态交换
 
 2026-12-26 12:04，新增完整及首次部分达标均为 0 篇，新增 1 条运行。AI 书目已登记且有实验的未完整篇目中仍未找到资料齐全且只差一项的候选，转查全池。[Parker、Bose 与 Plenio](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)补齐双模猫态测量曲面。图 4 全部对上。图 5 六个点改变了是否能纯化的判断，保留部分复现。
 

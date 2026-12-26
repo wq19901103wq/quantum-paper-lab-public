@@ -8229,8 +8229,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -8241,9 +8241,9 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "多模纯高斯态的约化协方差与纠缠层级。",
-   "missing_conditions": "原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。",
-   "comparison_notes": "原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。 详见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。",
+   "reusable_part": "按同一 GHZ 母态约化，对照图 1、2、两种极限和等效双模辛谱。",
+   "missing_conditions": "v2 的核心仿真已完成。",
+   "comparison_notes": "无穷模的双模柱只画出底面，零值取自解析极限。16 个部分对称混态为本地对照，纯度区间最宽 0.073261 nat。 见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。",
    "sources": [
     {
      "id": "0406053",
@@ -8257,16 +8257,47 @@
     "adesso-multipartite-cv-entanglement-comparison"
    ],
    "experiments": [
-    "control-adesso-multipartite-cv"
+    "control-adesso-multipartite-cv",
+    "control-adesso-scaling"
    ],
-   "implementation_summary": "部分复现。从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。",
+   "implementation_summary": "完整复现。图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合，最大差为 0.00076944、0.00031422 nat。",
    "reproduction_validation": {
     "paper_version": "Physical Review Letters 93, 220504 (2004)；arXiv:quant-ph/0406053v2",
-    "data_split": "多模纯高斯态的约化协方差与纠缠层级。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/adesso-multipartite-cv-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。",
+    "data_split": "图 1 全部折点，图 2 全部可读柱高，190 组大压缩和 16 个补充混态。无训练。",
+    "protocol": "directions/control/results/adesso-scaling-20261226/protocol.md。",
     "reported_metrics": "多体 GHZ 态对数负性层级、1xN 不随 N 变化、无穷压缩上界 ln sqrt(5)。",
-    "observed_metrics": "从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。",
-    "remaining_differences": "原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。"
+    "observed_metrics": "图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合，最大差为 0.00076944、0.00031422 nat。",
+    "remaining_differences": "无穷模的双模柱只画出底面，零值取自解析极限。16 个部分对称混态为本地对照，纯度区间最宽 0.073261 nat。",
+    "core_conclusions": [
+     {
+      "claim": "式 (1)–(13) 的简并辛谱和双模约化，纯度界包含精确解。",
+      "runs": [
+       "control-adesso-scaling"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 1 纠缠随分区扩大而增加，完整分区与 N 无关。",
+      "runs": [
+       "control-adesso-scaling"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 3 页无穷压缩时非完整分区的上界为 ln√5。",
+      "runs": [
+       "control-adesso-scaling"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 2 随总模数增加，双模纠缠下降，丢掉一个模式时的纠缠上升。",
+      "runs": [
+       "control-adesso-scaling"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

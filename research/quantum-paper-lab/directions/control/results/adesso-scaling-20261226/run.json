@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "control-adesso-scaling",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/adesso_scaling.py",
+    "scope": "按同一 GHZ 母态约化，对照图 1、2、两种极限和等效双模辛谱。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.93.220504",
+  "paper_reproduced": true,
+  "scope": "按同一 GHZ 母态约化，对照图 1、2、两种极限和等效双模辛谱。",
+  "result": "图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合，最大差为 0.00076944、0.00031422 nat。",
+  "limitations": "无穷模的双模柱只画出底面，零值取自解析极限。16 个部分对称混态为本地对照，纯度区间最宽 0.073261 nat。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/adesso_scaling.py",
+    "--plot",
+    "--output",
+    "results/adesso-scaling-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_adesso*.py"
+  ],
+  "reproduction_guide": "ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/adesso_scaling.py": "9ac81ab0059c94ee12406e4af53ec22e7f1338d824c5489ba95e4450735a6268",
+    "scripts/adesso_multipartite_cv_entanglement.py": "dc1aaeead3c910b2b93d0642e31db2b8f86bc4468c7798cd75e67479f27ea62e",
+    "tests/test_adesso_scaling.py": "d927db518c7b47e50779389186af1ff1661a43224b2e94c346bdde1e44b7955d",
+    "tests/test_adesso_multipartite_cv_entanglement.py": "7cd8de0f52e65efc4ffbe2665906c531122023cecbd8566d1a0ec9299e7311c8",
+    "results/adesso-scaling-20261226/protocol.md": "c2baaea72b4e7c5ec14a49639aac45274c96b7a51b3227bd510f98ea8dab1c2e",
+    "results/adesso-scaling-20261226/geometry.json": "87d5c46659d51bdbdd676457cd09d89e7939a445526a56675439cdfe88816541",
+    "results/adesso-scaling-20261226/fig1.csv": "ae1dd08aa144f8416a9f15d221690dd5df8220d86adcd688bcbcf708a8c4a7bb",
+    "results/adesso-scaling-20261226/fig2.csv": "0d6ec10f2ffd5f3b8dadac4bf15c114965a8be1160953589c6abf1eae25c1ec7",
+    "results/adesso-scaling-20261226/hierarchy.csv": "1c62a4c32307311347e192fa1f20ee9841ec5bbba5cffdd27cfe35285e986343",
+    "results/adesso-scaling-20261226/mixed.csv": "3070553040df8eecd346b085107fa2fe0b388084c1af3f1cc11bca92db12d061",
+    "results/adesso-scaling-20261226/limits.csv": "05b0977f268955027d0fe9b7834a3b43a8dfc573820e1b6bb92f767be672426e",
+    "results/adesso-scaling-20261226/scaling.png": "ad38978251f372519fdf157ddb3cd2e0d82588e5814e83d3ddca7915889b83dc",
+    "results/adesso-scaling-20261226/metrics.json": "677bac0f0e7698fdeb531b9136865fb3d590ccbbdf39b9a3ca704ec857575b9c"
+  },
+  "archive_note": "首次用 --source 读取同版 nghz.eps 与 Poppler 26.06.0 转换的第 4 页 SVG。默认读 geometry.json。",
+  "source_sha256": {
+    "paper.pdf": "5fe87f405725498b2843b02b1d7a48d8293f871fd9cb1a944359c91a846146f1",
+    "source.tar": "55974da962d50208b3dbb349069bf258a25da9ed8089e9c3395c3c3bd6e9efb9",
+    "nghz.eps": "5048806ea50fa6f74900abc6b424f1d190cfe232c03fa08f9ef38934dab81dfa",
+    "f4.svg": "642d83ecd7414b289ad6176ce00f53b5015692f934fbac4c0c98bbf9fcb499f0"
+  }
+}
