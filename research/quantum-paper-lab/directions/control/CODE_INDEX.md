@@ -9601,6 +9601,96 @@ Returns a dict with keys
     empirical : sum_{n>=1} w_n/(1 + n g^2)  (paper's original form, n=0 out)
     balance   : sum_n w_n balance_n (energy residual, diagnostic)
 
+## [odd_cat_transfer.py](scripts/odd_cat_transfer.py)
+
+Opatrný, Kurizki and Welsch, quant-ph/9907048v1, Figs. 2–7.
+
+### `surfaces(eps, wigner)`
+
+Follow both edges of each MATLAB triangle from its EPS stack.
+Recover grid indices using connectivity, without using the heights.
+
+### `paths(eps)`
+
+
+
+### `extract(source)`
+
+
+
+### `resource(r, n, cutoff=256)`
+
+Equal counts and equal beam splitters. Conditional state by continuity at r=0.
+
+### `conditional(beta, lam, sub, nmax=192)`
+
+Coefficients of D(-beta)|cat> from displaced coherent states.
+First and second moments of the diagonal filter give overlap and density.
+
+### `conditional.shifted(a)`
+
+
+
+### `fourier(lam, sub, order=96)`
+
+Output characteristic function divided by the Hermite weight.
+
+### `fourier.kernel(x)`
+
+
+
+### `fourier.wigner(x, p)`
+
+
+
+### `fixed_output(lam, sub, beta=0.1 + 0.2j, n=28)`
+
+Conditional wavefunction for Fig. 4 and both readings of Eq. (23).
+
+### `parity_grid(b, x, p)`
+
+W(x,p)=<D(2z) parity>/pi, with z=(x+ip)/sqrt(2).
+
+### `parity_grid.evaluate(z)`
+
+
+
+### `mesh(k, grid)`
+
+
+
+### `transfer(sub, data, record)`
+
+
+
+### `waveforms(i, data, record)`
+
+
+
+### `entanglement(paths2, record)`
+
+
+
+### `entanglement.entropy(r, n)`
+
+
+
+### `save(path, header, rows)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
+### `run.record(name, x, p, y, calc, scale, shown=None)`
+
+
+
+### `draw(curves, dest)`
+
+
+
 ## [olivares_ips_teleportation.py](scripts/olivares_ips_teleportation.py)
 
 Olivares, Paris & Bonifacio, PRA 67, 032314 (2003): inconclusive photon subtraction teleportation.

@@ -8239,8 +8239,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -8251,32 +8251,56 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "有限反射率减光子与 Fock 空间传态。",
-   "missing_conditions": "原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。",
-   "comparison_notes": "原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。 详见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。",
+   "reusable_part": "在双模压缩真空与双臂减光子两种资源下，重算奇猫态的平均与条件保真度、Wigner 函数和条纹可见度。",
+   "missing_conditions": "原图轴约定、截断、边缘分布积分及正文四个绝对值的精确取法未确认。",
+   "comparison_notes": "含推断设置，作者未确认。四个正文值均未过原精度。图 7 基线读数 0.27614 与正文 0.266 不符。未将印刷式 (23)、(25) 等同于重叠和概率加权。 见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。",
    "sources": [
     {
      "id": "9907048",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/9907048",
      "version": "Physical Review A 61, 032302 (2000)；arXiv:quant-ph/9907048v1",
-     "location": "式 (19)–(25)、(32)–(35)、图 2–7。"
+     "location": "第 3–6 页，式 (17)–(31)，图 2–7。"
     }
    ],
    "document_ids": [
     "opatrny-photon-subtraction-comparison"
    ],
    "experiments": [
-    "control-opatrny-photon-subtraction"
+    "control-opatrny-photon-subtraction",
+    "control-odd-cat-transfer"
    ],
-   "implementation_summary": "部分复现。图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。减光子使平均保真度从 0.648952 升至 0.744800，可见度从 0.27303 升至 0.47817。推断轴次序及 36 级截断后，图 5、6 的 2500 点均在半线宽内。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 61, 032302 (2000)；arXiv:quant-ph/9907048v1",
-    "data_split": "有限反射率减光子与 Fock 空间传态。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/opatrny-photon-subtraction-20261220/protocol.md。实算范围与差异见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。",
-    "reported_metrics": "图 2 纠缠增量 >1 bit、图 3/7 奇猫保真度与条纹可见度、图 4 条件概率。",
-    "observed_metrics": "图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。",
-    "remaining_differences": "原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。"
+    "data_split": "图 2–7，奇猫态输入，双臂各减一个光子对照原资源。全网格对照，无训练。",
+    "protocol": "directions/control/results/odd-cat-transfer-20261226/protocol.md。",
+    "reported_metrics": "在双模压缩真空与双臂减光子两种资源下，重算奇猫态的平均与条件保真度、Wigner 函数和条纹可见度。",
+    "observed_metrics": "减光子使平均保真度从 0.648952 升至 0.744800，可见度从 0.27303 升至 0.47817。推断轴次序及 36 级截断后，图 5、6 的 2500 点均在半线宽内。",
+    "remaining_differences": "含推断设置，作者未确认。四个正文值均未过原精度。图 7 基线读数 0.27614 与正文 0.266 不符。未将印刷式 (23)、(25) 等同于重叠和概率加权。",
+    "core_conclusions": [
+     {
+      "claim": "图 2，双臂各减一个光子可增加超过一比特的纠缠。",
+      "runs": [
+       "control-odd-cat-transfer"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 3–6，在给定奇猫输入上，条件资源提高平均保真度并使测量分布展宽。",
+      "runs": [
+       "control-odd-cat-transfer"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 7，条件资源改善干涉条纹可见度。",
+      "runs": [
+       "control-odd-cat-transfer"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

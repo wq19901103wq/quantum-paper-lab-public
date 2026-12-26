@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-346 项运行记录；完整复现 35 篇。共享基线运行不代表论文方法已实现。
+347 项运行记录；完整复现 36 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`bc587863e295c02a06d2070eaeabbb0e7de6dde443080afc6b5a6a4364b59cbc`
+清单 SHA256：`6e9dc0dd87cc5c4ba242e06075d091f08871d59ee7c232cc426a8329993d95bd`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1492,25 +1492,26 @@
 
 平台：双模压缩真空经两臂低反射分束器与光子数符合测量制备光子减除资源；Fock 基 Hofmann 转移算符与位置-动量正交分量表示。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。减光子使平均保真度从 0.648952 升至 0.744800，可见度从 0.27303 升至 0.47817。推断轴次序及 36 级截断后，图 5、6 的 2500 点均在半线宽内。
 
 运行记录：
 
 - [Improvement on teleportation of continuous variables by photon subtraction via conditional measurement 的主要定量结果能复现吗？](results/opatrny-photon-subtraction-20261220/metrics.json)：图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。 限制：原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。
+- [Opatrný、Kurizki 与 Welsch 的减光子传态](results/odd-cat-transfer-20261226/metrics.json)：减光子使平均保真度从 0.648952 升至 0.744800，可见度从 0.27303 升至 0.47817。推断轴次序及 36 级截断后，图 5、6 的 2500 点均在半线宽内。 限制：含推断设置，作者未确认。四个正文值均未过原精度。图 7 基线读数 0.27614 与正文 0.266 不符。未将印刷式 (23)、(25) 等同于重叠和概率加权。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。有限反射率减光子与 Fock 空间传态。
 
-可实现部分：有限反射率减光子与 Fock 空间传态。
+可实现部分：在双模压缩真空与双臂减光子两种资源下，重算奇猫态的平均与条件保真度、Wigner 函数和条纹可见度。
 
-缺少的条件：原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。
+缺少的条件：原图轴约定、截断、边缘分布积分及正文四个绝对值的精确取法未确认。
 
-比较方式与限制：原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。 详见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。四个正文值均未过原精度。图 7 基线读数 0.27614 与正文 0.266 不符。未将印刷式 (23)、(25) 等同于重叠和概率加权。 见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 61, 032302 (2000)；arXiv:quant-ph/9907048v1](https://arxiv.org/abs/quant-ph/9907048)：式 (19)–(25)、(32)–(35)、图 2–7。
+- [Physical Review A 61, 032302 (2000)；arXiv:quant-ph/9907048v1](https://arxiv.org/abs/quant-ph/9907048)：第 3–6 页，式 (17)–(31)，图 2–7。
 
 ## Gaussian Entanglement of Formation
 

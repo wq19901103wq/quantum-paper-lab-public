@@ -1,28 +1,48 @@
-# Opatrný、Kurizki 与 Welsch 光子减除连续变量传态：奇猫保真度与干涉条纹对照
+# Opatrný、Kurizki 与 Welsch 的减光子传态
 
-**部分复现**　图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。
+**完整仿真复现（含推断设置，作者未确认）。** 在论文指定的奇猫输入上，双臂各减一个光子使平均保真度提高 0.09585，条纹可见度提高 20.51 个百分点。代价是每次制备成功率仅 0.39081%。正文中的四个绝对值按原精度均未通过。图 7 的基线曲线与正文 26.6% 也不相容。
 
-原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。
+[原文](https://arxiv.org/pdf/quant-ph/9907048) · [源包](https://arxiv.org/src/quant-ph/9907048) · [对照协议](results/odd-cat-transfer-20261226/protocol.md) · [运行结果](results/odd-cat-transfer-20261226/metrics.json) · [逐点数据](results/odd-cat-transfer-20261226/curves.csv)
 
-## 原文和比较范围
+Improvement on teleportation of continuous variables by photon subtraction via conditional measurement，PRA **61**, 032302，`doi:10.1103/PhysRevA.61.032302`，按 quant-ph/9907048v1。检索原题、作者及 GitHub 未找到作者仿真代码。运行 `control-odd-cat-transfer` 使用旧版 `ff3e258c` 的[奇猫与位移矩阵](scripts/opatrny_photon_subtraction.py)，复用 `6ed322ed6`（公库 `df03ecbcc`）的[相干态与特征函数积分](scripts/cochrane_protocols.py)。新算图 2–7，保留[旧协议](results/opatrny-photon-subtraction-20261220/protocol.md)与[旧结果](results/opatrny-photon-subtraction-20261220/metrics.json)。旧报告称减光子系数为式 (34)，原稿是式 (30)。图 4 给定测量读数，制备概率在图 2 插图和第 IV 节。
 
-[Improvement on teleportation of continuous variables by photon subtraction via conditional measurement](https://arxiv.org/abs/quant-ph/9907048)，Physical Review A 61, 032302 (2000)，arXiv:quant-ph/9907048v1。式 (19)–(25)、(32)–(35)、图 2–7。
+![原图网格切片与实算，图 5 点线单列收敛结果](results/odd-cat-transfer-20261226/comparison.png)
 
-原文目标包括图 2 纠缠增量 >1 bit、图 3/7 奇猫保真度与条纹可见度、图 4 条件概率。
+## 原条件与判断
 
-有限反射率减光子与 Fock 空间传态。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/opatrny-photon-subtraction-20261220/protocol.md)。
+双模压缩真空 q=0.8178。条件资源用相同输入，两臂振幅反射率 r=0.15，各检出 1 个光子。传送 α=1.5i 的归一化奇猫态，单位增益，按每次测量的概率密度加权。无训练、筛选或额外优化。下表顺序均为原资源、条件资源。差值为实算减原文。
 
-[本次图](results/opatrny-photon-subtraction-20261220/comparison.png) · [逐项数据](results/opatrny-photon-subtraction-20261220/comparison.csv) · [计算结果](results/opatrny-photon-subtraction-20261220/metrics.json) · [运行记录](results/opatrny-photon-subtraction-20261220/run.json)
+| 主张与位置 | 原文 | 收敛计算 | 差值和判定 |
+|---|---|---|---|
+| 图 2，第 4 页，单光子增益 | >1 bit | r=0.15 时 1.05420 bit | 高于门槛 0.05420，支持 |
+| 第 5 页，制备概率 | 0.39% | 0.390809% | +0.000809 个百分点，在 ±0.005 内，支持 |
+| 第 IV 节，平均保真度改善 | 0.6463 → 0.7444 | 0.648952 → 0.744800 | +0.002652、+0.000400，均超 ±0.00005。提升 0.095848 对 0.0981，差 −0.002252，在 ±0.01 内，支持改善 |
+| 图 7，第 6 页，条纹改善 | 0.266 → 0.482 | 0.273032 → 0.478175 | +0.007032、−0.003825，均超 ±0.0005。提升 0.205143 对 0.216，差 −0.010857，在 ±0.02 内，支持改善 |
+| 图 5、6，高保真区域增大，分布展宽 | 原图 F>0.9 的点 3 → 27，网格二阶矩 5.342 → 9.019 | 同一网格 3 → 27，5.320 → 9.002 | 点数差均为 0，二阶矩差 −0.022、−0.017，支持 |
+
+最后一行是对图形的本地量化。二阶矩为按图 6 纵值加权的 X₀²+P₁²，保留读图舍入产生的微小负数。两项提升限值是在已知旧结果后、重算前按约十分之一的原效应量规定的，未更改正文精度的结果。第 V 节的结论是有条件制备能改善传态。四个绝对值仍未按原精度重现，方向和改善量级均获独立积分及原图支持。
+
+## 公式和原图能否相互解释
+
+- **图 2。** 式 (30) 的对称系数正比于 C(k+n,n)[q(1−r²)]ᵏ。用未归一化模方和求成功率，再归一化求熵。式 (31) 若按未归一化系数直接取对数，会多出 −log₂P。图中五条熵线 952/952 点支持归一化计算。原源文件重复画了 n=3 的前 190 点。插图还画了图注未列的第四条低概率线，四条共 275/276 个框内顶点通过，按共同 r=j/191 取点为 276/276，另有 42 个框外点保留在数据中。
+- **零反射率。** 旧程序在 r=0 时跳过 r 的幂因子，得到双臂各检出 1 个光子的概率 10.17427。新程序按式 (28) 还原该因子，概率为 0。极限纠缠增量 1.21000 bit 只描述条件态。实际增益使用 r=0.15。
+- **图 3、4。** 平均 Wigner 函数由输出特征函数反变换，三组 1953/1953 点在半线宽内。图 4 固定 X₀=0.1、P₁=0.2，条件保真度 0.928428、0.982197，测量密度 0.048313、0.030089。按通常的 ket 外积与图对照仅 284、306 点通过。式 (24) 的共轭顺序反过来，对应动量反向。按这个绘图约定每栏 651/651 点通过。不能仅凭图确定作者的动量约定。
+- **图 5、6。** 从 MATLAB 三角形公共边恢复两轴 25×25 格。右轴 −8 至 8，左轴 −9 至 9。按图面标签右 P₁、左 X₀，收敛计算对图 5 只过 11、4 点，图 6 过 410、344 点。将右轴解释为 X₀、左轴为 P₁ 后，图 6 两栏各 625 点全过，图 5 只过 139、115 点，主要在低概率外缘偏离。对两路[扫描 14–71 个光子数态](results/odd-cat-transfer-20261226/cutoffs.csv)，仅统一保留 k=0…35 时图 5 两栏各 625 点全过，最大差 2.396、2.782 个源图单位。图 6 仍全过。这是事后解释，没有独立留出。
+- **图 7。** 三条线各 301 个点。全动量边缘分布按原 x 网格通过 194、160、160 点。改用图 3 中 p 的范围 [−4,4]，两端都计入，按 0.1 步长做矩形求和，三线共 903/903 点通过。这是事后比较多种步长和梯形法得到的可能绘图设置。输入中心出现 −0.00181，原图为 −0.00174，不能将这种有限窗积分当作概率密度的精确解。收敛输入的中心为 0。用两条输出线的最高点和中心直接读得 0.276137、0.481887。按纵向 ±3 个单位，基线范围 0.27460–0.27768，正文 0.266 在其外。
+
+## 怎样计算平均保真度
+
+从式 (17)、(18) 换元，忽略相消的整体相位，转移算符为 D(β) diag(cₖ) D(−β)/√π，β=X₀+iP₁。式 (21) 若直接用同下标复共轭，会漏掉转置。以 k=1、m=0、β 为正实数为例，位移矩阵两个非对角元异号。式 (23) 印刷形式逐项取模方，中心值 0.44763、0.39241，方向相反。按正文所说的纯态重叠先求和再取模方，得到 0.93797、0.98621，与图 5 的 0.93784、0.98630 一致。式 (25) 首行的逆概率与文字及第二行不一致。按第 IV 节用概率加权，避免远尾低概率事件被放大。
+
+96 阶 Gauss–Hermite 积分和独立的 64 阶特征函数法相差小于 10⁻¹⁴。条件值用 192 和 224 级复算，两路最大变化均小于 5×10⁻¹¹。平均保真度归档到小数点后 14 位，收敛检查用未舍入值。图 5、6 逐点相乘，网格面积为 0.5。直接用源图得到 0.648906、0.744440。统一 36 级截断得到 0.648920、0.744405，概率质量分别为 0.99999949、0.99998810。第二路符合正文，第一路仍高 0.002620，未逐路改截断。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/opatrny_photon_subtraction.py)及[测试](tests/test_opatrny_photon_subtraction.py)。
+在 `directions/control`，Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。[程序](scripts/odd_cat_transfer.py)默认读取[原图坐标](results/odd-cat-transfer-20261226/vertices.json)。可追加 `--source /path/to/source.tar` 重提坐标。源包、依赖和结果哈希见[运行记录](results/odd-cat-transfer-20261226/run.json)。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/opatrny_photon_subtraction.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_opatrny_photon_subtraction.py
+.venv/bin/python -B scripts/odd_cat_transfer.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_odd_cat_transfer.py
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/opatrny-photon-subtraction-20261220/metrics.json)用于追溯，旧结论已由本页更新。

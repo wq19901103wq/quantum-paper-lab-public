@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 15:09（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 44 篇，部分复现 54 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 15:21（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 45 篇，部分复现 53 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 35 | 31 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 36 | 30 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **44** | **54** | **0** | **24** | **2** | **124** |
+| **总计** | **45** | **53** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**877 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**878 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（44 篇）
+## 完整复现（45 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -63,8 +63,9 @@
 | [Adesso 与 Illuminati 的高斯纠缠度量与负性排序](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。式 (39) 字面仅 145/955 通过，按式 (37) 确定分支后 955 组吻合。严格反转 89 点。百万组均未越界，另有 50 组凸性反例。 [逐点对照](../directions/control/results/ordering-bounds-20261226/curves.csv) · [复跑](../directions/control/results/ordering-bounds-20261226/run.json) |
 | [Cirac 等的噪声信道分布式相位估计](../directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。理想阈值 11、93。式 (27) 互推通过 122 个点，退相位使优势区间上端从 966.70 降至 798.24。图 3 实际纯化参数未知。 [逐点对照](../directions/control/results/cirac-node-costs-20261226/curves.csv) · [复跑](../directions/control/results/cirac-node-costs-20261226/run.json) |
 | [Sørensen 与 Mølmer 的热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 3 的 3920 点与图 5 两条解析线 348 点通过。非共振修正把后段均方根差从 0.03204 降至 0.01638。图 4、5 实线仍有逐点偏差。 [逐点对照](../directions/control/results/thermal-ion-gate-20261226/curves.csv) · [复跑](../directions/control/results/thermal-ion-gate-20261226/run.json) |
+| [Opatrný、Kurizki 与 Welsch 的减光子传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。减光子后平均保真度上升 0.09585，条纹可见度上升 20.51 个百分点。原文四个绝对值的严格判据均未过。 [逐点对照](../directions/control/results/odd-cat-transfer-20261226/curves.csv) · [复跑](../directions/control/results/odd-cat-transfer-20261226/run.json) |
 
-## 部分复现（54 篇）
+## 部分复现（53 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -83,7 +84,6 @@
 | [Knill–Laflamme–Zurek，级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md) | 17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。 按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。 [结果](../directions/qec/results/klz-thresholds-20261219/metrics.json) · [复跑](../directions/qec/results/klz-thresholds-20261219/run.json) |
 | [Eisert 等，纳米机械振子阵列纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md) | 修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。 弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。 [结果](../directions/control/results/eisert-nems-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/eisert-nems-entanglement-20261220/run.json) |
 | [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 1、2、4 的 856 个点吻合。图 5 按门定义积分，正增益从原图 32 个格点变为 26 个。去掉相位里的 h 能重现图线，但该改法与测量定义不一致。 [图 5 逐点表](../directions/control/results/parker-surfaces-20261226/fig5.csv) · [复跑](../directions/control/results/parker-surfaces-20261226/run.json) |
-| [Opatrný、Kurizki 与 Welsch，光子减除传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) | 图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。 原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。 [结果](../directions/control/results/opatrny-photon-subtraction-20261220/metrics.json) · [复跑](../directions/control/results/opatrny-photon-subtraction-20261220/run.json) |
 | [Dennis、Kitaev、Landahl 与 Preskill，拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。 小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。 [结果](../directions/qec/results/dennis-topological-memory-20261220/metrics.json) · [复跑](../directions/qec/results/dennis-topological-memory-20261220/run.json) |
 | [Browne 等，高斯化与蒸馏](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | 部分复现。两版图 2、3 和 v5 图 4 吻合，含推断设置，作者未确认。v1 增益峰位置 λ=0.411760，高度超差。归一化态收敛有反例。 [两版对照](../directions/control/results/browne-iterations-20261226/curves.csv) · [复跑](../directions/control/results/browne-iterations-20261226/run.json) |
 | [Volya 与 Zelevinsky，开放多体系统超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md) | 本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。 单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 [结果](../directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json) · [复跑](../directions/control/results/volya-zelevinsky-superradiance-20261220/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 15:21，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [双臂减光子传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) 补上奇猫态整组对照，部分转为完整。含推断设置，作者未确认。保留正文绝对数值与图 7 的偏差。
+
+## 12 月 26 日 15:09 的热运动离子门
 
 2026-12-26 15:09，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [热运动离子门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) 补齐保真度对照，部分转为完整。含推断设置，作者未确认。保留积分实线的逐点偏差和初态截断诊断。
 
