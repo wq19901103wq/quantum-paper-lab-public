@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 891 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 45 篇、正在运行 1 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 892 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[磁光阱快漂移后的装载和冷却限制](research/quantum-paper-lab/directions/control/MOT_LIMITS_COMPARISON.md)。图 5a 快漂移停止后，末点高度比原图 0.958–1.026，实算奖励比 0.018–0.261。固定末窗偏移和装载噪声，八组上界 0.036–0.310。正向漂移限制冷却，负向漂移限制装载。
 
 [HHPW 低空间开销魔态蒸馏](research/quantum-paper-lab/directions/qec/HHPW_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 5.1 九种电路的 27 项资源和阶数、9 项首项系数均与附表相符，曲线 53/54 点通过。协议 23 的最高噪声点 4.2710×10⁻⁹ 对原图 2.7939×10⁻⁹，重复十批仍超差。
 

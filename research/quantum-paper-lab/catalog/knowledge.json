@@ -10026,6 +10026,26 @@
     "noise-qec",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "mot-fig5a-comparison",
+   "path": "directions/control/MOT_FIG5A_COMPARISON.md",
+   "title": "磁光阱部署中的持续学习",
+   "category": "implementation",
+   "summary": "叠加和替换随机偏移时，按同一回合无漂移对照比较奖励。",
+   "topic_ids": [
+    "quantum-control"
+   ]
+  },
+  {
+   "id": "mot-limits-comparison",
+   "path": "directions/control/MOT_LIMITS_COMPARISON.md",
+   "title": "磁光阱快漂移后的装载和冷却限制",
+   "category": "implementation",
+   "summary": "图 5a 叠加、替换两种模式，四档快漂移末点共 136 回合。重放原动作，分别放宽装载和末步温度。",
+   "topic_ids": [
+    "quantum-control"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -17139,7 +17159,9 @@
     "mot-paired-comparison",
     "ghz-history-comparison",
     "ghz-policy-comparison",
-    "snap-seeds-comparison"
+    "snap-seeds-comparison",
+    "mot-fig5a-comparison",
+    "mot-limits-comparison"
    ],
    "relations": [
     {
@@ -17155,7 +17177,9 @@
      "id": "https://www.nature.com/articles/s41467-024-52775-8",
      "reason": "数据驱动 MOT 仿真与 DDPG 控制。",
      "document_ids": [
-      "mot-paired-comparison"
+      "mot-paired-comparison",
+      "mot-fig5a-comparison",
+      "mot-limits-comparison"
      ]
     },
     {
@@ -17611,6 +17635,14 @@
      "catalog": "runs",
      "id": "qec-gutierrez-cat",
      "reason": "表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-mot-limits",
+     "reason": "图 5a 叠加、替换两种模式，四档快漂移末点共 136 回合。重放原动作，分别放宽装载和末步温度。",
+     "document_ids": [
+      "mot-limits-comparison"
+     ]
     }
    ]
   },

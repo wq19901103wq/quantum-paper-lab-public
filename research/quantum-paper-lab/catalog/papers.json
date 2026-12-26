@@ -533,8 +533,8 @@
    ],
    "author_code_status": "compatibility_port_run",
    "reusable_part": "从作者 1.0 发布版本的模拟 MOT 环境与已有训练/评估入口开始。",
-   "missing_conditions": "仅一个训练种子。预热、噪声与插值按作者发布版。图 5a 部署期随机偏移叠加及奖励处理未确定，图 5b 的三输入图像生成器未找到，持续学习未验证。",
-   "comparison_notes": "原子数、温度、扰动恢复和训练成本；仿真与真机分别报告。",
+   "missing_conditions": "种子 42，初训预算含预热和部署期偏移方式为推断设置，作者未确认。图线没有纵轴数值。上界只对固定逐回合输入成立。图 5b 缺扩展生成器。",
+   "comparison_notes": "图 4b 突变与转冷，图 5a 持续学习。快漂移恢复未达标。",
    "sources": [
     {
      "id": "S2",
@@ -624,23 +624,39 @@
     "control-mot-trajectories",
     "control-mot-response",
     "control-mot-mixture",
-    "control-mot-paired"
+    "control-mot-paired",
+    "control-mot-fig5a-init",
+    "control-mot-fig5a-r1.6",
+    "control-mot-fig5a-r0.82",
+    "control-mot-fig5a-r0.33",
+    "control-mot-fig5a-r0",
+    "control-mot-fig5a-r-0.33",
+    "control-mot-fig5a-r-0.82",
+    "control-mot-fig5a-r-1.6",
+    "control-mot-fig5a-rep-r1.6",
+    "control-mot-fig5a-rep-r0.82",
+    "control-mot-fig5a-rep-r-0.82",
+    "control-mot-fig5a-rep-r-1.6",
+    "control-mot-fig5a-rep-r0",
+    "control-mot-limits"
    ],
-   "implementation_summary": "图 4b 突变后下一步响应，补偿 82.90%，原图约 93.98%。第 24 步提前转冷，原曲线符合 3/50 点。反馈相对沿用恒定组动作将奖励从 3.19387 提到 5.30169，200/200 对提高。延后转冷再提高 0.26751。",
+   "implementation_summary": "图 4b 突变后下一步响应，补偿 82.90%，原图约 93.98%。第 24 步提前转冷，原曲线符合 3/50 点。反馈相对沿用恒定组动作将奖励从 3.19387 提到 5.30169，200/200 对提高。延后转冷再提高 0.26751。图 5a 快漂移停止后，末点高度比原图 0.958–1.026，实算奖励比 0.018–0.261。固定末窗偏移和装载噪声，八组上界 0.036–0.310。",
    "document_ids": [
     "cold-atom-comparison",
     "mot-trajectories-comparison",
     "mot-response-comparison",
     "mot-mixture-comparison",
-    "mot-paired-comparison"
+    "mot-paired-comparison",
+    "mot-fig5a-comparison",
+    "mot-limits-comparison"
    ],
    "reproduction_validation": {
     "paper_version": "Nature Communications 15, 8532 (2024)",
-    "data_split": "两组各 200 个配对种子，固定最终策略。",
-    "protocol": "作者发布的查表环境，25 步，在第 15 步改变偏移，第 16 步首次反馈。",
+    "data_split": "图 4b 各 200 个配对种子。图 5a 同一断点，叠加七档、替换四档快漂移及零漂移。",
+    "protocol": "图 4b 第 15 步突变。图 5a 初训 30,000、部署各 110,000 回合，关闭探索，持续更新。见 directions/control/MOT_FIG5A_COMPARISON.md。",
     "reported_metrics": "图 4b 下一步补偿约 93.98%，第 25 步转冷。图 5a、b 为持续学习。",
-    "observed_metrics": "图 4b 突变后下一步响应，补偿 82.90%，原图约 93.98%。第 24 步提前转冷，原曲线符合 3/50 点。反馈相对沿用恒定组动作将奖励从 3.19387 提到 5.30169，200/200 对提高。延后转冷再提高 0.26751。",
-    "remaining_differences": "仅一个训练种子。预热、噪声与插值按作者发布版。图 5a 部署期随机偏移叠加及奖励处理未确定，图 5b 的三输入图像生成器未找到，持续学习未验证。",
+    "observed_metrics": "图 4b 突变后下一步响应，补偿 82.90%，原图约 93.98%。第 24 步提前转冷，原曲线符合 3/50 点。反馈相对沿用恒定组动作将奖励从 3.19387 提到 5.30169，200/200 对提高。延后转冷再提高 0.26751。图 5a 快漂移停止后，末点高度比原图 0.958–1.026，实算奖励比 0.018–0.261。固定末窗偏移和装载噪声，八组上界 0.036–0.310。",
+    "remaining_differences": "种子 42，初训预算含预热和部署期偏移方式为推断设置，作者未确认。图线没有纵轴数值。上界只对固定逐回合输入成立。图 5b 缺扩展生成器。",
     "core_conclusions": [
      {
       "claim": "图 4b 的策略在突变后下一步补偿失谐。",
@@ -659,7 +675,36 @@
       "consistent": false
      },
      {
-      "claim": "图 5a、b 的策略能在慢漂移中持续适应，在快漂移停止后恢复。",
+      "claim": "图 5a 的两条 ±0.33 曲线接近零漂移对照。",
+      "runs": [
+       "control-mot-fig5a-init",
+       "control-mot-fig5a-r0.33",
+       "control-mot-fig5a-r0",
+       "control-mot-fig5a-r-0.33",
+       "control-mot-fig5a-rep-r0"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "图 5a 的快漂移停止后，奖励恢复到零漂移水平。",
+      "runs": [
+       "control-mot-fig5a-init",
+       "control-mot-fig5a-r1.6",
+       "control-mot-fig5a-r0.82",
+       "control-mot-fig5a-r0",
+       "control-mot-fig5a-r-0.82",
+       "control-mot-fig5a-r-1.6",
+       "control-mot-fig5a-rep-r1.6",
+       "control-mot-fig5a-rep-r0.82",
+       "control-mot-fig5a-rep-r-0.82",
+       "control-mot-fig5a-rep-r-1.6",
+       "control-mot-fig5a-rep-r0",
+       "control-mot-limits"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "图 5b 的策略适应荧光图像形状变化。",
       "runs": [],
       "consistent": null
      }

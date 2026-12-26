@@ -9074,6 +9074,38 @@ that is hard to compensate with the action slack (see protocol.md).
 
 
 
+## [mot_limits.py](scripts/mot_limits.py)
+
+Fig. 5a. Replay terminal episodes and bound N/(25 T) at fixed offsets and noise.
+
+### `deployment(mode, rate)`
+
+
+
+### `write(path, obj)`
+
+
+
+### `extract(out)`
+
+Optional regeneration from the training checkpoint and original action replays.
+
+### `terminal(mode, rate)`
+
+
+
+### `reward_ceiling(env, offset, noise)`
+
+Relax simultaneous loading and cooling. Bound |L| including cubic undershoot.
+
+### `replay(env, offset, actions, noise)`
+
+Use the port's own step function with the original sequence of loading draws.
+
+### `run(data, out)`
+
+
+
 ## [mot_mixture.py](scripts/mot_mixture.py)
 
 Common seed-weight feasibility for MOT Fig. 4b paired trajectories.

@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-mot-limits",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/mot_limits.py",
+    "scope": "图 5a 叠加、替换两种模式，四档快漂移末点共 136 回合。重放原动作，分别放宽装载和末步温度。"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "date": "2026-12-26",
+  "paper_reproduced": false,
+  "command": [
+    "python",
+    "-B",
+    "scripts/mot_limits.py",
+    "--source",
+    "<MOT_SOURCE>"
+  ],
+  "regeneration": "在原训练目录附加 --extract，按已记录的动作与初训环境状态生成 window.json。只复算时使用归档窗口。",
+  "author_commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
+  "dependencies": "Python 3.11.15, NumPy 1.26.4, SciPy 1.12.0, PyTorch 2.7.1, h5py 3.16.0",
+  "inputs": [
+    "control-mot-fig5a-init",
+    "control-mot-fig5a-r1.6",
+    "control-mot-fig5a-r0.82",
+    "control-mot-fig5a-r0",
+    "control-mot-fig5a-r-0.82",
+    "control-mot-fig5a-r-1.6",
+    "control-mot-fig5a-rep-r1.6",
+    "control-mot-fig5a-rep-r0.82",
+    "control-mot-fig5a-rep-r-0.82",
+    "control-mot-fig5a-rep-r-1.6",
+    "control-mot-fig5a-rep-r0"
+  ],
+  "sha256": {
+    "scripts/mot_limits.py": "61bcc2711d4811343113dc8509556073c090f6771de84039fcdf8fa020f0ebc8",
+    "scripts/mot_fig5a.py": "aba9fa84c2dcb05c99dbbda6cb531796b2e2b3d1ae9dcbc21bff8c6288231d56",
+    "scripts/mot.py": "40e8f97bf47525ab1b92f9c7d9a5c3773b810539e967a2a520e45c26a50f5553",
+    "tests/test_mot_limits.py": "d189f481f5626a4875ba75310b90ebff319d3c3c5ac4973a15653dfcf29774a3",
+    "results/mot-limits-20261226/window.json": "e66764adf774e80034c59e8d840119ab3ce78b02d2a39c2c54b926b2d71e9881",
+    "results/mot-limits-20261226/metrics.json": "fa1c2f7d0c3c65c09c15fc6e5154f28279e3625f1f6bcb4e623eb7ac9c32f5da",
+    "results/mot-limits-20261226/episodes.csv": "b2659f17f2b1c127a65b8b5c9a360c10b2e6db37ab960347c38ec12b450891e7",
+    "results/mot-limits-20261226/protocol.md": "2e81a0e8e32493c8c257eb2123517c8cdd3576a97bdd9cf012712756eb26af17"
+  }
+}
