@@ -7485,14 +7485,14 @@
    ],
    "paper_url": "https://doi.org/10.1098/rspa.1998.0166",
    "reading_url": "https://arxiv.org/abs/quant-ph/9702058",
-   "reading_version": "Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058",
+   "reading_version": "arXiv:quant-ph/9702058v1，期刊登记 Proc. R. Soc. A 454, 365–384 (1998)",
    "direction": "qec",
    "platform": "七比特 Steane 码级联容错、|pi/8> 态制备与最小故障集计数",
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -7503,32 +7503,56 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "级联门计数、阈值和表 2 矩阵乘积。",
-   "missing_conditions": "按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。",
-   "comparison_notes": "按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。 详见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。",
+   "reusable_part": "第 II 节七比特码的保守级联阈值、误差传播与开销。按原文给定位置预算枚举故障对。",
+   "missing_conditions": "表 II 原等式严格相等 7/9，允许相位 8/9。图 1 下半 8/16 列符合。保留两处计数式的字面偏差。π/8 测量预算取自源注释，猫态等时排程为本地构造，作者未确认。",
+   "comparison_notes": "表 II 原等式严格相等 7/9，允许相位 8/9。图 1 下半 8/16 列符合。保留两处计数式的字面偏差。π/8 测量预算取自源注释，猫态等时排程为本地构造，作者未确认。 见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。",
    "sources": [
     {
      "id": "arxiv-quant-ph-9702058",
      "type": "preprint-source",
      "url": "https://arxiv.org/src/quant-ph/9702058",
-     "version": "Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058",
-     "location": "TeX 前导宏定义、第 IV–V 节阈值与开销公式、表 2。"
+     "version": "arXiv:quant-ph/9702058v1，期刊登记 Proc. R. Soc. A 454, 365–384 (1998)",
+     "location": "第 II 节 A–F、第 5–10 页、表 I–II、图 1、2、5、7 和 xxx.tex 前导宏。"
     }
    ],
    "document_ids": [
     "klz-thresholds-comparison"
    ],
    "experiments": [
-    "qec-klz-thresholds"
+    "qec-klz-thresholds",
+    "qec-klz-networks"
    ],
-   "implementation_summary": "部分复现。17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。",
+   "implementation_summary": "完整仿真复现，限原文保守估算。17 个整数及 4 个阈值均按印刷精度相符。32 种误差共轭封闭，64 种可纠正输入的综合征互异，508 组开销层数相同。",
    "reproduction_validation": {
-    "paper_version": "Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058",
-    "data_split": "级联门计数、阈值和表 2 矩阵乘积。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/qec/results/klz-thresholds-20261219/protocol.md。实算范围与差异见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。",
-    "reported_metrics": "17 个 TeX 计数宏，双比特门阈值 3.0/1.3e-6，|pi/8> 阈值 2.2/0.9e-6，以及表 2 共轭关系。",
-    "observed_metrics": "17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。",
-    "remaining_differences": "按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。"
+    "paper_version": "arXiv:quant-ph/9702058v1，期刊登记 Proc. R. Soc. A 454, 365–384 (1998)",
+    "data_split": "无训练和随机抽样，逐对枚举，另检验 80 组递推与 508 组开销算例。",
+    "protocol": "directions/qec/results/klz-networks-20261226/protocol.md。",
+    "reported_metrics": "第 II 节七比特码的保守级联阈值、误差传播与开销。按原文给定位置预算枚举故障对。",
+    "observed_metrics": "17 个整数及 4 个阈值均按印刷精度相符。32 种误差共轭封闭，64 种可纠正输入的综合征互异，508 组开销层数相同。",
+    "remaining_differences": "表 II 原等式严格相等 7/9，允许相位 8/9。图 1 下半 8/16 列符合。保留两处计数式的字面偏差。π/8 测量预算取自源注释，猫态等时排程为本地构造，作者未确认。",
+    "core_conclusions": [
+     {
+      "claim": "第 II.A–C 节，标准误差经正规化子门共轭后保持封闭，按位置计数仍适用。",
+      "runs": [
+       "qec-klz-networks"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 II.C–D 节，根据文中预算，双位门与 π/8 态的四个保守阈值如第 9 页所列。",
+      "runs": [
+       "qec-klz-networks"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 II.F 节，fp 小于 1 时，迭代上界双指数下降，足够层数给出多对数开销。",
+      "runs": [
+       "qec-klz-networks"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

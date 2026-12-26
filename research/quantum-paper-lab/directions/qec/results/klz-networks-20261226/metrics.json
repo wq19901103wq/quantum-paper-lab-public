@@ -1,0 +1,297 @@
+{
+  "paper_id": "doi:10.1098/rspa.1998.0166",
+  "totals": {
+    "ottt": 337195,
+    "mttt": 743215,
+    "pittt": 460304,
+    "mpittt": 1166441
+  },
+  "literal": {
+    "memory_recovery_literal": 131225,
+    "memory_prep_comment": 839720,
+    "naive_positions": 1204,
+    "naive_pairs": 724206
+  },
+  "counts_match": 17,
+  "thresholds_match": 4,
+  "schedule": [
+    [
+      [
+        "prep",
+        0
+      ]
+    ],
+    [
+      [
+        "H",
+        0
+      ],
+      [
+        "prep",
+        1
+      ]
+    ],
+    [
+      [
+        "cx",
+        0,
+        1
+      ],
+      [
+        "prep",
+        2
+      ],
+      [
+        "prep",
+        3
+      ]
+    ],
+    [
+      [
+        "cx",
+        0,
+        2
+      ],
+      [
+        "cx",
+        1,
+        3
+      ],
+      [
+        "prep",
+        4
+      ]
+    ],
+    [
+      [
+        "cx",
+        2,
+        4
+      ],
+      [
+        "idle",
+        0
+      ],
+      [
+        "idle",
+        1
+      ],
+      [
+        "idle",
+        3
+      ]
+    ],
+    [
+      [
+        "cx",
+        3,
+        4
+      ],
+      [
+        "idle",
+        0
+      ],
+      [
+        "idle",
+        1
+      ],
+      [
+        "idle",
+        2
+      ]
+    ],
+    [
+      [
+        "check",
+        4
+      ],
+      [
+        "idle",
+        0
+      ],
+      [
+        "idle",
+        1
+      ],
+      [
+        "idle",
+        2
+      ],
+      [
+        "idle",
+        3
+      ]
+    ],
+    [
+      [
+        "H",
+        0
+      ],
+      [
+        "H",
+        1
+      ],
+      [
+        "H",
+        2
+      ],
+      [
+        "H",
+        3
+      ]
+    ],
+    [
+      [
+        "cx",
+        5,
+        0
+      ],
+      [
+        "cx",
+        6,
+        1
+      ],
+      [
+        "cx",
+        7,
+        2
+      ],
+      [
+        "cx",
+        8,
+        3
+      ]
+    ]
+  ],
+  "fault_tally": {
+    "weight_0": 55,
+    "rejected": 50,
+    "weight_1": 90
+  },
+  "syndromes": {
+    "distinct": 64,
+    "transformed_matches": 64,
+    "identical_row_space": false,
+    "figure_column_types": 7,
+    "figure_to_text": [
+      4,
+      6,
+      7,
+      3,
+      5,
+      2,
+      1
+    ],
+    "after_permutation": true
+  },
+  "table_ii": [
+    {
+      "identity": "SN = -NS",
+      "exact": true,
+      "up_to_phase": true,
+      "relative_phase": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "identity": "SH = HN",
+      "exact": true,
+      "up_to_phase": true,
+      "relative_phase": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "identity": "NH = HS",
+      "exact": true,
+      "up_to_phase": true,
+      "relative_phase": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "identity": "SSi = SiS",
+      "exact": true,
+      "up_to_phase": true,
+      "relative_phase": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "identity": "NSi = -i SiN",
+      "exact": false,
+      "up_to_phase": false,
+      "relative_phase": [
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "identity": "(I\u2297S)N2 = N2(S\u2297S)",
+      "exact": true,
+      "up_to_phase": true,
+      "relative_phase": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "identity": "(S\u2297I)N2 = -N2(S\u2297I)",
+      "exact": false,
+      "up_to_phase": true,
+      "relative_phase": [
+        -1.0,
+        -0.0
+      ]
+    },
+    {
+      "identity": "(I\u2297N)N2 = N2(I\u2297N)",
+      "exact": true,
+      "up_to_phase": true,
+      "relative_phase": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "identity": "(N\u2297I)N2 = N2(N\u2297N)",
+      "exact": true,
+      "up_to_phase": true,
+      "relative_phase": [
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "strict": 7,
+  "phase": 8,
+  "propagation_error": 2.220446049250313e-16,
+  "examples": {
+    "ccns": 1.9967346175427393e-16,
+    "toffoli": 1.0,
+    "matching_columns": 8,
+    "inverted_first_control": 3.3306690738754696e-16,
+    "conditional_phase_diagnostic": 3.3306690738754696e-16,
+    "injection": [
+      0.0,
+      1.1102230246251565e-16
+    ],
+    "hadamard": 1.1102230246251565e-16,
+    "desired_state": 5.551115123125783e-17,
+    "pi8_branch_correction": 1.1102230246251565e-16,
+    "table1_n_symbol": 2.0,
+    "table1_h_norm": 1.0,
+    "corrected_si": 0.0
+  },
+  "max_bound_delta": 1.1858461261560205e-20,
+  "overhead": {
+    "trials": 508,
+    "failures": 0,
+    "previous_equal": 25,
+    "strict": 508
+  }
+}

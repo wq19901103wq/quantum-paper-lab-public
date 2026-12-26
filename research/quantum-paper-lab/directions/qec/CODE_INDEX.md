@@ -11568,6 +11568,93 @@ The final native ancilla reset cannot affect any later observable.
 
 
 
+## [klz_networks.py](scripts/klz_networks.py)
+
+KLZ v1 conservative threshold accounting, with circuit-level cross-checks.
+
+### `schedule()`
+
+One just-in-time implementation. 0..3 cat, 4 verification, 5..8 data.
+
+Preparations and post-operation faults are locations. Measurements have
+no additional location. The verifier checks one qubit from either branch.
+
+### `single_faults()`
+
+Propagate every nonidentity Pauli after each scheduled location.
+
+### `recovery(width)`
+
+Cross halves of first attempt or cross attempts, as defined on p. 8.
+
+### `propagated(width, extra, blocks)`
+
+Remove cross pairs of distinct later extraction groups from each window.
+
+### `calculate(width, memory)`
+
+
+
+### `read_source(source)`
+
+
+
+### `counts(paper)`
+
+
+
+### `recurrence(totals)`
+
+
+
+### `control(n, gate, controls, target)`
+
+Wire 0 is the most significant bit.
+
+### `conjugations()`
+
+
+
+### `syndromes()`
+
+Six commutation parities of the p. 5 checks on each correctable product.
+
+### `syndromes.space(rows)`
+
+
+
+### `syndromes.columns(matrix)`
+
+
+
+### `syndromes.parity(supports, error)`
+
+
+
+### `rotation(t)`
+
+
+
+### `residual(a, b)`
+
+
+
+### `examples()`
+
+Evaluate all input amplitudes, including the borrowed qubit in Fig. 1.
+
+### `examples.bottom(g)`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `run(output, source=None)`
+
+
+
 ## [klz_thresholds.py](scripts/klz_thresholds.py)
 
 Knill, Laflamme & Zurek (Proc. R. Soc. A 454, 365, 1998): threshold counts and overhead.

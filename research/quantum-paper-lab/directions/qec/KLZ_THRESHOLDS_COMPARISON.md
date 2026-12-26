@@ -1,41 +1,58 @@
-# Knill–Laflamme–Zurek 级联容错阈值：最小故障集计数、阈值与对易表对照
+# Knill、Laflamme 与 Zurek 的级联容错阈值
 
-**部分复现**　17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。
+**完整仿真复现，限论文的保守估算。** 按原文给定的位置预算，17 个整数全部相等，四个阈值在印刷精度下吻合。旧报告卡在表 II 的误差传播等式。这次逐个计算共轭，发现错误会改变 Pauli 的种类，却仍留在同一条线上。计数按位置取最坏情况，因此不变。表 II 和图 1 本身仍有不符。
 
-按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。
+[期刊登记 10.1098/rspa.1998.0166](https://doi.org/10.1098/rspa.1998.0166) · [实读 quant-ph/9702058v1](https://arxiv.org/pdf/quant-ph/9702058v1) · [TeX 源包](https://arxiv.org/src/quant-ph/9702058) · [本次判据](results/klz-networks-20261226/protocol.md) · [旧报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/0f7902b3b/research/quantum-paper-lab/directions/qec/KLZ_THRESHOLDS_COMPARISON.md)
 
-## 原文和比较范围
+## 核心对照
 
-[Resilient quantum computation: error models and thresholds](https://arxiv.org/abs/quant-ph/9702058)，Proceedings of the Royal Society A 454, 365–384 (1998)，arXiv:quant-ph/9702058。TeX 前导宏定义、第 IV–V 节阈值与开销公式、表 2。
+重读摘要、第 II 节 C–F 及结论。旧记录把 v1 阈值与开销误写成第 IV–V 节。所求是七比特码在准独立随机误差下的充分条件。对准独立单调误差，原推导给出同一个强度界，常数 C 只乘在最终估计上。没有独立模拟环境振幅或重新证明容错定理。没有论文训练、数据划分、随机取样、选模或对照算法。基准是原文的组合计数、保留一位小数的近似阈值与严格不等式。下表阈值和差值均以 10⁻⁶ 为单位。
 
-原文目标包括 17 个 TeX 计数宏，双比特门阈值 3.0/1.3e-6，|pi/8> 阈值 2.2/0.9e-6，以及表 2 共轭关系。
+| 第 II 节原主张 | 原值 | 实算 | 实算减原值 | 判断和记录 |
+|---|---:|---:|---:|---|
+| A–C，标准误差传播后仍可用标准误差表示 | 封闭 | 32/32 | 最大矩阵元偏差 2.23×10⁻¹⁶ 以内 | 支持，限 10⁻¹²。[全表](results/klz-networks-20261226/conjugations.csv) |
+| C–D，按给定预算累加故障位置对 | TeX 的 17 项 | 17 项吻合 | 各 0 | 支持。[输入](results/klz-networks-20261226/macros.json)和[整数表](results/klz-networks-20261226/counts.csv) |
+| 第 9 页，双位门，忽略存储 | ≈3.0 | 2.965643 | −0.034357 | 支持，f=337195 |
+| 同上，计入存储 | ≈1.3 | 1.345506 | +0.045506 | 支持，f=743215 |
+| 第 9 页，π/8 态，忽略存储 | ≈2.2 | 2.172477 | −0.027523 | 支持，f=460304 |
+| 同上，计入存储 | ≈0.9 | 0.857309 | −0.042691 | 支持，f=1166441 |
+| C、F，fp<1 时界随层数双指数下降 | (fp)^(2^h)/f | 80 组迭代 | 最大绝对差 1.19×10⁻²⁰ 以内 | 支持。[逐层值](results/klz-networks-20261226/levels.csv)，含等号及越界对照 |
+| 第 10 页，足够层数给出多对数资源预算 | n(fp)^(2^h)<q | 508/508 层数一致 | 各 0 层 | 支持。[边界表](results/klz-networks-20261226/overhead.csv) |
 
-级联门计数、阈值和表 2 矩阵乘积。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/klz-thresholds-20261219/protocol.md)。
+## 故障位置怎样计数
 
-表 1 给 N=X，Si=diag(1,i)。左侧矩阵的两个非零元为 i、1，右侧为 −i、1，比值分别为 −1、1，因此不存在统一相位。保留原写法，原因未定。
+第 6 页先粗估 14×86=1204 个位置，全部取对是 724206，低于 10⁶。这一步只估量级。第 8 页与源注释给出一位综合征的 19 个操作位置和 10 个等待位置，制备及门后计错，测量前不再加一处。原文忽略第二次猫态制备对预算的影响，假设流水执行且条件重试不会显著推迟其他操作。按图 2 的一次奇偶测量，本地另作等时安排，5 次制备、1 次 H、3 次扇出 CNOT、2 次校验 CNOT、4 次 H、4 次数据 CNOT。两次校验和读取校验位时各等待 3、3、4 个位置。对 29 个位置各插入非恒等 Pauli，共 195 种。50 种触发拒绝。接受的单故障按整组 Z 稳定子约化后，55 种不留数据错误，90 种留一位。只检验这一次提取中的数据扩散，未检验所有重复测量及反馈路径。此排程是本地构造，作者未确认。
 
-| TeX 宏 | 含义 | 原文值 | 本次复算 | 差值 |
-|---|---|---:|---:|---:|
-| `ooo` / `mmm` | 单个操作 / 存储位置数 | 19 / 10 | 19 / 10 | 0 |
-| `xxx` / `yyy` / `xpyyy` | 编码器 / 测量 / 含存储编码器位置数 | 121 / 60 / 181 | 121 / 60 / 181 | 0 |
-| `zzz` / `mzzz` | 编码器最小故障对 / 含存储 | 73,205 / 163,805 | 73,205 / 163,805 | 0 |
-| `uuu` / `vvv` | 态制备故障对 | 98,000 / 220,500 | 98,000 / 220,500 | 0 |
-| `ppp` / `qqq` | 1-EC 故障对 | 190,785 / 415,605 | 190,785 / 415,605 | 0 |
-| `offf` / `mfff` | 双比特门 exRec 总故障对 | 337,195 / 743,215 | 337,195 / 743,215 | 0 |
-| `orttt` / `mrttt` | $|\pi/8\rangle$ 制备故障对 | 313,894 / 838,831 | 313,894 / 838,831 | 0 |
-| `oettt` / `mettt` | $|\pi/8\rangle$ 制备中编码器故障对 | 146,410 / 327,610 | 146,410 / 327,610 | 0 |
+[逐项计数](results/klz-networks-20261226/counts.csv)从第一轮的 6 位及横向 H 得到 w=121 或 181。代码为每个位置标上所属轮次和半轮，按允许组合逐对累加。
 
-[本次图](results/klz-thresholds-20261219/comparison.png) · [逐项数据](results/klz-thresholds-20261219/comparison.csv) · [计算结果](results/klz-thresholds-20261219/metrics.json) · [运行记录](results/klz-thresholds-20261219/run.json)
+| 来源 | 忽略存储 | 计入存储 | 与宏差值 |
+|---|---:|---:|---:|
+| 恢复失败，首轮两半交叉或两轮交叉，w²+(2w)² | 73205 | 163805 | 0 / 0 |
+| 普通态制备，多一位综合征 | 98000 | 220500 | 0 / 0 |
+| 双位门，恢复成功时传播区间内 C(6w+21,2)−6w² | 190785 | 415605 | 0 / 0 |
+| π/8 态，两个窗口内及两次 H 测量之间 | 313894 | 838831 | 0 / 0 |
+| 门或 π/8 态再计两次恢复 | 146410 | 327610 | 0 / 0 |
+
+双位门中的 21 是至多 14 次纠正和 7 次横向门。π/8 的 H 测量位置数 b=186 或 339 来自源注释的门和存储预算，未从物理门逐项合成。令 a=3w+b+7，即 556 或 889。每个窗口留下 C(a,2)−w² 对，再加窗口之间的 b² 对。按同一规则，计入存储时第 8 页字面式 181+362²=131225，比宏少 32580。源注释写成 889²−2×181²+339²=839720，比宏多 889。取不同位置组成的无序对时乘积为 889×888，得到原宏值。保留两处字面数。[原式差异和排程](results/klz-networks-20261226/metrics.json)
+
+这些是可能导致失败的位置对的保守上界。每层用 p′=fp² 更新界，起点取阈值的 0.5、0.99、1、1.01 倍，各算五层。低于阈值时界收缩，等于阈值时不变，高于阈值时界变松，不能据此断言物理电路一定失败。π/8 的界更低，决定通用门集的共同充分条件。第 9 页的泄漏处理需额外位置，论文没有相应数值阈值。
+
+第 10 页按 log₂K≈10，取 K=1024，fp=2⁻ʳ，r 取 1、2、4、8，n/q=2ᵐ，m 从 2 到 128。最小正整数层数满足 r·2ʰ>m。25 组前一层恰好相等，均须再升一级。每组预算 Kʰ 都严格大于 (m/r)¹⁰，测量位可复用时才沿用相同的空间估计。[旧例](results/klz-thresholds-20261219/metrics.json) n=10⁶、q=10⁻⁶、fp=10⁻³，最少 3 层，连续表达式为 4¹⁰，整数预算为 2³⁰。这些输入均为本地算例。
+
+## 原式和示意图的分歧
+
+- **表 I、II，原等式有两项矛盾。** 表 I 的 N 按矩阵取 X，符号 −iσy 与之不符。H 按酉门补 1/√2。S=Z，Si=diag(1,i)。[旧测试](tests/test_klz_thresholds.py)严格相等 7/9，去掉共同相位 8/9。控制端 S 与 CNOT 对易，印刷式多一个负号。另一条 N Si 与 −i Si N 的两个非零元比值分别为 −1 和 1。按矩阵应为 N Si=−i Si N S。直接算 V†EV，四种单比特门各 4 种输入，CNOT 共 16 种，仍在标准集合内。图 7 的目标端 S 会向控制端传播，和表中对应条目一致。
+- **第 5 页和图 2，支持。** 图从上到下的三组支撑为 1235、2346、3457。直接按正文线序比较，行空间不同。将图中七线依次对应正文的 4、6、7、3、5、2、1，得到相同支撑。四体 Y 校验是同支撑 Z 与 X 的乘积。把两个校验位异或即可转到正文的 Z、Y 记法。至多各一次比特和相位翻转的 64 个乘积，转换后 64/64 一致，综合征两两不同。
+- **图 1，下半矛盾。** 上半双控 NS 最大偏差小于 2.0×10⁻¹⁶。下半保留借用位，16 个输入仅 8 个与表 I 的 Toffoli 相符。例如 0100 应保持原样，实际为 0110。整体等于第一控制取反的门。把两处受控 NS 改为受控 iNS 后偏差小于 3.34×10⁻¹⁶，这只定位了相对相位的作用，不改原图判定。
+- **图 5，理想门支持。** 上方注入两支经修正后都为 R(π/8)/√2，中间 R(π/8) S R(−π/8)=H。下方仅检验理想 H 投影及负分支的 π/2 修正，最大偏差 1.12×10⁻¹⁶ 以内。未仿真整张含噪制备线路。第 II.D 节用 π/8 态补齐门集，计数没有调用图 1 下半的 Toffoli 示例。[各分支矩阵偏差](results/klz-networks-20261226/metrics.json)
 
 ## 复跑
 
-在 `directions/qec` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4。运行[脚本](scripts/klz_thresholds.py)及[测试](tests/test_klz_thresholds.py)。
+未找到作者计算程序。沿用 [12 月 19 日脚本](scripts/klz_thresholds.py)的表 II 与开销函数（本地 ff3e258c3，公库 12877e16f），保留[原运行](results/klz-thresholds-20261219/run.json)。新增[逐对枚举和门矩阵](scripts/klz_networks.py)与[测试](tests/test_klz_networks.py)。[本次运行 qec-klz-networks](results/klz-networks-20261226/run.json)记录输入摘要。Python 3.11.15、NumPy 1.26.4，在 directions/qec 运行。默认用归档宏，若要重提取，在第一条 Python 命令末尾加 `--source /path/to/source.tar`，使用上方 v1 源包。
 
 ~~~sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 out=$(mktemp -d)
-.venv/bin/python -B scripts/klz_thresholds.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_klz_thresholds.py
+.venv/bin/python -B scripts/klz_networks.py --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_klz*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/KLZ_THRESHOLDS_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/results/klz-thresholds-20261219/metrics.json)用于追溯，旧结论已由本页更新。

@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "id": "qec-klz-networks",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/klz_networks.py",
+    "scope": "第 II 节七比特码的保守级联阈值、误差传播与开销。按原文给定位置预算枚举故障对。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1098/rspa.1998.0166",
+  "paper_reproduced": true,
+  "scope": "第 II 节七比特码的保守级联阈值、误差传播与开销。按原文给定位置预算枚举故障对。",
+  "result": "17 个整数及 4 个阈值均按印刷精度相符。32 种误差共轭封闭，64 种可纠正输入的综合征互异，508 组开销层数相同。",
+  "limitations": "表 II 原等式严格相等 7/9，允许相位 8/9。图 1 下半 8/16 列符合。保留两处计数式的字面偏差。π/8 测量预算取自源注释，猫态等时排程为本地构造，作者未确认。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/klz_networks.py",
+    "--output",
+    "results/klz-networks-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_klz*.py"
+  ],
+  "reproduction_guide": "KLZ_THRESHOLDS_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/klz_networks.py": "9c7c07e9004bae9330240f9e1f13b0917f7378dddeb8bec7612397148db77055",
+    "tests/test_klz_networks.py": "4f13a24aaa80caf9fd739ec2f58f52d10bdb4786172e0252826eebbfd057efa0",
+    "scripts/klz_thresholds.py": "edcd209f8a0c85f817a622f12f01031afb9d8c29c7fe226b5584c3e6d56ea775",
+    "tests/test_klz_thresholds.py": "2593455a06ebc39c497919047d4ee2c52410598fb87e5ed4b2f4dafa9d374261",
+    "results/klz-networks-20261226/conjugations.csv": "829e9e38181638fd39cf9cbf818beaf53457d35f7a00a1e98d56230a37a00f80",
+    "results/klz-networks-20261226/counts.csv": "1196965646a008543197c436d2717f1bbefc73af2922c03601d938e0489ce7ae",
+    "results/klz-networks-20261226/levels.csv": "10bc1d5ba1195a9ac5fdfea97627535dbe7ca7aa0897d322b59b59d85e6c7e5e",
+    "results/klz-networks-20261226/macros.json": "d7d9a81ec21b7ce89aed8a75150da176850e4a48d27b18576bea7c567a3bc42f",
+    "results/klz-networks-20261226/metrics.json": "6744267fc4f174b6c6bed5755380507ccad54369af06207316aa5164d3ea63ba",
+    "results/klz-networks-20261226/overhead.csv": "909e3da09447ae69f6a8e33261e76253c9f9e53ae1c83c0afefa65171e34512c",
+    "results/klz-networks-20261226/protocol.md": "5e81c4ad8cfabee6c6f127261b8f2c324b5d3ee586584b971421f80d4ef35615"
+  },
+  "archive_note": "arXiv:quant-ph/9702058v1，源包 xxx.tex。默认读 macros.json，传入 --source 可重新提取。",
+  "source_sha256": {
+    "paper.pdf": "11c02385c58137fbb0fca1700b4fa9506f4a2bc55695fb175a00e098ed5e7e65",
+    "source.tar": "2cce137964d05b901e77f2a24f37ef5df095cf004b66f5064de6864704b3ed1c",
+    "paper.tex": "8d757963cee3263380b96eb9968d85e0b0564d486ade6c5b47623ba715629194",
+    "syndr.eps": "dc719a073e0c85ca7857ce7a670738f1902d90483909c7b596d6b4a89bcbbd0d"
+  }
+}
