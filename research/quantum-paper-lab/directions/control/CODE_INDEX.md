@@ -16584,6 +16584,74 @@ Eq. (52).
 
 
 
+## [volya_occupancies.py](scripts/volya_occupancies.py)
+
+Volya & Zelevinsky, quant-ph/0303078v1: Eqs. (5), (15)-(24), Figs. 5-7.
+
+### `source(directory)`
+
+
+
+### `source.plots(name)`
+
+
+
+### `source.markers(s)`
+
+
+
+### `interaction(seed)`
+
+
+
+### `matrix(h, gamma)`
+
+
+
+### `spectrum(h, gamma)`
+
+
+
+### `fraction(n, literal=True)`
+
+
+
+### `spin()`
+
+
+
+### `match(e, other)`
+
+
+
+### `derivative_check(h, g, e, n)`
+
+
+
+### `track(h)`
+
+Follow all states by maximum overlap, frozen labels from zero decay.
+
+### `sample(v, d, grid)`
+
+
+
+### `write(path, rows)`
+
+
+
+### `save(path, data)`
+
+
+
+### `run(output, directory=None)`
+
+
+
+### `plot(path, data, rows, occ, samples, scale)`
+
+
+
 ## [volya_zelevinsky_superradiance.py](scripts/volya_zelevinsky_superradiance.py)
 
 Volya & Zelevinsky, J. Opt. B 5, S385 (2003): transition to superradiance in an open many-body system.

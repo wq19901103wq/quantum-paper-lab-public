@@ -1,28 +1,64 @@
-# Volya 与 Zelevinsky 开放多体系统超辐射相变：双自旋 Exceptional Point 与宽度分离对照
+# Volya 与 Zelevinsky 的开放多体系统超辐射相变
 
-**部分复现**　本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。
+**部分复现。** 按单位方差的随机二体相互作用计算，强衰减时确实分成 35 个快态和 35 个慢态，有效占据数可以超过 1 或小于 0。主要分歧在[图 7](#间距为-50-时过渡区在哪里)。间距为 50、γ=20 时，原图只有 20.05% 的态接近分离，本次已经达到 98.73%，差 +78.68 个百分点。未确认作者的随机张量与能量标度。
 
-单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。
+[实读 quant-ph/0303078v1](https://arxiv.org/pdf/quant-ph/0303078v1) · [TeX 和原图](https://arxiv.org/src/quant-ph/0303078) · [期刊登记 10.1088/1464-4266/5/3/385](https://doi.org/10.1088/1464-4266/5/3/385) · [本次判据](results/volya-occupancies-20261226/protocol.md) · [旧报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/81e08749c/research/quantum-paper-lab/directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)
 
-## 原文和比较范围
+![图 7 三档间距的分离比例，和图 6 的有效占据数对照](results/volya-occupancies-20261226/comparison.png)
 
-[Exploring quantum dynamics in an open many-body system: Transition to superradiance](https://arxiv.org/abs/quant-ph/0303078)，Journal of Optics B 5, S385 (2003)，arXiv:quant-ph/0303078v1。式 (15)–(24)、图 2、5。
+上排深蓝是原图，绿色是主样本，竖条为 32 个样本的全范围，橙色为改变相互作用强度的补充试验。下排左侧是图 6 的源文件点，右侧两幅是按图注和正文间距跟踪的最低 13 个态。最右纵轴扩大到 10 以显示尖峰。
 
-原文目标包括开放双自旋 Exceptional Point、多体宽度求和定则与超辐射快慢态分离。
+## 模型与纠错
 
-双自旋宽度分离与多体迹求和。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/volya-zelevinsky-superradiance-20261220/protocol.md)。
+按式 (5)、(17)，4 个费米子占据 8 个等间距轨道。把能级中心移到零，最高一轨加 −iγ/2。在 28 个无序轨道对组成的基上，取实对称高斯矩阵，上三角独立，含对角，均值 0、方差 1。两粒子先湮灭再产生，计入费米符号和其余两粒子，得到 70 维矩阵。式 (5) 全指标反对称求和中的 1/4 在有序对基中已抵消。含推断设置，作者未确认实复选择、独立项约定、取样种子及作图实现。未找到作者程序。无训练、数据划分或选模。
 
-[本次图](results/volya-zelevinsky-superradiance-20261220/comparison.png) · [逐项数据](results/volya-zelevinsky-superradiance-20261220/comparison.csv) · [计算结果](results/volya-zelevinsky-superradiance-20261220/metrics.json) · [运行记录](results/volya-zelevinsky-superradiance-20261220/run.json)
+[旧程序](scripts/volya_zelevinsky_superradiance.py)另加了随机单体跳跃，只留四个指标互异且绝对值至少 0.8 的二体项。按旧种子和同一取数次序，候选项最大绝对值 **0.7321866**，因此全部被删除。[旧运行](results/volya-zelevinsky-superradiance-20261220/metrics.json)的迹求和成立，却无法检验二体混合。新程序删去额外单体跳跃，保留全部二体项，包括对角和共享一轨的项。旧报告还误把 DOI 尾号 385 用作页码，期刊页码为 S450–S456。
+
+主样本使用种子 20261220，按原模型重新取数。再用连续 31 个种子，每个样本内固定同一个 V，只改间距和 γ。比较全部样本，无择优。图 5 的间距在第 4.1 节正文为 1，图注为 0.5，均保留。图 6 未单独给出间距。下列数字分别按 0.5、1 的顺序。
+
+## 逐项判断
+
+| 原文目标 | 原文值与判据 | 本次与差值 | 判断 |
+|---|---|---|---|
+| 式 (15)–(16)、图 2，α=1 | γ=2 处合并，之前等宽，之后实部相同 | 重根处减去本征值后秩 1、平方为零，另 7 点直接谱与解析解最大差 1.43×10⁻¹⁴ | 支持，限 10⁻⁹ |
+| 式 (19)，宽度和 | 35γ | 两组 1000 帧最大绝对差均为 1.82×10⁻¹¹ 以内 | 支持，限 10⁻⁹ |
+| 式 (21)，弱耦合 Γ/γ | γ=0 时的上轨占据概率 | γ=10⁻⁶ 时最大差 1.15×10⁻¹³ 以内 | 支持 |
+| 式 (22)，强衰减快慢态数 | 各 35，以 Γ/γ>0.8、<0.2 比较末帧 | 原图和两组各 35，差 0。最大慢态宽度原图约 9.58，本次 0.467、0.469 | 支持态数，有限 γ 宽度不同 |
+| 图 5，起始实部谱的总体标准差 | 40.697，横轴一格约 0.092 | 9.175、9.623，差 −31.521、−31.074 | 未决，32 个样本范围分别为 8.550–10.339、8.988–10.817 |
+| 式 (23)、图 6，峰谷可越过 [0,1] | 原图全部点约 −0.616 至 2.005 | −0.716 至 1.726、−0.175 至 9.822 | 支持越界和分群，未重现具体轨迹 |
+| 式 (24)、图 7，间距为 50 时仍有明显的过渡区 | γ 从 0 到 199 上升 84.18 个百分点 | 主样本上升 49.77，少 34.41 个百分点。32 个样本均在原图之下 | 未决，过渡提前 |
+
+[数值与极限](results/volya-occupancies-20261226/metrics.json) · [原图数据](results/volya-occupancies-20261226/reference.json) · [全程占据数](results/volya-occupancies-20261226/occupation.csv)
+
+**双自旋的两个记号问题。** 式 (13)–(14) 在 s=1/2 时按字面给激发态 −iγ/4，只有式 (15) 中 −iγ/2 的一半。照前者 γ=2 时仍为两个宽度 0.5 的不同能级，合并要到 γ=4。照式 (15)–(16)，γ=100 时宽度约 0.010001 与 99.989999。主值平方根下能量的加号支变慢，正文给快态的宽度记作 Γ₊。保留分支名称差异，以无序谱判断。
+
+**图 5 和图 6 怎样读。** 图 5 的 EPS 按绘制顺序每 70 个标记为一帧，用中心坐标求宽度和除以 35，得到 γ≈0、0.4、…、399.6，最大偏差 0.02455。末帧用源文件的全部点，含印刷窗口外的点。没有把导出的 γ 再当成迹的独立验证。图 6 的 wo.eps 在 14 个绘图区段中有 30901 个描边标记，同一标记的填充不再计数。原文写最低 13 态，未认定额外一组对应哪个态，也没有择一删除。图中按原标记画出各组。
+
+对于复对称矩阵，按式 (23) 用 Re(uᵀPνu/uᵀu) 求 dΓ/dγ，Pν 投影到上轨被占据的组态。按相邻帧本征矢重叠总和最大匹配，从 γ=0 的实能量最低 13 个态跟踪。近简并处标签可能切换。γ=20、50、100 用步长 10⁻⁴ 作中心差分，两组最大差 4.71×10⁻⁹ 以内。前 200 的最高峰分别在 32.4、29.6，另在这两处对全谱作差分，最大差 2.10×10⁻⁶ 以内，低于 10⁻⁵。尖峰高度受网格影响。式 (24) 对所有态求和，与轨迹匹配无关。
+
+## 间距为 50 时过渡区在哪里
+
+式 (24) 用 σ=0.1，第二项按印刷的 (1−n²)² 计算。原图每档 200 点，取纵轴一坐标单位 100/1182≈0.0846 个百分点。下表均为百分点。[逐点比较](results/volya-occupancies-20261226/fractions.csv) · [32 个样本](results/volya-occupancies-20261226/ensemble.csv)
+
+| 间距 | 原图首尾 | 主样本首尾 | 平均绝对差 | 容差内 | 6 个预定取点中原图超出样本范围 |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0.17 → 82.23 | 0.15 → 99.89 | 32.62 | 2/200 | 5 |
+| 50 | 9.73 → 93.91 | 50.23 → 100.00 | 29.89 | 0/200 | 6 |
+| 100 | 34.35 → 99.75 | 52.68 → 100.00 | 6.93 | 0/200 | 6 |
+
+两个末值显示为 100.00%，未舍入值为 99.99825%、99.99982%。样本范围只描述这 32 次抽取。即使把式 (24) 第二项改成以 1 为中心的 (1−n)²，三档平均绝对差仍有 36.04、30.24、7.29。两种读法在 n=−1 时差别特别大，前者的第二项为 1，后者为 exp(−200)。
+
+另用主样本和图 5 的 0.5 间距，只对齐首帧谱标准差，得到二体相互作用的倍率 4.49989。倍率固定后，图 7 三档平均绝对差为 7.22、21.86、2.60。这是改变原文单位方差的诊断。它不能解释整组数据，仍缺作者在二粒子基上的实际矩阵、归一化方式及三图是否共用同一样本。
+
+**本次更正。** 补查占据数尖峰时，初稿错误地把峰值 γ 用于末帧分组。已把末帧 γ=399.6 和峰值位置分开，两组仍各有 35 快、35 慢。另用 12 倍二体项构造测试，间距 1 时误用峰位 119.2 会得到 9 慢、36 快，正确分母给出 33 慢、34 快，其余 3 个在中间。该例只用于检出程序错误。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/volya_zelevinsky_superradiance.py)及[测试](tests/test_volya_zelevinsky_superradiance.py)。
+沿用本地 ff3e258c3、公库 12877e16f 的[双自旋解](scripts/volya_zelevinsky_superradiance.py)。[本次代码](scripts/volya_occupancies.py) · [测试](tests/test_volya_occupancies.py) · [运行 control-volya-occupancies](results/volya-occupancies-20261226/run.json)。在 directions/control 使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。默认用归档坐标，第一条 Python 命令另加 `--source /path/to/expanded-source` 可从 v1 源包解出原图数据。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/volya_zelevinsky_superradiance.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_volya_zelevinsky_superradiance.py
+.venv/bin/python -B scripts/volya_occupancies.py --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_volya*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json)用于追溯，旧结论已由本页更新。

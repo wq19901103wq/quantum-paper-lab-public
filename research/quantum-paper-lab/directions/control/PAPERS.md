@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-351 项运行记录；完整复现 38 篇。共享基线运行不代表论文方法已实现。
+352 项运行记录；完整复现 38 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`3abf059a77514650d01beeed0fe80a15e87e6e05e54880ad888c97c90818718c`
+清单 SHA256：`345c7298fe4d1f9d4fa0f73df117534f5a308f0246cecf75c8859bb1402a3aa6`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1839,25 +1839,26 @@
 
 平台：开放双自旋非厄米有效哈密顿量（式 15–16）与 $N=4$ 费米子在 $\Omega=8$ 等间距轨道上的混沌二体相互作用模型（式 17–24）。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。
+当前状态：**参考实现已运行**。部分复现。两种能级间距都得到 35 个快态和 35 个慢态。式 (19) 最大绝对差 1.82×10⁻¹¹，图 6 的有效占据数有负值和超过 1 的峰。
 
 运行记录：
 
 - [Exploring quantum dynamics in an open many-body system: Transition to superradiance 的主要定量结果能复现吗？](results/volya-zelevinsky-superradiance-20261220/metrics.json)：本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。 限制：单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。
+- [Volya 与 Zelevinsky 的开放多体系统超辐射相变](results/volya-occupancies-20261226/metrics.json)：两种能级间距都得到 35 个快态和 35 个慢态。式 (19) 最大绝对差 1.82×10⁻¹¹，图 6 的有效占据数有负值和超过 1 的峰。 限制：图 5 间距正文 1、图注 0.5。单位方差下两者均无法解释原图谱宽。间距 50 时图 7 首尾上升 84.18 个百分点，32 个样本仅 39.48–62.35 个百分点。原随机张量和标度未确认。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。双自旋宽度分离与多体迹求和。
 
-可实现部分：双自旋宽度分离与多体迹求和。
+可实现部分：图 5–7 的二体随机相互作用、70 个态的宽度分离、式 (23) 占据数导数及式 (24) 的分离比例。
 
-缺少的条件：单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。
+缺少的条件：图 5 间距正文 1、图注 0.5。单位方差下两者均无法解释原图谱宽。间距 50 时图 7 首尾上升 84.18 个百分点，32 个样本仅 39.48–62.35 个百分点。原随机张量和标度未确认。
 
-比较方式与限制：单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。
+比较方式与限制：图 5 间距正文 1、图注 0.5。单位方差下两者均无法解释原图谱宽。间距 50 时图 7 首尾上升 84.18 个百分点，32 个样本仅 39.48–62.35 个百分点。原随机张量和标度未确认。 见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。
 
 来源与版本：
 
-- [Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1](https://arxiv.org/abs/quant-ph/0303078)：式 (15)–(24)、图 2、5。
+- [arXiv:quant-ph/0303078v1，Journal of Optics B 5, S450–S456 (2003)](https://arxiv.org/abs/quant-ph/0303078)：式 (5)、(13)–(24)，图 2、5–7。
 
 ## Quantum repeaters based on entanglement purification
 

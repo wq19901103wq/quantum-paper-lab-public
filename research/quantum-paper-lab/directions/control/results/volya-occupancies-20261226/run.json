@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "control-volya-occupancies",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/volya_occupancies.py",
+    "scope": "图 5–7 的二体随机相互作用、70 个态的宽度分离、式 (23) 占据数导数及式 (24) 的分离比例。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1464-4266/5/3/385",
+  "paper_reproduced": false,
+  "scope": "图 5–7 的二体随机相互作用、70 个态的宽度分离、式 (23) 占据数导数及式 (24) 的分离比例。",
+  "result": "两种能级间距都得到 35 个快态和 35 个慢态。式 (19) 最大绝对差 1.82×10⁻¹¹，图 6 的有效占据数有负值和超过 1 的峰。",
+  "limitations": "图 5 间距正文 1、图注 0.5。单位方差下两者均无法解释原图谱宽。间距 50 时图 7 首尾上升 84.18 个百分点，32 个样本仅 39.48–62.35 个百分点。原随机张量和标度未确认。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/volya_occupancies.py",
+    "--output",
+    "results/volya-occupancies-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_volya*.py"
+  ],
+  "reproduction_guide": "VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/volya_occupancies.py": "ca9bf6f854265fa47b9f94f79f58bf08f379d659d7f8a779bbe08106ea9bcf53",
+    "tests/test_volya_occupancies.py": "648937c5f35c1ab0b4ac8dde4bbebbc8f00921d5f1b3e532a5bffb19ba3f654a",
+    "scripts/volya_zelevinsky_superradiance.py": "f200ce8ce5f97c502c5cb8f678575b9a395868e268015cf337827846ddbd71ab",
+    "tests/test_volya_zelevinsky_superradiance.py": "c76404bcf593c90baa538936af01b213c0f2a5e2266b25eab5c425300c80dae6",
+    "results/volya-occupancies-20261226/comparison.png": "b444d925434ef4fd7714c18859c55729800e9012222d1ccb10fe8ed36c170004",
+    "results/volya-occupancies-20261226/ensemble.csv": "49506321276c1d64edb83a7f265ff79adf7db4f79e2dff8cd7120972e92d4a11",
+    "results/volya-occupancies-20261226/fractions.csv": "731159eb6c03e97d9bc3930215ce80037bfef38505ae04730d3b5fdaaf47ca36",
+    "results/volya-occupancies-20261226/metrics.json": "e8762a0635a69e056655a1bcab6eb2639736db5af0fcf979a2acb0dd64fd9301",
+    "results/volya-occupancies-20261226/occupation.csv": "2ac0fa43c397e8e8c7aeb3e1e3916d83f5b1562effa11b89fb9c85faba49553f",
+    "results/volya-occupancies-20261226/protocol.md": "c8e7cb4bea6788094aa0206d26dfd1bfa1af9ad67e692f51212b53d54ebb4c88",
+    "results/volya-occupancies-20261226/reference.json": "8fcc7363a08c2a07cdb64bd7299ca19443fb96c2098faafd61635a529c58e213"
+  },
+  "archive_note": "quant-ph/0303078v1。--source 指向展开的 arXiv 源包。默认读 reference.json，主样本种子 20261220，另 31 个连续种子。",
+  "source_sha256": {
+    "paper.pdf": "25c9c59c5d3071adec6b57318d25da10183fb884557b824cf13d42e357ac1b2a",
+    "source.tar": "8e881ac547d8c53eea859f6b78df424510df5a28e9fd08ec93df26cf4d8c9b57",
+    "contiop.tex": "6a123e9f73083786bf17b384dc580ea18bc3325e6dce7232c3c58b616e9f13d7",
+    "wdn4l8_f1.eps": "a3d8f2abd6c5fcd87058abb098faf4495c2a6a1078292d962efedd79daace3a3",
+    "wo.eps": "fe35c0ae0f5357992a5a062e36cf36471e76a8129e8542692749bc5394984bfd",
+    "fig3.eps": "e3bca8aff1820796fefe8513b796d686211e915586c4f451297fc732ab5b94a3"
+  }
+}

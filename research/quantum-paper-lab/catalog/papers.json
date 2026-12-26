@@ -9352,7 +9352,7 @@
    ],
    "paper_url": "https://doi.org/10.1088/1464-4266/5/3/385",
    "reading_url": "https://arxiv.org/abs/quant-ph/0303078",
-   "reading_version": "Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1",
+   "reading_version": "arXiv:quant-ph/0303078v1，Journal of Optics B 5, S450–S456 (2003)",
    "direction": "control",
    "platform": "开放双自旋非厄米有效哈密顿量（式 15–16）与 $N=4$ 费米子在 $\\Omega=8$ 等间距轨道上的混沌二体相互作用模型（式 17–24）。",
    "role": "method",
@@ -9370,32 +9370,33 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "双自旋宽度分离与多体迹求和。",
-   "missing_conditions": "单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。",
-   "comparison_notes": "单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。",
+   "reusable_part": "图 5–7 的二体随机相互作用、70 个态的宽度分离、式 (23) 占据数导数及式 (24) 的分离比例。",
+   "missing_conditions": "图 5 间距正文 1、图注 0.5。单位方差下两者均无法解释原图谱宽。间距 50 时图 7 首尾上升 84.18 个百分点，32 个样本仅 39.48–62.35 个百分点。原随机张量和标度未确认。",
+   "comparison_notes": "图 5 间距正文 1、图注 0.5。单位方差下两者均无法解释原图谱宽。间距 50 时图 7 首尾上升 84.18 个百分点，32 个样本仅 39.48–62.35 个百分点。原随机张量和标度未确认。 见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。",
    "sources": [
     {
      "id": "0303078",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0303078",
-     "version": "Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1",
-     "location": "式 (15)–(24)、图 2、5。"
+     "version": "arXiv:quant-ph/0303078v1，Journal of Optics B 5, S450–S456 (2003)",
+     "location": "式 (5)、(13)–(24)，图 2、5–7。"
     }
    ],
    "document_ids": [
     "volya-zelevinsky-superradiance-comparison"
    ],
    "experiments": [
-    "control-volya-zelevinsky-superradiance"
+    "control-volya-zelevinsky-superradiance",
+    "control-volya-occupancies"
    ],
-   "implementation_summary": "部分复现。本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。",
+   "implementation_summary": "部分复现。两种能级间距都得到 35 个快态和 35 个慢态。式 (19) 最大绝对差 1.82×10⁻¹¹，图 6 的有效占据数有负值和超过 1 的峰。",
    "reproduction_validation": {
-    "paper_version": "Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1",
-    "data_split": "双自旋宽度分离与多体迹求和。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/control/results/volya-zelevinsky-superradiance-20261220/protocol.md。实算范围与差异见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。",
-    "reported_metrics": "开放双自旋 Exceptional Point、多体宽度求和定则与超辐射快慢态分离。",
-    "observed_metrics": "本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。",
-    "remaining_differences": "单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。"
+    "paper_version": "arXiv:quant-ph/0303078v1，Journal of Optics B 5, S450–S456 (2003)",
+    "data_split": "固定 32 个连续种子，各间距共用同一张量，主样本种子 20261220，无训练。",
+    "protocol": "directions/control/results/volya-occupancies-20261226/protocol.md。",
+    "reported_metrics": "图 5–7 的二体随机相互作用、70 个态的宽度分离、式 (23) 占据数导数及式 (24) 的分离比例。",
+    "observed_metrics": "两种能级间距都得到 35 个快态和 35 个慢态。式 (19) 最大绝对差 1.82×10⁻¹¹，图 6 的有效占据数有负值和超过 1 的峰。",
+    "remaining_differences": "图 5 间距正文 1、图注 0.5。单位方差下两者均无法解释原图谱宽。间距 50 时图 7 首尾上升 84.18 个百分点，32 个样本仅 39.48–62.35 个百分点。原随机张量和标度未确认。"
    }
   },
   {
