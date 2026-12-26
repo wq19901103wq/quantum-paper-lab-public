@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "control-wootters-optimal",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/wootters_optimal.py",
+    "scope": "按式 (11)–(24) 构造最优分解并独立计算约化熵，复查旧 BFGS 残差。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.80.2245",
+  "paper_reproduced": true,
+  "scope": "按式 (11)–(24) 构造最优分解并独立计算约化熵，复查旧 BFGS 残差。",
+  "result": "12 个原输入和 6 个对照全部取到下界，平均纠缠最大差 3.37×10⁻¹⁵ bit。360 个随机分解均未超出下界容差。保留旧优化输出，只换闭式计算，最大差由 1.25×10⁻⁸ 降至 6.16×10⁻¹³ bit。",
+  "limitations": "第 3、8、11 态的 BFGS 报精度损失，保留原失败记录。最优性按原文构造及独立熵计算判定。有限样本不能代替一般证明。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/wootters_optimal.py",
+    "--output",
+    "results/wootters-optimal-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_wootters*.py"
+  ],
+  "reproduction_guide": "WOOTTERS_EOF_COMPARISON.md",
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/wootters_optimal.py": "c16af5b4a39f860ec3bd80b789f11e1ae19cd2481fe1f9e030a5d0483dcbfa53",
+    "tests/test_wootters_optimal.py": "3c3c2d30d8c0f869658db6bb7b1f5c2532e95d1102fdd23dcb787c60cfcba875",
+    "scripts/wootters_entanglement_of_formation.py": "e634056861965a6494b1b70d85e74334e3acd757a05162eb571430ed0483d15b",
+    "results/wootters-optimal-20261226/comparison.csv": "080a2e2a45c2ab5e754ae3424be535f9cd0b3cce3803363a9bfdb5d309ce97bd",
+    "results/wootters-optimal-20261226/ensembles.json": "173171e64001d833ef6ffc75b3daaf44b7835d2693b66543cd9f7e7626616d7b",
+    "results/wootters-optimal-20261226/metrics.json": "8b0d801d276ca174fea102e6eb343475f0cf256744ba8d1c595f706397ed9328",
+    "results/wootters-optimal-20261226/protocol.md": "d1a8bf39a73ec3e64c4472fea3ccdf5a9323c46c9572095b7edd4e7cdc03eae1",
+    "results/wootters-optimal-20261226/random.csv": "2c30ba690c3002d853da47bcfa4c4dc4b4abfba4108770d41252ec86516c972f"
+  }
+}

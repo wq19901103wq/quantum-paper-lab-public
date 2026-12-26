@@ -5316,6 +5316,20 @@
    "environment": "python3",
    "script": "scripts/klm_linear_optics.py",
    "scope": "线性光学非确定门与近确定传送"
+  },
+  {
+   "id": "control-wootters-optimal",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/wootters_optimal.py",
+   "scope": "按式 (11)–(24) 构造最优分解并独立计算约化熵，复查旧 BFGS 残差。"
+  },
+  {
+   "id": "qec-sivak-joint-sweep",
+   "direction": "qec",
+   "environment": ".deps/cmda",
+   "script": "scripts/sivak_joint_sweep_analysis.py",
+   "scope": "重算图 5c 底噪与灵敏度联合扫描的 15 组训练，比较红线、同码距散点及单因素预测。"
   }
  ]
 }

@@ -106,8 +106,9 @@ def summarize(ev, floor, paper, d, coordinate):
     return out
 
 
-def check_run(folder, d, p):
-    ev, base, tr, job = [read(folder, f) for f in ("evaluation", "reference", "training", "completed")]
+def check_run(folder, d, p, *, reference_dir=None):
+    base = read(reference_dir or folder, "reference")
+    ev, tr, job = [read(folder, f) for f in ("evaluation", "training", "completed")]
     if job.controls != p*(2*d*d-1+4*d*(d-1)) or base.epoch != -1:
         raise ValueError(f"Control count or reference mismatch in {folder}")
     key = d*10**6+p*30000

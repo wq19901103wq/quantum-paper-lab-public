@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-25 23:30（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 32 篇，部分复现 66 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 10:45（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 33 篇，部分复现 65 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 23 | 43 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 24 | 42 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **32** | **66** | **0** | **24** | **2** | **124** |
+| **总计** | **33** | **65** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**856 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**861 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（32 篇）
+## 完整复现（33 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -50,10 +50,10 @@
 | [Knill–Laflamme–Milburn，线性光学](../directions/control/KLM_LINEAR_OPTICS_COMPARISON.md) | NS₁ 概率 1/4、c-sign 1/16、BM₁ 传送 1/2 误差 ≤2.22×10⁻¹⁶；BMₙ 显式仿真 n=1,2,3 实测成功率 0.5/0.6667/0.75，条件态误差 ≤4.97×10⁻¹⁶、成功率误差 ≤5.6×10⁻¹⁶；傅里叶移位恒等式对每个 k ≤1.9×10⁻¹⁵。初版三处错误已修正，原结果作废，见[事后调整](../directions/control/results/klm-linear-optics-20261220/protocol.md)。 [复跑](../directions/control/results/klm-linear-optics-20261220/run.json) |
 | [Bowen 与 Bose，传送退极化信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md) | 式 (1) 显式传送电路误差 1.67×10⁻¹⁶；可分界限违反量 2.22×10⁻¹⁶；d=3 Weyl 谱误差 3.33×10⁻¹⁶；式 (22)–(23) 误差 1.07×10⁻¹⁴。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 −0.0137，单输入恒等式 C−F = h(r)Σtᵢ(1−tᵢ)xᵢ² 验算至 10⁻¹⁵。论文逐输入推理前提有反例（F = 1.0197 > C = 0.6537），保留为辅助发现。经 codex astra 两轮评审更正检验口径与矩阵对数实现后重判。 [判据](../directions/control/results/bowen-teleportation-depolarizing-20261220/protocol.md) · [复跑](../directions/control/results/bowen-teleportation-depolarizing-20261220/run.json) |
 | [Cavalcanti、Jones、Wiseman 与 Reid，EPR 导引实验判据](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md) | 式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883；式 (64) 在 μ=0.65 的比值 0.919239；式 (57)、(66) 独立求根均为 0.577350。图 2 三条边界（式 71 纠缠、式 74 加性导引、式 77 EPR-Reid 导引）按 arXiv 源 EPS 栅格数字化逐点对照全部通过（加性导引 603/603 段、纠缠边界 455/455 段、EPR-Reid 导引 381/381 段，均在 ±4 像素带内）。普通导引理论界 μ=1/2 为引用 Wiseman 2007 的值。 [结果](../directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json) · [复跑](../directions/control/results/cavalcanti-steering-criteria-20261220/run.json) |
-
 | [Horodecki、Horodecki 与 Horodecki，一般传态信道与单态份额](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md) | 同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶；式 (29)–(30) 另在 8 组 Bell 对角信道上验证（最大差 6×10⁻⁴）。混态准蒸馏 n=16 单态份额 0.997403、成功率 0.002350。第 VI–VII 节（2026-12-25）：σ_F 按原文滤波闭式 F/(F+(1−F)/n²)→1、p→0；同一滤波使阈值态 ρ_F 的 F→0；滤波优化（含配对近奇异初值，可达构造性 2/3）下 ρ_F 与满秩各向同性态搜索最佳值 0.667/0.667/0.900、0.6444 全 <0.99（下界 F_best≤S≤C<1，引用原文阈值定理）。式 (29)–(30) 另在 8 组 Bell 对角信道验证（可分态取 max(1/2, p_max) 与经典策略分支）；式 (2)–(9) twirl 不变性已数值验证。 [结果](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json) · [复跑](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json) |
+| [Wootters，双量子比特形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md) | 完整复现。12 个原输入和 6 个对照的显式分解均达到闭式下界，最大误差 3.37×10⁻¹⁵ bit。360 个随机分解均符合下界。旧 BFGS 与旧闭式的最大差 1.25×10⁻⁸ bit 仍保留。[逐态结果](../directions/control/results/wootters-optimal-20261226/comparison.csv) · [复跑](../directions/control/results/wootters-optimal-20261226/run.json) |
 
-## 部分复现（66 篇）
+## 部分复现（65 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -82,7 +82,6 @@
 | [Wolf 等，高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) | 修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。 可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。 [结果](../directions/control/results/wolf-gaussian-eof-20261220/metrics.json) · [复跑](../directions/control/results/wolf-gaussian-eof-20261220/run.json) |
 | [Adesso、Serafini 与 Illuminati，多部位 CV 纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md) | 从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。 原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。 [结果](../directions/control/results/adesso-multipartite-cv-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/adesso-multipartite-cv-entanglement-20261220/run.json) |
 | [Osborne 与 Nielsen，量子相变中的纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) | 临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。 缺完整 XY 参数族和原文有限温度比较。 [结果](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/run.json) |
-| [Wootters，双量子比特形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md) | Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。 数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。 [结果](../directions/control/results/wootters-eof-20261220/metrics.json) · [复跑](../directions/control/results/wootters-eof-20261220/run.json) |
 | [Dennis、Kitaev、Landahl 与 Preskill，拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。 小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。 [结果](../directions/qec/results/dennis-topological-memory-20261220/metrics.json) · [复跑](../directions/qec/results/dennis-topological-memory-20261220/run.json) |
 | [Browne 等，线性光学驱动非高斯态高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。 该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 [结果](../directions/control/results/browne-gaussification-20261220/metrics.json) · [复跑](../directions/control/results/browne-gaussification-20261220/run.json) |
 | [Fiurášek，高斯完全正映射与蒸馏](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。 旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 [结果](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json) · [复跑](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json) |
@@ -91,7 +90,7 @@
 |---|---|
 | [Aliferis、Gottesman 与 Preskill，级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md) | 从 EPS 还原 18 位置 Steane 编码器与 575 位置 CNOT 1-exRec。对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项一致（A=35,235，无存储 22,701），阈值 ε0=2.73894×10⁻⁵（原文 2.739×10⁻⁵），无存储时 4.18657×10⁻⁵。退极化加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。 [判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [矩阵对照](../directions/qec/results/agp-threshold-20261219/matrices.csv) · [复跑](../directions/qec/results/agp-threshold-20261219/run.json) |
 | [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测) | [表 II 同题限时](../directions/compilation/RLIONS_DEADLINE_COMPARISON.md)下，6 比特 1,839/5,000 次按时且更短，加一秒下限后为 5,000/5,000。图 4–6 的 84 个均值和表 III 的 5 个上限吻合。50 比特的 100 题上，本地学习组和固定组都按时完成，分别比原文启发式少 13.226% 和 11.875%。作者 RLIonS 最终方案少 36.286%，逐题截止时的结果仍未知。[逐题结果](../directions/compilation/results/rlions-50-20261221/comparison.csv) · [复跑](../directions/compilation/results/rlions-50-20261221/protocol.md) |
-| [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 [逐距重算](../directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md)发现排序随训练设置反转。 |
+| [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 [逐距重算](../directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md)发现排序随训练设置反转。[联合扫描](../directions/qec/SIVAK_JOINT_SWEEP_COMPARISON.md)的五种设置均低于红线，仍未确认七个码距的收敛规律。 |
 | [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_QUTRIT_COMPARISON.md) | 续训后零失谐转移率 94.19%，六段达标点均不含零。原报 45.4 MHz 已撤回。图 5 训练区 748 个数值均在原图笔画内，图 6 不保真度 59/179 点吻合。[修正结果](../directions/control/results/robust-qutrit-20261216/reviewed.json) |
 | [Schuld 等，量子干涉分类器](../directions/control/SCHULD_IRIS_COMPARISON.md) | 表 I 两条电路类别正确。表 II 两组简单 Iris 全对，同心圆误判显著减少。第 2、3 类先映射后多错 379/20,000 次。[固定特征的全部划分](../directions/control/SCHULD_POPULATION_COMPARISON.md)中，平均误判率约从 7.42% 升到 9.45%。直接复制态时接受概率至少为 0.5452，论文为 0.50。作者的映射顺序和划分未确认。 |
 | [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | [图 4c 的相图](../directions/control/FUJII_PHASE_COMPARISON.md)中，两条无需投影的输出都未达到原图的覆盖程度。 [核心结论复核](AI_REVIEW_20261221.md)　表 I 五项随虚拟节点增多而改善。表 II 六组末 200 步误差都高于前 200 步。 [表 II 自主预测](../directions/control/FUJII_MG_COMPARISON.md)六组均超差，四组有输入越界。图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 [图 8 误差棒](../directions/control/FUJII_SPREAD_COMPARISON.md)有 548 个可读点，其中 534 个仿真标准差比原图大。即使 28 个缺失点全部吻合，仍有 55/96 条均值曲线超出误差上限。原文没有给标准差容差。 <br> [图 8 误差棒的两种读法](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)显示，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。 <br> [图 5、8 共用五自旋实例](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)。 <br> [原表 I 的五项线性回归基线和信号起点](../directions/control/FUJII_NARMA_LR_COMPARISON.md)　Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 <br> [图 8 中虚拟节点数对两种容量的影响](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md)　图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 <br> [图 12 五自旋随机输入的五个 NARMA 任务](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md)　量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。 |
@@ -126,10 +125,6 @@
 | [Reinschmidt 等，冷原子磁光阱控制](../directions/control/MOT_PAIRED_COMPARISON.md) | 部分复现。图 4b 下一步响应，补偿 82.90%，原图约 93.98%。反馈令 200/200 对奖励提高，均值增加 2.10782。转冷提前一步，曲线符合 3/50 点。图 5 的持续学习还未验证。 |
 
 ## 正在运行（0 篇）
-
-当前没有在跑的论文仿真。
-
-## 缺少条件（24 篇）
 
 当前没有在跑的论文仿真。
 
@@ -171,6 +166,10 @@
 
 ## 本次变更
 
+2026-12-26 新增完整复现 1 篇，首次部分达标 0 篇。AI 方向未找到资料齐全且只差一项核心对照的候选。[Lahiri 与 Marquardt](../directions/qec/LAHIRI_TOOLS_COMPARISON.md)仍缺自主搜索的提示、工具预算和调度。转查全部部分复现论文后，补齐了 [Wootters 的最优分解](../directions/control/WOOTTERS_EOF_COMPARISON.md)，由部分转完整。保留旧优化器输出，只换闭式计算，最大差降至 6.16×10⁻¹³ bit。
+
+[Sivak 图 5c](../directions/qec/SIVAK_JOINT_SWEEP_COMPARISON.md)接续上次 15 组训练，P=1、10 最高合并斜率分别比原图红线低 54.19%、72.44%，仍为部分复现。运行目录此前已有 859 项，旧页漏计延长训练、灵敏度和底噪扫描。加上本次两项为 861 项。
+
 2026-12-25 [Horodecki–Horodecki–Horodecki 一般传态信道与单态份额](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md)由部分转**完整复现**（32/66）。补齐最后一项：第 VI–VII 节混态准蒸馏与阈值。要点：(1) d=3 准蒸馏态 σ_F 按原文滤波 A_n⊗B_n 的闭式 F/(F+(1−F)/n²)→1、p→0 精确成立——原文中间表达式系数有一处不一致（按算符直算应为 F/n²·P₊ + (1−F)/n⁴·|01><01|，原文写作 (1/n)[FP₊ + (1−F)/n|01><01|]），极限结论相同，按直算归档；(2) 同一滤波使阈值态 ρ_F 的 F→0；(3) 多种子局域滤波优化（对角 log + 配对近奇异初值 + 一般复矩阵；评审构造的 A=diag(ε,1,0)、B=diag(1,ε,0) 给出 4F/(3[2F+(1−F)ε²])→2/3，作为覆盖性回归锚点）下 ρ_F（F=0.3/0.6/0.9）搜索最佳值 0.667/0.667/0.900、满秩各向同性态（d=3）0.6444，全部严格 <0.99；为可达份额下界 F_best≤S，结合原文阈值定理 F_best≤S≤C<1（搜索不独立证明 S<1）；(4) 式 (29)–(30) 超出各向同性族，在 8 组种子 Bell 对角信道上验证（单边旋转到最大 Bell 系数；可分态取确定性 LQCC 最优 max(1/2, p_max) 与经典策略分支，模拟与预测最大差 6×10⁻⁴；Φ₊ 在 U⊗U* 下不变，旋转须单边 U⊗I）；(5) 式 (2)–(9) 的 U⊗U* twirl 不变性数值验证（F 不变 <10⁻¹²）。5 项单测全过。沿用原登记运行，不新增计数。
 
 2026-12-25 [Eisert NEMS 纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)图 3（有限温度与品质因数）评估为**缺条件**，维持部分复现。从 arXiv 源文件解码四个 MATLAB 矢量图：正式发表图为填充面积图：每族从零基线填到 E_N(t)，下边缘恒为零；折线段按 MP 宏的栈语义（LIFO）解析——文本顺序会让周期链 E_N 在 t=0.1 非零、违反因果，据此定序。每族取最长折线上边缘为 E_N：图 3 峰 0.2113/0.1482/0.0367（周期）与 0.2080/0.1378/0.0428（开链）。定量结论：5 GHz、10 mK 下 n̄=3.8×10⁻¹¹，图的“非零温度”物理上可忽略。马尔可夫零温参考（κ=1/Q，q/p 同阻尼、真空稳态）峰 0.1811/0.1377/0.0649 与 0.1811/0.1328/0.0675，对图 3 峰逐一比较差 −14.3%/−7.1%/+76.8% 与 −12.9%/−3.6%/+57.5%，量级一致但非逐点吻合。补齐需要原文未给出的热库参数（M、Λ、ζ(Q) 标定与实现；内部注记是另一配置），图注另声明时间轴可重标。提取曲线与参考值存 results/eisert-nems-entanglement-20261220/。下一篇最接近候选：Horodecki 传态信道（只差满秩/阈值混态优化，公式齐全）、Adesso 极值纠缠（只差图 6–9 可对源图重算）。
@@ -187,7 +186,7 @@
 
 新增整篇 4 篇：完整复现 3 篇（[Bennett 纠缠浓缩](../directions/control/BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md)、[Huelga 频率标准](../directions/control/HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md)、[KLM 线性光学](../directions/control/KLM_LINEAR_OPTICS_COMPARISON.md)），部分复现 1 篇（[Bowen–Bose 传送信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md)，式 (25) 在 p₀ < 1/2 有反例）。公开实验数据离线重算为 0。[这批经验](REPRODUCTION_DIAGNOSIS.md#复数计算被静默截断时怎么发现)
 
-## 本次变更
+## 12 月 24 日的持续学习对照
 
 2026-12-24 [Reinschmidt 磁光阱控制的图 5a 持续学习](../directions/control/MOT_FIG5A_COMPARISON.md)完成对照，论文维持部分复现。初始训练 30,000 回合（发布配置减半、种子 42，评估奖励 4.08）+ 叠加模式 7 档漂移部署期各 110,000 回合，replace 模式 4 档（±1.6、±0.82）加同模式无漂移参照（已完成，漂移恒零、奖励约 7.3）。结构部分一致（−1.6 最深，其余速率完整排序与原文不完全相同），但**满恢复主张两种解释下都未复现**：非零速率末段对无漂移参照的比值只有 0.02–0.52（原文 ~1.0），慢速档 ±0.33 在部署后 77–103 千回合（总回合 107–133 千）后段持续下垂（0.076/0.119）。补偿边界核算（装载 LUT 有效窗 [−29,−8] MHz 离散 >1% 界、动作余量向共振 38 MHz/远红 12 MHz）表明远红侧 −5Γ 满恢复按构造不可能、向共振侧理论上可恢复但本地学习远慢于原文。7 条叠加批轨迹在部署后 4–6 千回合（总回合 34–37 千）共同出现 critic 发散失稳（无漂移组 2,031 回合零奖励后自行恢复）。漂移叠加 vs 替换为推断设置，作者未确认。codex astra 评审修正了替换批次归一化错误（恢复比值曾虚高 4.49 倍）、慢速档错误归因、续跑重复日志 1,555 行；叠加批次日志已去重、比较脚本已修正。新增运行登记 13 条（初始 1 + 叠加 7 + 替换 4 + 同模式无漂移参照 1），整篇与累计篇数不变，图 5b 仍缺第三输入生成器。[这批经验](REPRODUCTION_DIAGNOSIS.md#漂移实验先算补偿边界)
 

@@ -25,7 +25,7 @@
 
 - [Osborne 与 Nielsen，量子相变中的纠缠](OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)。部分复现。临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。缺完整 XY 参数族和原文有限温度比较。
 
-- [Wootters，双量子比特形成纠缠](WOOTTERS_EOF_COMPARISON.md)。部分复现。Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。
+- [Wootters，双量子比特形成纠缠](WOOTTERS_EOF_COMPARISON.md)。完整仿真复现。18 个输入的显式分解均达到下界，平均熵与闭式最大相差 3.37×10⁻¹⁵ bit，360 个随机分解均符合原容差。[旧优化与旧闭式](results/wootters-eof-20261220/metrics.json)的最大差为 1.25×10⁻⁸ bit，超过 10⁻⁹。固定优化输出，改用稳定闭式后最大差降至 6.16×10⁻¹³ bit。[逐态对照](results/wootters-optimal-20261226/comparison.csv)
 
 - [Dür、Vidal 与 Cirac，三比特 GHZ/W 不等价纠缠](DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)。完整复现。实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。
 

@@ -15669,6 +15669,80 @@ Compare all S8a/b settings, reusing the seed-17 primary trajectories.
 
 
 
+## [sivak_extend.py](scripts/sivak_extend.py)
+
+Extend the archived Fig. 5c pilot trainings from 500 to --epochs (default 2000).
+
+Seeds fresh output folders from the archived pilot checkpoints (state.npz plus
+training/evaluation/reference CSVs, and rates_*.npy for the P=30 PilotMemory
+cache), monkeypatches sivak_static.EPOCHS, and resumes sivak_static.train with
+checkpoint=True. The archived 500-epoch results stay untouched.
+
+Resume semantics (sivak_static.train): rows with epoch < 500 are reloaded,
+epochs 500..2000 are trained and evaluated. For P=1,10 the epoch-500
+evaluation is re-measured with the non-final sample budget SAMPLES[d] (the
+archived row used the 2**20 final budget), because sivak_arity_transfer.Pilot
+keys the final budget on sim.EPOCHS. For P=30 the PilotMemory cache returns
+the archived epoch-500 row (rates_500.npy is copied for validation). The
+final evaluation.csv therefore holds epochs 0..2000 without duplicates.
+
+### `source(d, p)`
+
+
+
+### `seed(target, d, p)`
+
+Copy the archived pilot checkpoint into target. Idempotent and strict.
+
+Refuses to write through symlinks (target itself or its parent) so an
+archived original can never be overwritten, and raises if any archived
+source file is missing instead of silently skipping.
+
+### `memory_cls_for(out, p)`
+
+
+
+### `extend(job, *, out, epochs)`
+
+
+
+### `main()`
+
+
+
+## [sivak_extend_analysis.py](scripts/sivak_extend_analysis.py)
+
+Analyze the extended (2000-epoch) Fig. 5c pilot trainings.
+
+For each (d, P) job, fit the learning-speed slope (100 gamma) on the archived
+500-epoch prefix and on the full 2000-epoch trajectory, in the reciprocal
+(x=1/q-1) and Eq. (8) (x=1-q) coordinates, and compare with the paper red
+lines. An epoch-cutoff sweep of the pooled reciprocal-axis slope tests the
+undertraining hypothesis behind the 500-epoch gamma gap. Reuses
+sivak_static_analysis.speed_points so differencing and window conventions
+match the earlier speed analyses (valid = >= 25 failures; reciprocal window
+0 < x < 1; Eq. (8) window 0 < x <= 0.5).
+
+### `points_for(ev, d, optimum, reciprocal)`
+
+
+
+### `load(folder, p, d, sources=None)`
+
+
+
+### `pooled(rows, key, value)`
+
+
+
+### `analyze(folder, sources=None)`
+
+
+
+### `main()`
+
+
+
 ## [sivak_fields.py](scripts/sivak_fields.py)
 
 Frozen field contrasts, conditional binomial delta method; Python 3.11 stdlib.
@@ -15742,6 +15816,70 @@ Expected events per epoch for a perfectly tracked optimum, with no sampling.
 
 
 ### `compare.point(label, floor, epoch, factor=1.0, extra=None)`
+
+
+
+## [sivak_floor_sweep.py](scripts/sivak_floor_sweep.py)
+
+Controlled floor-noise scan for the Fig. 5c gamma gap.
+
+Single-variable probes on top of the fixed-sensitivity protocol (exact
+mean_omega = 4e-3/30, batch key 1e6*d+3e4*p, plain x-axis, fixed decoder):
+
+* level arms: irreducible_error scaled by c in {0.5, 1, 2, 4} (per-gate
+  pattern unchanged, mean scaled).
+* pattern arm: at c=1, replace the uniform floor with the pilot batch's
+  two-level gate-class pattern (1 for the first 2d^2-1 positions, 2 for the
+  rest), normalised to the same mean — isolates pattern shape from level.
+
+Saturation failures are recorded in failed.txt and do not abort the scan.
+
+### `class FloorScaled(sim.Memory)`
+
+Fixed-sensitivity memory with a scaled or re-patterned floor.
+
+### `FloorScaled.__init__(self, d, p, floor_scale=1.0, gate_pattern=False)`
+
+
+
+### `FloorScaled.measure(self, rates, epoch, seed, *, shots=None)`
+
+
+
+### `train_one(job, *, out)`
+
+
+
+### `main()`
+
+
+
+## [sivak_floor_sweep_analysis.py](scripts/sivak_floor_sweep_analysis.py)
+
+Analyze the controlled floor-noise scan for the Fig. 5c gamma gap.
+
+Fixed-sensitivity protocol (exact mean_omega = 4e-3/30) with floor level
+scaled by c in {0.5, 1, 2, 4} and a mean-preserving gate-class pattern arm.
+All gammas use the same fixed window as the earlier sweeps (speed_points:
+>=25 failures, reciprocal 0<x<1, centred differences, origin fit, pooled
+over d=3,5,7). Limited-claims style: report trends and bounded comparisons,
+no extrapolation verdicts beyond the sampled range.
+
+### `arm_gamma(root, p, d)`
+
+
+
+### `analyze(folder)`
+
+
+
+### `analyze.pool_arm(p, arm_name, root_for)`
+
+Per-d rows plus a merge over eligible distances (>=5 valid points
+AND a floor reference with >=25 failures), the learning_speed /
+velocities convention; starved distances stay in the per-d record.
+
+### `main()`
 
 
 
@@ -15882,6 +16020,64 @@ SI1000 at strength p, replacing only active gate rates by the controlled rates.
 Plot the observed start rates and the conditional d=3 upper bounds in Fig. 5b.
 
 ### `plot(folder)`
+
+
+
+## [sivak_joint_sweep.py](scripts/sivak_joint_sweep.py)
+
+Train the five joint sensitivity and floor settings for Sivak Fig. 5c.
+
+See the protocol for the single-factor predictions and fixed-window fits.
+
+### `class JointArm(sim.Memory)`
+
+Fixed-batch memory with explicit sensitivity mean and floor scale.
+
+### `JointArm.__init__(self, d, p, mean_omega, floor_scale)`
+
+
+
+### `JointArm.measure(self, rates, epoch, seed, *, shots=None)`
+
+
+
+### `train_one(job, *, out)`
+
+
+
+### `main()`
+
+
+
+## [sivak_joint_sweep_analysis.py](scripts/sivak_joint_sweep_analysis.py)
+
+Compare joint Fig. 5c runs with the paper and independent-factor predictions.
+
+### `samples(folder, p, d, tag)`
+
+
+
+### `fixed_points(ev, ref, d)`
+
+Use the 500-epoch central differences from the two single-factor sweeps.
+
+### `predict(p, w, f, distances)`
+
+All four point clouds must cover the same distances.
+
+### `predict.pooled(folder, tag)`
+
+
+
+### `compare(groups, p, w, f, window, red)`
+
+Compare each distance and pool the actual points over eligible distances.
+
+### `analyze(folder)`
+
+
+
+### `main()`
 
 
 
@@ -16517,7 +16713,7 @@ A derivative needs the two adjacent samples, or all three edge samples.
 
 
 
-### `check_run(folder, d, p)`
+### `check_run(folder, d, p, *, reference_dir=None)`
 
 
 
@@ -16534,6 +16730,76 @@ Post hoc: compare the same upper gap and reconstruct Eq. (8) from the PDF.
 Plot the same reciprocal-coordinate sample selection as the fit.
 
 ### `analyze(folder, output)`
+
+
+
+## [sivak_sensitivity_sweep.py](scripts/sivak_sensitivity_sweep.py)
+
+Controlled sensitivity-mean sweep for the Fig. 5c gamma gap.
+
+Single-variable probe: everything follows the fixed-sensitivity batch
+(sivak_sensitivity.FixedSensitivity: MultiParamError default irreducible
+noise, plain x-axis, shared floors), only the per-parameter sensitivity mean
+mean_omega changes. The omega random pattern (seed 100+d) is identical
+across scales, and every scale reuses the batch key 1e6*d+3e4*p so initial
+controls and perturbation streams coincide across scales.
+
+Existing anchor points (same pattern, different means):
+  pilot batch P=1:  mean 0.004     (sivak-arity-transfer Pilot protocol)
+  pilot batch P=10: mean 4e-4
+  fixed batch P=1,10: mean 4e-3/30 ~= 1.333e-4
+The paper red lines are 8.0197 (P=1) and 3.0309 (P=10). Note the pilot batch's
+nominal means carry the calibration factor 1.32227 (pilot P=10: 5.29e-4), so
+cross-batch comparisons are not same-mean.
+
+### `class ScaledSensitivity(sim.Memory)`
+
+Fixed-sensitivity batch memory with a scaled omega mean.
+
+### `ScaledSensitivity.__init__(self, d, p, mean_omega)`
+
+
+
+### `ScaledSensitivity.measure(self, rates, epoch, seed, *, shots=None)`
+
+
+
+### `train_one(job, *, out)`
+
+
+
+### `main()`
+
+
+
+## [sivak_sensitivity_sweep_analysis.py](scripts/sivak_sensitivity_sweep_analysis.py)
+
+Analyze the controlled sensitivity-mean sweep for the Fig. 5c gamma gap.
+
+Combines the sweep runs (single-variable mean_omega scales, fixed-sensitivity
+batch protocol) with two anchors from earlier batches and asks whether a
+plausible per-parameter sensitivity mean can reproduce the paper red lines
+(gamma = 8.0197 at P=1, 3.0309 at P=10). All gammas use the same fixed
+window (speed_points: >=25 failures, reciprocal 0<x<1, centred differences,
+origin fit, pooled over d=3,5,7).
+
+### `gamma_for(folder, p, d)`
+
+
+
+### `pooled_slope(folder_map, p)`
+
+
+
+### `analyze(sweep_folder)`
+
+
+
+### `analyze._pooled(p)`
+
+
+
+### `main()`
 
 
 

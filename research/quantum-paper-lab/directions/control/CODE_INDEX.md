@@ -250,6 +250,34 @@ Eq. (29a): nearest-neighbor approximation eigenvalues.
 
 
 
+## [bennett_entanglement_concentration.py](scripts/bennett_entanglement_concentration.py)
+
+Bennett, Bernstein, Popescu & Schumacher, PRA 53, 2046 (1996): concentrating partial entanglement by local operations.
+
+### `entropy_ebits(c2)`
+
+Eq. (4): E = -c^2 log2(c^2) - s^2 log2(s^2).
+
+### `binomial_probs(n, c2)`
+
+Eq. (6): p_k = C(n,k) (cos^2 theta)^(n-k) (sin^2 theta)^k.
+
+### `schmidt_yield(n, c2)`
+
+Eq. (8) divided by n: per-pair yield of concentrated ebits, (1/n) sum_k p_k log2 C(n,k).
+
+### `procrustean_yield(c2)`
+
+Procrustean filter M = diag(tan(theta), 1) on the larger component: yield = 2 min(c^2, s^2).
+
+### `simulate_schmidt_projection(n, theta)`
+
+Explicit 2^n-pair statevector projection onto Hamming weight k; verify Eq. (6) and max-entangled residual.
+
+### `run(output, plot=False)`
+
+
+
 ## [birnbaum_blockade.py](scripts/birnbaum_blockade.py)
 
 Birnbaum et al. (2005) — Cs F=4→5, two cavity modes and fixed-detuning g².
@@ -1693,15 +1721,76 @@ Global grid scan followed by Brent refinement of |f^N_{N,1}(t)|.
 
 Offline digitized 79 bars + entanglement curve from QTransplot1rfinal.eps.
 
+### `load_eps(source, name)`
+
+Read one EPS from the arXiv source, which may be a tar archive or a directory.
+
 ### `parse_eps(tar_path)`
 
 Extract the 79 bars and entanglement polyline from the arXiv MATLAB EPS.
+
+### `parse_eps2(source)`
+
+Extract the 79 Fig. 3 bars: one vertical rectangle per N, height H -> alpha = H*4/1783.
+
+The rectangles appear as "0 H 33 0 0 -H X 2172 4 MP" (+34 width variants), ordered by N.
+
+### `_amplitude_grid(N, t_max=T_MAX)`
+
+
+
+### `qualifying_segments(N, mode='amplitude', f_target=None, t_max=T_MAX)`
+
+Qualifying time segments for the Fig. 3 t0 multiplicity rule.
+
+The paper states t0 may be ANY instance whose maximum (to 3 decimal places) is
+attained within [0, T_max]. mode="amplitude" uses the paper's stated tie-break on
+|f| (3 decimals); mode="fidelity" uses the 3-decimal rounding of F (optionally
+the digitized Fig. 2 bar via f_target). Returns the list of [log10(2 t_lo),
+log10(2 t_hi)] over each contiguous qualifying run (possibly several disjoint
+peaks); an empty list means no time qualifies.
 
 ### `air_y_scaling(N)`
 
 Large-N estimate E ~ 2|J_N(2Jt_0)| at t_0=(N+0.8089 N^{1/3})/2J.
 
 ### `run(out_path, source=None, plot=False)`
+
+
+
+### `run._deviation(segments, alpha)`
+
+
+
+## [bowen_teleportation_depolarizing.py](scripts/bowen_teleportation_depolarizing.py)
+
+Bowen & Bose, PRL 87, 267901 (2001): teleportation as a depolarizing quantum channel, relative entropy and capacity.
+
+### `bell_probabilities(rho)`
+
+Eq. (16): p_i = Tr[E_i rho] where E_i = sigma_i |Psi+><Psi+| sigma_i.
+
+### `depolarizing_output(rho, probs)`
+
+Eq. (1): Lambda_T0(rho) = sum_i p_i sigma_i rho sigma_i.
+
+### `simulate_teleportation_circuit(rho_in, rho_resource)`
+
+Explicit 3-qubit Bell-measurement + Pauli-correction teleportation simulation.
+
+### `relative_entropy_singlet(rho_out)`
+
+Eq. (22)-(23): S(|Psi+><Psi+| || rho_out) = -log <Psi+|rho_out|Psi+> = -log F.
+
+### `weyl_operators(d)`
+
+Generalized Pauli U_{nm} = sum_k exp(2 pi i k n / d) |k><k+m|.
+
+### `weyl_channel_output(rho, probs, ops)`
+
+
+
+### `run(output, plot=False)`
 
 
 
@@ -2427,6 +2516,57 @@ Eqs. (69), (73): symmetric two-mode Gaussian CM with [x,p]=2i (vacuum variance 1
 
 Eqs. (71), (74), (77): entanglement, additive steering, multiplicative steering boundaries.
 
+### `decode_gimp_raster_eps(raw)`
+
+Decode the GIMP raster inside 2-CV_mu.eps to a (H, W, 3) uint8 array.
+
+### `extract_fig2_runs(img)`
+
+Locate the plot frame and ticks, then digitize the three colored curves.
+
+Returns a dict with the frame, tick pixels, linear calibration, per-color
+run centers as [nbar, mu, npix] and per-color counts of runs skipped
+because they touch the top frame (clipped divergent strokes), so the
+comparison denominator is explicit.
+
+### `extract_fig2_runs.color_mask(rgb)`
+
+
+
+### `extract_fig2_runs.longest_run_1d(flags)`
+
+
+
+### `extract_fig2_runs.nbar_of(px)`
+
+
+
+### `evaluate_fig2(extracted, tol=None, win=None, min_runs=None)`
+
+Compare digitized run centers against Eqs. (71), (74), (77).
+
+Criterion: every run center must lie within `tol` px of the analytic
+curve evaluated over an x-window of +/-`win` px (the band handles
+near-vertical strokes near the origin; endpoint rows are clamped to the
+plot frame), and each curve must keep at least `min_runs` runs. The
+calibration is refit from the stored tick pixels on every call, and
+`None` parameters resolve to the current module constants, so both the
+source path and the cached-JSON path recompute the verdict with the
+current criterion and a stale cached pass cannot survive a tightened
+criterion.
+
+### `evaluate_fig2.px_of_nbar(n)`
+
+
+
+### `evaluate_fig2.row_of_mu(mu)`
+
+
+
+### `parse_fig2_eps(path)`
+
+Decode the arXiv source EPS and return extraction plus the evaluated verdict.
+
 ### `werner_steering_values(mu)`
 
 Direct evaluation of steering criteria LHS/RHS for rho_W = mu|psi-><psi-| + (1-mu)I/4.
@@ -2443,7 +2583,7 @@ Direct evaluation of steering criteria LHS/RHS for rho_W = mu|psi-><psi-| + (1-m
 
 Locate a sign change on the physical Werner interval by bisection.
 
-### `run(output, plot=False)`
+### `run(output, plot=False, source=None)`
 
 
 
@@ -5499,11 +5639,45 @@ Evolve the uncoupled vacuum, optionally ramping linearly to the final K.
 
 Logarithmic negativity E_N = max(0, -ln(nu_tilde_-)) in units where vacuum CM = I.
 
+### `parse_matlab_eps_curves(raw, name)`
+
+Extract the three c-family curves of a MATLAB EPS figure.
+
+Returns a list of dicts (one per grey shade, brightest first = c=0.3)
+with per-x-grid upper/lower branch values: the polylines carry two y
+values at each x grid point whose identity the paper does not state.
+
+### `parse_matlab_eps_curves.close()`
+
+
+
+### `parse_matlab_eps_curves.to_data(pts)`
+
+
+
+### `damped_quench_G(K, t_max=50.0, dt=0.02, kappa=None, G0=None)`
+
+Yield the covariance matrix of the damped quench at each time step.
+
+Zero-temperature local amplitude damping with energy decay rate kappa
+(the paper says the bath coupling is chosen so this rate equals 1/Q):
+both quadrature blocks damp at kappa/2 and the diffusion kappa I keeps
+the vacuum (Gamma = I) steady for an uncoupled oscillator
+(dG/dt = A + A^T + D = 0).
+
+### `damped_quench_G.rhs(G)`
+
+
+
+### `damped_quench_en(K, pair, N, t_max=50.0, dt=0.02, kappa=None)`
+
+Endpoint log-negativity of the damped quench; see damped_quench_G.
+
 ### `_first_peak_time(times, values)`
 
 
 
-### `run(output, plot=False)`
+### `run(output, plot=False, source=None)`
 
 
 
@@ -7033,7 +7207,7 @@ Horodecki, Horodecki & Horodecki, PRA 60, 1888 (1999): general teleportation cha
 
 Overlap with maximally entangled state |Psi_+> = (1/sqrt(d)) sum_i |ii>.
 
-### `teleportation_fidelity_from_choi(rho, d=2)`
+### `teleportation_fidelity_from_choi(rho, d=2, n_samples=200, seed=7)`
 
 Apply the channel represented by a normalized Choi state to Haar inputs.
 
@@ -7049,9 +7223,100 @@ Maximum Bell overlap under local unitaries.
 
 Sec. VI: filter p|Phi+><Phi+| + (1-p)|01><01| on both sides.
 
+### `p_plus(d)`
+
+Maximally entangled state |Psi_+> = (1/sqrt(d)) sum_i |ii> and projector.
+
+### `sigma_F_state(F, d=3)`
+
+Eq. (st1): sigma_F = F P_+ + (1-F) |01><01|, quasi-distillable.
+
+### `rho_F_state(F, d=3)`
+
+Eq. (st2): rho_F = F P_+ + (1-F)/d sum_i |i, i+1><i, i+1|, has a threshold.
+
+### `paper_AB_filter(n, d=3)`
+
+Sec. VII filter A_n = diag(1/n,1,1), B_n = diag(1,1/n,1/n).
+
+### `conclusive_fraction(rho, A, B, psi)`
+
+Output singlet fraction and success probability of the filter A x B.
+
+### `_obj_diag(params, rho, psi, d)`
+
+
+
+### `_obj_general(params, rho, psi, d)`
+
+
+
+### `optimize_conclusive_fraction(rho, d=3, seed=7, general_starts=10, maxiter_general=6000, maxiter_diag=3000)`
+
+Best output singlet fraction over local filters A x B (multi-start).
+
+Diagonal log-parametrized filters with structured near-singular starts,
+plus general complex filters from random starts. Paired near-singular
+starts (A = diag(eps,1,~0), B = diag(1,eps,~0) and cyclic permutations)
+cover the constructive high-fidelity filters; without them the search
+misses the known 2/3 limit on the threshold state rho_F. Returns
+(best F, n_starts, best filter dict). The value is a lower bound on the
+sup over all filters.
+
+### `_normalized_filter(A, B)`
+
+Scale each filter to operator norm 1 so the success probability is physical.
+
 ### `horodecki_ppt_bound_entangled(b)`
 
 Exact 2x4 edge PPT entangled state of Eq. (23) in Lewenstein et al. (arXiv:quant-ph/0005014).
+
+### `run(output, plot=False)`
+
+
+
+### `run.random_cptp_choi(d, rng)`
+
+Choi state of a random channel from a unitary on system x environment.
+
+### `run.partial_trace_output(rho, d)`
+
+
+
+## [huelga_ramsey_entanglement.py](scripts/huelga_ramsey_entanglement.py)
+
+Huelga, Macchiavello, Pellizzari, Ekert, Plenio & Cirac, PRL 79, 3865 (1997): frequency standards with quantum entanglement.
+
+### `limit_uncertainty(n, gamma=1.0, T=1.0)`
+
+Eq. (14): |delta_omega|_opt = sqrt(2 e / (n tau_dec T)) = sqrt(2 gamma e / (n T)).
+
+### `uncorrelated_uncertainty(t, n, gamma, T, phase=np.pi / 2)`
+
+Eq. (12): standard Ramsey spectroscopy on n uncorrelated ions.
+
+### `ghz_uncertainty(t, n, gamma, T, phase=None)`
+
+Eq. (15): GHZ state with N = T/t shots, P_n = (1 + cos(n Delta t) exp(-n gamma t))/2.
+
+### `symmetric_dicke_basis(n)`
+
+Normalized Dicke states |D_k> symmetrized as |k> + |n-k> for k <= n/2 (paper Eq. 24-25).
+
+### `spin_matrices(n)`
+
+
+
+### `generalized_ramsey_sensitivity(a, Sx_sub, Sy2_sub, n, gamma=1.0, T=1.0)`
+
+Eqs. (21)-(22): optimal t_opt and sensitivity for transverse spin measurement S_x.
+
+### `qfi_optimal_sensitivity(n, a, t, gamma=1.0, T=1.0, phase=math.pi / 2)`
+
+Braunstein-Caves optimal measurement: exact QFI of dephased 2^n state after free evolution.
+
+Local dephasing damps each computational coherence |x><y| by exp(-gamma*t*d_H(x,y));
+intermediate Dicke coherences involve pairs with d_H != |k-k'|, so full-space evaluation is essential.
 
 ### `run(output, plot=False)`
 
@@ -7198,6 +7463,30 @@ Eq. (14): x_pm = (-mu +- sqrt(mu^2 - 4w^2 + 4 Delta^2)) / (2(w + Delta)).
 ### `pfaffian_4x4(B)`
 
 
+
+### `run(output, plot=False)`
+
+
+
+## [klm_linear_optics.py](scripts/klm_linear_optics.py)
+
+Knill, Laflamme & Milburn, Nature 409, 46 (2001): efficient linear optics quantum computation.
+
+### `klm_unitary()`
+
+Eq. (9): 3-mode symmetric optical unitary for the NS gate.
+
+### `fock_states(n_modes, max_photons)`
+
+
+
+### `fock_transform_matrix(states_in, states_out, U)`
+
+Exact bosonic transition amplitudes <s_out| phi(U) |s_in> via the permanent formula.
+
+### `_basis_with_photon(states, im, mode, photons, anc)`
+
+Input state with `photons` bosons in `mode` (0 or 1) tensored with ancilla amplitude.
 
 ### `run(output, plot=False)`
 
@@ -7680,6 +7969,75 @@ can safely overwrite a partially written tail after interruption.
 
 
 ### `Replay.flush(self)`
+
+
+
+## [mot_fig5a.py](scripts/mot_fig5a.py)
+
+Fig. 5a continued-learning deployment for the MOT DDPG agent (Nat. Commun. 15, 8532 (2024)).
+
+Deployment phase of Fig. 5a: after the initial 30k training episodes, exploration is
+deactivated while learning continues, and the hidden detuning offset drifts at a fixed
+rate (clipped at +/-5 Gamma). The per-episode random offset of the training phase is
+kept and the drift is added on top ("an additional change of the environment"). The
+replay memory of the initial phase is carried over so continued learning samples the
+same recent-experience window (last 40k episodes) as regular training.
+
+The initial phase reuses scripts/run_mot.py:
+  .venv/bin/python -B scripts/run_mot.py --source <upstream> --output results/mot-fig5a-init-20261224       --seed 42 --heatup-episodes 1000 --training-episodes 29000 --threads 1 [--resume]
+
+Deployment runs one process per drift rate (7 rates), resumable:
+  .venv/bin/python -B scripts/mot_fig5a.py deploy --source <upstream>       --init results/mot-fig5a-init-20261224/checkpoint.pt       --output results/mot-fig5a-r1.6-20261224 --rate 1.6 [--resume]
+
+The published Fig. 5a curves (drift inputs and reward traces) were extracted from the
+journal PDF into results/mot-fig5a-20261211/drift-and-paper-curves.csv.
+
+### `drift_offset_mhz(rate, absolute_episode, initial_episodes=INITIAL_EPISODES)`
+
+Fig. 5a upper panel: linear ramp after the initial phase, clipped at +/-5 Gamma.
+
+### `carry_over_replay(src, dst, old_max, new_max)`
+
+Copy the initial replay and enlarge episode capacity from old_max to new_max.
+
+Frames move to zlib-compressed sqlite rows with the enlarged shape (raw 50x50x26
+uint8 frames for 140k episodes would need ~9 GB per rate); measurements/actions/
+rewards stay as enlarged npy memmaps. The source replay is left untouched.
+
+### `run(args)`
+
+
+
+### `run.save(status='running')`
+
+
+
+## [mot_fig5a_compare.py](scripts/mot_fig5a_compare.py)
+
+Compare local Fig. 5a deployment reward traces against the published curves.
+
+Primary metric: the smoothed reward of rate r divided by the no-drift (rate 0)
+trace at the same episode. The no-drift trace is the reference because both the
+published curves and the local run keep improving after episode 30k, so a fixed
+pre-deployment baseline misstates the plateau. The published curves were extracted
+from the journal PDF (already smoothed by the authors, moving average size 32);
+local raw per-episode rewards are smoothed the same way here. Same-sign pairing:
+the author's negative rates and the local negative drift are both the direction
+that is hard to compensate with the action slack (see protocol.md).
+
+### `smooth(values, window=WINDOW)`
+
+
+
+### `load_paper(path)`
+
+
+
+### `load_local(deploy_dir)`
+
+
+
+### `main()`
 
 
 
@@ -8610,7 +8968,55 @@ Eq. (15): normalized variance of n_a - n_b.
 
 
 
-### `run(output, plot=False)`
+### `parse_fidelity_eps(path)`
+
+Extract the four IPS fidelity curves and the TWB dash segments of Fig. 4.
+
+The EPS (Mathematica via PScript5) draws the plot inside a clip rectangle; the
+four IPS curves are the longest polylines, and the dashed TWB line is rendered
+as many short polylines. Axis calibration uses the tick-mark coordinates.
+Returns dict(curves={tau_eff: [(x, F), ...]}, twb_points=[(x, F), ...]).
+
+### `parse_fidelity_eps.to_x(px)`
+
+
+
+### `parse_fidelity_eps.to_f(py)`
+
+
+
+### `parse_fidelity_eps.points(p)`
+
+
+
+### `parse_xvstaueff_eps(path)`
+
+Extract the solid x_th(tau_eff) curve of Fig. 5 from the arXiv source EPS.
+
+The solid curve is split into four polylines at internal breakpoints; they chain
+end-to-start. Calibration uses the major tick marks: px 939 <-> tau_eff 0.5,
+px 2488 <-> 1.0, py 1504 <-> x_th 0, py 547 <-> 1 (the curve endpoints sit exactly
+at (0.5, 0) and (1, 1), and the paper's own x=1/3 dash-dot line lands at py 1185).
+Returns [(tau_eff, x_th_paper), ...] sorted by tau_eff.
+
+### `parse_xvstaueff_eps.points(p)`
+
+
+
+### `compare_fig5_eps(curve_pts)`
+
+Compare the digitized Fig. 5 x_th curve against local Brent roots of Eq. (22).
+
+### `compare_fig4(fig4, curves_ref=None)`
+
+Pointwise comparison of the digitized Fig. 4 against Eqs. (22) and (23).
+
+Documented narrow allowance for curve (a)'s first point, which sits on the bottom
+frame line (F=0.5) and appears pinned there by the plotting tool (inferred, author
+unconfirmed): one leading point within 4 units of the frame, deviation <= 8 units,
+all other points within tolerance. The mechanism is marked as inferred.
+
+### `run(output, source=None, plot=False)`
 
 
 
@@ -11458,6 +11864,40 @@ Procedure 2: arbitrary SU(2) rotation U_x[zeta] U_z[eta] U_x[xi] on a 5-qubit ch
 ### `run_hadamard_5q(psi_in, outcomes)`
 
 Procedure 3: Hadamard gate via X1, Y2, Y3, Y4 measurements.
+
+### `run_phase_pi2_5q(psi_in, outcomes)`
+
+Procedure 3: pi/2 phase gate U_z(pi/2) via X1, X2, Y3, X4 measurements (Eq. 31).
+
+### `_chain_output(psi_in, n_qubits, edges, angles, outcomes)`
+
+Output qubit state after measuring qubits 0..n_qubits-2 at equatorial angles.
+
+### `min_measurements_pi2(test_inputs=None)`
+
+Exhaustive search: can U_z(pi/2) be realized up to Pauli byproducts with k
+fixed equatorial Clifford-basis measurements on a (k+1)-qubit chain?
+
+A pattern counts only if for EVERY outcome combo there is a Pauli byproduct
+(a, b) -- searched over all four candidates -- that works for ALL test inputs.
+Returns dict(k -> list of feasible angle patterns) and the per-k pattern counts.
+
+### `cnot15_branch(psi2_in, outcomes)`
+
+Procedure 1: CNOT on the 15-qubit cluster of Fig. 2(a); sparse statevector.
+
+outcomes: dict qubit(0-indexed) -> bit for the 13 measured qubits. Returns the
+unnormalized 4-dim output state on qubits (7, 15) (control, target).
+
+### `_cnot15_expect(psi2_in, outcomes)`
+
+
+
+### `check_cnot15(n_inputs=4, n_random_outcomes=20, seed=20261225)`
+
+Verify Procedure 1 on the zero outcome, all 13 single-bit outcomes and random
+outcome vectors. The byproduct formula Eq. (24) is linear in the outcomes, so the
+generating set plus random spot checks covers the full 2^13 branch space.
 
 ### `run(output, plot=False)`
 
@@ -15956,6 +16396,58 @@ Construct Wootters' optimal pure-state decomposition (Eqs. 11-23).
 
 
 ### `run(output, plot=False)`
+
+
+
+## [wootters_optimal.py](scripts/wootters_optimal.py)
+
+Wootters (1998), Eqs. (11)–(24): attain the two-qubit convex roof explicitly.
+
+### `spectrum(rho)`
+
+Subnormalized columns and Eq. (10) via singular values of sqrt(rho) Y sqrt(rho)*.
+
+### `tilde_basis(v)`
+
+Solve tau u* = lambda u as a real symmetric eigenproblem, including degeneracies.
+
+### `zero_ensemble(x, lam)`
+
+Eqs. (23)–(24): close the first two sides against the aligned last two.
+
+### `pre(z)`
+
+
+
+### `optimal_decomposition(v)`
+
+Equalize signed preconcurrences, freezing one column after each rotation.
+
+### `measure(z)`
+
+Independent pure-state checks via the Schmidt spectrum and 2|det A|.
+
+### `bfgs(v, initial)`
+
+Replay the earlier QR search after removing only numerical null directions.
+
+### `bfgs.objective(params)`
+
+
+
+### `controls()`
+
+
+
+### `evaluate(name, rho, expected=None)`
+
+
+
+### `run(output)`
+
+
+
+### `run.record(name, rho, expected=None)`
 
 
 

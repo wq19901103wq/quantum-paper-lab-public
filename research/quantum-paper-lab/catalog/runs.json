@@ -8755,6 +8755,26 @@
    "metrics_path": "directions/control/results/mot-fig5a-rep-r0-20261224/metrics.json",
    "run_path": "directions/control/results/mot-fig5a-rep-r0-20261224/run.json",
    "paper_reproduced": false
+  },
+  {
+   "id": "control-wootters-optimal",
+   "direction": "control",
+   "title": "Wootters 两比特形成纠缠的最优分解",
+   "summary": "12 个原输入和 6 个对照全部取到下界，平均纠缠最大差 3.37×10⁻¹⁵ bit。360 个随机分解均未超出下界容差。保留旧优化输出，只换闭式计算，最大差由 1.25×10⁻⁸ 降至 6.16×10⁻¹³ bit。",
+   "limitations": "第 3、8、11 态的 BFGS 报精度损失，保留原失败记录。最优性按原文构造及独立熵计算判定。有限样本不能代替一般证明。",
+   "metrics_path": "directions/control/results/wootters-optimal-20261226/metrics.json",
+   "run_path": "directions/control/results/wootters-optimal-20261226/run.json",
+   "paper_reproduced": true
+  },
+  {
+   "id": "qec-sivak-joint-sweep",
+   "direction": "qec",
+   "title": "Sivak 图 5c 的底噪与灵敏度联合扫描",
+   "summary": "15 组均完成。五种设置的合并斜率均低于原图红线，P=1 最高 3.674 对 8.020，差 −4.346。P=10 最高 0.835 对 3.031，差 −2.196。",
+   "limitations": "只测 d=3、5、7，每种条件一个训练键。先验固定，三距结果不能确认七距的规模规律。含推断设置，作者未确认。",
+   "metrics_path": "directions/qec/results/sivak-joint-sweep-20261225/metrics.json",
+   "run_path": "directions/qec/results/sivak-joint-sweep-20261225/run.json",
+   "paper_reproduced": false
   }
  ]
 }
