@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "id": "control-mot-timing",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/mot_timing.py",
+    "scope": "部署前 138 批评估的奖励形状、图 5a 的 6 种时间网格和两组漂移输入。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "command": [
+    "python",
+    "-B",
+    "scripts/mot_timing.py",
+    "--pdf",
+    "<journal-pdf>"
+  ],
+  "inputs": [
+    "control-mot-fig5a-init"
+  ],
+  "author_commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
+  "preset_sha256": "2f1cea199e53849579b6d3a3034975ddd0d407f0f3e1deb853baa46effaa64c8",
+  "environment": "Python 3.11.15, NumPy 1.26.4, scipy 1.12.0, PyTorch 2.7.1, h5py 3.16.0, pdftocairo 26.06.0",
+  "sha256": {
+    "scripts/mot_timing.py": "9c1cb1bac6df0c470211466d7f80064ffbe6a4d1a03c95692fcdaf9079e2b874",
+    "scripts/compare_mot_fig5a.py": "d3926aed31e3955474f553607f539735677329336dbd0499383af85491ecb16f",
+    "scripts/mot_fig5a_compare.py": "cfdd01537e86dd6d5e2f893a6a78ee59fb5d46f00dab514f70374ae3710e7426",
+    "tests/test_mot_timing.py": "341f45328ea29977955c67a1dc334fff96ae16d3df133651ea7ed1de572b44e3",
+    "results/mot-fig5a-20261211/drift-and-paper-curves.csv": "ec5586c11a4fad01f9991b380e18322df6f5d41efdee663ea578ec8c26b8d0e9",
+    "results/mot-timing-20261226/drift.csv": "115b64eb6eb8d9f708cd89f33919f7a1d1bff08920e63c443a0b769c886465ce",
+    "results/mot-timing-20261226/endpoints.csv": "526f1c40eced9b6d407d63ea347aceb4b807882958af54477a896dee97edfd5d",
+    "results/mot-timing-20261226/initial.csv": "3b4832ef5f6da4d5c7915bc335f5992f8ce720bd94ad6a7fd8455b28bb8d5fbc",
+    "results/mot-timing-20261226/metrics.json": "81a02daa80e2cce9da4c8de219abec6709f5828a4ced2a3a28987ba61dcd869e",
+    "results/mot-timing-20261226/protocol.md": "5c3da703f9b1a95ff45e9f9814d097b60238ac584d0df564b5a3af2179a7f2a4",
+    "results/mot-timing-20261226/shapes.csv": "92f664b8dd6ca5e7718620cc77603592df00197592f65385a7a56565dfa05f0b",
+    "results/mot-timing-20261226/timing.csv": "0baa560f9f0bef24960479354940d729bc87052cf728afbb08ec64ff2fdf6c55"
+  }
+}

@@ -9340,6 +9340,38 @@ All available pairs, no endpoint padding; lag delays local labels.
 
 
 
+## [mot_timing.py](scripts/mot_timing.py)
+
+Read episode spacing and drift inputs from the published MOT figure, independently of deployment.
+
+### `save_csv(path, header, rows)`
+
+
+
+### `endpoints(d)`
+
+Cubic control points and extra points used to render curves are not samples.
+
+### `read_pdf(pdf)`
+
+
+
+### `timing(rows)`
+
+
+
+### `drift_errors(rows)`
+
+
+
+### `original_inputs(pdf, out)`
+
+
+
+### `initial_shapes(heights)`
+
+One archived seed; retain the 107 complete centered 32-sample windows.
+
 ## [mot_trajectories.py](scripts/mot_trajectories.py)
 
 Fig. 4b trajectory statistics for the paired MOT evaluation.

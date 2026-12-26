@@ -10057,6 +10057,16 @@
     "quantum-networks",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "mot-timing-comparison",
+   "path": "directions/control/MOT_TIMING_COMPARISON.md",
+   "title": "磁光阱图 5a 的回合计数和漂移单位",
+   "category": "implementation",
+   "summary": "部署前 138 批评估的奖励形状、图 5a 的 6 种时间网格和两组漂移输入。",
+   "topic_ids": [
+    "quantum-control"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -17172,7 +17182,8 @@
     "ghz-policy-comparison",
     "snap-seeds-comparison",
     "mot-fig5a-comparison",
-    "mot-limits-comparison"
+    "mot-limits-comparison",
+    "mot-timing-comparison"
    ],
    "relations": [
     {
@@ -17190,7 +17201,8 @@
      "document_ids": [
       "mot-paired-comparison",
       "mot-fig5a-comparison",
-      "mot-limits-comparison"
+      "mot-limits-comparison",
+      "mot-timing-comparison"
      ]
     },
     {
@@ -17653,6 +17665,14 @@
      "reason": "图 5a 叠加、替换两种模式，四档快漂移末点共 136 回合。重放原动作，分别放宽装载和末步温度。",
      "document_ids": [
       "mot-limits-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-mot-timing",
+     "reason": "部署前 138 批评估的奖励形状、图 5a 的 6 种时间网格和两组漂移输入。",
+     "document_ids": [
+      "mot-timing-comparison"
      ]
     }
    ]
