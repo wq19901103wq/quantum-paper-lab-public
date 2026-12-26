@@ -6220,17 +6220,17 @@ Evolve the uncoupled vacuum, optionally ramping linearly to the final K.
 
 Logarithmic negativity E_N = max(0, -ln(nu_tilde_-)) in units where vacuum CM = I.
 
+### `matlab_paths(raw)`
+
+Unpack MATLAB MP/AP blocks, retaining integer coordinates and colors.
+
+### `matlab_paths.close()`
+
+
+
 ### `parse_matlab_eps_curves(raw, name)`
 
-Extract the three c-family curves of a MATLAB EPS figure.
-
-Returns a list of dicts (one per grey shade, brightest first = c=0.3)
-with per-x-grid upper/lower branch values: the polylines carry two y
-values at each x grid point whose identity the paper does not state.
-
-### `parse_matlab_eps_curves.close()`
-
-
+Replay the original shared-axis diagnostic, superseded by eisert_switch.
 
 ### `parse_matlab_eps_curves.to_data(pts)`
 
@@ -6259,6 +6259,110 @@ Endpoint log-negativity of the damped quench; see damped_quench_G.
 
 
 ### `run(output, plot=False, source=None)`
+
+
+
+## [eisert_switch.py](scripts/eisert_switch.py)
+
+Recompute lossless NEMS entanglement curves on the MATLAB source grids.
+
+### `extract(source)`
+
+Read the upper edge in color order. Preserve clipped vertices separately.
+
+### `ramp(omega, duration)`
+
+Exact linear-ramp solution of q'' + (1 + alpha*t) q = 0, alpha >= 0.
+
+### `ramp.fundamental(frequency)`
+
+
+
+### `staircase(omega, count, dt=0.1, denominator=None)`
+
+Diagnostic: update coupling every 0.1 with count endpoint-inclusive levels.
+
+### `class Pair()`
+
+Two exchange-symmetric sites. Return log2 negativity in the vacuum-I convention.
+
+### `Pair.__init__(self, K, second)`
+
+
+
+### `Pair.curve(self, time, state=None, signed=False)`
+
+
+
+### `Pair.curve.cross(x, y)`
+
+
+
+### `compare_quench(source)`
+
+
+
+### `peaks(pair, state)`
+
+
+
+### `peaks.refine(i)`
+
+
+
+### `switches(source)`
+
+
+
+### `long_pair(n, geometry, size=4096)`
+
+Fourier/cosine or sine quadrature for the 1,n reduced state.
+
+### `front(pair, t0)`
+
+
+
+### `distances()`
+
+
+
+### `edge()`
+
+
+
+### `independent_check(n=501, time='2764.32', size=4096)`
+
+Full two-site PT spectrum without exchange-block reduction.
+
+### `calibration(rows)`
+
+
+
+### `discrete_checks(source)`
+
+
+
+### `noisy_peaks(source)`
+
+Local thermal Markov diagnostic, not the finite-bath model.
+
+### `plot(out)`
+
+The printed peak rule and the resolution-sensitive distance check.
+
+### `plot.data(name)`
+
+
+
+### `run(out, directory=None)`
+
+
+
+### `run.save(name, data)`
+
+
+
+### `run.table(name, columns, rows)`
 
 
 

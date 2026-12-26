@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 18:33（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 45 篇、正在运行 1 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 18:51（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 45 篇、正在运行 1 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **52** | **45** | **1** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**892 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**893 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -84,7 +84,7 @@
 | [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 部分复现。例 1–4 的十个原输入在全部双量子比特可分态上优化，相对熵最大差 1.46×10⁻⁹ nat。图 2 的 482 个折点均吻合。最大纠缠态按定义得到 0.585786，式 (42) 给 1。 [逐例结果](../directions/control/results/vedral-ppt-20261226/examples.csv) · [复跑](../directions/control/results/vedral-ppt-20261226/run.json) |
 | [Gutiérrez 等的逐门噪声与 Steane 码伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 表 VI 相干 Z 的三次、四次标度符合。系数原文 558、7870，本次 168、4067.125。表 XII 的失真、距离阈值原文 7.92、39.8 毫弧度，本次 11.016、60.673。 含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。 [结果](../directions/qec/results/gutierrez-cat-20261226/metrics.json) · [复跑](../directions/qec/results/gutierrez-cat-20261226/run.json) |
 | [Adesso 与 Illuminati，最优传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 部分复现。图 1 九条曲线的 304 个顶点在横纵各 5 单位内。三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，论文网络的最优保真度为 0.498671，未超过 0.5。 [九条曲线](../directions/control/results/adesso-teleportation-20261226/figure.csv) · [复跑](../directions/control/results/adesso-teleportation-20261226/run.json) |
-| [Eisert 等，纳米机械振子阵列纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md) | 修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。 弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。 [结果](../directions/control/results/eisert-nems-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/eisert-nems-entanglement-20261220/run.json) |
+| [Eisert 等的机械链开关与远端纠缠](../directions/control/EISERT_SWITCH_COMPARISON.md) | 图 1 无损曲线通过 2,695/2,700 点，按共同纵轴比例推断可通过全部。图 2 取第一个局部峰通过 0/100。c=0.1 的无限链在 n=504 仍有 0.000002091 的正峰。含推断设置，作者未确认。原始开关与选峰程序、有限热库的模式数、截止频率和耦合标定仍缺。 |
 | [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 1、2、4 的 856 个点吻合。图 5 按门定义积分，正增益从原图 32 个格点变为 26 个。去掉相位里的 h 能重现图线，但该改法与测量定义不一致。 [图 5 逐点表](../directions/control/results/parker-surfaces-20261226/fig5.csv) · [复跑](../directions/control/results/parker-surfaces-20261226/run.json) |
 | [Browne 等，高斯化与蒸馏](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | 部分复现。两版图 2、3 和 v5 图 4 吻合，含推断设置，作者未确认。v1 增益峰位置 λ=0.411760，高度超差。归一化态收敛有反例。 [两版对照](../directions/control/results/browne-iterations-20261226/curves.csv) · [复跑](../directions/control/results/browne-iterations-20261226/run.json) |
 | [Volya 与 Zelevinsky 的开放多体系统超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md) | 部分复现。图 5 两种间距都分出 35 个快态和 35 个慢态。图 6 重现有效占据数越界。图 7 间距 50 时原图升高 84.18 个百分点，32 个样本只升高 39.48–62.35 个百分点。 [三档曲线](../directions/control/results/volya-occupancies-20261226/fractions.csv) · [复跑](../directions/control/results/volya-occupancies-20261226/run.json) |
@@ -125,7 +125,7 @@
 
 ## 正在运行（1 篇）
 
-[Reinschmidt 等的磁光阱控制](../directions/control/MOT_PAIRED_COMPARISON.md)累计列为部分复现。图 4b 补偿 82.90%，原图约 93.98%，转冷提前一步。[图 5a](../directions/control/MOT_FIG5A_COMPARISON.md)已完成叠加七档、替换四档快漂移及同模式零漂移。[快漂移末点](../directions/control/MOT_LIMITS_COMPARISON.md)未恢复。替换模式 ±0.33 两档从同一初训断点续跑，截至 18:33 各至少完成 5,000/110,000 个部署回合，待按 110 个同回合读数比较。图 5b 缺扩展生成器。
+[Reinschmidt 等的磁光阱控制](../directions/control/MOT_PAIRED_COMPARISON.md)累计列为部分复现。图 4b 补偿 82.90%，原图约 93.98%，转冷提前一步。[图 5a](../directions/control/MOT_FIG5A_COMPARISON.md)已完成叠加七档、替换四档快漂移及同模式零漂移。[快漂移末点](../directions/control/MOT_LIMITS_COMPARISON.md)未恢复。替换模式 ±0.33 两档从同一初训断点续跑，截至 18:51 各至少完成 17,000/110,000 个部署回合，待按 110 个同回合读数比较。图 5b 缺扩展生成器。
 
 ## 缺少条件（24 篇）
 
@@ -164,6 +164,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 18:51，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向最接近的 Schuld 表 II 缺原始特征处理和样本划分，全池未找到只差一项且资料齐全的候选。续算[Eisert 等的机械链开关与远端纠缠](../directions/control/EISERT_SWITCH_COMPARISON.md)。图 1 无损曲线通过 2,695/2,700 点，按共同纵轴比例推断可通过全部。图 2 取第一个局部峰通过 0/100。c=0.1 的无限链在 n=504 仍有 0.000002091 的正峰。含推断设置，作者未确认。原始开关与选峰程序、有限热库的模式数、截止频率和耦合标定仍缺。磁光阱的两组训练继续运行。
+
+## 12 月 26 日 18:33 的磁光阱快漂移
 
 2026-12-26 18:33，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条末窗重放记录。AI 方向最接近的 Schuld 表 II 仍缺预处理和原始划分，[同期教程](https://medium.com/qiskit/building-the-worlds-smallest-quantum-classifier-7da7cd845b84)只演示三个样本。全池未找到只差一项且资料齐全的候选。续算[磁光阱快漂移后的装载和冷却限制](../directions/control/MOT_LIMITS_COMPARISON.md)。图 5a 快漂移停止后，末点高度比原图 0.958–1.026，实算奖励比 0.018–0.261。固定末窗偏移和装载噪声，八组上界 0.036–0.310。两档在途训练未计入已完成记录。
 

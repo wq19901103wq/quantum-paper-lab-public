@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "id": "control-eisert-switch",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/eisert_switch.py",
+    "scope": "八振子环与开链的无损曲线、线性开关与峰值规则、传播距离、两种温度单位下的马尔可夫参照。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-W",
+    "error::RuntimeWarning",
+    "scripts/eisert_switch.py",
+    "--source",
+    "<unpacked-v3>",
+    "--plot"
+  ],
+  "environment": "Python 3.11, NumPy 1.26.4, scipy 1.12.0, mpmath 1.3.0, matplotlib 3.7.2, BLAS threads=1, MPLBACKEND=Agg",
+  "source": "https://arxiv.org/src/quant-ph/0311113v3",
+  "sha256": {
+    "scripts/eisert_switch.py": "af1a1f685032d1ef558477a6d9a0ca33ca5fc184d40b92cdf9bc9be22283440e",
+    "scripts/eisert_nems_entanglement.py": "705dbdccb07f2076e85129171343e2246d128a2efccbbf6fb5762c00e87031e6",
+    "tests/test_eisert_switch.py": "7600c915ddb65363dacdfaeb7439bfc5d721dc785c14370ee5adb463bf900de7",
+    "results/eisert-switch-20261226/edge.csv": "a221d5874663e9e48ce86d8880cd5fb2ad4693677c3a356c2c2872709bc92125",
+    "results/eisert-switch-20261226/front.csv": "3f110b97053b4544bd087e6e05fb285d0637a5bb314d3f7b57c927ba4a4a6bd5",
+    "results/eisert-switch-20261226/heights.json": "daafbbe7d90767bb72b7c9d944eb19043952753c5a4141f25b5c24f0603dbc12",
+    "results/eisert-switch-20261226/markov.csv": "4399a23fd3315d0dffa08f8e394f7053c87a6712572573f561bedac8c1265589",
+    "results/eisert-switch-20261226/metrics.json": "0d3406343e1a5815334a89d381e7672a93ec50ae9d08d00224ede9f0a41c89db",
+    "results/eisert-switch-20261226/peaks.png": "2808716c394dc2b500c1ca17a343bb9d7e5ecc9b51ed8fb972f2b8a3f0dad15d",
+    "results/eisert-switch-20261226/protocol.md": "6e9eab6cdce73c59785932df2f2535a8e3675eed13c8bf1b29aca06698aedd9b",
+    "results/eisert-switch-20261226/quench.csv": "1422948ea90416e1c5032bdd1173ab72973cc243d14c67222bd71b0b0da91f20",
+    "results/eisert-switch-20261226/ramps.csv": "d72f94ea659006dd59b9cce013ee3c5d02f1d667ffb81c86e35cd31dafce4253",
+    "results/eisert-switch-20261226/rounding.csv": "0bb51808d983fde3ae38a65d0d8e7b3527ab17ed19e737afd4a46227565a4c98"
+  }
+}

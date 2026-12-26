@@ -13,17 +13,15 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results/eisert-nems-entanglement-20261220"
 
-# Fig. 1 / Fig. 3 of the arXiv source are MATLAB vector EPS files. Each of the
-# three c-families is drawn as a 1001-point polyline; the noisy figures draw a
-# second branch per family whose meaning the paper does not state (it takes
-# negative values, so it cannot be a logarithmic negativity).
+# Filled MATLAB polygons return along the baseline. See eisert_switch.py
+# for calibrated, panel-specific comparisons to the source vertices.
 EPS_SHA256 = {
     "Circulant.eps": "a8458daefa158f91f373f97e18e9a77960b30d3f944a9b6d9e27e4f1975bcb6c",
     "Open.eps": "7302452a79d51c2e43b28c3a17a0437c6e49f927d5a3140579d5ae43ce09234a",
     "CirculantNoisy.eps": "e5935f102469b74fb5521633af4d82c957ecd8609e2a3c59c458c3cebeaec834",
     "OpenNoisy.eps": "7b1ebf2a56422cca08e353e16395688154c032ce39d7aa9da14d59947c17ffa0",
 }
-# Axis calibration from the inward tick marks (x ticks 0..50, y ticks 0..0.25).
+# Historical shared scale only for replaying the 2026-12-25 diagnostic.
 EPS_CAL = {"x0": 900.0, "x_scale": (6263.0 - 900.0) / 50.0,
            "y0": 4614.0, "y_scale": (4614.0 - 389.0) / 0.25}
 FIG3_Q = 1000.0
@@ -89,15 +87,8 @@ def log_negativity_pair(Gamma, i, j, N):
     return max(0.0, -math.log(nu))
 
 
-def parse_matlab_eps_curves(raw, name):
-    """Extract the three c-family curves of a MATLAB EPS figure.
-
-    Returns a list of dicts (one per grey shade, brightest first = c=0.3)
-    with per-x-grid upper/lower branch values: the polylines carry two y
-    values at each x grid point whose identity the paper does not state.
-    """
-    if hashlib.sha256(raw).hexdigest() != EPS_SHA256[name]:
-        raise ValueError(f"{name} does not match the published arXiv source")
+def matlab_paths(raw):
+    """Unpack MATLAB MP/AP blocks, retaining integer coordinates and colors."""
     txt = raw.decode("latin-1")
     body = txt[txt.index("%%EndProlog"):]
     tokens = body.replace("\n", " ").split()
@@ -154,6 +145,15 @@ def parse_matlab_eps_curves(raw, name):
                 close()
             stack = []
     close()
+
+    return segments
+
+
+def parse_matlab_eps_curves(raw, name):
+    """Replay the original shared-axis diagnostic, superseded by eisert_switch."""
+    if hashlib.sha256(raw).hexdigest() != EPS_SHA256[name]:
+        raise ValueError(f"{name} does not match the published arXiv source")
+    segments = matlab_paths(raw)
 
     def to_data(pts):
         return [((px - EPS_CAL["x0"]) / EPS_CAL["x_scale"],
