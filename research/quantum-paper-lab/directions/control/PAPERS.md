@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-343 项运行记录；完整复现 33 篇。共享基线运行不代表论文方法已实现。
+344 项运行记录；完整复现 33 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`6083133ab620a81e9f21e10a9e969cc2065f5b227de78cfce59a282570ee1ad8`
+清单 SHA256：`9a5a5bc89af729acaef9eeb5730905b3df97ef4ca1476e01ac9151efb57b1033`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2100,25 +2100,26 @@
 
 平台：双模高斯态的 GMEMS/GLEMS 标准形、纯度空间可分/共存/仅纠缠分区、热噪声纠缠猝死与平均对数负性。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。
+当前状态：**参考实现已运行**。部分复现。图 9 主图及插图 421 个顶点均吻合。p=3、4 两端换序。p=4、S₄=1/6、a=b=1.419 时内部态比两个端点的较大值高 0.000031355 nat。
 
 运行记录：
 
 - [Extremal entanglement and mixedness in continuous variable systems 的主要定量结果能复现吗？](results/adesso-extremal-entanglement-20261220/metrics.json)：GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。 限制：误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。
+- [Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](results/entropy-inversion-20261226/metrics.json)：图 9 主图及插图 421 个顶点均吻合。p=3、4 两端换序。p=4、S₄=1/6、a=b=1.419 时内部态比两个端点的较大值高 0.000031355 nat。 限制：p=4 反例推翻两族始终包住所有态和交点唯一确定纠缠的主张。图 2 仅 26/106 通过。图 1 抽样分布未知，图 6–8 只比较截面。图 9b 的 5% 不能直接推广。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。极值高斯态的纯度分区与对数负性。
 
-可实现部分：极值高斯态的纯度分区与对数负性。
+可实现部分：按辛谱固定整体与边缘广义熵，复算两族交叉、图 9 的相对误差和内部态的对数负性。
 
-缺少的条件：误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。
+缺少的条件：图 2 的作图条件未知。p=4 的内部态超出两端上界，交点仍有非零极差。
 
-比较方式与限制：误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。 详见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：p=4 反例推翻两族始终包住所有态和交点唯一确定纠缠的主张。图 2 仅 26/106 通过。图 1 抽样分布未知，图 6–8 只比较截面。图 9b 的 5% 不能直接推广。 见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 70, 022318 (2004)；arXiv:quant-ph/0402124v3](https://arxiv.org/abs/quant-ph/0402124)：式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。
+- [Physical Review A 70, 022318 (2004)；arXiv:quant-ph/0402124v3](https://arxiv.org/abs/quant-ph/0402124)：第 III、VII–IX 节，表 I，图 1–4、6–9。
 
 ## Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox
 

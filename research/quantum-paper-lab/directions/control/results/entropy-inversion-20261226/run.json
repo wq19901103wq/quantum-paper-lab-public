@@ -1,0 +1,69 @@
+{
+  "experiment": {
+    "id": "control-entropy-inversion",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/entropy_inversion.py",
+    "scope": "按辛谱固定整体与边缘广义熵，复算两族交叉、图 9 的相对误差和内部态的对数负性。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.70.022318",
+  "paper_reproduced": false,
+  "scope": "按辛谱固定整体与边缘广义熵，复算两族交叉、图 9 的相对误差和内部态的对数负性。",
+  "result": "图 9 主图及插图 421 个顶点均吻合。p=3、4 两端换序。p=4、S₄=1/6、a=b=1.419 时内部态比两个端点的较大值高 0.000031355 nat。",
+  "limitations": "p=4 反例推翻两族始终包住所有态和交点唯一确定纠缠的主张。图 2 仅 26/106 通过。图 1 抽样分布未知，图 6–8 只比较截面。图 9b 的 5% 不能直接推广。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/entropy_inversion.py",
+    "--output",
+    "results/entropy-inversion-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_entropy_inversion.py"
+  ],
+  "reproduction_guide": "ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/entropy_inversion.py": "1fbbdf28beb54883a313ed1ded1cab6ee1a55ef909803815d15b7e4479c8aa24",
+    "scripts/adesso_extremal_entanglement.py": "1202a24a14b3ae5327e0cd764fcefe6ec06198c0bc54787f1da9380e1dddc509",
+    "scripts/adesso_gaussian_ordering.py": "c4f18dacc8cbb3ab26c215792fe6b7ca5906f8d782d61bcc381d826d4ae4a053",
+    "scripts/wolf_gaussian_eof.py": "e4ea93e8b41dba9e3ca2f52a108cbdd38ac0d17c3c69730f77a0ca03df7107b4",
+    "tests/test_entropy_inversion.py": "5211a91344d7ee92d3ed752498f8b6b9140d501e5e8d8ce104aea228b84a7308",
+    "results/adesso-extremal-entanglement-20261220/metrics.json": "b5e8a0b0d70d186cbc2a7e821074644d37d58abb795b889a9785adf8d72d6470",
+    "results/entropy-inversion-20261226/comparison.png": "30604894e1a50a7afce6a10666adfa6e336199eb24bcb42364c0f3880ec79959",
+    "results/entropy-inversion-20261226/counterexample.json": "34cdc9a71534ce852e9dc07031304653d0cc1c561b34fe5021727a82e65d3bba",
+    "results/entropy-inversion-20261226/curves.csv": "371b8059902b2e1c89899ac2bcb493c268f10a6f2a115daf003ae9ff3678ca70",
+    "results/entropy-inversion-20261226/hierarchy.csv": "1697ac6a4f58e62219427e6240cddab7b5e5e8a2d8aa03bbfaa051796b74bd39",
+    "results/entropy-inversion-20261226/metrics.json": "f3f20575216b197588fd287c7fa02ad24b9d8cdc4d59a8ce930e98ca8e56f369",
+    "results/entropy-inversion-20261226/protocol.md": "b46f8859debcd386aeef29be2a38fc0c348451e298ced2bc54ed47aecf3d1136",
+    "results/entropy-inversion-20261226/regions.csv": "463b17df53d3ec79deda04eaf375ad110a5905177c9319f5fbe41dcedbc48fa4",
+    "results/entropy-inversion-20261226/sections.csv": "ee9a4bb9c3bd0eb41e02073b8f8b0b10e6df7bac5f380a9ae71bb1541decf608",
+    "results/entropy-inversion-20261226/vertices.json": "5d4af050743c8a4379b7526963cec56a2c81bdfa777130a6254aa1afe01b2030"
+  },
+  "archive_note": "quant-ph/0402124v3，首次用 --source 提取 EPS，默认读 vertices.json。NumPy default_rng(20261226) 双模两万组画图，另测三模和五模。无训练和筛选。",
+  "source_sha256": {
+    "paper.pdf": "6b6ca0b5c53d7aec0e416096dd8a04dfc7ce10825d0a068d61f12c95d75a14f2",
+    "source.tar": "216f6797c7b18e2fb8e9518211b6d2fbc0b59e6b3f7fc5b4d346b1e635a4ba29"
+  }
+}

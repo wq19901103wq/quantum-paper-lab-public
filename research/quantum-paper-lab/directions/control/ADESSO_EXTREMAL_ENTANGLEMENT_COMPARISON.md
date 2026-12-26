@@ -1,28 +1,60 @@
-# Adesso、Serafini 与 Illuminati：连续变量体系中的极值纠缠与混度
+# Adesso、Serafini 与 Illuminati 的连续变量极值纠缠
 
-**部分复现**　GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。
+**部分复现。** 图 9 的 421 个顶点全部吻合，p=3、4 的两类候选态确实互换次序。但 p=4 时，在两端同样纠缠的参数处，另一个相同熵的态还能有更高的对数负性。这推翻了图 6–8 所依赖的普遍上下界，也反驳了交点处纠缠由给定熵唯一确定的说法。
 
-误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。
+[quant-ph/0402124v3](https://arxiv.org/abs/quant-ph/0402124v3) · [Phys. Rev. A 70, 022318](https://doi.org/10.1103/PhysRevA.70.022318) · [判据](results/entropy-inversion-20261226/protocol.md) · [计算汇总](results/entropy-inversion-20261226/metrics.json) · [运行及原件摘要](results/entropy-inversion-20261226/run.json)
 
-## 原文和比较范围
+按题名及作者检索期刊、arXiv 与 GitHub，取得 v3 PDF、原 TeX 及 EPS，未找到作者计算程序。已读[旧结果](results/adesso-extremal-entanglement-20261220/metrics.json)和原图后复核，沿用 ff3e258c 的标准形、辛谱对角化、表 I 及热噪声计算。此处只判断 v3。真空辛值为 1，对数负性 E_N=max(0,−ln ν̃₋)，单位 nat。无训练、挑选或提前停止。
 
-[Extremal entanglement and mixedness in continuous variable systems](https://arxiv.org/abs/quant-ph/0402124)，Physical Review A 70, 022318 (2004)，arXiv:quant-ph/0402124v3。式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。
+## 一组可直接复算的反例
 
-原文目标包括式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。
+使用第 17 页图 9d 的整体熵 S₄=1/6，局域协方差均为 1.419 I。标准形相关块为 diag(q,p₋)。下表每行都保持两边的局域熵与整体熵相同。
 
-极值高斯态的纯度分区与对数负性。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/adesso-extremal-entanglement-20261220/protocol.md)。
+| 状态 | 辛谱 ν₁、ν₂ | 对数负性 | 减去较高的端点 |
+|---|---|---:|---:|
+| GLEMS | 1、1.378796700 | 0.458198526019 | 0 |
+| GMEMS | 1.181041351、1.181041351 | 0.458195748739 | −0.000002777280 |
+| 内部态 | 1.045100931、1.326187700 | 0.458229881026 | +0.000031355007 |
+| 区间内的驻点 | 1.049579553、1.321092871 | 0.458230060245 | +0.000031534226 |
 
-[本次图](results/adesso-extremal-entanglement-20261220/comparison.png) · [逐项数据](results/adesso-extremal-entanglement-20261220/comparison.csv) · [计算结果](results/adesso-extremal-entanglement-20261220/metrics.json) · [运行记录](results/adesso-extremal-entanglement-20261220/run.json)
+[矩阵和高精度值](results/entropy-inversion-20261226/counterexample.json)给出四个态的全部参数。内部态的 q=0.893218340672、p₋=−0.658356515110。在对称与反对称坐标下，普通辛值平方为 (a±q)(a±p₋)，部分转置只需翻转 p₋。两辛值都大于 1，部分转置最小辛值平方为 0.399932393643。直接对 4×4 矩阵求谱也得到 S₄=0.16666666666666605，E_N=0.4582298810262658。
+
+**固定熵的计算。** 令 T=ν₁ν₂，Δ=ν₁²+ν₂²。由式 (21) 的 g₄(ν)=2/[ν(ν²+1)]，Tr ρ⁴=1/2 等价于 T(1+Δ+T²)=8。两端分别满足 T³+T=4 和 T(T+1)²=8。内部态直接取 T=1.386。部分转置最小辛值平方 z 是 z²−(4a²+1+T²−8/T)z+T²=0 的小根。用 65 位十进制独立求根后与矩阵法对照。
+
+**为何会漏掉最大值。** 令 dz/dT=0，得 z=T³/(T³+4)，再代回得 4a²=z+12/T−1。右边随 T 严格递减，端点导数为零只标志驻点进入或离开可行范围。对称截面上，a 从 1.414853474 增至 1.422947752 期间，最大值位于内部。两端等高出现在 a=1.418914623。式 (85) 给出的 1.422947752 对应 GLEMS 端的驻点，那里两端仍差 −0.000129701。只要取上述内部态，便可在不依赖寻优精度的情况下检验上界。
+
+![从广义熵分布到端点误差，右下图显示超过两端的内部态](results/entropy-inversion-20261226/comparison.png)
+
+## 逐项对照
+
+固定 s=(a+b)/2、d=(a−b)/2 和 Sₚ。GLEMS 取 ν₁=1，GMEMS 取 ν₂−ν₁=2|d|。两端间等距取 33 个 ν₁，再用熵约束解出 ν₂。对每个 p 用图 9 对应整体熵，d=0、0.05、0.125，各取从两族均纠缠区起点加 10⁻⁵ 至 s=3 的 33 个截面。另加两端等高点、印刷公式点及 p=4 驻点进入处。共 411 个截面、13,563 个态，辛谱、熵、对数负性相对于目标或解析值的最大绝对差 9.38×10⁻¹⁴ 以内，判据 10⁻¹⁰。
+
+| 原文及核心主张 | 原文要求 | 实算与差值 | 判断 |
+|---|---|---|---|
+| 第 5 页式 (27)–(34)、图 1 | 固定纯度，两类谱在 p=2 两侧交换广义熵上下界 | 双模 20,000 组，并补三、五模各 20,000 组，六个阶数下出界 0，差 0 | **支持**。[各阶结果](results/entropy-inversion-20261226/hierarchy.csv) |
+| 第 5 页图 2 | 宽度随 p 递减 | S_L=0.5 时 p=2 宽度为 0，p=3 增至 0.009419。EPS 三条线仅 0/28、3/32、23/46 通过 | **矛盾**。式 (27)–(34) 在 p=2 必须给出零宽，图中并未归零 |
+| 第 VII 节及图 7 | 分离界的 ν̃₋=1，共存带随 p 变窄 | 91 组相同局域方差下 p=1 至 4 均变窄，最大带宽为 0.587650、0.045312、0.011407、0.005108，边界最大误差 9.20×10⁻¹⁴ 以内 | **支持**。[分区数据](results/entropy-inversion-20261226/regions.csv) |
+| 第 VIII 节图 6–8 | p≤2 时 GMEMS 不低于 GLEMS，p>2 时在部分区域互换 | 逐阶 99 个常规截面，反转为 0、0、78、87。p=1、2 的最小差为 +0.145473、+0.014988 | **支持**两端换序。[截面及中间态范围](results/entropy-inversion-20261226/sections.csv) |
+| 式 (83)–(85)、图 8 | 交点处所有态 E_N 极差 0，两端包住所有态 | 直接求两端等高后，p=3 最大极差 2.34×10⁻¹⁵ 以内，p=4 最大极差 +0.000032919，超过容差 | **矛盾**。固定熵后中间态可以越过两端 |
+| 第 17 页图 9、式 (88)–(89) | 两端相对差在 p>2 过零后回升再下降 | 主图 302/302，插图 119/119 在半线宽内。p=3、4 过零位置为 1.111111、1.064468，随后在 1.61333、1.62947 达到 0.004910、0.003869 | **支持**图线及局部回升。端点误差为零不能保证实际估计误差为零 |
+| 第 16–17 页图 9b | S_L=1/2 且 S_Li>S_L 时误差低于 5% | 比值为 1 时 4.53623%，低 0.46377 个百分点，随后下降。另取 0.80 和 0.81 得 6.66190%，高 1.66190 个百分点 | **支持**图 9b 所取截面。推广到任意 S_L 有反例 |
+
+图 9 取 E_N 的绝对差除以和，固定 Sₚ 为 1、1/2、1/4、1/6。比值为 1 时相对误差依次为 16.6421%、4.5362%、0.4920%、0.1836%。未据此认定严格指数律，p=3、4 的回升区不单调。图 2 和图 9 以[EPS 顶点](results/entropy-inversion-20261226/vertices.json)到计算曲线的距离对照[半线宽](results/entropy-inversion-20261226/curves.csv)。各有两个端点因坐标舍入略超图域，仍计图面距离，固定横坐标差留空。p=1 主图纵轴从 0.2 刻度标起，直接套其余三图的零点会误判 28/32 个顶点。仅按各面板刻度修正。
+
+## 旧结果和限制
+
+- 旧程序核实 GLEMS 辛谱最大差 2.56×10⁻¹⁵ 以内，表 I 网格含 4,936 个可分点、1,701 个共存点和 10,183 个仅纠缠点。式 (71) 在本地 r=1、热占据 0.2 时跨过分离界。未复刻图 3、4 的整张曲面。图 6–8 比较分区、次序与交叉，未做逐像素三维反演。
+- [原协议](results/adesso-extremal-entanglement-20261220/protocol.md)称式 (90) 括号非正。按 v3 PDF 与 TeX 逐项代入原三组得 0.642342、0.549840、0.556504。式 (90)、(91) 与对角化最大差均小于 1.06×10⁻¹⁵，撤回旧说法，原误读原因未确认。
+- 式 (84) 在分母重复 μ₁。d=0.05、0.125 时按字面差 +0.001705、+0.003976。用两端等高求出的 p=3 节点对应 1/μ²=(a²+b²)/2−1/3，与交换对称性相符，作者未确认。这个处理不能消除 p=4 的反例。
+- 图 1 未公开抽样分布。本地种子 20261226，在 [0,5] 均匀抽 −ln μ 后均匀分给两模。另在三模和五模用 Dirichlet(1,…,1) 分配。只比较边界。初算用两个近等大数相减再开方，12 个截面超过 10⁻¹⁰，最大 1.55×10⁻⁸。改将相关系数根号内的差分解成辛值和差的乘积后全部达标。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/adesso_extremal_entanglement.py)及[测试](tests/test_adesso_extremal_entanglement.py)。
+在 directions/control 下使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2 执行[脚本](scripts/entropy_inversion.py)及[测试](tests/test_entropy_inversion.py)。默认使用已提取坐标，另可用 --source 指向解包的 [v3 原稿](https://arxiv.org/src/quant-ph/0402124v3)。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/adesso_extremal_entanglement.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_adesso_extremal_entanglement.py
+.venv/bin/python -B scripts/entropy_inversion.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_entropy_inversion.py
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/adesso-extremal-entanglement-20261220/metrics.json)用于追溯，旧结论已由本页更新。

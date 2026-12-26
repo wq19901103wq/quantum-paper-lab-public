@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 14:26（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 42 篇，部分复现 56 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 14:41（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 42 篇，部分复现 56 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **42** | **56** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**874 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**875 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -66,7 +66,7 @@
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
-| [Adesso、Serafini 与 Illuminati，连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。 误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。 [结果](../directions/control/results/adesso-extremal-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/adesso-extremal-entanglement-20261220/run.json) |
+| [Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 9 的 421 个顶点全部吻合。两族在 p=3、4 换序，但 p=4 的内部态比两端高 0.000031355 nat。图 2 仅 26/106 通过。 [反例矩阵](../directions/control/results/entropy-inversion-20261226/counterexample.json) · [复跑](../directions/control/results/entropy-inversion-20261226/run.json) |
 | [Verstraete、Dehaene、De Moor 与 Verschelde，四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 [结果](../directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json) · [复跑](../directions/control/results/verstraete-four-qubit-slocc-20261220/run.json) |
 | [Lewenstein、Kraus、Cirac 与 Horodecki，纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md) | 按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。 交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。 [结果](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json) · [复跑](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/run.json) |
 | [Cirac、Ekert、Huelga 与 Macchiavello，分布式量子计算](../directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md) | X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。 纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。 [结果](../directions/control/results/cirac-distributed-qc-20261220/metrics.json) · [复跑](../directions/control/results/cirac-distributed-qc-20261220/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 14:41，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 尚缺多组训练对照。全池中 [Adesso、Serafini 与 Illuminati](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) 补齐广义熵反转与平均误差对照。图 9 曲线全部吻合，但在 p=4 的两端等高处，一般态的对数负性仍能高出 0.000032919 nat，保留部分复现。
+
+## 12 月 26 日 14:26 的高斯排序
 
 2026-12-26 14:26，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [Adesso 与 Illuminati](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md) 补齐最优值、排序反转和图 3–4 的对照，部分转为完整。含推断设置，作者未确认。百万组抽样未发现上界反例，原文凸性论证有反例。修正旧网格把相等误计为反转的一点。
 

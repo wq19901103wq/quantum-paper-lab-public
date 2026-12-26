@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md)。部分复现。图 9 的 421 个顶点全部吻合。两族在 p=3、4 换序，但 p=4 的内部态比两端高 0.000031355 nat。图 2 仅 26/106 通过。
+
 [Adesso 与 Illuminati 的高斯纠缠度量与负性排序](directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md)。完整复现（含推断设置，作者未确认）。式 (39) 字面仅 145/955 通过，按式 (37) 确定分支后 955 组吻合。严格反转 89 点。百万组均未越界，另有 50 组凸性反例。
 
 [Wolf 等的高斯形成纠缠与光纤传输](directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md)。完整复现（含推断设置，作者未确认）。32 组混态的联合上下界吻合。两个温度下 60 组正长度排序符合，τ=1 在 0.055533 反超。图 4 通过 784 点。图 2 非对称线仅 1/31 点在线宽内。

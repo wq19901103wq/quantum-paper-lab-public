@@ -8,6 +8,12 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 端点相交时检查内部态
+
+[广义熵固定时的图 9](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md#一组可直接复算的反例)有 421 个折点，全部都能由两个候选态的相对差复算出来。但两端的相对差等于零，不能保证中间态也达到相同值。固定 S₄=1/6，a=b=1.419，T=ν₁ν₂=1.386 的内部态高出较大端点 0.000031355 nat。先固定熵再解第二个辛值，能排除改变输入造成的伪反例。[四个矩阵与独立求根](../directions/control/results/entropy-inversion-20261226/counterexample.json)同时给出了局域方差、辛谱和对数负性。
+
+原协议误称式 (90) 括号非正，按原文再代入[同三组数](../directions/control/results/entropy-inversion-20261226/metrics.json)均为正，已更正。图 9a 直接沿用其他面板的纵轴会有 28 个顶点超差，逐图读刻度后 32 个均吻合。此处只校正坐标，不改变估计式或取点。
+
 ## 两族重合时先验算等号
 
 [高斯排序的分支](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md#原式的分支为什么需要对调)在 g=1+2|d| 必须给出相同的行列式。令 s=3、d=1、g=3，式 (39) 字面给出 8/3，矩阵优化给出 2.25。对式 (37) 求导后，两个纠缠分支要对调，代回[全部 955 组](../directions/control/results/ordering-bounds-20261226/branches.csv)都符合。只用作图点拟合无法说明应如何切换。

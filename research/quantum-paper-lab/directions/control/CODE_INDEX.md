@@ -6085,6 +6085,110 @@ Endpoint log-negativity of the damped quench; see damped_quench_G.
 
 
 
+## [entropy_inversion.py](scripts/entropy_inversion.py)
+
+Adesso, Serafini & Illuminati, quant-ph/0402124v3. Vacuum I. Logs in nats.
+
+### `power(p, nu)`
+
+
+
+### `entropy(p, *values)`
+
+
+
+### `inverse(p, sp)`
+
+
+
+### `spectrum(p, sp, d=0.0, u=0.0)`
+
+u=0 GLEMS, u=1 GMEMS; fill the interval keeping Sp fixed.
+
+### `en(a, b, x, y)`
+
+
+
+### `matrix(a, b, x, y)`
+
+Construct both correlations from symplectic invariants and verify by diagonalization.
+
+### `node(p, a, b, printed=True)`
+
+Eqs. (83)-(85), including the repeated mu1 of the v3 text.
+
+### `equal_s(p, sp, d)`
+
+At fixed Sp, solve for PT^2 common to both endpoint spectra.
+
+### `at_ratio(p, r)`
+
+
+
+### `error(p, r)`
+
+
+
+### `certify()`
+
+Independent scalar calculation at fixed Tr rho^4=1/2 and a=b=1419/1000.
+
+### `slices()`
+
+
+
+### `hierarchy()`
+
+
+
+### `purity()`
+
+
+
+### `paths(chunk)`
+
+
+
+### `extract(source)`
+
+
+
+### `width(p, sl)`
+
+
+
+### `axes(key)`
+
+Map tick positions to data. Widths read from EPS strokes.
+
+### `compare(figs)`
+
+
+
+### `partition()`
+
+
+
+### `plot(out, cloud, figures, certificate)`
+
+
+
+### `run(output, source=None, draw=False)`
+
+
+
+### `run.save(path, data)`
+
+
+
+### `run.summary(key)`
+
+
+
+### `run.crossings(p)`
+
+
+
 ## [fiurasek_gaussian_cp_maps.py](scripts/fiurasek_gaussian_cp_maps.py)
 
 Fiurášek, PRL 89, 137904 (2002): Gaussian transformations and distillation of Gaussian states.
