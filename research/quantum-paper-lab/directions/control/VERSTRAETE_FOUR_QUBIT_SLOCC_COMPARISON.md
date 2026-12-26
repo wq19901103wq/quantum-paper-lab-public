@@ -1,28 +1,69 @@
-# Verstraete、Dehaene、De Moor 与 Verschelde：四比特纯态的九类 SLOCC 等价类
+# Verstraete 等的四比特九族与混态三缠结
 
-**部分复现**　补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。
+**部分复现。** 第 4 页四个代表态的 24 个并发度和 16 个混合三缠结全部符合，九个代表态映射也成立。但定理 2 的九族按原式只有八族的 Jordan 块符合，L_ab₃ 的两个符号会改变块长。第 4 页的 β 公式也没能把 G 的偏迹分成四个零三缠结纯态。由超行列式重新求根后能做到，支持本次三个输入的零凸顶结论。两处修订都单列。
 
-仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。
+[原文 v2](https://arxiv.org/pdf/quant-ph/0109033v2) · [期刊](https://doi.org/10.1103/PhysRevA.65.052112) · [原判据](results/verstraete-four-qubit-slocc-20261220/protocol.md) · [新增对照的事前判据](results/verstraete-jordan-20261226/protocol.md) · [旧报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/159aa4bd0/research/quantum-paper-lab/directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)
 
-## 原文和比较范围
+## 特征值相同，链长不同
 
-[Four qubits can be entangled in nine different ways](https://arxiv.org/abs/quant-ph/0109033)，Physical Review A 65, 052112 (2002)，arXiv:quant-ph/0109033v2。式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。
+沿用[旧脚本](scripts/verstraete_four_qubit_slocc.py)的九个态和参数 (a,b,c,d)=(0.8,0.6,0.4,0.3)。比特按 12、34 两组排列，保持未归一化的系数。按式 (1)、(2)、(5) 构造 R 和含 R、Rᵀ 的 8×8 对称矩阵 P。用有理数与 √2 重建振幅，再由幂的零空间维数计算链长。第 k 次幂比前一次多出的维数，就是长度至少 k 的块数。以下每个非零根均含正负两支。[全部块长](results/verstraete-jordan-20261226/blocks.csv)
 
-原文目标包括式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。
+| 第 3 页定理 2 | 目标块长 | 实算与判断 |
+|---|---|---|
+| G、L_abc₂、L_a₂b₂ | 1+1+1+1、1+1+2、2+2 | 三族均支持 |
+| L_ab₃ | 1+3 | a 处 2+1，b 处 1，无三阶块，矛盾 |
+| L_a₄ | 4 | 4，支持 |
+| L_a₂0₃₊₁ | a 处 2，零根 3+1 | 相同，支持 |
+| 三个全零谱族 | 5+3、7+1、3+3+1+1 | 三族均支持 |
 
-四比特轨道的谱不变量与约化三缠结。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/verstraete-four-qubit-slocc-20261220/protocol.md)。
+L_ab₃ 若照下标直读，应当在 b 处有三阶块。若照旧程序把三重根放在 a 处，原式在 a 处的连续零空间维数仍为 2、3、3，三阶块应为 1、2、3。**两种读法都不通过。** 旧程序的四个幂和只能看出三重根。按 [Chterental 与 Đoković 备注 3.5、表 3](https://arxiv.org/pdf/quant-ph/0612184v2#page=14) 的建议，把 |0111⟩ 和 |1011⟩ 的系数从 +i/√2 换为 −i/√2，a 处才有三阶块，b 处为一阶。与下标字面次序仍相反。该对照只说明这组公式的差别，不据此否定允许置换时九类的总数。
 
-[本次图](results/verstraete-four-qubit-slocc-20261220/comparison.png) · [逐项数据](results/verstraete-four-qubit-slocc-20261220/comparison.csv) · [计算结果](results/verstraete-four-qubit-slocc-20261220/metrics.json) · [运行记录](results/verstraete-four-qubit-slocc-20261220/run.json)
+## 代表态与所有偏迹
+
+[九个显式映射](results/verstraete-jordan-20261226/maps.csv)按排列、X 翻转、S 相位门的次序执行。向量归一后去掉整体相位，最大分量差为 0。单独的一个 EPR 对来自 L_a₂b₂(0,0)，两对来自 G(1,0,0,0) 或 G(1,1,1,1)。L_ab₃(0,0) 翻转第 3、4 位得到 W₄。L_a₄(0) 先交换第 3、4 位，翻转这两位，再施加 S³ 和 S²，得到第 4 页的三项态。对[引文 18 的式 (4)](https://arxiv.org/pdf/quant-ph/0004051v2#page=2)在第 1、3 位施加 S，得到 G(1+i,0,0,1−i)。这些单比特门可用相位调至行列式 1。其余三例为积态、GHZ₃ 和 W₃ 各自的指定代表。没有用特征值相同代替轨道等价。
+
+下表的四元组按依次迹掉第 1、2、3、4 位排列。右栏下标是**迹掉**的两位。未列的并发度均为零。按 10⁻¹⁰ 比较，[40 个值](results/verstraete-jordan-20261226/reductions.csv)与原文最大差 2.23×10⁻¹⁶ 以内。
+
+| 第 4 页代表态 | 原文混合三缠结 | 本次 | 并发度，原文与本次相同 |
+|---|---|---|---|
+| W₄ | (0,0,0,0) | (0,0,0,0) | 六种均 1/2 |
+| L₀₇₊₁ | (0,1/2,1/2,1/2) | (0,1/2,1/2,1/2) | 六种均 0 |
+| L₀₅₊₃ | (0,1/2,1/2,1/2) | (0,1/2,1/2,1/2) | 13、14 为 1/2 |
+| 三项态 | (2/3,0,0,2/3) | (2/3,0,0,2/3) | 23 为 2/3 |
+
+并发度用振幅矩阵 M 的自旋翻转重叠 Mᵀ(σᵧ⊗σᵧ)M 的奇异值计算。混态指标按原文取纯态三缠结平方根的凸顶。对未归一化偏迹的两列 u、v，计算 xu+yv 的超行列式。两列分别为零三缠结时，原分解已经达到下界 0。其余情形超行列式为 x⁴ 或 y⁴。任意右等距分解的一行模方之和为 1，故平均值总是 2 除以原向量模方，即 1/2 或 2/3。L₀₇₊₁ 迹掉第 1 位时为 4xy³，原两列给出零，不能推成每种分解都给零。
+
+## 通用态的零三缠结分解
+
+将第 4 页的 q、r 代入 β²=−q+√(q²−r)。第一组沿用旧实参数，第二组为 (0.8,0.6i,0.4+0.2i,0.3)，第三组将第一组整体乘二。对每组作四种偏迹。原文直接写出首位偏迹，其余三位由 G 的交换对称性对照。两种方法的右等距和密度矩阵重构最大差均低于 2.23×10⁻¹⁶。
+
+| 四列纯态中最大的 CKW 三缠结 | 原文目标 | 印刷式实算与差值 | 重新求根 |
+|---|---:|---:|---:|
+| 实参数 | 0 | +0.04952155 | <10⁻¹⁵ |
+| 复参数 | 0 | +0.39725687 | <10⁻¹⁵ |
+| 实参数乘二 | 0 | +0.21857746 | <10⁻¹⁵ |
+
+[12 组偏迹分解](results/verstraete-jordan-20261226/ensembles.csv)按原式通过 0/12，重新求根通过 12/12。令 D 为未归一化振幅的超行列式，直接展开得到 8D(u+βv)=2r(1+β⁴)+qβ²。对这里 r≠0 的输入，解 β²=−q/(4r)+√((q/(4r))²−1)。方程对 β 取负或倒数不改变零点。这个做法保留原文的四列分解结构，换了 β 的求法。实参数下 β 从印刷式的 1.045445 变为 1.507557。按新解，原双精度平方根均值仍有约 10⁻⁸ 的残差，故同时保留直接结果与 60 位精度计算，后者最大 2.12×10⁻³¹。构造的是零三缠结分解，未逐列区分 W 轨道与可分退化态。
+
+## 局域过滤与整体相位
+
+复用 seed=123 的复一般态，按旧例白化 200 轮。每步以局部本征值乘积的四次方根归一化逆平方根。局部边际离 I/2 最大差 5.56×10⁻¹⁶ 以内。撤销输出归一化后，前四个谱幂和最大差 9.75×10⁻¹⁶ 以内。旧脚本在本机的二阶行列式计算发出数值告警，直接展开比较 800 次最大差 4.45×10⁻¹⁶ 以内。旧归档不变。本次每步直接展开，行列式与 1 最大差 1.12×10⁻¹⁵ 以内，输入局域最小本征值至少 0.23544。
+
+| 第 4 页 Mα，固定相位 | 输入 | 白化后 | 变化 |
+|---|---:|---:|---:|
+| M₁ | 1.129224 | 2.109192 | +0.979969 |
+| M₂ | 0.241028 | 0.450199 | +0.209170 |
+| M₄ | 0.310439 | 0.579845 | +0.269406 |
+
+这是本地样本，原文未给具体前后值。按[32 个整体相位](results/verstraete-jordan-20261226/filters.csv)比较，M₂、M₄ 的极差低于 10⁻¹⁴。按实部为正选取每对根，仅改变整体相位到 3π/8，输入的 M₁ 就变成 0.487244。对这一选支规则，M₁ 不能作为物理态的单值指标。这不否定满足文中不变性和齐次性条件的函数。未证明所有单调量的全局最优性或任意输入的分类定理。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/verstraete_four_qubit_slocc.py)及[测试](tests/test_verstraete_four_qubit_slocc.py)。
+[程序](scripts/verstraete_jordan.py) · [测试](tests/test_verstraete_jordan.py) · [汇总](results/verstraete-jordan-20261226/metrics.json) · [运行记录](results/verstraete-jordan-20261226/run.json) · [原始九族与白化输出](results/verstraete-four-qubit-slocc-20261220/metrics.json)。沿用本地 ff3e258c3、公库 12877e16f 的首轮代码。未找到原作者程序。在 directions/control 使用 Python 3.11.15、NumPy 1.26.4、SymPy 1.13.1、mpmath 1.3.0。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 out=$(mktemp -d)
-.venv/bin/python -B scripts/verstraete_four_qubit_slocc.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_verstraete_four_qubit_slocc.py
+.venv/bin/python -B -W error::RuntimeWarning scripts/verstraete_jordan.py --output "$out/metrics.json"
+.venv/bin/python -B -W error::RuntimeWarning -m unittest discover -s tests -p test_verstraete_jordan.py
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json)用于追溯，旧结论已由本页更新。

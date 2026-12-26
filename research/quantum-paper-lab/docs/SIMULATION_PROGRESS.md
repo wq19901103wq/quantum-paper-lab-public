@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 17:25（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 17:37（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **52** | **46** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**888 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**889 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -77,7 +77,7 @@
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
 | [Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 9 的 421 个顶点全部吻合。两族在 p=3、4 换序，但 p=4 的内部态比两端高 0.000031355 nat。图 2 仅 26/106 通过。 [反例矩阵](../directions/control/results/entropy-inversion-20261226/counterexample.json) · [复跑](../directions/control/results/entropy-inversion-20261226/run.json) |
-| [Verstraete、Dehaene、De Moor 与 Verschelde，四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 [结果](../directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json) · [复跑](../directions/control/results/verstraete-four-qubit-slocc-20261220/run.json) |
+| [Verstraete 等的四比特九族与混合三缠结](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。 [偏迹](../directions/control/results/verstraete-jordan-20261226/reductions.csv) · [复跑](../directions/control/results/verstraete-jordan-20261226/run.json) |
 | [Douglas 等的光子晶体冷原子多体模型](../directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md) | 部分复现。图 2 的 11,175 个折点和图 3 主图的 380 个归一化形状点吻合。图 3 绝对值按 5、4.56 MHz 只通过 47、61 点。由原图重建 60 个修正后的 FDTD 点。 [逐点对照](../directions/control/results/induced-cavity-20261226/curves.csv) · [复跑](../directions/control/results/induced-cavity-20261226/run.json) |
 | [Dür、Briegel、Cirac 与 Zoller，量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md) | 递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。 A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。 [结果](../directions/control/results/dur-quantum-repeaters-20261220/metrics.json) · [复跑](../directions/control/results/dur-quantum-repeaters-20261220/run.json) |
 | [Murao 等的多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md) | 部分复现。表 I 的 5 个门槛按首个达标格重现，图 2 两路通过 20/20、19/20。三粒子 f=0.51 时直接效率 0.032696，低于间接的 0.034006。四至六粒子 60 点归一化效率均为直接较高。 [逐点对照](../directions/control/results/ghz-survival-20261226/curves.csv) · [复跑](../directions/control/results/ghz-survival-20261226/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 17:37，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向最接近的 Schuld 仍缺表 II 原始划分和预处理。全池中 [Verstraete 等](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) 补算第 3–4 页。部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。
+
+## 12 月 26 日 17:25 的纠缠见证优化
 
 2026-12-26 17:25，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向最接近的 Schuld 仍缺表 II 原始划分和预处理。全池中 [Lewenstein 等](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md) 补算图 1、2 的见证及正映射。完整复现（横坐标网格为推断设置，作者未确认）。50 档各有 8 个独立零积态。图 1、2 的 200 个值全过 1 pt 和 0.15 pt，最大差 0.09856 pt 以内。两种容噪量同时在 b=0.27 取网格峰值 0.00346374 和 0.00357692。 一般随机秩三投影未算。
 

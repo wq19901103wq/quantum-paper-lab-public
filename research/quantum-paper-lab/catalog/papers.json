@@ -10489,7 +10489,7 @@
    ],
    "paper_url": "https://doi.org/10.1103/PhysRevA.65.052112",
    "reading_url": "https://arxiv.org/abs/quant-ph/0109033",
-   "reading_version": "Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2",
+   "reading_version": "arXiv:quant-ph/0109033v2，Physical Review A 65, 052112 (2002)",
    "direction": "control",
    "platform": "四比特纯态的九类 SLOCC 等价类、复正交合同不变量、纠缠单调量与最优单拷贝蒸馏",
    "role": "method",
@@ -10507,32 +10507,33 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "四比特轨道的谱不变量与约化三缠结。",
-   "missing_conditions": "仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。",
-   "comparison_notes": "仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。",
+   "reusable_part": "定理 2 的九族 Jordan 块、第 4 页代表态映射、并发度、混合三缠结、通用态分解和局域过滤。",
+   "missing_conditions": "原版 L_ab₃ 在三重根处为 2+1 而非 3。两个系数改号后才有三阶块。按非负实部取根时 M₁ 随整体相位变化。修订式不代替原式，未证明全局分类。",
+   "comparison_notes": "原版 L_ab₃ 在三重根处为 2+1 而非 3。两个系数改号后才有三阶块。按非负实部取根时 M₁ 随整体相位变化。修订式不代替原式，未证明全局分类。 见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。",
    "sources": [
     {
      "id": "0109033",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0109033",
-     "version": "Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2",
-     "location": "式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。"
+     "version": "arXiv:quant-ph/0109033v2，Physical Review A 65, 052112 (2002)",
+     "location": "第 2–4 页，式 (1)–(5)、定理 2、偏迹的三缠结分解和 Mα。"
     }
    ],
    "document_ids": [
     "verstraete-four-qubit-slocc-comparison"
    ],
    "experiments": [
-    "control-verstraete-four-qubit-slocc"
+    "control-verstraete-four-qubit-slocc",
+    "control-verstraete-jordan"
    ],
-   "implementation_summary": "部分复现。补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。",
+   "implementation_summary": "部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。",
    "reproduction_validation": {
-    "paper_version": "Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2",
-    "data_split": "四比特轨道的谱不变量与约化三缠结。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。实算范围与差异见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。",
-    "reported_metrics": "式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。",
-    "observed_metrics": "补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。",
-    "remaining_differences": "仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。"
+    "paper_version": "arXiv:quant-ph/0109033v2，Physical Review A 65, 052112 (2002)",
+    "data_split": "原九族和三组 G 参数，第 4 页四个代表态全部偏迹。沿用种子 123 和 200 轮白化。无训练。",
+    "protocol": "directions/control/results/verstraete-jordan-20261226/protocol.md。",
+    "reported_metrics": "定理 2 的九族 Jordan 块、第 4 页代表态映射、并发度、混合三缠结、通用态分解和局域过滤。",
+    "observed_metrics": "九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。",
+    "remaining_differences": "原版 L_ab₃ 在三重根处为 2+1 而非 3。两个系数改号后才有三阶块。按非负实部取根时 M₁ 随整体相位变化。修订式不代替原式，未证明全局分类。"
    }
   },
   {

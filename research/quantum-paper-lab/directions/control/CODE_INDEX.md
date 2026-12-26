@@ -16552,6 +16552,78 @@ CKW 3-tangle: four times the modulus of Cayley's hyperdeterminant.
 
 
 
+## [verstraete_jordan.py](scripts/verstraete_jordan.py)
+
+Four-qubit SLOCC examples from Verstraete et al., quant-ph/0109033v2.
+
+### `signed(*pairs)`
+
+
+
+### `jordan()`
+
+
+
+### `jordan.exact(z)`
+
+
+
+### `jordan.display(spec)`
+
+
+
+### `ket(*terms)`
+
+
+
+### `representatives()`
+
+
+
+### `discriminant(v)`
+
+Cayley hyperdeterminant as the discriminant of det(M0+z M1).
+
+### `slices(v, traced)`
+
+
+
+### `reduced_examples()`
+
+
+
+### `maps()`
+
+
+
+### `maps.g(*args)`
+
+
+
+### `precise_average(params, method)`
+
+Evaluate the four subnormalised columns on the supplied G inputs at 60 digits.
+
+### `generic()`
+
+
+
+### `filters()`
+
+
+
+### `filters.moments(vec)`
+
+
+
+### `write(path, rows)`
+
+
+
+### `run(output)`
+
+
+
 ## [vidal_werner_negativity.py](scripts/vidal_werner_negativity.py)
 
 Vidal & Werner, PRA 65, 032314 (2002): computable measure of entanglement (negativity).

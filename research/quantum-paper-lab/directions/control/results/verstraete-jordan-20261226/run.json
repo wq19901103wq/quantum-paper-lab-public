@@ -1,0 +1,69 @@
+{
+  "experiment": {
+    "id": "control-verstraete-jordan",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/verstraete_jordan.py",
+    "scope": "定理 2 的九族 Jordan 块、第 4 页代表态映射、并发度、混合三缠结、通用态分解和局域过滤。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.65.052112",
+  "paper_reproduced": false,
+  "scope": "定理 2 的九族 Jordan 块、第 4 页代表态映射、并发度、混合三缠结、通用态分解和局域过滤。",
+  "result": "九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。",
+  "limitations": "原版 L_ab₃ 在三重根处为 2+1 而非 3。两个系数改号后才有三阶块。按非负实部取根时 M₁ 随整体相位变化。修订式不代替原式，未证明全局分类。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SymPy 1.13.1, mpmath 1.3.0",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-W",
+    "error::RuntimeWarning",
+    "scripts/verstraete_jordan.py",
+    "--output",
+    "results/verstraete-jordan-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-W",
+    "error::RuntimeWarning",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_verstraete_jordan.py"
+  ],
+  "reproduction_guide": "VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/verstraete_jordan.py": "43f352150fd380a540306edf4375a7ab06b9cb0ea60b65f1f977566cb06020b2",
+    "tests/test_verstraete_jordan.py": "5ae50170a54e1790a1cbf36f8f1162fd9638bd0550dd3355b375b2d24db2a7f1",
+    "scripts/verstraete_four_qubit_slocc.py": "96a710d3c0aa93ca53d0d9d0ac7a7c656c3726f9955c13a4a4c8139603ebbf97",
+    "results/verstraete-jordan-20261226/blocks.csv": "9100ed5d117fd959fca0ddd140098e65558be468dc50bc5c990ab922be9f964f",
+    "results/verstraete-jordan-20261226/ensembles.csv": "0b7ad5e59c87e08c99dac8052d74d4a3d7e2b8571971510817173ee059b4d1ca",
+    "results/verstraete-jordan-20261226/filters.csv": "b2303151101938d5a4f1b9b01c8afd60199f30af4ca1610ddb1ad3b914f63190",
+    "results/verstraete-jordan-20261226/maps.csv": "41c0601ab73131f0dcf8ad887bc849ec7f4a4941c5f9c4113c0491f5da81afe8",
+    "results/verstraete-jordan-20261226/metrics.json": "1c6dd3292a8761d9f2dd27449f1cd9b190469168352f4816d388d9c179a6d8ef",
+    "results/verstraete-jordan-20261226/protocol.md": "e884c3bfaf4fd99387fe9e3b68ef92e83bbea14cdf826966c1f671e6eca78ada",
+    "results/verstraete-jordan-20261226/reductions.csv": "ea2c09f71051fe488d9305f1a55937c212384f01df28506f54916bb20dc77389"
+  },
+  "archive_note": "原文 quant-ph/0109033v2。cd.pdf 是后续分类研究 quant-ph/0612184v2，cluster.pdf 是引文 18 的 quant-ph/0004051v2。沿用 seed=123 和 200 轮白化。",
+  "source_sha256": {
+    "paper.pdf": "baef3335b6b585a57383ff5c69f2f5acba52d0b0fd78655266bbf3a088f078dc",
+    "source.tar": "bd3bd59cd6c983fca19f2e97828ca96e068e2bc0892a69457e9602d408189244",
+    "paper.tex": "88a47b11d5c5189531ee1033400071abc2725bf2e13283cd4e9b0b1840fc5967",
+    "cd.pdf": "4c53c6de0197179da8aa38d0043a1eabcfc3eb8748e06415f5cdf564a3032ead",
+    "cluster.pdf": "c0cbc4377042dc57fb8ba942a02f81f6725c5a99487004002b1b843ceb3d5644"
+  }
+}

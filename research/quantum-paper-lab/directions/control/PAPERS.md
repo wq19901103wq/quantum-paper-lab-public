@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-352 项运行记录；完整复现 38 篇。共享基线运行不代表论文方法已实现。
+353 项运行记录；完整复现 38 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`28cc3c041f044b79041110156671226f073b54a2d17ed178872e74d933b745a0`
+清单 SHA256：`49915523964f6ae7e0fe8ae7c35dacdf68adda57b26b5986b7172a9019a5ad74`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2187,25 +2187,26 @@
 
 平台：四比特纯态的九类 SLOCC 等价类、复正交合同不变量、纠缠单调量与最优单拷贝蒸馏。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。
+当前状态：**参考实现已运行**。部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。
 
 运行记录：
 
 - [Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？](results/verstraete-four-qubit-slocc-20261220/metrics.json)：补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 限制：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。
+- [Verstraete 等的四比特九族与混合三缠结](results/verstraete-jordan-20261226/metrics.json)：九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。 限制：原版 L_ab₃ 在三重根处为 2+1 而非 3。两个系数改号后才有三阶块。按非负实部取根时 M₁ 随整体相位变化。修订式不代替原式，未证明全局分类。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。四比特轨道的谱不变量与约化三缠结。
 
-可实现部分：四比特轨道的谱不变量与约化三缠结。
+可实现部分：定理 2 的九族 Jordan 块、第 4 页代表态映射、并发度、混合三缠结、通用态分解和局域过滤。
 
-缺少的条件：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。
+缺少的条件：原版 L_ab₃ 在三重根处为 2+1 而非 3。两个系数改号后才有三阶块。按非负实部取根时 M₁ 随整体相位变化。修订式不代替原式，未证明全局分类。
 
-比较方式与限制：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。
+比较方式与限制：原版 L_ab₃ 在三重根处为 2+1 而非 3。两个系数改号后才有三阶块。按非负实部取根时 M₁ 随整体相位变化。修订式不代替原式，未证明全局分类。 见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2](https://arxiv.org/abs/quant-ph/0109033)：式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。
+- [arXiv:quant-ph/0109033v2，Physical Review A 65, 052112 (2002)](https://arxiv.org/abs/quant-ph/0109033)：第 2–4 页，式 (1)–(5)、定理 2、偏迹的三缠结分解和 Mα。
 
 ## Implementing a distance-based classifier with a quantum interference circuit
 
