@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-349 项运行记录；完整复现 37 篇。共享基线运行不代表论文方法已实现。
+350 项运行记录；完整复现 37 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`62e7c10b4dbb8c84d784a8728543da5f3c5743e2a3596ce4ec9713cbc9c26bb6`
+清单 SHA256：`766a7d7fdaca9b0fe933139d05e7ad0f640a326c7a7b5de59e52d869655aa1e0`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2052,25 +2052,26 @@
 
 平台：二次能带光子晶体波导中的单原子诱导腔、长程偶极交换与协作度标度。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。
+当前状态：**参考实现已运行**。部分复现。修正 β 与布居归一化，图 2 的 11175 点、图 3 主图归一化形状 380 点与图 4 的 819 点均符合。由原图空心点重建修正后的 60 个 FDTD 值，最大差 0.02525。
 
 运行记录：
 
 - [Quantum many-body models with cold atoms coupled to photonic crystals 的主要定量结果能复现吗？](results/douglas-photonic-crystal-20261220/metrics.json)：Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。 限制：图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。
+- [Douglas 等的光子晶体冷原子多体模型](results/induced-cavity-20261226/metrics.json)：修正 β 与布居归一化，图 2 的 11175 点、图 3 主图归一化形状 380 点与图 4 的 819 点均符合。由原图空心点重建修正后的 60 个 FDTD 值，最大差 0.02525。 限制：部分复现。图 3 主图绝对耦合以 5、4.56 MHz 分别通过 47/380、61/380。未独立复算 MPB、FDTD 和 3 THz 场。S5 低频带边超差，高频带边为事后推断。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。带隙束缚态求根与动量积分。
 
-可实现部分：带隙束缚态求根与动量积分。
+可实现部分：原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。
 
-缺少的条件：图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。
+缺少的条件：单带绝对耦合的场归一与实际线宽尚未确认，完整 MPB、FDTD 和 3 THz 输入未取得。
 
-比较方式与限制：图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。
+比较方式与限制：部分复现。图 3 主图绝对耦合以 5、4.56 MHz 分别通过 47/380、61/380。未独立复算 MPB、FDTD 和 3 THz 场。S5 低频带边超差，高频带边为事后推断。 见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。
 
 来源与版本：
 
-- [Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3](https://arxiv.org/abs/1312.2435)：式 (1)–(4)、图 2–3。
+- [Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3](https://arxiv.org/abs/1312.2435)：第 3–7、10–13 页，式 (2)–(6)、图 2–4、S5 及补充材料。
 
 ## Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states
 

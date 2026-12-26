@@ -8091,6 +8091,82 @@ intermediate Dicke coherences involve pairs with d_H != |k-k'|, so full-space ev
 
 
 
+## [induced_cavity.py](scripts/induced_cavity.py)
+
+Douglas et al. (arXiv:1312.2435v3): localized photons, interactions and published FDTD points.
+
+### `paths(root)`
+
+
+
+### `extract(source, dest)`
+
+Use tick spacings and translations of individual PDF form objects, excluding clipped vertices.
+
+### `read_vertices(path)`
+
+
+
+### `bound(x)`
+
+Detuning, atomic population and length in lattice cells (Fig. 2 and SI).
+
+### `coupling(r, detuning, linewidth=5.0)`
+
+Eq. (4), absolute value at equivalent sites with the Bloch factor in g_cell.
+
+### `spectral_envelope(length, n=65536, box=2048)`
+
+Resolve the quadratic-band propagator in discrete Fourier modes.
+
+### `power(x)`
+
+
+
+### `localized(eps, upper=False)`
+
+
+
+### `losses()`
+
+Minimize the leading dispersive loss at fixed L, varying curvature with detuning.
+
+### `raman_check()`
+
+Compare S15 on a pair of atoms with the XY and XX interaction terms.
+
+### `raman_check.pair(op)`
+
+
+
+### `design_checks()`
+
+Post-hoc length estimates. Compare two wavelength conventions at fixed Q.
+
+### `interaction_comparison(v, directory, compare)`
+
+
+
+### `analyze(v, directory)`
+
+
+
+### `analyze.compare(tag, x, paper, result, tolerance, log=False)`
+
+
+
+### `plot_results(path, v)`
+
+
+
+### `plot_results.marks(a, tag, step, color=dark)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
 ## [jaworowski_lattices.py](scripts/jaworowski_lattices.py)
 
 Near-field Bloch bands for section II.2 of arXiv:2504.17014v2.

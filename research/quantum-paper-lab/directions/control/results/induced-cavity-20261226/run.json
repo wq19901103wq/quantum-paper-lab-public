@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "control-induced-cavity",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/induced_cavity.py",
+    "scope": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nphoton.2015.57",
+  "paper_reproduced": false,
+  "scope": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。",
+  "result": "修正 β 与布居归一化，图 2 的 11175 点、图 3 主图归一化形状 380 点与图 4 的 819 点均符合。由原图空心点重建修正后的 60 个 FDTD 值，最大差 0.02525。",
+  "limitations": "部分复现。图 3 主图绝对耦合以 5、4.56 MHz 分别通过 47/380、61/380。未独立复算 MPB、FDTD 和 3 THz 场。S5 低频带边超差，高频带边为事后推断。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/induced_cavity.py",
+    "--output",
+    "results/induced-cavity-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_induced_cavity.py"
+  ],
+  "reproduction_guide": "DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/induced_cavity.py": "9ba88805049a5b0223e506a655aa7c16d171c650d442c9a896c4efd45ca0f56b",
+    "tests/test_induced_cavity.py": "582f57a182dc6fd5f106e259fb67df7728b8cb67edf508e8af25e4703b18993d",
+    "scripts/douglas_photonic_crystal.py": "371ff9eec59d41d8da8d4bba26d43d7ffa92adb62f52019421ad6ef1453b1c7c",
+    "results/induced-cavity-20261226/comparison.png": "f81b42341419694d8ff12e63596a4ca5f3716959309033dca45a7257d2c4c010",
+    "results/induced-cavity-20261226/curves.csv": "0af60ecc7d58f26c904ccb678a9fc57a422bbaf91d0324ba7d96b5e04c0075b2",
+    "results/induced-cavity-20261226/fdtd.csv": "6d16025fa233066078f66ceebef1716a894e8814140d591c90d4a59691328eb6",
+    "results/induced-cavity-20261226/metrics.json": "91e13876742b61a7d014488abb21545edd88b69f1b3018a96db2281111651202",
+    "results/induced-cavity-20261226/protocol.md": "d4f6d0323d263312836b3298c3989c0ec8269531630789d98cf28180cb7c2b48",
+    "results/induced-cavity-20261226/vertices.csv": "18bee79eb1432d08681f38130eae7ffb9ffba80357e14380628fbcd94179557a"
+  },
+  "archive_note": "arXiv:1312.2435v3，使用 pdftocairo 26.06.0 和 --source 从源包提取图 2–4 与 S5。默认读 vertices.csv。无随机数。",
+  "source_sha256": {
+    "paper.pdf": "0605e703280ca41e1f1aea8401c3d9c026b33d6197517f61094455cdd6e987d2",
+    "source.tar": "0d2e1778f00f9061bbbe8f836f3d7c0c9af63bbed1630ac3f3c576733d78a3c9"
+  }
+}

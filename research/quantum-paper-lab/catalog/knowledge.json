@@ -9664,9 +9664,9 @@
   {
    "id": "douglas-photonic-crystal-comparison",
    "path": "directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md",
-   "title": "Douglas 等：Quantum many-body models with cold atoms coupled to photonic crystals 对照",
+   "title": "Douglas 等的光子晶体冷原子多体模型",
    "category": "implementation",
-   "summary": "带隙束缚态求根与动量积分。含原文目标、算法、复跑方法及适用范围。",
+   "summary": "比较原子诱导腔布居、长度与四档失谐下的单带绝对耦合，分列作者的 FDTD 曲线。",
    "topic_ids": [
     "quantum-nanophotonics",
     "quantum-control",
@@ -17430,7 +17430,7 @@
     {
      "catalog": "documents",
      "id": "douglas-photonic-crystal-comparison",
-     "reason": "完整复现对照：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。"
+     "reason": "比较原子诱导腔布居、长度与四档失谐下的单带绝对耦合，分列作者的 FDTD 曲线。"
     },
     {
      "catalog": "runs",
@@ -17551,6 +17551,11 @@
      "catalog": "runs",
      "id": "control-cirac-node-costs",
      "reason": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-induced-cavity",
+     "reason": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。"
     }
    ]
   },
@@ -20793,7 +20798,7 @@
     {
      "catalog": "documents",
      "id": "douglas-photonic-crystal-comparison",
-     "reason": "完整复现对照：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。"
+     "reason": "比较原子诱导腔布居、长度与四档失谐下的单带绝对耦合，分列作者的 FDTD 曲线。"
     },
     {
      "catalog": "runs",
@@ -21079,6 +21084,11 @@
      "catalog": "runs",
      "id": "control-green-spectra",
      "reason": "准一维格林函数、随机透射和反射、三能级透明窗口、带隙集体模与激发交换、腔谱劈裂。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-induced-cavity",
+     "reason": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。"
     }
    ]
   },
@@ -25794,7 +25804,7 @@
     {
      "catalog": "documents",
      "id": "douglas-photonic-crystal-comparison",
-     "reason": "完整复现对照：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。"
+     "reason": "比较原子诱导腔布居、长度与四档失谐下的单带绝对耦合，分列作者的 FDTD 曲线。"
     },
     {
      "catalog": "runs",
@@ -25805,6 +25815,11 @@
      "catalog": "runs",
      "id": "control-green-spectra",
      "reason": "准一维格林函数、随机透射和反射、三能级透明窗口、带隙集体模与激发交换、腔谱劈裂。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-induced-cavity",
+     "reason": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。"
     }
    ]
   },

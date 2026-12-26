@@ -9977,32 +9977,63 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "带隙束缚态求根与动量积分。",
-   "missing_conditions": "图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。",
-   "comparison_notes": "图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
+   "reusable_part": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。",
+   "missing_conditions": "单带绝对耦合的场归一与实际线宽尚未确认，完整 MPB、FDTD 和 3 THz 输入未取得。",
+   "comparison_notes": "部分复现。图 3 主图绝对耦合以 5、4.56 MHz 分别通过 47/380、61/380。未独立复算 MPB、FDTD 和 3 THz 场。S5 低频带边超差，高频带边为事后推断。 见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
    "sources": [
     {
      "id": "1312.2435",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/1312.2435",
      "version": "Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3",
-     "location": "式 (1)–(4)、图 2–3。"
+     "location": "第 3–7、10–13 页，式 (2)–(6)、图 2–4、S5 及补充材料。"
     }
    ],
    "document_ids": [
     "douglas-photonic-crystal-comparison"
    ],
    "experiments": [
-    "control-douglas-photonic-crystal"
+    "control-douglas-photonic-crystal",
+    "control-induced-cavity"
    ],
-   "implementation_summary": "部分复现。Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。",
+   "implementation_summary": "部分复现。修正 β 与布居归一化，图 2 的 11175 点、图 3 主图归一化形状 380 点与图 4 的 819 点均符合。由原图空心点重建修正后的 60 个 FDTD 值，最大差 0.02525。",
    "reproduction_validation": {
     "paper_version": "Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3",
-    "data_split": "带隙束缚态求根与动量积分。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。实算范围与差异见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
-    "reported_metrics": "图 2(b)-(e) 束缚态失谐、布居与腔长，式 (4) 长程相互作用与交换误差/协作度标度。",
-    "observed_metrics": "Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。",
-    "remaining_differences": "图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。"
+    "data_split": "图 2–4 与 S5 原图坐标，四档失谐各 15 个距离。无训练。",
+    "protocol": "directions/control/results/induced-cavity-20261226/protocol.md。",
+    "reported_metrics": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。",
+    "observed_metrics": "修正 β 与布居归一化，图 2 的 11175 点、图 3 主图归一化形状 380 点与图 4 的 819 点均符合。由原图空心点重建修正后的 60 个 FDTD 值，最大差 0.02525。",
+    "remaining_differences": "部分复现。图 3 主图绝对耦合以 5、4.56 MHz 分别通过 47/380、61/380。未独立复算 MPB、FDTD 和 3 THz 场。S5 低频带边超差，高频带边为事后推断。",
+    "core_conclusions": [
+     {
+      "claim": "图 2 的诱导腔长度与布居变化。",
+      "runs": [
+       "control-induced-cavity"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 3 作用距离的指数衰减和失谐依赖。",
+      "runs": [
+       "control-induced-cavity"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 4 双指数近似与固定长度协作度标度。",
+      "runs": [
+       "control-induced-cavity"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 3 的单带耦合绝对值与器件模拟的定量比较。",
+      "runs": [
+       "control-induced-cavity"
+      ],
+      "consistent": false
+     }
+    ]
    }
   },
   {
