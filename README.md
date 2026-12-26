@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 899 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 900 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[磁光阱末段奖励的期望上界](research/quantum-paper-lab/directions/control/MOT_EXPECTATION_COMPARISON.md)。图 5a 慢档同时覆盖图例 0.33 Γ 与推断的 2 MHz 两种速率。相对本地无漂移末态，四个期望奖励比上界为 0.231 至 0.552，原图末点高度比约 0.941 至 0.944。期望之比限于本地参照及假设的偏移分布，不能判定单次样本比值。
 
 [磁光阱图 5a 慢漂移与末步冷却](research/quantum-paper-lab/directions/control/MOT_SLOW_COMPARISON.md)。慢漂移替换模式 +0.33 和 −0.33 的最低奖励比为 0.02075、0.05245，原图约 0.82186、0.72276。负向第 88,000 回合窗口仅恢复末步冷却，奖励由 0.525 升至 8.223。四个慢档均未达到原图最低水平。末步干预仅解释 32 个回合。
 

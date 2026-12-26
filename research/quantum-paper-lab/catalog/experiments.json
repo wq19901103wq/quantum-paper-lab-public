@@ -5596,6 +5596,13 @@
    "environment": ".venv",
    "script": "scripts/mot_slow.py",
    "scope": "图 5a 叠加和替换各七档，每档 110 个同模式读数。另重放两个 32 回合窗口。"
+  },
+  {
+   "id": "control-mot-expectation",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/mot_expectation.py",
+   "scope": "按发布版物理模型求图 5a 六个非零档在两种偏移解释下的末段期望奖励上界，另取 8,192 回合评估无漂移策略。"
   }
  ]
 }

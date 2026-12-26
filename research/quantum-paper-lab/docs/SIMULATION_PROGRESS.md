@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 21:16（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 21:26（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **52** | **46** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**899 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**900 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -122,7 +122,7 @@
 | [Jesse Fern，自适应级联](../directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 的第一和第二级共 8 格达标。表 IV 七比特码第 0–5 级通过，第 6、7 级超差。五位码高层[独立复算](../directions/qec/FERN_FIVE_CELLS_COMPARISON.md)完成 9/9 格，其中 5 格达标。最后一格为表 IV 第 7 级，原文 10.950(8)%，本次 10.95074790%，差 +0.00074790 个百分点，三倍标准误 0.00043863 个百分点。未通过的有表 III 第 7 级、表 IV 第 4 级、表 IV 第 6 级、表 IV 第 7 级。 [纯相位与独立翻转](../directions/qec/FERN_PHASE_COMPARISON.md)中，独立枚举的表 IV 前两级均达标。10.963% 可同时解释 0.4988 和 0.9976 比特，极限未独立求出。 [双 Pauli 五比特码](../directions/qec/FERN_FIVE_TWO_COMPARISON.md)中，二级临界物理熵为 0.993115 比特，较原文 0.993 高 0.000115 比特，极限尚未确定。 [第一版特殊码](../directions/qec/FERN_SPECIAL_V1_COMPARISON.md)中，第一版特殊码 6/8 格通过。表 IV 第三级为 11.25155076919%，原文 11.25155077%，差 −8.09×10⁻¹⁰ 个百分点。后两版删除了该列。 <br> [表 III 和 IV 的高层括号读法](../directions/qec/FERN_BRACKET_DIGITS_COMPARISON.md)显示，按原判据五比特码通过 5/9 格，Steane 码通过 2/4 格。若把括号解释成下一位，13 格的三倍标准误区间都与舍入区间相交，但只有 5 个点估计落在其中。括号含义未获作者确认，原判据合计仍为 7/13。 <br> [表 III 七位码第 3 至 7 级](../directions/qec/FERN_STEANE_JOINT_COMPARISON.md)中，第 5 至 7 级通过，第 3、4 级点值超差。 <br> [第 IX 节五位双 Pauli 高层阈值](../directions/qec/FERN_TWO_DEPTHS_COMPARISON.md)　4,063,232 棵树得到 0.99319848 至 0.99335431 比特，比原文约 0.993 高 0.00019848 至 0.00035431。五级的差值及三倍标准误均小于 0.0005 比特。 <br> [表 III、IV 两码各级的共同印数和精度](../directions/qec/FERN_TABLE_JOINT_COMPARISON.md)　表 III、IV 的 32 个有限级单元按原容差通过 21 格，分别为 10/16、11/16。18 个抽样括号格按原判据为 10/18。 <br> [表 III、IV 全部印数和非自适应行](../directions/qec/FERN_TABLE_PRINT_COMPARISON.md)　表 III、IV 的 40 格中 36 格有可比值，24 格符合原判据。其中有限级 21/32，非自适应 3/4。补录 Steane 第三级的 10.960(0)% 后，有限级括号格为 11/19。 <br> [表 III、IV 有限级两码阈值差和相对非自适应的增益](../directions/qec/FERN_CODE_GAP_COMPARISON.md)　表 III、IV 两码优劣方向符合 14/14，有限级减非自适应阈值方向符合 28/28。表 IV 第 2 级五比特减 Steane 原差 −0.00955199，本地 −0.0095519933，偏差 −3.31×10⁻⁹ 个百分点。 |
 | [AtomFlow，原子搬运](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) | 图 7 中心 320 格相同。按作者序列，外围 27 格不同，保留原子数比原图多 5。 [图 8 读包间隔](../directions/rearrangement/ATOMFLOW_PACING_COMPARISON.md)中，固定间隔通过 107/109 个边界。两处超差同属第 11 次搬运的同一时刻，差 +1.025 像素。用作者的实际到达记录回放通过 109/109。 [到达时刻反演](../directions/rearrangement/ATOMFLOW_ARRIVALS_COMPARISON.md)中，第 11 包的时间戳 14 只需提前 1.900217 μs，全部 109 个边界就落入原图容差。这是反演的最小改动。 <br> [图 8 共用读包周期](../directions/rearrangement/ATOMFLOW_CLOCK_COMPARISON.md)显示，图 8 允许 0.773658 至 0.774342 ms。作者注释 0.7745 ms 通过 107/109，记录首尾估计 0.773963 ms 通过 109/109，扣除两个生成锚点仍为 108/108。限于图 8 一条轨迹。反演周期不能替代表 I 的十次平均或说明作者真实时钟。 <br> [图 7 固定动作下的缺位](../directions/rearrangement/ATOMFLOW_ROUTING_COMPARISON.md)。 <br> [图 7 逐行移除门槛与两侧暂存](../directions/rearrangement/ATOMFLOW_DECISIONS_COMPARISON.md)　图 7 作者程序 38 条动作全部复核，中心 320/320，全板比图 7b 多 5 个原子。固定逐行暂存数量时至少差 5 格，来自第 6、10、13 行。 <br> [图 7b 外围暂存位置与共用的填充顺序](../directions/rearrangement/ATOMFLOW_STORAGE_COMPARISON.md)　保持各自逐行占据数时，40320 种共用顺序中，原图最少差 4 格，作者输出可零差重建。全板原图 247 个，作者输出 252 个，差 +5，位置差 27 格。 <br> [表 I 五次已有记录与十次印数的联合约束](../directions/rearrangement/ATOMFLOW_TABLE_BOUNDS_COMPARISON.md)　表 I 为 25.3±0.2 ms。公开五次均值 25.44 ms，高 0.14 ms。假设五次属于表 I，精确中心不可行，按末位窗口和 0.1 ms 刻度，总体及样本标准差各有 82 和 36 组非降补全。 <br> [表 I 每步、重排和总时延的联合约束](../directions/rearrangement/ATOMFLOW_TABLE_STEPS_COMPARISON.md)　原表每步 1.01 ms，五次按固定接口换算为 1.02 ms，差 +0.01 ms。按总体和样本标准差，先除后舍入时分别有 41、15 种可能，先舍入再除时有 82、36 种。 |
 | [AtomMovr，双物种重排](../directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 图 5c 的六种规模中 InsideOut 均为 1,000/1,000，与作者一致。并行匈牙利基线最多差 3.2 个百分点。[重算损耗分界](../directions/rearrangement/ATOMMOVR_PAPER_COMPARISON.md)中，图 4 的平滑分界平均相差 2.54 秒。图 3 下界的目标规模仍有冲突，图 5d 仍有原料足够却重排失败的初态。 |
-| [Reinschmidt 等的磁光阱控制](../directions/control/MOT_PAIRED_COMPARISON.md) | 图 4b 补偿 82.90%，原图约 93.98%，提前一步转冷。[图 5a](../directions/control/MOT_FIG5A_COMPARISON.md)两种偏移解释各七档全部完成。[四个慢档](../directions/control/MOT_SLOW_COMPARISON.md)均未保持原图最低水平。[快漂移末点](../directions/control/MOT_LIMITS_COMPARISON.md)未恢复，[冻结末态策略](../directions/control/MOT_ADAPTATION_COMPARISON.md)均优于初训。[原图计数](../directions/control/MOT_TIMING_COMPARISON.md)支持每 210 回合一个记录位置，作者未确认。图 5b 缺扩展生成器。 |
+| [Reinschmidt 等的磁光阱控制](../directions/control/MOT_PAIRED_COMPARISON.md) | 图 4b 补偿 82.90%，原图约 93.98%，提前一步转冷。[图 5a](../directions/control/MOT_FIG5A_COMPARISON.md)两种偏移解释各七档全部完成。[四个慢档](../directions/control/MOT_SLOW_COMPARISON.md)均未保持原图最低水平。[末段期望比上界](../directions/control/MOT_EXPECTATION_COMPARISON.md)仍低于原图高度比。[快漂移末点](../directions/control/MOT_LIMITS_COMPARISON.md)未恢复，[冻结末态策略](../directions/control/MOT_ADAPTATION_COMPARISON.md)均优于初训。[原图计数](../directions/control/MOT_TIMING_COMPARISON.md)支持每 210 回合一个记录位置，作者未确认。图 5b 缺扩展生成器。 |
 
 ## 正在运行（0 篇）
 
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 21:26，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条期望上界分析。[磁光阱末段奖励的期望上界](../directions/control/MOT_EXPECTATION_COMPARISON.md)。图 5a 慢档同时覆盖图例 0.33 Γ 与推断的 2 MHz 两种速率。相对本地无漂移末态，四个期望奖励比上界为 0.231 至 0.552，原图末点高度比约 0.941 至 0.944。期望之比限于本地参照及假设的偏移分布，不能判定单次样本比值。 先查 AI 再查全部部分复现篇目，尚无只缺一项且资料齐全的候选。最接近的 Schuld 表 II 仍缺原始划分和预处理。
+
+## 12 月 26 日 21:16 的磁光阱慢漂移
 
 2026-12-26 21:16，新增完整复现 0 篇、首次部分达标 0 篇，新增两条完整部署和一条分析记录。[磁光阱图 5a 慢漂移与末步冷却](../directions/control/MOT_SLOW_COMPARISON.md)。慢漂移替换模式 +0.33 和 −0.33 的最低奖励比为 0.02075、0.05245，原图约 0.82186、0.72276。负向第 88,000 回合窗口仅恢复末步冷却，奖励由 0.525 升至 8.223。四个慢档均未达到原图最低水平。末步干预仅解释 32 个回合。 旧叠加组的连续零奖励修正到总回合 63,969–65,999，两处零分母读数留空。AI 方向及其余部分复现篇目仍无只缺一项且条件齐全的候选，最接近的 Schuld 表 II 仍缺原始划分和预处理。
 

@@ -9189,6 +9189,46 @@ Two-sided paired t interval, Bonferroni correction over eight groups by three co
 
 Recompute every terminal reward, even when the original weights are unavailable.
 
+## [mot_expectation.py](scripts/mot_expectation.py)
+
+Bound the terminal ratio of expected rewards for both Fig. 5a drift conventions.
+
+### `samples()`
+
+
+
+### `infer(data, out)`
+
+Evaluate only the original two zero-drift policies, with fresh environment draws.
+
+### `drift_interval(rate)`
+
+Include both the legend and integer-MHz readings over all 17 episodes.
+
+### `absolute_normal()`
+
+E|G| for the loading multiplier G distributed as N(1, 0.2 squared).
+
+### `envelope(env)`
+
+Bound any policy over a closed interval of offsets, relaxing joint attainability.
+
+### `envelope.bound(start, stop)`
+
+
+
+### `upper(bound, mode, limits, cells)`
+
+
+
+### `lower(rewards)`
+
+A lower confidence bound for the uncapped mean via a bounded observable.
+
+### `evaluate(data, archive, out)`
+
+
+
 ## [mot_fig5a.py](scripts/mot_fig5a.py)
 
 Fig. 5a continued-learning deployment for the MOT DDPG agent (Nat. Commun. 15, 8532 (2024)).

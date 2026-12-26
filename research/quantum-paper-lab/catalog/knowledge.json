@@ -10098,6 +10098,16 @@
    "topic_ids": [
     "quantum-control"
    ]
+  },
+  {
+   "id": "mot-expectation-comparison",
+   "path": "directions/control/MOT_EXPECTATION_COMPARISON.md",
+   "title": "磁光阱末段奖励的期望上界",
+   "category": "implementation",
+   "summary": "按发布版物理模型求图 5a 六个非零档在两种偏移解释下的末段期望奖励上界，另取 8,192 回合评估无漂移策略。",
+   "topic_ids": [
+    "quantum-control"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -17225,7 +17235,8 @@
     "mot-limits-comparison",
     "mot-timing-comparison",
     "mot-adaptation-comparison",
-    "mot-slow-comparison"
+    "mot-slow-comparison",
+    "mot-expectation-comparison"
    ],
    "relations": [
     {
@@ -17246,7 +17257,8 @@
       "mot-limits-comparison",
       "mot-timing-comparison",
       "mot-adaptation-comparison",
-      "mot-slow-comparison"
+      "mot-slow-comparison",
+      "mot-expectation-comparison"
      ]
     },
     {
@@ -17749,6 +17761,14 @@
      "reason": "图 5a 叠加和替换各七档，每档 110 个同模式读数。另重放两个 32 回合窗口。",
      "document_ids": [
       "mot-slow-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-mot-expectation",
+     "reason": "按发布版物理模型求图 5a 六个非零档在两种偏移解释下的末段期望奖励上界，另取 8,192 回合评估无漂移策略。",
+     "document_ids": [
+      "mot-expectation-comparison"
      ]
     }
    ]

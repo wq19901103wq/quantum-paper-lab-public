@@ -4,6 +4,8 @@
 
 [论文第 7 页图 5a](https://doi.org/10.1038/s41467-024-52775-8) · [原部署](MOT_FIG5A_COMPARISON.md) · [事先约定及事后诊断](results/mot-slow-20261226/protocol.md) · [逐点比较](results/mot-slow-20261226/comparison.csv) · [各档汇总](results/mot-slow-20261226/metrics.json) · [运行记录](results/mot-slow-20261226/run.json)
 
+[末段期望奖励上界](MOT_EXPECTATION_COMPARISON.md)另纳入了每万回合 2 MHz 的推断，略低于 0.33 Γ。这个速率差在本地模型和零漂移参照下不足以解释末点差距。
+
 ## 原图、实算与差值
 
 图例标 ±0.33 Γ/万回合，正文写速率**低于** 0.33。只比较图例这两条线。原图纵轴没有标值，取[曲线到图框底边的高度](results/mot-fig5a-20261211/drift-and-paper-curves.csv)除以同回合无漂移高度。本地用 32 个训练回合居中平均奖励，除以同模式同窗口的零漂移平均奖励。末点窗口只有 17 回合。总回合 31,000 至 140,000 每千回合读一次，共 110 点。先比各自最低读数，另比最后一点。差值按未舍入的本地减原图计算，最低点不必同时发生。
