@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-338 项运行记录；完整复现 29 篇。共享基线运行不代表论文方法已实现。
+339 项运行记录；完整复现 29 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`3701ff892f9bb03667a0cc76ad3701e3a05671f4e7a54c88176cc6b6393e6a64`
+清单 SHA256：`820a78e27a3ca0826eef41702ebba9086514c6fe9e977d4e031763526545c03b`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1753,25 +1753,27 @@
 
 平台：两份全同双模态经本地 50:50 分束器混合并对两臂输出作真空投影（Gaussification），Schmidt 系数递推式 (6) 与一般二维递推式 (23)。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。
+当前状态：**参考实现已运行**。部分复现。两版图 2、3 全部吻合。v1 增益最优 λ=0.411760，原文约 0.4。v5 图 4 的熵比和概率 103 点均通过。
 
 运行记录：
 
 - [Driving non-Gaussian to Gaussian states with linear optics 的主要定量结果能复现吗？](results/browne-gaussification-20261220/metrics.json)：λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。 限制：该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。
+- [Browne 等的高斯化、两种成功概率曲线与蒸馏](results/browne-iterations-20261226/metrics.json)：两版图 2、3 全部吻合。v1 增益最优 λ=0.411760，原文约 0.4。v5 图 4 的熵比和概率 103 点均通过。 限制：含推断设置，作者未确认。v1 图 4 两种熵单位各仅 30/84 点吻合，分束器振幅越界，归一化态收敛有反例。v5 命题 4 限逐项收敛。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。真空投影与 Schmidt 系数迭代。
 
-可实现部分：真空投影与 Schmidt 系数迭代。
+可实现部分：分别对照初版与后版的成功概率、保真度、增益与双点击混态三轮蒸馏，检查逐项和归一化态的收敛。
 
-缺少的条件：该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。
+缺少的条件：v1 图 4 的作图计算未确认，归一化态收敛有反例。v5 的结果单列。
 
-比较方式与限制：该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。v1 图 4 两种熵单位各仅 30/84 点吻合，分束器振幅越界，归一化态收敛有反例。v5 命题 4 限逐项收敛。 见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1](https://arxiv.org/abs/quant-ph/0211173)：式 (5)–(18)、(23)、(40)、图 2–3。
+- [Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1](https://arxiv.org/abs/quant-ph/0211173)：v1 第 III、IV 节和图 2–4。
+- [arXiv:quant-ph/0211173v5](https://arxiv.org/abs/quant-ph/0211173v5)：对照版本图 2–4、命题 4 和式 (57)–(58)。
 
 ## Gaussian transformations and distillation of entangled Gaussian states
 

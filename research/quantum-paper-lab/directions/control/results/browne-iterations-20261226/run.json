@@ -1,0 +1,70 @@
+{
+  "experiment": {
+    "id": "control-browne-iterations",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/browne_iterations.py",
+    "scope": "分别对照初版与后版的成功概率、保真度、增益与双点击混态三轮蒸馏，检查逐项和归一化态的收敛。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.67.062320",
+  "paper_reproduced": false,
+  "scope": "分别对照初版与后版的成功概率、保真度、增益与双点击混态三轮蒸馏，检查逐项和归一化态的收敛。",
+  "result": "两版图 2、3 全部吻合。v1 增益最优 λ=0.411760，原文约 0.4。v5 图 4 的熵比和概率 103 点均通过。",
+  "limitations": "含推断设置，作者未确认。v1 图 4 两种熵单位各仅 30/84 点吻合，分束器振幅越界，归一化态收敛有反例。v5 命题 4 限逐项收敛。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/browne_iterations.py",
+    "--plot",
+    "--output",
+    "results/browne-iterations-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_browne*.py"
+  ],
+  "reproduction_guide": "BROWNE_GAUSSIFICATION_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/browne_iterations.py": "f58b6d785b3084fbf5730e40b3ea5d3199c18d1b6fe4f9101701b6fab09bf073",
+    "scripts/browne_gaussification.py": "d71164c743b43d3465b769f34ecaf0363a8d00dd39beb7378ebc27458e97a022",
+    "tests/test_browne_iterations.py": "292903d3691927543dfd65db954e16494dd7677439a6911550445da261f8f5d8",
+    "tests/test_browne_gaussification.py": "e38cc82627d2b6cf262e1242537004868c8a9b0103c967b0d62b72aa953ca2a2",
+    "results/browne-iterations-20261226/protocol.md": "65eb959a66abc739f01520ef9e75b52d6dcc5ea03359e03ee49c53358e2c9405",
+    "results/browne-iterations-20261226/vertices.json": "9dd4606853512c4156b247cdd20d79b4b4f1c73a7724fe0c6c78484a74c67230",
+    "results/browne-iterations-20261226/curves.csv": "f8e488e217398309292260763202221edeb5f8639bb2e0d4b51ee04f66faf330",
+    "results/browne-iterations-20261226/distillation.csv": "c81f5d8c44d46335cfd0261ff472efc929d257d34cbdc4c7c948457cd13612c1",
+    "results/browne-iterations-20261226/peaks.csv": "192e54bed8fc3f4ac437cb71b086364b61b2bcfb160137c99b4bd1d8fd75b634",
+    "results/browne-iterations-20261226/preparation.csv": "64b57511d46760c048e50f82c8d77b9473bfff1f93dea04b5b6a53a3c0c13bb5",
+    "results/browne-iterations-20261226/tail.csv": "798033439334e5f610840130b5062279aaa3c838f3bf98c18a3d4ee406ab5783",
+    "results/browne-iterations-20261226/examples.csv": "3352d495c1cafda2ccd8771b6d905a6e748c144a6769ff50d1b36652f1c5db97",
+    "results/browne-iterations-20261226/iterations.png": "382fefde925ad5404ed89800320a533469edc639d4323e6507e32d06d92416f4",
+    "results/browne-iterations-20261226/metrics.json": "b7465a6697f87607671e12deda5c2b9211fa4b675b41eb60bf0896be0eed7cd6"
+  },
+  "archive_note": "首次用 --source 读取 两版各三份 EPS 图。默认读 vertices.json。",
+  "source_sha256": {
+    "paper.pdf": "fb82bd46319f971ad29a9eab2c15e5d62cf5ff616ed81b6bae65abbabc29f54a",
+    "source.tar": "6a39fd9dda9722315a73e67b5b93da54f05b1df99260fac705380c9c6d3979b4",
+    "v5.tar": "f3073bf191bbfa4b8262e582ef0bf7008c2ee8aa66098af0b28605f44d9ebb7e",
+    "v5/paper.pdf": "de3efaa68c714c661bf770786b8b7fa3d2b4d0482ccc5e5761bd57a6fa710ab3"
+  }
+}

@@ -1,28 +1,69 @@
-# Browne 等线性光学驱动非高斯态高斯化：迭代成功概率、保真度与收敛性对照
+# Browne 等的高斯化、两种成功概率曲线与蒸馏
 
-**部分复现**　λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。
+**部分复现，登记按 v1。** 两版图 2 的概率计算不同，图 3 保真度相同。初版图 4 的增益峰位置约 0.4，但整条曲线高度不符。初版对一般输入的态收敛表述存在反例。后版命题 4 已改为逐个系数收敛，后版图 4 的完整蒸馏流程通过。曲线的概率组合、制备端口含推断设置，作者未确认。
 
-该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。
+[初版 Gaussification with linear optics](https://arxiv.org/abs/quant-ph/0211173v1) · [后版 v5](https://arxiv.org/abs/quant-ph/0211173v5) · [期刊 DOI 10.1103/PhysRevA.67.062320](https://doi.org/10.1103/PhysRevA.67.062320) · [比较前的判据](results/browne-iterations-20261226/protocol.md) · [运行记录](results/browne-iterations-20261226/run.json)
 
-## 原文和比较范围
+用题名、作者、Gaussification、distillation 和 GitHub 检索，找到作者的 [v1](https://arxiv.org/src/quant-ph/0211173v1) 和 [v5](https://arxiv.org/src/quant-ph/0211173v5) 原图与 TeX，未确认原计算程序。沿用本地 ff3e258c、公库 [12877e16](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/12877e16) 的[两种递推和保真度](scripts/browne_gaussification.py)。本次用精确系数、混态真空投影和原图顶点独立比较。无训练或随机选模。下文不对期刊版另作判断。
 
-[Driving non-Gaussian to Gaussian states with linear optics](https://arxiv.org/abs/quant-ph/0211173)，Physical Review A 67, 062320 (2003)，arXiv:quant-ph/0211173v1。式 (5)–(18)、(23)、(40)、图 2–3。
+## 初版的核心结果
 
-原文目标包括非高斯态经线性光学与真空投影迭代 Gaussification 的成功概率、保真度与收敛性。
+| 原文位置和目标 | 原文 | 实算与偏差 | 判定 |
+|---|---|---|---|
+| 第 2–4 页，初态正比于 ∣00⟩+λ∣11⟩，图 3 三轮保真度 | λ=0.2 时接近 1 | 第三轮 0.99996785，两版各 225 个顶点全部吻合，最大绝对差 0.00004921 以内 | 支持 |
+| 第 4 页图 2，λ=0.2 三轮后概率大于 0.5 | 原图三条曲线 | 用整组推断规则得 0.651182，超过阈值 0.151182，119/119 点通过，最大差 0.00002011 以内 | 支持该图和阈值，保留计数疑问 |
+| 第 4 页图 4、式 (21)–(22)，三轮最优 λ 和轮数趋势 | λ≈0.4，随轮数增加而下降 | 图 2 推断规则下 0.411760，差 +0.011760，前五轮为 1、0.702298、0.411760、0.264304、0.178084 | 支持一位小数及所算轮次趋势 |
+| 同图，增益等于成功概率乘以单模熵增加量 | 最高折点 λ=0.400586，纵坐标 0.020144 | 同一 λ 得 0.026137 bit 或 0.018117 nat，数值分别差 +0.005993、−0.002027。两种底均仅 30/84 点达标 | 矛盾，原作图算法未确认 |
+| 第 III 节，一般输入低阶系数和高斯固定点 | 奇数总阶第一轮消失，极限由 Γ 决定 | 旧二维例的 Γ 谱范数 0.525679。首轮奇数项为零，前 4×4 项与极限的最大差由第 15 轮 1.154×10⁻⁵ 降至第 32 轮 8.81×10⁻¹¹ 以内 | 支持该例的逐项结果 |
+| 命题 4，谱范数小于 1 时收敛到对应的态 | Γ=0 对应真空 | 有限输入的反例在第 7 轮真空概率仅 5.10×10⁻⁹⁶，极限为零 | 矛盾，限归一化态收敛的表述 |
+| 第 IV 节由弱压缩真空制备初态 | 小 q 时按给出的分束器参数可趋近 Bell 态 | q=0.01 时初版 t=50.0100，超过振幅上限 1，无法按原式执行 | 矛盾，后版修订另列 |
 
-真空投影与 Schmidt 系数迭代。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/browne-gaussification-20261220/protocol.md)。
+![两版成功概率、纠缠增益、混态蒸馏与移动到高阶的概率](results/browne-iterations-20261226/iterations.png)
 
-[本次图](results/browne-gaussification-20261220/comparison.png) · [逐项数据](results/browne-gaussification-20261220/comparison.csv) · [计算结果](results/browne-gaussification-20261220/metrics.json) · [运行记录](results/browne-gaussification-20261220/run.json)
+## 图 2 的两种概率各自怎样得到
+
+两份相同双模输入经过两侧 50:50 分束器，保留两个探测端都是真空的分支。令 N=2ⁱ，未归一化系数的指数生成函数为 (1+λz/N)ᴺ。取第 n 项乘 n! 即为系数。n>N 的项严格为零，0≤λ<1 时系数由 λⁿ 控制，因此这组输入可从逐项收敛推出态收敛。λ=1 仅计算图 3 的极限值 0，幂级数目标态不能归一化。
+
+设第 i 轮系数平方和为 Zᵢ，Z₀=1+λ²。用[逐点表](results/browne-iterations-20261226/curves.csv)对两版全部顶点和[代表值](results/browne-iterations-20261226/examples.csv)分别核算。图 2、3 每点容差 0.5/158.5163。图 4 初版约 0.0000571。
+
+| 含义 | 第三轮 λ=0.2 | 第三轮 λ=0.5 | v1 图 2 | v5 图 2 |
+|---|---:|---:|---:|---:|
+| chain，每轮条件概率 pᵢ=Zᵢ/Zᵢ₋₁² 各乘一次 | 0.888948 | 0.512707 | 60/119 | 114/114 |
+| tree，固定 N 份输入的所有配对均成功，Pᵢ=Zᵢ/Z₀ᴺ | 0.760833 | 0.218990 | 63/119 | 63/114 |
+| product，事后将各轮 Pᵢ 再相乘 | 0.651182 | 0.093536 | 119/119 | 60/114 |
+
+初版曲线可由 P₁P₂P₃ 还原，前面的配对已在 P₃ 内计过。此项只用于解释原图。后版 λ=0.5 的 0.512707 与[旧运行](results/browne-gaussification-20261220/metrics.json)吻合，固定八份全部成功的概率则为 0.218990。两者都不含制备开销。
+
+图 4 按初版图 2 的同一规则计算。即使改用任意固定对数底，也无法让整组吻合。原图与 bit 结果的比值在 λ≈0.213 和 0.797 处分别为 0.832 和 0.657，明显不同。若换成固定八份，最优 λ 为 0.520704，逐轮各一次则为 0.787231。[逐轮峰值](results/browne-iterations-20261226/peaks.csv)按 0.001 网格确定局部峰后在相邻点之间优化，保留边界。
+
+## 固定阶都收敛时，归一化后的态仍可能远离真空
+
+本地反例取 (|00⟩+8|22⟩)/√65。按命题 4，Γ=0，谱范数为 0。以真空振幅为 1，N=2ⁱ 份经过 i 轮的指数生成函数为 (1+4z²/N²)ᴺ。第 2j 阶系数是 (2j)! C(N,j)(4/N²)ʲ。每个固定 j>0 的系数都趋于零，最高阶 2N 的系数却至少为 (16/e²)ᴺ。归一化后真空概率至多为 (e²/16)²ᴺ，趋于零。
+
+[第七轮](results/browne-iterations-20261226/tail.csv)只保留 0–40 阶会算出真空概率 0.991991，保留 0–256 阶才得到 5.10×10⁻⁹⁶。原递推扩到第 256 阶也给出同一结果。此反例不改变图 2、3 的两项初态结论。v5 命题 4 明写固定 m,n 的极限，文末注释也限定为逐项收敛。
+
+[旧运行](results/browne-gaussification-20261220/metrics.json)的字段 convergence_err_after_8_steps 实际跑了 5+11 轮。λ=0.8 前 15 项最大差第八轮为 0.017792，第十六轮为 0.00007371。新表分开记录。一般态解析系数采用高斯生成算符展开，v1 的 (s−n)! 在 s<n 时无定义，应取 (n−s)! 及同向幂次，代回递推最大误差小于 3×10⁻¹⁷。
+
+## 后版的双点击和三轮蒸馏
+
+[制备表](results/browne-iterations-20261226/preparation.csv)使用 v5 第 7 页式 (57)–(58)，取振幅模长 t=2q/(1+√(1+8q²))，r=√(1−t²)。按相位选择归一化的减号 Bell 态，投影算符前系数用 1/2，印刷的 1/√2 会让迹等于 √2。q 从 0.01 降至 0.001，目标保真度从 0.999700 升至 0.999997，双点击概率从 2.00×10⁻⁸ 降至 2.00×10⁻¹²。这与把“随 q 单调下降”按 q 增大理解的方向相反。
+
+[后版图 4](results/browne-iterations-20261226/distillation.csv)按 q=0.01，以振幅透射率 T 扫描。固定一侧不混合，测量其第一份输入的模式。另一侧测量输出的两输入权重为 T、√(1−T²)。对每组非零计数分别投影，迹掉探测臂再相加。图线支持这个端口约定。若互换端口，熵比峰顶横坐标处只能得到 0.999962。按保留臂光子数差分块，两份混态作真空投影，反复归一化三轮。两份初态的光子对总数上限从 6 增至 7，每个输出模式保留维数从 17 增至 21，舍去相对迹不超过 10⁻²⁴ 的块。两条线在两档截断间的变化均低于 0.05 点。
+
+| 第 7 页图 4 | 原图 | 本次 | 差异及判定 |
+|---|---:|---:|---|
+| 单模熵倍数，最高折点 T≈0.006465 | 1777.38781 | 1777.40617 | +0.01836，58/58 点通过，最大偏差 0.238 点以内 |
+| 总概率，T=0.1 | 9.80863×10⁻⁷ | 9.80093×10⁻⁷ | −7.71×10⁻¹⁰，45/45 点通过，最大偏差 0.084 点以内 |
+
+纵轴按左右各自刻度换算，容差均为 0.5 点。按图注以最终单模熵除以原始双模压缩真空的单模熵。峰顶处双模纯度 0.998011，混态的单模熵不能直接当成纠缠量。概率使用制备一次和每轮条件概率各一次的乘积，峰顶处为 6.87×10⁻¹⁰。若要求一次性制备八份并且所有配对都成功，则是 2.21×10⁻⁶⁶。后版这些图线的达标不改变初版判定。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/browne_gaussification.py)及[测试](tests/test_browne_gaussification.py)。
+[程序](scripts/browne_iterations.py) · [测试](tests/test_browne_iterations.py) · [原图坐标](results/browne-iterations-20261226/vertices.json) · [各项误差](results/browne-iterations-20261226/metrics.json)。在 directions/control 下使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。默认从归档坐标计算。另可指定 `--source 解包目录`，根下放 v1 的 EPS，v5/ 下放后版 EPS。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/browne_gaussification.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_browne_gaussification.py
+.venv/bin/python -B scripts/browne_iterations.py --plot --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_browne*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/browne-gaussification-20261220/metrics.json)用于追溯，旧结论已由本页更新。

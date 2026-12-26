@@ -8897,32 +8897,84 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "真空投影与 Schmidt 系数迭代。",
-   "missing_conditions": "该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。",
-   "comparison_notes": "该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
+   "reusable_part": "分别对照初版与后版的成功概率、保真度、增益与双点击混态三轮蒸馏，检查逐项和归一化态的收敛。",
+   "missing_conditions": "v1 图 4 的作图计算未确认，归一化态收敛有反例。v5 的结果单列。",
+   "comparison_notes": "含推断设置，作者未确认。v1 图 4 两种熵单位各仅 30/84 点吻合，分束器振幅越界，归一化态收敛有反例。v5 命题 4 限逐项收敛。 见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
    "sources": [
     {
      "id": "0211173",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0211173",
      "version": "Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1",
-     "location": "式 (5)–(18)、(23)、(40)、图 2–3。"
+     "location": "v1 第 III、IV 节和图 2–4。"
+    },
+    {
+     "id": "0211173v5",
+     "type": "preprint-source",
+     "url": "https://arxiv.org/abs/quant-ph/0211173v5",
+     "version": "arXiv:quant-ph/0211173v5",
+     "location": "对照版本图 2–4、命题 4 和式 (57)–(58)。"
     }
    ],
    "document_ids": [
     "browne-gaussification-comparison"
    ],
    "experiments": [
-    "control-browne-gaussification"
+    "control-browne-gaussification",
+    "control-browne-iterations"
    ],
-   "implementation_summary": "部分复现。λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。",
+   "implementation_summary": "部分复现。两版图 2、3 全部吻合。v1 增益最优 λ=0.411760，原文约 0.4。v5 图 4 的熵比和概率 103 点均通过。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1",
-    "data_split": "真空投影与 Schmidt 系数迭代。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/browne-gaussification-20261220/protocol.md。实算范围与差异见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
+    "data_split": "两版图 2–4，λ 连续取值，三轮真空投影。后版 q=0.01、双点击，保留混态。无训练。",
+    "protocol": "directions/control/results/browne-iterations-20261226/protocol.md。",
     "reported_metrics": "非高斯态经线性光学与真空投影迭代 Gaussification 的成功概率、保真度与收敛性。",
-    "observed_metrics": "λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。",
-    "remaining_differences": "该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。"
+    "observed_metrics": "两版图 2、3 全部吻合。v1 增益最优 λ=0.411760，原文约 0.4。v5 图 4 的熵比和概率 103 点均通过。",
+    "remaining_differences": "含推断设置，作者未确认。v1 图 4 两种熵单位各仅 30/84 点吻合，分束器振幅越界，归一化态收敛有反例。v5 命题 4 限逐项收敛。",
+    "core_conclusions": [
+     {
+      "claim": "图 2、3 及第 4 页 λ=0.2 的三轮成功概率大于 0.5，保真度接近 1。",
+      "runs": [
+       "control-browne-iterations"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "初版图 4 三轮增益最优 λ 约为 0.4，最优点随轮数下降。",
+      "runs": [
+       "control-browne-iterations"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "给定初态低阶系数的固定点及逐项收敛。",
+      "runs": [
+       "control-browne-iterations"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "初版式 (21)–(22) 与图 4 增益高度。",
+      "runs": [
+       "control-browne-iterations"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "初版命题 4 对一般输入的归一化态收敛。",
+      "runs": [
+       "control-browne-iterations"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "初版第 IV 节的制备参数。",
+      "runs": [
+       "control-browne-iterations"
+      ],
+      "consistent": false
+     }
+    ]
    }
   },
   {

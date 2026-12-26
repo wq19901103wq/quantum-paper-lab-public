@@ -2664,6 +2664,82 @@ Eq. (23): 2D recurrence on a truncated (M x N) Fock grid.
 
 
 
+## [browne_iterations.py](scripts/browne_iterations.py)
+
+Browne et al., quant-ph/0211173. Keep the two versions of Figs. 2-4 separate.
+
+### `paths(text, start, line)`
+
+
+
+### `extract(src)`
+
+
+
+### `amplitudes(lam, i)`
+
+z^n/n! coefficients of (1+lambda*z/N)^N for N copies.
+
+### `pure(lam, steps=3)`
+
+
+
+### `splitter(k, n, h, t)`
+
+Amplitude for h measured photons from |k,n>, real lossless splitter.
+
+### `prepare(q, t, order=6)`
+
+Trace out both clicking modes. Block d indexes |n,n+d><m,m+d|.
+
+### `normalize(blocks)`
+
+
+
+### `projected(blocks, cutoff)`
+
+Vacuum projection on two copies. Factorial scaling turns the sum into convolution.
+
+### `projected.weight(d, count, output=False)`
+
+
+
+### `full(t, q=0.01, order=6, cutoff=17)`
+
+
+
+### `tail_check()`
+
+
+
+### `peak_rows()`
+
+
+
+### `pure_curves(v)`
+
+
+
+### `initial()`
+
+
+
+### `distillation(v)`
+
+
+
+### `convergence()`
+
+
+
+### `render(out, rows, mixed, tails)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
 ## [cavalcanti_steering_criteria.py](scripts/cavalcanti_steering_criteria.py)
 
 Cavalcanti, Jones, Wiseman & Reid, PRA 80, 032112 (2009): experimental criteria for steering and the EPR paradox.
