@@ -1,0 +1,69 @@
+{
+  "experiment": {
+    "id": "control-wolf-fiber",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/wolf_fiber.py",
+    "scope": "按四次驻点方程求双模最优纯态，比较局部操作、混态乘积的联合上下界及图 2–4 的光纤传输。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.69.052320",
+  "paper_reproduced": true,
+  "scope": "按四次驻点方程求双模最优纯态，比较局部操作、混态乘积的联合上下界及图 2–4 的光纤传输。",
+  "result": "32 组共 112 份对称混态的联合上下界最大差 1.25×10⁻¹⁴ 比特以内。图 2、3 非零长度的 60 组排序符合，τ=1 在 0.055533 反超。图 4 的 784 个顶点均吻合。",
+  "limitations": "含推断设置，作者未确认。网格由 EPS 恢复，按式 (34) 的压缩约定。图 2 零温非对称曲线纯输入仅 1/31 点在线宽内。初态矩阵乘 1.001 可解释二维图偏差，但改变输入纯度，仅作诊断。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/wolf_fiber.py",
+    "--output",
+    "results/wolf-fiber-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_wolf*.py"
+  ],
+  "reproduction_guide": "WOLF_GAUSSIAN_EOF_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/wolf_fiber.py": "5ada3879f537c9feb12fe3c4854dc5d69badd1f7afac37438a198a9e70cb833d",
+    "scripts/fiurasek_optimum.py": "dd2adab63b11ea1d3718039a97bcffcb13ee62ea5875202b9e5216b6d45f24d2",
+    "scripts/fiurasek_gaussian_cp_maps.py": "09c01529651ae812d4537ee08f451b328c61c839dcaef848d69c776e80151dc0",
+    "scripts/wolf_gaussian_eof.py": "e4ea93e8b41dba9e3ca2f52a108cbdd38ac0d17c3c69730f77a0ca03df7107b4",
+    "tests/test_wolf_fiber.py": "fd15eeda336add370ee36ccb9c4bd5ec459c5222953863529e8957046ca88944",
+    "tests/test_wolf_gaussian_eof.py": "d348db4c99695a883718442a412f07a538beb9a075ac8293af3727183d97be2c",
+    "results/wolf-gaussian-eof-20261220/metrics.json": "38f6bac566098944e09eabc0da3d8278bb4094f7872fe6c319c0a74919b0f8d7",
+    "results/wolf-fiber-20261226/comparison.png": "463729c4672f95259b5c85389c3ecace889f09958e5e863c7ca360583a55aa6b",
+    "results/wolf-fiber-20261226/lines.csv": "a805b67f713068e39c8d45d9795b0742590293999b1ab0235c915f5cc2e71794",
+    "results/wolf-fiber-20261226/metrics.json": "384219802998676bfb3445d6200469649cb293b43edaa84102daec91a81c6560",
+    "results/wolf-fiber-20261226/operations.csv": "23c763c7fbedecca3bfbe65355303c465e1bed870fd596235b113af3bcaee532",
+    "results/wolf-fiber-20261226/products.csv": "45fea59be1e2c06d02f601d3b62a8820ccc68fd90a8341dde91abc093f5c4f61",
+    "results/wolf-fiber-20261226/protocol.md": "3a0b2c71cd586b92eb8b3bbeddcec04d23d4157c424550331c7d2eff5c49109d",
+    "results/wolf-fiber-20261226/surface.csv": "d45ca02900c3b7775b8fb92228847eac723435cf0b07cc441486c13c00affccd",
+    "results/wolf-fiber-20261226/vertices.json": "2a14bed70d43a0bd974738fc2ed0d5dff714856be6830b737342438aa23e7d23"
+  },
+  "archive_note": "quant-ph/0306177v2，首次用 --source 提取原 EPS，默认使用 vertices.json。NumPy 种子 20261226，64 组局部操作，32 组混态乘积，无筛选。",
+  "source_sha256": {
+    "paper.pdf": "30319c6bb3d52dd043d4c613c17361d3a8a2b71110b886695554c1412b6a8312",
+    "source.tar": "5f5290e97246d549d6719d0f985c20a3b9f2aec38a440b14ff083fe145f968eb"
+  }
+}

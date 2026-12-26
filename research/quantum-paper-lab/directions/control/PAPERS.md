@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-341 项运行记录；完整复现 31 篇。共享基线运行不代表论文方法已实现。
+342 项运行记录；完整复现 32 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`d25f751326f05eba01eee1052a15d1c2961b3fa5d6e8131c0819e528a6c2c8a3`
+清单 SHA256：`1d7223398b121c82fabe8ec22672dc101ff13fd59def5b86f7bf3f1c243cd5d8`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1515,27 +1515,28 @@
 
 [论文](https://doi.org/10.1103/PhysRevA.69.052320) · `doi:10.1103/PhysRevA.69.052320`
 
-平台：双模高斯态协方差矩阵（真空=1），纯高斯态分解 $\gamma_p = X \oplus X^{-1}$ 满足 $C_p^{-1} \le X \le C_q$；对称态最优纯态与 PT 最小辛本征值重合。。材料：全文。收录：参考库。角色：method。
+平台：双模高斯态的协方差优化、对称混态的联合分解与损耗光纤传输。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。32 组共 112 份对称混态的联合上下界最大差 1.25×10⁻¹⁴ 比特以内。图 2、3 非零长度的 60 组排序符合，τ=1 在 0.055533 反超。图 4 的 784 个顶点均吻合。
 
 运行记录：
 
 - [Gaussian Entanglement of Formation 的主要定量结果能复现吗？](results/wolf-gaussian-eof-20261220/metrics.json)：修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。 限制：可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。
+- [Wolf 等的高斯形成纠缠与光纤传输](results/wolf-fiber-20261226/metrics.json)：32 组共 112 份对称混态的联合上下界最大差 1.25×10⁻¹⁴ 比特以内。图 2、3 非零长度的 60 组排序符合，τ=1 在 0.055533 反超。图 4 的 784 个顶点均吻合。 限制：含推断设置，作者未确认。网格由 EPS 恢复，按式 (34) 的压缩约定。图 2 零温非对称曲线纯输入仅 1/31 点在线宽内。初态矩阵乘 1.001 可解释二维图偏差，但改变输入纯度，仅作诊断。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。双模高斯形成纠缠与纯态可加性。
 
-可实现部分：双模高斯形成纠缠与纯态可加性。
+可实现部分：按四次驻点方程求双模最优纯态，比较局部操作、混态乘积的联合上下界及图 2–4 的光纤传输。
 
-缺少的条件：可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。
+缺少的条件：图 2 非对称曲线的作图设置未确认。
 
-比较方式与限制：可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。 详见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。网格由 EPS 恢复，按式 (34) 的压缩约定。图 2 零温非对称曲线纯输入仅 1/31 点在线宽内。初态矩阵乘 1.001 可解释二维图偏差，但改变输入纯度，仅作诊断。 见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 69, 052320 (2004)；arXiv:quant-ph/0306177v2](https://arxiv.org/abs/quant-ph/0306177)：式 (8)、(15)、(26)–(35)、图 2–4。
+- [Physical Review A 69, 052320 (2004)；arXiv:quant-ph/0306177v2](https://arxiv.org/abs/quant-ph/0306177)：命题 1–3，式 (8)–(9)、(15)–(35)，图 1–4。
 
 ## Quantification and scaling of multipartite entanglement in continuous variable systems
 

@@ -17151,6 +17151,90 @@ Upper bound of (||D||-k||P||)/S on a whole closed box.
 
 
 
+## [wolf_fiber.py](scripts/wolf_fiber.py)
+
+Wolf et al., quant-ph/0306177v2. Vacuum covariance I, optical squeezing r.
+
+### `extract(source)`
+
+
+
+### `project(camera, xyz)`
+
+
+
+### `depth(camera, u, v, xy)`
+
+
+
+### `calibrate()`
+
+
+
+### `surface(vertices)`
+
+
+
+### `rim(a, b, q, p, clean_rank=True)`
+
+Optimize Eqs. (26)-(30) on the whole rim, including rank zero and one.
+
+### `rim.candidate(u)`
+
+
+
+### `rim.score(xx)`
+
+
+
+### `fiber(ell, tau, mode, factor=1.0)`
+
+
+
+### `closed(a, b, q, p)`
+
+Equal and opposite correlations. Largest feasible v=exp(-2r) up to one.
+
+### `lines(vertices)`
+
+
+
+### `standard(cm)`
+
+Interleaved quadratures. Return Eq. (15) parameters and local congruence.
+
+### `standard.whiten(v)`
+
+
+
+### `general(rng, i)`
+
+
+
+### `mixed(rng, i)`
+
+
+
+### `fiber_checks(line)`
+
+
+
+### `fiber_checks.gap(x)`
+
+
+
+### `run(output, source=None, draw=False)`
+
+
+
+### `run.largest(rows, *fields)`
+
+
+
+### `plot(base, line, grid, products)`
+
+
+
 ## [wolf_gaussian_eof.py](scripts/wolf_gaussian_eof.py)
 
 Wolf, Giedke, Kruger, Werner & Cirac, PRA 69, 052320 (2004): Gaussian entanglement of formation.
