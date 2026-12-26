@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-342 项运行记录；完整复现 32 篇。共享基线运行不代表论文方法已实现。
+343 项运行记录；完整复现 33 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`1d7223398b121c82fabe8ec22672dc101ff13fd59def5b86f7bf3f1c243cd5d8`
+清单 SHA256：`6083133ab620a81e9f21e10a9e969cc2065f5b227de78cfce59a282570ee1ad8`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2073,25 +2073,26 @@
 
 平台：非对称双模高斯态的 GLEMS/GMEMS 最优行列式、极值排序反转与 PPT 辛本征值下界。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。式 (37) 推出的分支和式 (41) 均与 955 组独立优化吻合。384 个截面均反转。旧网格严格反转 89 点。一百万组两条界各零越界，图 4 的 60 个顶点均符合。
 
 运行记录：
 
 - [Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？](results/adesso-gaussian-ordering-20261220/metrics.json)：式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。 限制：式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。
+- [Adesso 与 Illuminati 的高斯纠缠度量与负性排序](results/ordering-bounds-20261226/metrics.json)：式 (37) 推出的分支和式 (41) 均与 955 组独立优化吻合。384 个截面均反转。旧网格严格反转 89 点。一百万组两条界各零越界，图 4 的 60 个顶点均符合。 限制：含推断设置，作者未确认。抽样分布与种子未公开。式 (39) 字面仅 145/955 通过，式 (29) 有反例。固定辛值下 GLEMS 的凸性有 50 组反例，上界仍获支持。图 2、3 保留超差。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。高斯态最优行列式与排序反转区域。
 
-可实现部分：高斯态最优行列式与排序反转区域。
+可实现部分：比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。
 
-缺少的条件：式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。
+缺少的条件：原抽样分布、种子及式 (39) 分支改动未获作者确认。
 
-比较方式与限制：式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。抽样分布与种子未公开。式 (39) 字面仅 145/955 通过，式 (29) 有反例。固定辛值下 GLEMS 的凸性有 50 组反例，上界仍获支持。图 2、3 保留超差。 见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2](https://arxiv.org/abs/quant-ph/0506124)：式 (17)–(18)、(30)–(43)，图 1–4。
+- [Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2](https://arxiv.org/abs/quant-ph/0506124)：第 IV、V 节，式 (28)–(48)，图 1–4。
 
 ## Extremal entanglement and mixedness in continuous variable systems
 

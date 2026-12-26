@@ -9872,8 +9872,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -9884,32 +9884,63 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "高斯态最优行列式与排序反转区域。",
-   "missing_conditions": "式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。",
-   "comparison_notes": "式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。",
+   "reusable_part": "比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。",
+   "missing_conditions": "原抽样分布、种子及式 (39) 分支改动未获作者确认。",
+   "comparison_notes": "含推断设置，作者未确认。抽样分布与种子未公开。式 (39) 字面仅 145/955 通过，式 (29) 有反例。固定辛值下 GLEMS 的凸性有 50 组反例，上界仍获支持。图 2、3 保留超差。 见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。",
    "sources": [
     {
      "id": "0506124",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0506124",
      "version": "Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2",
-     "location": "式 (17)–(18)、(30)–(43)，图 1–4。"
+     "location": "第 IV、V 节，式 (28)–(48)，图 1–4。"
     }
    ],
    "document_ids": [
     "adesso-gaussian-ordering-comparison"
    ],
    "experiments": [
-    "control-adesso-gaussian-ordering"
+    "control-adesso-gaussian-ordering",
+    "control-ordering-bounds"
    ],
-   "implementation_summary": "部分复现。式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。式 (37) 推出的分支和式 (41) 均与 955 组独立优化吻合。384 个截面均反转。旧网格严格反转 89 点。一百万组两条界各零越界，图 4 的 60 个顶点均符合。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2",
-    "data_split": "高斯态最优行列式与排序反转区域。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。实算范围与差异见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。",
-    "reported_metrics": "式 (35)–(43) 分离边界、最优行列式、图 2 排序反转区、式 (43) 不等式与对称态饱和。",
-    "observed_metrics": "式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。",
-    "remaining_differences": "式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。"
+    "data_split": "955 组极值、417 个截面、百万组随机态及 1,292 对固定辛值的极值态。种子 20261226，无训练或筛选。",
+    "protocol": "directions/control/results/ordering-bounds-20261226/protocol.md。",
+    "reported_metrics": "比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。",
+    "observed_metrics": "式 (37) 推出的分支和式 (41) 均与 955 组独立优化吻合。384 个截面均反转。旧网格严格反转 89 点。一百万组两条界各零越界，图 4 的 60 个顶点均符合。",
+    "remaining_differences": "含推断设置，作者未确认。抽样分布与种子未公开。式 (39) 字面仅 145/955 通过，式 (29) 有反例。固定辛值下 GLEMS 的凸性有 50 组反例，上界仍获支持。图 2、3 保留超差。",
+    "core_conclusions": [
+     {
+      "claim": "第 7–8 页，两族有可显式求得的最优单模行列式，GLEMS 以式 (37) 推导为准。",
+      "runs": [
+       "control-ordering-bounds"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 9 页图 1–2，在固定纯度下存在两种度量排序反转的区域。",
+      "runs": [
+       "control-ordering-bounds"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (43)、(47)，对称态达到固定负性下的高斯纠缠下界。",
+      "runs": [
+       "control-ordering-bounds"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 3–4，两族的上界由平均混度趋于无穷的 GMEMMS 达到。一般态随机检验未发现越界。",
+      "runs": [
+       "control-ordering-bounds"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 14:06（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 41 篇，部分复现 57 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 14:26（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 42 篇，部分复现 56 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 32 | 34 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 33 | 33 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **41** | **57** | **0** | **24** | **2** | **124** |
+| **总计** | **42** | **56** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**873 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**874 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（41 篇）
+## 完整复现（42 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -60,8 +60,9 @@
 | [Osborne 与 Nielsen，量子相变中的纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。单点纠缠与次近邻峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使并发度从 0.072162 升至 0.079248。两张热图直接读轴通过 719/1200 点，统一换算后全部符合。 [逐点对照](../directions/control/results/osborne-surfaces-20261226/surfaces.csv) · [复跑](../directions/control/results/osborne-surfaces-20261226/run.json) |
 | [Fiurášek，高斯变换与双副本蒸馏](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | 完整复现。192 组固定输入的反馈与条件协方差一致，96 组双副本分步与直接映射吻合。六类输入保留一对就能达到对数负性上界，最大差 1.45×10⁻¹⁵ 比特。 [逐组对照](../directions/control/results/fiurasek-optimum-20261226/cases.csv) · [复跑](../directions/control/results/fiurasek-optimum-20261226/run.json) |
 | [Wolf 等，高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。32 组混态的联合上下界吻合。两个温度下 60 组正长度排序符合，τ=1 在 0.055533 反超。图 4 通过 784 点。图 2 非对称线仅 1/31 点在线宽内。 [逐点对照](../directions/control/results/wolf-fiber-20261226/lines.csv) · [复跑](../directions/control/results/wolf-fiber-20261226/run.json) |
+| [Adesso 与 Illuminati 的高斯纠缠度量与负性排序](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。式 (39) 字面仅 145/955 通过，按式 (37) 确定分支后 955 组吻合。严格反转 89 点。百万组均未越界，另有 50 组凸性反例。 [逐点对照](../directions/control/results/ordering-bounds-20261226/curves.csv) · [复跑](../directions/control/results/ordering-bounds-20261226/run.json) |
 
-## 部分复现（57 篇）
+## 部分复现（56 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -72,7 +73,6 @@
 | [Macchiavello，QPA 程序的解析收敛性](../directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md) | 四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。 三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。 [结果](../directions/control/results/macchiavello-qpa-convergence-20261220/metrics.json) · [复跑](../directions/control/results/macchiavello-qpa-convergence-20261220/run.json) |
 | [Asenjo-Garcia、Hood、Chang 与 Kimble，准一维原子-光格林函数](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md) | 补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。 尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。 [结果](../directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json) · [复跑](../directions/control/results/asenjo-quasi-1d-green-20261220/run.json) |
 | [Douglas 等，光子晶体冷原子多体模型](../directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md) | Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。 图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。 [结果](../directions/control/results/douglas-photonic-crystal-20261220/metrics.json) · [复跑](../directions/control/results/douglas-photonic-crystal-20261220/run.json) |
-| [Adesso 与 Illuminati，高斯纠缠度量与负性排序](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md) | 式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。 式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。 [结果](../directions/control/results/adesso-gaussian-ordering-20261220/metrics.json) · [复跑](../directions/control/results/adesso-gaussian-ordering-20261220/run.json) |
 | [Dür、Briegel、Cirac 与 Zoller，量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md) | 递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。 A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。 [结果](../directions/control/results/dur-quantum-repeaters-20261220/metrics.json) · [复跑](../directions/control/results/dur-quantum-repeaters-20261220/run.json) |
 | [Murao、Plenio、Popescu、Vedral 与 Knight，多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md) | 表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。 间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。 [结果](../directions/control/results/murao-multiparticle-purification-20261220/metrics.json) · [复跑](../directions/control/results/murao-multiparticle-purification-20261220/run.json) |
 | [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 部分复现。例 1–4 的十个原输入在全部双量子比特可分态上优化，相对熵最大差 1.46×10⁻⁹ nat。图 2 的 482 个折点均吻合。最大纠缠态按定义得到 0.585786，式 (42) 给 1。 [逐例结果](../directions/control/results/vedral-ppt-20261226/examples.csv) · [复跑](../directions/control/results/vedral-ppt-20261226/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 14:26，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [Adesso 与 Illuminati](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md) 补齐最优值、排序反转和图 3–4 的对照，部分转为完整。含推断设置，作者未确认。百万组抽样未发现上界反例，原文凸性论证有反例。修正旧网格把相等误计为反转的一点。
+
+## 12 月 26 日 14:06 的高斯形成纠缠
 
 2026-12-26 14:06，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [Wolf 等](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) 补齐混态可加性与图 2–4，由部分转为完整。含推断设置，作者未确认。按原纯态的 60 组排序均符合。保留图 2 的 30 个超差点，不采纳更改纯度后的数值。
 

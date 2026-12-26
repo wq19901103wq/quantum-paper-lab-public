@@ -8,6 +8,12 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 两族重合时先验算等号
+
+[高斯排序的分支](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md#原式的分支为什么需要对调)在 g=1+2|d| 必须给出相同的行列式。令 s=3、d=1、g=3，式 (39) 字面给出 8/3，矩阵优化给出 2.25。对式 (37) 求导后，两个纠缠分支要对调，代回[全部 955 组](../directions/control/results/ordering-bounds-20261226/branches.csv)都符合。只用作图点拟合无法说明应如何切换。
+
+另一次错误来自程序。b=1.375、g=4.625 在重合边界上，两值只差 2.22×10⁻¹⁶。旧网格直接比较浮点数，把这一点判成反转。新程序先识别解析重合，再比较内部点，严格反转从 90 改为 89。固定辛值时也要把[凸性与上界](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md#凸性与上界分开核对)分开。50 组负二阶差分反驳凸性，函数仍递增，端点仍最大。
+
 ## 纯态边界的开方误差与作图输入
 
 [Wolf 等的图 2](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md#光纤交点和超差)中，单臂纯损耗使协方差优化的可行区间退化为线段。直接对差矩阵的浮点小正特征值开方，18 个点与闭式差超过 10⁻⁹，最大 2.92×10⁻⁸。沿用依矩阵范数和机器精度判秩的做法后，最大差降到 2.45×10⁻¹⁵ 以内。[逐点的 uncleaned_err 和 closed_err](../directions/control/results/wolf-fiber-20261226/lines.csv)可分辨这项误差与原图差异。

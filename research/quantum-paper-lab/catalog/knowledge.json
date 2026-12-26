@@ -9676,9 +9676,9 @@
   {
    "id": "adesso-gaussian-ordering-comparison",
    "path": "directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md",
-   "title": "Adesso 与 Illuminati：Gaussian measures of entanglement versus negativities 对照",
+   "title": "Adesso 与 Illuminati 的高斯纠缠度量与负性排序",
    "category": "implementation",
-   "summary": "高斯态最优行列式与排序反转区域。含原文目标、算法、复跑方法及适用范围。",
+   "summary": "从式 (37) 定位分支错位，核对负性排序与上下界，保留凸性反例和原图超差。",
    "topic_ids": [
     "quantum-squeezing",
     "quantum-control",
@@ -17435,7 +17435,7 @@
     {
      "catalog": "documents",
      "id": "adesso-gaussian-ordering-comparison",
-     "reason": "完整复现对照：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。"
+     "reason": "从式 (37) 定位分支错位，核对负性排序与上下界，保留凸性反例和原图超差。"
     },
     {
      "catalog": "runs",
@@ -17531,6 +17531,11 @@
      "catalog": "runs",
      "id": "control-vedral-ppt",
      "reason": "对照完整双量子比特可分态集合和预印本第 44 页图 2。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ordering-bounds",
+     "reason": "比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。"
     }
    ]
   },
@@ -20783,7 +20788,7 @@
     {
      "catalog": "documents",
      "id": "adesso-gaussian-ordering-comparison",
-     "reason": "完整复现对照：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。"
+     "reason": "从式 (37) 定位分支错位，核对负性排序与上下界，保留凸性反例和原图超差。"
     },
     {
      "catalog": "runs",
@@ -21034,6 +21039,11 @@
      "catalog": "runs",
      "id": "control-wolf-fiber",
      "reason": "按四次驻点方程求双模最优纯态，比较局部操作、混态乘积的联合上下界及图 2–4 的光纤传输。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ordering-bounds",
+     "reason": "比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。"
     }
    ]
   },
@@ -26175,7 +26185,7 @@
     {
      "catalog": "documents",
      "id": "adesso-gaussian-ordering-comparison",
-     "reason": "完整复现对照：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。"
+     "reason": "从式 (37) 定位分支错位，核对负性排序与上下界，保留凸性反例和原图超差。"
     },
     {
      "catalog": "runs",
@@ -26271,6 +26281,11 @@
      "catalog": "runs",
      "id": "control-wolf-fiber",
      "reason": "按四次驻点方程求双模最优纯态，比较局部操作、混态乘积的联合上下界及图 2–4 的光纤传输。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ordering-bounds",
+     "reason": "比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。"
     }
    ]
   },

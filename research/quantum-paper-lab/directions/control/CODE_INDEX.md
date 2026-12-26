@@ -9694,6 +9694,118 @@ N(x)/scale = 0.15 + Σ strength[k] exp(-Σ ((x-c[k])/width[k])²)。
 返回推荐点、两条逐调用曲线和最终得分；除以 scale 后为无量纲。
 真值曲线可以下降，不能把它处理成 oracle 的 best-so-far 曲线。
 
+## [ordering_bounds.py](scripts/ordering_bounds.py)
+
+Adesso & Illuminati, quant-ph/0506124v2. Vacuum I, logarithms in nats.
+
+### `pt(a, b, q, p)`
+
+
+
+### `lower(x)`
+
+
+
+### `pure_nu(m)`
+
+
+
+### `switch(s, d)`
+
+
+
+### `glems(s, d, g, printed=False)`
+
+Eq. (39). Eq. (37) assigns the interior solution to LOW g.
+
+### `eq37(a, b, q, p, g)`
+
+
+
+### `eq37.m(x)`
+
+
+
+### `printed29(a, b, q, p)`
+
+Both printed coefficients, including 2 c_+ c_+. Also test GMEMS.
+
+### `printed29.m(t)`
+
+
+
+### `wolf_m(cm)`
+
+
+
+### `optimum(a, b, q, p)`
+
+Vectorized minimum of f^2/D on the Wolf ellipse. Return sqrt(m-1).
+
+### `sample(u)`
+
+
+
+### `million()`
+
+
+
+### `gmems_cm(s, d, g)`
+
+
+
+### `branches()`
+
+
+
+### `crossing(s, d)`
+
+
+
+### `surfaces()`
+
+
+
+### `old_grid()`
+
+
+
+### `fixed_pt()`
+
+
+
+### `raster(path)`
+
+
+
+### `extract(source)`
+
+
+
+### `entropy(x)`
+
+
+
+### `compare(fig)`
+
+
+
+### `draw(out, cloud, rows)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
+### `run.curve(name)`
+
+
+
+### `run.printed(cm)`
+
+
+
 ## [osborne_nielsen_ising_entanglement.py](scripts/osborne_nielsen_ising_entanglement.py)
 
 Osborne & Nielsen, PRA 66, 032110 (2002): entanglement in a simple quantum phase transition.

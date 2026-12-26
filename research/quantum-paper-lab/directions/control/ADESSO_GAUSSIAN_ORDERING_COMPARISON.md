@@ -1,30 +1,52 @@
-# Adesso 与 Illuminati：高斯纠缠度量与负性的排序
+# Adesso 与 Illuminati 的高斯纠缠度量与负性排序
 
-**部分复现**　式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。
+**完整复现（含推断设置，作者未确认）。** 固定两边和整体的纯度，按负性排在前面的态，按高斯纠缠度量可以排在后面。一百万组一般纠缠态都落在图 3 的两条边界内。式 (29)、式 (39) 字面以及第 11 页的凸性说法有反例。以下判定限于核心仿真结论，不认可这些有反例的公式或论证。
 
-式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。
+[quant-ph/0506124v2](https://arxiv.org/abs/quant-ph/0506124v2) · [Phys. Rev. A 72, 032334](https://doi.org/10.1103/PhysRevA.72.032334) · [预定判据](results/ordering-bounds-20261226/protocol.md) · [结果](results/ordering-bounds-20261226/metrics.json) · [运行与原件摘要](results/ordering-bounds-20261226/run.json)
 
-## 原文和比较范围
+原文及作者 TeX、EPS 取自 arXiv v2。按题名和作者检索 GitHub、作者稿及勘误，未找到作者程序或确认分段改动的勘误。沿用本地 ff3e258c 的标准形、式 (41)、熵及 7ff93659 的 Wolf 四次驻点求解，重算第 IV–V 节。无训练，所有样本都纳入。图、公式和旧结果均已看过，属于事后复核。
 
-[Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states](https://arxiv.org/abs/quant-ph/0506124)，Physical Review A 72, 032334 (2005)，arXiv:quant-ph/0506124v2。式 (17)–(18)、(30)–(43)，图 1–4。
+## 各项结论
 
-原文目标包括式 (35)–(43) 分离边界、最优行列式、图 2 排序反转区、式 (43) 不等式与对称态饱和。
+真空协方差为 I，两局域块为 aI、bI，相关块为 diag(q,p)，其中 q=c₊、p=c₋。a=s+d、b=s−d，整体纯度为 1/g。固定 s,d,g 后 GMEMS（λ=1）负性最高，GLEMS（λ=−1）最低。记部分转置最小辛值为 x，最优纯态对应值为 y，最优单模行列式为 m。负性为 (1/x−1)/2，y=1/(√m+√(m−1))。以下数值限纠缠区及其边界。
 
-高斯态最优行列式与排序反转区域。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/adesso-gaussian-ordering-20261220/protocol.md)。
+| 主张 | 原文指标和判据 | 本次值与差值 | 判断与记录 |
+|---|---|---|---|
+| 第 7–8 页两族可显式求最优 m | 式 (37)、(39)、(41) 相对独立优化差 ≤10⁻⁶ | 式 (37) 数值极小化最大差 2.67×10⁻¹¹。由其导出的 GLEMS 闭式 8.53×10⁻¹⁴，GMEMS 1.54×10⁻¹⁴，均 955/955 | **支持**。[分支明细](results/ordering-bounds-20261226/branches.csv)保留式 (39) 字面失败 |
+| 第 9 页图 1–2、式 (42) | 存在低 g 反转、高 g 保持区，分离时 x=1，绝对差 ≤10⁻¹⁰ | 417 个截面，384 个两区均存在的截面全部在等值面两侧换序。等值处最大行列式差 1.06×10⁻¹³。82 个分离点最大辛值差 1.34×10⁻¹⁵ | **支持**。[截面](results/ordering-bounds-20261226/surface.csv)另含对称或区间退化的 33 个截面 |
+| 第 10–11 页式 (43)、(47) | y≤x，对称态差 0，容差 10⁻¹⁰ | 256 个对称态最大绝对差 7.55×10⁻¹⁵，一般态最小 x−y 为 3.01×10⁻¹⁴ | **支持**。[各批极值](results/ordering-bounds-20261226/batches.csv) |
+| 图 3–4、式 (44)–(48) 的极值族 | 固定 x,s 的最大 m 为 [2s/(1−x²+2xs)]²，随 s 趋于 1/x² | 19 种 x、4 档 s、17 档不对称度共 1,292 对，端点最大绝对差 8.53×10⁻¹⁴。把 s 增至物理下限的 10⁸ 倍，距极限最大相对差 1.99×10⁻⁸ | **支持**。[固定 x](results/ordering-bounds-20261226/fixed.csv)和[极限](results/ordering-bounds-20261226/limits.csv) |
+| 图 3 一般态的数值猜想 | 原文至多百万组，低于 L(x)=x/(1+√(1−x²)) 的点为 0 | 1,000,000 组中 y<L(x) 及 y>x 各 0，次数差均为 0。最小 y−L(x) 为 0.00104344 | **支持**抽样结论。一般情形的数学证明未涉及 |
 
-式 (42) 的方向要与两种排序的定义一起看。只在两族都存在且均纠缠的区域判定反转，等号属于边界。
+![左为固定纯度的排序反转区，中为五万组随机态，右为对数负性与高斯形成纠缠。圆圈来自原图。](results/ordering-bounds-20261226/comparison.png)
 
-[本次图](results/adesso-gaussian-ordering-20261220/comparison.png) · [逐项数据](results/adesso-gaussian-ordering-20261220/comparison.csv) · [计算结果](results/adesso-gaussian-ordering-20261220/metrics.json) · [运行记录](results/adesso-gaussian-ordering-20261220/run.json)
+## 原式的分支为什么需要对调
 
-## 复跑
+式 (37) 写成 1+(Az+B)²/[2D(Cz+H)]，其中 z=cosθ，D=ab−p²，A=qD+p，B=qD−p，C=g²−1，H=g²+1。纠缠区内导数符号取决于 ACz+2AH−BC。在左端 z=−1，它等于 2[2qD+p(g²+1)]。因 p<0，左端取到最小值需要 g² **不大于** −(2qD+p)/p。式 (38) 的方向相反。右端导数的符号由 qD(1+g²)+2g²p 决定，可直接试两端及区间内的驻点。
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/adesso_gaussian_ordering.py)及[测试](tests/test_adesso_gaussian_ordering.py)。
+将式 (33) 代入左端切换条件得到式 (39) 同一阈值 g₀。g<g₀ 取内部驻点 z=B/A−2H/C，m=16s²d²/(g²−1)²。g≥g₀ 时取左端，m=ab/D，即带根号的分支，分离后取 1。d=0,g=1 直接取纯态 m=s²。整组只用这条规则，独立核对式 (37) 及满足 Cₚ⁻¹≤X≤Cq 的纯态 X⊕X⁻¹ 的实际局域行列式。
+
+- **矛盾**。式 (39) 字面仅 145/955 通过，含 5 个 0/0，有限值的最大相对差 1。取 (s,d,g)=(3,1,3)，两族重合，字面给 8/3，矩阵优化给 2.25，差 −0.416667。
+- **矛盾**。式 (28) 的 x₁ 应由局域行列式给出平方项。式 (29) 按 v2 含 2c₊c₊ 的字面取极小，(3,1,3.4) 的 GMEMS、GLEMS 分别为 1.072783、1.026352，独立矩阵优化为 1.384541、1.408455，差 +0.311758、+0.382103。两者 x 为 0.633568、0.654184。这一对实际反转，字面式会漏掉。未逐项修补式 (29)。
+- [旧运行](results/adesso-gaussian-ordering-20261220/metrics.json)在 33×121 网格报 90 点。b=1.375、g=4.625 时 g=1+2|d|，两族重合，1.2844444444444443 与 1.2844444444444445 的舍入差造成假反转。按解析边界优先分类，严格反转 89、保持 297、重合 2、共存 159、可分 1,093、非物理 2,353。原始档案未改。
+
+## 凸性与上界分开核对
+
+**矛盾**。第 11 页式 (44) 前声称固定 x,s 的 GLEMS 最优 m 对 d 为凸。1,140 个等距三点组中有 50 个二阶差分低于 −10⁻¹⁰。全部用独立矩阵优化复查，x 最大偏离 2.80×10⁻¹³，最小辛值距 1 最大 6.99×10⁻¹³。例取 x=0.65，s=109.423077，d 依次为 61.61203125、66.012890625、70.41375，m 为 2.072205、2.217985、2.347763。二阶差分 −0.016003，仍逐点递增。
+
+上界只需要端点最大。在实算网格上两族的最小增量分别为 1.25×10⁻⁵ 和 8.91×10⁻⁶（取近似值）。另可对 GLEMS 直接检查单调性。取 d≥0，c=(1+x²)/(2x)，则 d≤x(s−c)。内部驻点分支的 √m 正比于 d/(s²−c²+d²)，在该区间递增。端点分支的 m=1/(1−p²/ab)，令 u=−qp/(ab)，v=g/(ab)，由固定 x 的 g²=x²[4(s²+d²)−1−x²]/(1+x²) 可知 u、v 随 d 增大。|p|/√(ab)=[√((1+u)²−v²)−√((1−u)²−v²)]/2 对二者均递增。两支连续。该说明只用于解释端点，未用凸性代替上界实算。
+
+## 取样、图线及复跑
+
+作者没有给出抽样分布和种子。按[协议](results/ordering-bounds-20261226/protocol.md)预先选取覆盖两族之间及共存区的纠缠态，取 v=(λ+1)/2，t=v/(2−v)，g 上端为 √(a²+b²−1+2tab+t²)−t。NumPy 种子 20261226，连续 20 批各五万，第一批画图，不筛选。最小物理辛值 1.00000000163。X=Cₚ⁻¹+LuuᵀLᵀ，LLᵀ=Cq−Cₚ⁻¹，u 为单位向量。令 f=X₁₂，D=det X，则 m−1=f²/D，f、D 对二倍角的正余弦均为仿射。对固定正 t，先精确最小化 2tf−t²D，再二分令 t=f/D。可行值与此下界之差 (f−tD)²/D 最大 7.48×10⁻²⁵（浮点计算）。每批前十点及两条界各自最近点与 Wolf 驻点解的最大相对差 2.24×10⁻¹³。
+
+[原图读数](results/ordering-bounds-20261226/vertices.json)与[逐点差](results/ordering-bounds-20261226/curves.csv)使用作者 EPS。图 1 只比较三层位置与两侧排序。图 2 同一横坐标的纵差按半线宽，反转线 36/41，GLEMS 55/75，GMEMS 41/96，最大 |Δg| 依次为 0.03440、0.01767、0.03242。保留超差，不能从示意图得到 10⁻¹⁰ 的数值精度。图 3 按刻度换算每列连续红像素段中点到最近解析边界的距离，874/876 在 2 像素内。两个端帽为 2.062、2.001 像素。420 列蓝色包络均在界内，无法反推散点密度。图 4 用自然对数，比较 h(exp(−Eₙ)) 和 h(L(exp(−Eₙ)))，实线 35/35、虚线 25/25，最大差 5.95×10⁻⁵ nat 以内。
+
+在 directions/control 下用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2 运行[计算](scripts/ordering_bounds.py)和[测试](tests/test_ordering_bounds.py)。可加 --source 指向解包后的 [v2 原稿](https://arxiv.org/src/quant-ph/0506124v2)目录重新提取图线。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/adesso_gaussian_ordering.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_adesso_gaussian_ordering.py
+.venv/bin/python -B scripts/ordering_bounds.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_ordering_bounds.py
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/adesso-gaussian-ordering-20261220/metrics.json)用于追溯，旧结论已由本页更新。

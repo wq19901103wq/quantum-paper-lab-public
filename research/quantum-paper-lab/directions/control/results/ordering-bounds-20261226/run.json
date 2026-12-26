@@ -1,0 +1,72 @@
+{
+  "experiment": {
+    "id": "control-ordering-bounds",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/ordering_bounds.py",
+    "scope": "比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.72.032334",
+  "paper_reproduced": true,
+  "scope": "比较固定纯度下两族最优局部行列式、负性排序和固定部分转置辛值时的上下界。",
+  "result": "式 (37) 推出的分支和式 (41) 均与 955 组独立优化吻合。384 个截面均反转。旧网格严格反转 89 点。一百万组两条界各零越界，图 4 的 60 个顶点均符合。",
+  "limitations": "含推断设置，作者未确认。抽样分布与种子未公开。式 (39) 字面仅 145/955 通过，式 (29) 有反例。固定辛值下 GLEMS 的凸性有 50 组反例，上界仍获支持。图 2、3 保留超差。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/ordering_bounds.py",
+    "--output",
+    "results/ordering-bounds-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ordering_bounds.py"
+  ],
+  "reproduction_guide": "ADESSO_GAUSSIAN_ORDERING_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/ordering_bounds.py": "f2971c8980f76bb3c604a37ce438d2c75c759d0c6e7ace17625d7b1d349a48c2",
+    "scripts/adesso_gaussian_ordering.py": "c4f18dacc8cbb3ab26c215792fe6b7ca5906f8d782d61bcc381d826d4ae4a053",
+    "scripts/wolf_fiber.py": "5ada3879f537c9feb12fe3c4854dc5d69badd1f7afac37438a198a9e70cb833d",
+    "scripts/wolf_gaussian_eof.py": "e4ea93e8b41dba9e3ca2f52a108cbdd38ac0d17c3c69730f77a0ca03df7107b4",
+    "scripts/fiurasek_optimum.py": "dd2adab63b11ea1d3718039a97bcffcb13ee62ea5875202b9e5216b6d45f24d2",
+    "scripts/fiurasek_gaussian_cp_maps.py": "09c01529651ae812d4537ee08f451b328c61c839dcaef848d69c776e80151dc0",
+    "tests/test_ordering_bounds.py": "56e3098e59131f10dba8e1c5939588cfc1205bef49bef6afa5b5f49a359ffc53",
+    "results/adesso-gaussian-ordering-20261220/metrics.json": "66ffc334eb5dd4c8439c12746bbb43c9e4bb64225dbe3f1b134102894522e32c",
+    "results/ordering-bounds-20261226/batches.csv": "46c8493255c517c32749e25ec0a17adbaaa0e16393b3348a7c536274dec3477e",
+    "results/ordering-bounds-20261226/branches.csv": "40896e04c42118eb3b02f20a6f25d1de9ce9fc7bc763baf832047cc9766fdea0",
+    "results/ordering-bounds-20261226/comparison.png": "f80dc1ef7f493e6464a335b39a5400e20731a46ef148bc336e92d449c8a47509",
+    "results/ordering-bounds-20261226/curves.csv": "9bd6bf457f0cf155480cce9db0b1db8b80ce8e049492db7c6c54cb30ca606bd5",
+    "results/ordering-bounds-20261226/fixed.csv": "1cf3789707dc732d84baa63208ccbaa39897aa414c5cc855dd7dcc3c77019acb",
+    "results/ordering-bounds-20261226/limits.csv": "b3643cae4f012edfd1901468963b90e6a191704858518a3d210ca93aa40eada5",
+    "results/ordering-bounds-20261226/metrics.json": "4640ff7116b614b59ed321eb304e39ca0f250caf97acfdc6ea43c7600ddae885",
+    "results/ordering-bounds-20261226/protocol.md": "95f1075f9c33f7b82e5c6593d80fadad1d19280b99fdb01390ca8aaf7ca1a3fc",
+    "results/ordering-bounds-20261226/surface.csv": "557a4736bd0fa8b30a6b289fe506c66771bbc7612be37426a97e1f251b70e4f2",
+    "results/ordering-bounds-20261226/vertices.json": "019a332c89e29c8e121b13930a23373cd944068ce47771446a930086a73d952d"
+  },
+  "archive_note": "quant-ph/0506124v2，首次用 --source 提取 EPS，默认读 vertices.json。NumPy default_rng(20261226) 连续 20 批各五万组，第一批画图。无训练和筛选。",
+  "source_sha256": {
+    "paper.pdf": "e54d724e16fd49c1087ac8e38108492b1f44e2974d33e8b38a54bfb54f2478ed",
+    "source.tar": "bde12e9c320050183f757a726fad47e5c24eb415f6209c807a454adda254fd9d"
+  }
+}
