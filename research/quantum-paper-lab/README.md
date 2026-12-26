@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Parker、Bose 与 Plenio 的猫态交换](directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)仍为部分复现。图 1、2、4 的 856 个点吻合。图 5 按门定义积分，正增益从原图 32 个格点变为 26 个。去掉相位里的 h 能重现图线，但该改法与测量定义不一致。
+
 [Ralph 与 Huntington 的密集编码](directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 2–3 的 8523 个线段中心均吻合。n=5 时，0.48、0.33 都是两位小数下严格获胜的最大方差。连续上界仍比原文约数高 0.006446、0.005289，超出原 ±0.005。
 
 [Vedral 与 Plenio 的纠缠度量](directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)仍为部分复现。例 1–4 的十个原输入在全部双量子比特可分态上优化，相对熵最大差 1.46×10⁻⁹ nat。图 2 的 482 个折点均吻合。最大纠缠态按定义得到 0.585786，式 (42) 给 1。

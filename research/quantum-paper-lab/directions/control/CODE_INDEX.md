@@ -9274,6 +9274,82 @@ Eq. (47) at mu = a = b = 0 (outer-branch overlap factor exp(-2 d^2) as printed i
 
 
 
+## [parker_surfaces.py](scripts/parker_surfaces.py)
+
+Parker, Bose & Plenio v1. Reconstruct original meshes, then compare independent projections.
+
+### `extract(folder, target)`
+
+Read MATLAB relative links, in PostScript stack order. No theoretical heights used.
+
+### `entropy(eigenvalues)`
+
+
+
+### `spectrum(coeff, d=1)`
+
+Each mode lies in a span of at most two Gaussian packets with overlap s.
+
+### `initial(p, d)`
+
+
+
+### `cat_kernel(p, d)`
+
+
+
+### `coefficient(a, b, mu, d=1.0, literal=False)`
+
+
+
+### `integral(a, b, mu, d=1.0, limit=8, rate=20)`
+
+Eqs. (17)–(23). Integrate modes 2 and 3 after the inverse shift, before normalization.
+
+### `eq47(a, b, d=1.0)`
+
+
+
+### `spatial(coeff)`
+
+
+
+### `gaussian(alpha, beta)`
+
+Keep the first 201-point calculation and every refinement.
+
+### `gaussian_swap(alpha, beta, mu)`
+
+
+
+### `projection_row(i, j, mu)`
+
+
+
+### `save(path, rows)`
+
+
+
+### `compare(rows, field='E')`
+
+
+
+### `swaps(rows, mu)`
+
+
+
+### `run(output, eps_dir=None)`
+
+
+
+### `plot(path)`
+
+Show the signed gain in the same coordinates for each account of Figure 5.
+
+### `plot.mat(key)`
+
+
+
 ## [peters_affine.py](scripts/peters_affine.py)
 
 Post-hoc offline re-pooling of the Peters revised Fig. 4c SAC affine cooling

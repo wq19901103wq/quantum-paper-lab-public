@@ -7741,9 +7741,9 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "连续变量积分核与猫态交换分支。",
-   "missing_conditions": "固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。",
-   "comparison_notes": "固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
+   "reusable_part": "复算高斯核和猫态熵，从逆门做双模测量积分，对照图 1、2、4、5 及交换前参照面。",
+   "missing_conditions": "图 5 测量值 a 的坐标换算或同版绘图代码未经确认。",
+   "comparison_notes": "图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。 见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
    "sources": [
     {
      "id": "arxiv-quant-ph-9906098",
@@ -7757,16 +7757,61 @@
     "parker-cv-entanglement-comparison"
    ],
    "experiments": [
-    "control-parker-cv-entanglement"
+    "control-parker-cv-entanglement",
+    "control-parker-surfaces"
    ],
-   "implementation_summary": "部分复现。μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。",
+   "implementation_summary": "部分复现。图 1、2、4 的 856 个点全部吻合。按门定义计算，μ=0 和 0.5 的峰值增益为 0.162749 和 0.129507 ebit。",
    "reproduction_validation": {
-    "paper_version": "Physical Review A 61, 032305 (2000)；arXiv:quant-ph/9906098",
-    "data_split": "连续变量积分核与猫态交换分支。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/parker-cv-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
+    "paper_version": "arXiv:quant-ph/9906098v1 (1999-06-25)",
+    "data_split": "图 1 共 84 点，图 2 共 651 点，图 4、5 各 121 个测量结果和对应平面。无训练。",
+    "protocol": "directions/control/results/parker-surfaces-20261226/protocol.md。直接积分与印刷公式和相位诊断分开。",
     "reported_metrics": "式 (40)–(42) 高斯纠缠与式 (30) 迹，图 2 猫态纠缠最大值与大 d 极限，图 4/5 猫态交换纯化。",
-    "observed_metrics": "μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。",
-    "remaining_differences": "固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。"
+    "observed_metrics": "图 1、2、4 的 856 个点全部吻合。按门定义计算，μ=0 和 0.5 的峰值增益为 0.162749 和 0.129507 ebit。",
+    "remaining_differences": "图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。",
+    "core_conclusions": [
+     {
+      "claim": "图 1 的高斯熵、图 2 的平衡峰值和大间距极限。",
+      "runs": [
+       "control-parker-surfaces"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (43)–(44) 高斯交换不增加纠缠且不依赖测量结果。",
+      "runs": [
+       "control-parker-surfaces"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 4 的纯化分支和图 5 的峰值增益下降。",
+      "runs": [
+       "control-parker-surfaces"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "式 (45) 与式 (47) 的零宽极限一致。",
+      "runs": [
+       "control-parker-surfaces"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "图 5 在所标测量坐标上的可纯化区域。",
+      "runs": [
+       "control-parker-surfaces"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "第 7 页给出的平衡猫态纠缠为 0.881。",
+      "runs": [
+       "control-parker-surfaces"
+      ],
+      "consistent": false
+     }
+    ]
    }
   },
   {

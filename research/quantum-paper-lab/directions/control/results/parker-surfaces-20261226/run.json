@@ -1,0 +1,62 @@
+{
+  "experiment": {
+    "id": "control-parker-surfaces",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/parker_surfaces.py",
+    "scope": "复算高斯核和猫态熵，从逆门做双模测量积分，对照图 1、2、4、5 及交换前参照面。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.61.032305",
+  "paper_reproduced": false,
+  "scope": "复算高斯核和猫态熵，从逆门做双模测量积分，对照图 1、2、4、5 及交换前参照面。",
+  "result": "图 1、2、4 的 856 个点全部吻合。按门定义计算，μ=0 和 0.5 的峰值增益为 0.162749 和 0.129507 ebit。",
+  "limitations": "图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/parker_surfaces.py",
+    "--plot",
+    "--output",
+    "results/parker-surfaces-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_parker*.py"
+  ],
+  "reproduction_guide": "PARKER_CV_ENTANGLEMENT_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/parker_surfaces.py": "89bda84339e2e06ba518680b796d4777526a64e532049e07926de080538793fa",
+    "scripts/parker_cv_entanglement.py": "4dcb09149f3cb5bfdd8fe6028849a63e306deb33e6bdb066b215bbc3bfc11c38",
+    "tests/test_parker_surfaces.py": "998e13e85ddc0ef14aa24969cdbc2404d6c39be69a5cd43f2b439c088d9cc809",
+    "tests/test_parker_cv_entanglement.py": "9547315fac6816fc7e795dc857b894b5f5ce41ab8d8a598c4a01ded828a97641",
+    "results/parker-surfaces-20261226/protocol.md": "657a231b53b9450b6d6c2801fb96c7dc68668baf6cbe4fe4301bb5ab54dd9991",
+    "results/parker-surfaces-20261226/points.csv": "1e0c9f0fac97997c93aa7275189a91cb16824c05d0ffabc90a6d5b9989d62595",
+    "results/parker-surfaces-20261226/fig1.csv": "8546097a2bfbf64c3207ae094652a2366b101854367333a9d706c0d4cb2f5938",
+    "results/parker-surfaces-20261226/fig2.csv": "97f491a4960024dfa24e0f8c2444d558b155a2e166621e75b4b67fd93fa84bbc",
+    "results/parker-surfaces-20261226/fig4.csv": "27f7947ca6c25e459b312648c67eb18a3c9a579fb6d27540951df8140bd09456",
+    "results/parker-surfaces-20261226/fig5.csv": "0a132b34283366e5576a7f3bb57e59923485b39d1b95b297da1564c52c9b50b8",
+    "results/parker-surfaces-20261226/gaussian-grid.csv": "a6a3aa5ce32045ea0e747946f12f38e86254ffb3d5ef659d6923ce16b7bfa5e2",
+    "results/parker-surfaces-20261226/gain.png": "855249caaa288ea841e01b7630f96fc05e1c664bf5a4f32623025ddfb4de084d",
+    "results/parker-surfaces-20261226/metrics.json": "a05c9a8858eb516458d979e047d947e8844c2e3541c34bf6f779ccc46397c890"
+  },
+  "archive_note": "最初以 --eps-dir 从 v1 源包中的四张矢量图提取原图坐标。默认命令读 points.csv。"
+}

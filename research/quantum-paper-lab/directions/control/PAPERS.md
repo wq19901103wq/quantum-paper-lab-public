@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-333 项运行记录；完整复现 26 篇。共享基线运行不代表论文方法已实现。
+334 项运行记录；完整复现 26 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`9cac98d08f9e558c95e24b849bdf1d748c8e2c98e8e5552777f567549ef8b95e`
+清单 SHA256：`7c21f9eccffeb0c5161dc628b950ad7990d289bc77ec30dd66cffb44a77a39ef`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1331,21 +1331,22 @@
 
 平台：连续变量 Schmidt 核、高斯部分关联态与双模猫态纠缠交换。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。
+当前状态：**参考实现已运行**。部分复现。图 1、2、4 的 856 个点全部吻合。按门定义计算，μ=0 和 0.5 的峰值增益为 0.162749 和 0.129507 ebit。
 
 运行记录：
 
 - [Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？](results/parker-cv-entanglement-20261220/metrics.json)：μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。 限制：固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。
+- [Parker 等的双模猫态交换与有限宽测量](results/parker-surfaces-20261226/metrics.json)：图 1、2、4 的 856 个点全部吻合。按门定义计算，μ=0 和 0.5 的峰值增益为 0.162749 和 0.129507 ebit。 限制：图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。连续变量积分核与猫态交换分支。
 
-可实现部分：连续变量积分核与猫态交换分支。
+可实现部分：复算高斯核和猫态熵，从逆门做双模测量积分，对照图 1、2、4、5 及交换前参照面。
 
-缺少的条件：固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。
+缺少的条件：图 5 测量值 a 的坐标换算或同版绘图代码未经确认。
 
-比较方式与限制：固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。 见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 

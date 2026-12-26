@@ -1,28 +1,74 @@
-# Parker、Bose 与 Plenio 连续变量纠缠量化与纯化：高斯核与双模猫态对照
+# Parker、Bose 与 Plenio 的连续变量纠缠交换
 
-**部分复现**　μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。
+**部分复现。** 图 1、2、4 的 856 个点都能复现。图 5 中，原图显示 32 个测量结果能提升纠缠，从量子门和测量定义积分只得到 26 个。六处差异都改变了能否纯化的判断。两种分辨率下都确实能纯化，降低分辨率会减小峰值增益。
 
-固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。
+![图 5 从左到右为原图、量子门积分及相位省去 h 的诊断。蓝色为正增益，黑框标出六个变号点。](results/parker-surfaces-20261226/gain.png)
 
-## 原文和比较范围
+[事前判据和追加诊断](results/parker-surfaces-20261226/protocol.md) · [原图点](results/parker-surfaces-20261226/points.csv) · [完整结果](results/parker-surfaces-20261226/metrics.json) · [运行记录](results/parker-surfaces-20261226/run.json) · [实现](scripts/parker_surfaces.py) · [测试](tests/test_parker_surfaces.py)
 
-[Entanglement quantification and purification in continuous variable systems](https://arxiv.org/abs/quant-ph/9906098)，Physical Review A 61, 032305 (2000)，arXiv:quant-ph/9906098。式 (23)–(47)、图 1–5。
+## 版本和物理条件
 
-原文目标包括式 (40)–(42) 高斯纠缠与式 (30) 迹，图 2 猫态纠缠最大值与大 d 极限，图 4/5 猫态交换纯化。
+S. Parker、S. Bose 和 M. B. Plenio，[Entanglement quantification and purification in continuous variable systems](https://arxiv.org/abs/quant-ph/9906098v1)。登记 ID 为 `doi:10.1103/PhysRevA.61.032305`。[期刊版](https://doi.org/10.1103/PhysRevA.61.032305)发表于 2000-02-10。本次仅判定 1999-06-25 的 [arXiv v1](https://arxiv.org/pdf/quant-ph/9906098v1)，不把差异外推到期刊版。按题名、作者、预印本号及 GitHub 搜索未确认同版作者程序。[源包](https://arxiv.org/src/quant-ph/9906098v1)提供 TeX 和 MATLAB 导出的 EPS。
 
-连续变量积分核与猫态交换分支。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/parker-cv-entanglement-20261220/protocol.md)。
+沿用本地 `ff3e258c`、[公开版 12877e16](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/12877e16ffde222ed6a58375ba19a3e3183bf85f)的[高斯核、闭式和零读数分支](scripts/parker_cv_entanglement.py)。旧任务只查 a=b=μ=0 时若干 d，保留[图](results/parker-cv-entanglement-20261220/comparison.png)、[表](results/parker-cv-entanglement-20261220/comparison.csv)、[结果](results/parker-cv-entanglement-20261220/metrics.json)和[命令](results/parker-cv-entanglement-20261220/run.json)。
 
-[本次图](results/parker-cv-entanglement-20261220/comparison.png) · [逐项数据](results/parker-cv-entanglement-20261220/comparison.csv) · [计算结果](results/parker-cv-entanglement-20261220/metrics.json) · [运行记录](results/parker-cv-entanglement-20261220/run.json)
+本次运行 `control-parker-surfaces`。对纯态用式 (10) 的归一化约化谱计算冯诺依曼熵，单位 ebit。第 4 页式 (35) 印刷式漏了负号，逐字结果见图 1 表中的 printed35。原文用 NAG，复算用 NumPy 对同一矩形积分核求谱。没有模型训练、随机抽样或选模。网格据原图恢复，**含推断设置，作者未确认**。
 
-## 复跑
+## 逐项判断
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/parker_cv_entanglement.py)及[测试](tests/test_parker_cv_entanglement.py)。
+| 主张、页码与记录 | 原文值与判据 | 实算值及差值 | 判断 |
+|---|---|---|---|
+| 第 4–5 页式 (29)–(42)、[图 1](results/parker-surfaces-20261226/fig1.csv) | 核的迹 √π/(2αβ)，熵与式 (42) 绝对差 ≤10⁻³，另查五位和六位有效数 | 细化后迹最大差 3.02×10⁻¹³，熵最大差 0.000284，原图 84/84，最大图差 0.000864 | 支持。原定细化后熵有 1 点未到六位，追加计算到六位 |
+| 第 5–6 页[图 2](results/parker-surfaces-20261226/fig2.csv)和式 (31)、(32) | 非零 d 下 p=½ 最大，固定内部 p 随 d 增大，极限为二元熵。谱和迹限 10⁻⁹ | 30/30 个非零间距峰位一致，19 个内部权重均递增。图点 651/651，最大图差 0.000386。谱差 ≤1.40×10⁻¹³，迹相对差 ≤4.45×10⁻¹⁵，d=5 的 21 点与极限最大差 1.41×10⁻¹³ | 支持实非负振幅 |
+| 第 6 页图 3 示意的交换、式 (43)–(44) 和[高斯分支](results/parker-surfaces-20261226/metrics.json) | 两个输入的纠缠都不应增加，测量读数不应改变输出熵 | 54 组输出均比纠缠较低的输入还低 0.264910 至 1.474400。不同读数对同一解析值最大差 1.24×10⁻¹³ | 支持所测参数，不作一般不可能性证明 |
+| 第 7 页[图 4](results/parker-surfaces-20261226/fig4.csv)，μ=0 | 原平面约 0.837181，峰值 1.000000，62 个格点高于平面 | 初态 0.837251，差 +0.000070。峰值 0.999999996，差 −4.29×10⁻⁹。62 个正增益，121/121 匹配 | 支持 |
+| 第 7 页[图 5](results/parker-surfaces-20261226/fig5.csv)，μ=0.5 | 原图峰值 0.967753，32 个格点高于平面，纯化减弱 | 峰值 0.966758，差 −0.000995。峰值增益从 0.162749 降到 0.129507。26 个正增益，比图中少 6 个，11/121 匹配 | 峰值增益降低得到支持，图示可纯化范围矛盾 |
+| 第 7 页末段平衡态参照 | d=1、p=½ 时 0.881，限 ±0.0005 | 0.948418，差 +0.067418。两图按投影积分仍有 32 和 6 个点高于真实平衡态 | 参照数矛盾，能超过该态的定性结论成立 |
+
+图 1 固定 β/α=½、1、2，各 28 个 α。对角分布的标准差为 1/(2αβ)。[初算和细化](results/parker-surfaces-20261226/gaussian-grid.csv)均取两侧各 10 个标准差。201 点时 84 个迹都达到五位，熵只 81 个达到六位，α=0.3、β=0.15 的熵低了 0.175169。将两个超过 10⁻³ 的点细化至 801 和 401 点后，83/84 到六位。另对 α=β=0.3 做 401 点诊断，差从 −0.000284 降到 −2.44×10⁻¹² 以内，未替换原结果。
+
+图 2 的 p=|A₀|² 从 0 到 1，d 从 0 到 1.5，均间隔 0.05。用 201 点、区间 [−7,7] 计算。独立用两高斯波包重叠 s=exp(−2d²) 将单模波包表示成 (1,0) 和 (s,√(1−s²))，计算双模系数矩阵奇异值平方。d=0 只有一维。p=0.3 的大间距极限 0.881291 与文中 0.881 接近，原文明确写 p=½、d=1，不能替换其条件。
+
+高斯交换采用 α、β 各为 0.5、0.75、1，μ 为 0、0.5，读数 (0,0)、(π/2,1)、(−π/2,−1)。把两输入的第二模相减，投影后保留两第一模。消掉测量相关的一次项后，用式 (38) 算 P，和 [−10,10] 上 321 点复振幅波函数的约化谱比较。μ=0 时 P 与式 (44) 后的表达式最大差 1.78×10⁻¹⁵。有限宽取式 (21) 两路等宽，这是本地补充对照。
+
+## 图 5 的六处反转
+
+两图使用 σ=d=1、p=0.3。a/π 从 −0.5 至 0.5，步长 0.1，b 从 −1 至 1，步长 0.2。测量结果的概率密度并不均匀，正增益格点占比不能解释为成功概率。以下按正负对称合并，每行对应两个读数。原图增益用各自原图平面，图 4、5 的峰值增益分别为 0.162819、0.130573。积分增益用同一输入的真实初始熵。
+
+| a/π | b | 原图增益 | 投影积分增益 | 差值 |
+|---:|---:|---:|---:|---:|
+| ±0.3 | −0.2 | +0.039912 | −0.023274 | −0.063186 |
+| ±0.3 | +0.6 | +0.034097 | −0.023256 | −0.057352 |
+| ±0.2 | +0.2 | +0.014009 | −0.031341 | −0.045350 |
+
+式 (17)、(18)、(20) 的逆门先将第三模坐标减去第二模，再对第二模做逆傅里叶变换。记第二模位置 t、相减后位置 s、两分支符号 j,k∈{+1,−1}。把式 (21) 的读出波包代入，除去与分支无关的常数，待积分部分为
+
+~~~text
+exp[−(t+jd)² − (s+t−kd)² − μ²t² − 2iat − (s−b)²/μ²]。
+~~~
+
+μ=0 直接取 s=b。其余用两轴 [−8,8]、步长 0.05 的矩形积分。令 u=1+μ²、h=2/(1+u²)，对 s 完成平方后，t 的二次项系数为 −(u+1/u)，一次项系数为 2[−jd+(kd−b)/u−ia]。积分后乘上两个分支振幅，所得相对系数的指数是
+
+~~~text
+dbh(j+uk) − 2d²h·1[j=k] + iadh(uj−k)。
+~~~
+
+投影积分和闭式消去公共复因子后的相对误差 ≤7.17×10⁻¹⁶，熵差 ≤8.89×10⁻¹⁶。将输出在坐标空间再求谱，最大差 1.80×10⁻¹³。六个反转点改用 [−10,10] 和 0.025 后增益最大变化 5.56×10⁻¹⁶。
+
+- **印刷式 (45)** 把同分支项写为 +2d²δ，取 μ=0 时也与式 (47) 的 −2d²δ 不同。逐字代入两图均为 0/121。按门积分，图 4 与式 (47) 最大差 4.45×10⁻¹⁶。零读数时 d=1 由 0.837251 降到 0.799569，d=1.5 由 0.880987 升到 0.998445，d=5 达到 1。正文只在大 d 时预期该分支纯化。
+- **原图定位**。图 5 门积分仅 a=0 一列吻合，最大差 0.069580。读到这个结果后，只从相位里去掉 h，实指数不变，两图都变成 121/121，图 5 最大差 0.000146。相位改乘 u 或退回式 (47) 在图 5 分别只有 13、11 个点吻合。省掉 h 等价于把图 5 的读数 a 放大 1.28125 倍。作者未确认是否作过该换算，按波包中心 a 的原定义不能这样处理。仍需同版绘图程序或作者对读数坐标的说明。
+
+## 原图和复跑
+
+[原图坐标](results/parker-surfaces-20261226/points.csv)从 EPS 的 MP 指令逆序累加相对坐标。图 1 按轴刻度还原折点。图 2、4、5 按底面两个轴方向和网格间距先从横向坐标确定唯一网格点，允许 1 个内部单位的取整误差。扣掉底面投影再按竖轴换算。图 2 有 1200 个三角形，图 4、5 各有 400 个，包含遮挡部分。平面用扣除底面后重复次数最多的整数高度辨认，每格恰有平面和曲面各一点。6 单位线宽的半宽依次对应 0.003550、0.001285、0.000705、0.000793 ebit。两图共 242 个平面顶点都符合。
+
+在 directions/control 下用 Python 3.11.15、NumPy 1.26.4、Matplotlib 3.7.2。默认复用坐标，最后两行可用作者 v1 源包重取。首次独立复跑中图 4、5 的振幅相对误差列在机器精度处波动，最大变化 9.70×10⁻¹⁷。结果摘要和增益图一致。源包 SHA256 为 `89f8f9737b9d87b5861c1f8c80124f3f8fa9a55d1f057541f9b0f7085db864c2`，PDF 为 `5815fce33f7ad01a3dc2d72f35e9916621b3a6d3cd083872b035d26ab5f96371`。
 
 ~~~sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 out=$(mktemp -d)
-.venv/bin/python -B scripts/parker_cv_entanglement.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_parker_cv_entanglement.py
+.venv/bin/python -B scripts/parker_surfaces.py --plot --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_parker*.py'
+tar -xf source.tar -C "$out" ent.eps meow.eps pur1.eps pur2.eps
+.venv/bin/python -B scripts/parker_surfaces.py --eps-dir "$out" --output "$out/again/metrics.json"
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/parker-cv-entanglement-20261220/metrics.json)用于追溯，旧结论已由本页更新。
