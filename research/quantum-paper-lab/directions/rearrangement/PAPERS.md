@@ -5,7 +5,7 @@
 ![原子重排的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`8bae2f82a5f7ff8813b1bc4d4d6422ffb63c506f3eb2dde87439d2a01ac85568`
+清单 SHA256：`62e7c10b4dbb8c84d784a8728543da5f3c5743e2a3596ce4ec9713cbc9c26bb6`
 
 ## AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead
 

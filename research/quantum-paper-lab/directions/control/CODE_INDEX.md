@@ -372,7 +372,7 @@ Write the v1 Ramsey and pODMR point estimates to a file or standard output.
 
 ## [asenjo_quasi_1d_green.py](scripts/asenjo_quasi_1d_green.py)
 
-Asenjo-Garcia, Hood, Chang & Kimble, PRA 95, 033813 (2017): atom-light interactions in quasi-1D nanostructures.
+Asenjo-Garcia, Hood, Chang & Kimble, PRA 95, 033818 (2017): atom-light interactions in quasi-1D nanostructures.
 
 ### `fano_t13(delta, j1d, g1d, gp)`
 
@@ -7873,6 +7873,74 @@ Murao et al., quant-ph/9712045v1. GHZ-diagonal populations and actual yields.
 
 
 ### `draw.values(rs, key)`
+
+
+
+## [green_spectra.py](scripts/green_spectra.py)
+
+Quasi-1D Green functions, scattering, EIT and cavity spectra (arXiv:1606.04977v2).
+
+### `svg_lines(tree)`
+
+Apply Poppler's path transforms, retaining only polylines.
+
+### `markers(tree, fig)`
+
+
+
+### `extract(source, dest)`
+
+Read the seven original panels with pdftocairo. Constants are PDF tick coordinates.
+
+### `read_curves(path)`
+
+
+
+### `scattering(x, phase)`
+
+Forward and backward amplitudes at a common origin. Sites are in spatial order.
+
+### `cascade(x, phase)`
+
+Independent check by summing round trips, starting at the last atom.
+
+### `eit(x)`
+
+Eq. (32) and the coupled optical and spin coherences without division by delta.
+
+### `dispersion(n, spacing, gamma=0.5)`
+
+Coefficients of k_eff*d at Omega_c = Gamma' = 1. Compare (33) with (34)-(35).
+
+### `populations(time, coupled=True, shared=True)`
+
+Evolution in the symmetric/antisymmetric one-excitation basis.
+
+### `cavity(x, kappa, offset, resonant=False)`
+
+Offset is in units of kappa. Evaluate the full cavity response at each frequency.
+
+### `sample_disorder(v, folder)`
+
+
+
+### `analyze(v, folder)`
+
+
+
+### `analyze.compare(tag, x, paper, observed, tol)`
+
+
+
+### `plot_results(dest, rows, samples)`
+
+
+
+### `plot_results.show(ax, tag, color, name)`
+
+
+
+### `run(output, source=None, plot=False)`
 
 
 

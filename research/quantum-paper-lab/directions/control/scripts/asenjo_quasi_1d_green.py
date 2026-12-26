@@ -1,4 +1,4 @@
-"""Asenjo-Garcia, Hood, Chang & Kimble, PRA 95, 033813 (2017): atom-light interactions in quasi-1D nanostructures."""
+"""Asenjo-Garcia, Hood, Chang & Kimble, PRA 95, 033818 (2017): atom-light interactions in quasi-1D nanostructures."""
 import argparse
 import csv
 import json

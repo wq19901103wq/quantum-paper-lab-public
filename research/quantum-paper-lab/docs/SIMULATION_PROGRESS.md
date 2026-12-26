@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 15:31（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 45 篇，部分复现 53 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 15:44（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 46 篇，部分复现 52 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 36 | 30 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 37 | 29 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **45** | **53** | **0** | **24** | **2** | **124** |
+| **总计** | **46** | **52** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**879 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**880 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（45 篇）
+## 完整复现（46 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -64,8 +64,9 @@
 | [Cirac 等的噪声信道分布式相位估计](../directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。理想阈值 11、93。式 (27) 互推通过 122 个点，退相位使优势区间上端从 966.70 降至 798.24。图 3 实际纯化参数未知。 [逐点对照](../directions/control/results/cirac-node-costs-20261226/curves.csv) · [复跑](../directions/control/results/cirac-node-costs-20261226/run.json) |
 | [Sørensen 与 Mølmer 的热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 3 的 3920 点与图 5 两条解析线 348 点通过。非共振修正把后段均方根差从 0.03204 降至 0.01638。图 4、5 实线仍有逐点偏差。 [逐点对照](../directions/control/results/thermal-ion-gate-20261226/curves.csv) · [复跑](../directions/control/results/thermal-ion-gate-20261226/run.json) |
 | [Opatrný、Kurizki 与 Welsch 的减光子传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。减光子后平均保真度上升 0.09585，条纹可见度上升 20.51 个百分点。原文四个绝对值的严格判据均未过。 [逐点对照](../directions/control/results/odd-cat-transfer-20261226/curves.csv) · [复跑](../directions/control/results/odd-cat-transfer-20261226/run.json) |
+| [Asenjo-Garcia 等的准一维原子与光相互作用](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 3 规则反射 456/456，图 5 透明窗口 667/667。图 6 无耦合第一原子点线仅过 24/66，图 7 按共振处衰减率时四线吻合。 [逐点对照](../directions/control/results/green-spectra-20261226/curves.csv) · [复跑](../directions/control/results/green-spectra-20261226/run.json) |
 
-## 部分复现（53 篇）
+## 部分复现（52 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -73,7 +74,6 @@
 | [Verstraete、Dehaene、De Moor 与 Verschelde，四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 [结果](../directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json) · [复跑](../directions/control/results/verstraete-four-qubit-slocc-20261220/run.json) |
 | [Lewenstein、Kraus、Cirac 与 Horodecki，纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md) | 按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。 交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。 [结果](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json) · [复跑](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/run.json) |
 | [Macchiavello，QPA 程序的解析收敛性](../directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md) | 四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。 三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。 [结果](../directions/control/results/macchiavello-qpa-convergence-20261220/metrics.json) · [复跑](../directions/control/results/macchiavello-qpa-convergence-20261220/run.json) |
-| [Asenjo-Garcia、Hood、Chang 与 Kimble，准一维原子-光格林函数](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md) | 补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。 尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。 [结果](../directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json) · [复跑](../directions/control/results/asenjo-quasi-1d-green-20261220/run.json) |
 | [Douglas 等，光子晶体冷原子多体模型](../directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md) | Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。 图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。 [结果](../directions/control/results/douglas-photonic-crystal-20261220/metrics.json) · [复跑](../directions/control/results/douglas-photonic-crystal-20261220/run.json) |
 | [Dür、Briegel、Cirac 与 Zoller，量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md) | 递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。 A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。 [结果](../directions/control/results/dur-quantum-repeaters-20261220/metrics.json) · [复跑](../directions/control/results/dur-quantum-repeaters-20261220/run.json) |
 | [Murao 等的多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md) | 部分复现。表 I 的 5 个门槛按首个达标格重现，图 2 两路通过 20/20、19/20。三粒子 f=0.51 时直接效率 0.032696，低于间接的 0.034006。四至六粒子 60 点归一化效率均为直接较高。 [逐点对照](../directions/control/results/ghz-survival-20261226/curves.csv) · [复跑](../directions/control/results/ghz-survival-20261226/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 15:44，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [准一维光传播](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md) 补上反射与三能级透明谱，并复算激发交换和窄腔双峰，部分转为完整。含推断设置，作者未确认。保留随机反射峰值和图 6 点线偏差。
+
+## 12 月 26 日 15:31 的多粒子纯化
 
 2026-12-26 15:31，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 尚缺多组训练对照。全池中 [Murao 等](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md) 补齐归一化效率对照。原图高保真 16 点全部支持直接路线，但 f=0.51 处排序相反，仍列部分复现。
 

@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-348 项运行记录；完整复现 36 篇。共享基线运行不代表论文方法已实现。
+349 项运行记录；完整复现 37 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`8bae2f82a5f7ff8813b1bc4d4d6422ffb63c506f3eb2dde87439d2a01ac85568`
+清单 SHA256：`62e7c10b4dbb8c84d784a8728543da5f3c5743e2a3596ce4ec9713cbc9c26bb6`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2021,29 +2021,30 @@
 
 ## Atom-light interactions in quasi-1D nanostructures: a Green's function perspective
 
-[论文](https://doi.org/10.1103/PhysRevA.95.033813) · `doi:10.1103/PhysRevA.95.033813`
+[论文](https://doi.org/10.1103/PhysRevA.95.033818) · `doi:10.1103/PhysRevA.95.033818`
 
 平台：准一维纳米波导/光子晶体中 N 原子的格林函数矩阵、Fano 透射与集体衰减模。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。图 3 规则反射 456/456，图 5 透明谱 667/667，图 6 交换线 2068/2068。图 7 统一按共振衰减率计算，1596/1596 点符合。
 
 运行记录：
 
 - [Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的主要定量结果能复现吗？](results/asenjo-quasi-1d-green-20261220/metrics.json)：补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。 限制：尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。
+- [Asenjo-Garcia 等的准一维原子与光相互作用](results/green-spectra-20261226/metrics.json)：图 3 规则反射 456/456，图 5 透明谱 667/667，图 6 交换线 2068/2068。图 7 统一按共振衰减率计算，1596/1596 点符合。 限制：含推断设置，作者未确认。随机反射峰高依赖位置布置。图 6(b) 无耦合第一原子只过 24/66，图 6(a) 只读图。按各失谐处指定衰减率时图 7(b) 两条曲线超差。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。准一维格林函数、集体模与透射谱。
 
-可实现部分：准一维格林函数、集体模与透射谱。
+可实现部分：准一维格林函数、随机透射和反射、三能级透明窗口、带隙集体模与激发交换、腔谱劈裂。
 
-缺少的条件：尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。
+缺少的条件：原始随机坐标、图 6 无耦合点线的衰减率与图 7 的归一方式未确认。
 
-比较方式与限制：尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。随机反射峰高依赖位置布置。图 6(b) 无耦合第一原子只过 24/66，图 6(a) 只读图。按各失谐处指定衰减率时图 7(b) 两条曲线超差。 见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2](https://arxiv.org/abs/1606.04977)：式 (8)–(14)、(25)–(29)，图 1–4。
+- [Physical Review A 95, 033818 (2017)；arXiv:1606.04977v2](https://arxiv.org/abs/1606.04977)：第 5–16 页，式 (12)–(35)，图 1–7。
 
 ## Quantum many-body models with cold atoms coupled to photonic crystals
 

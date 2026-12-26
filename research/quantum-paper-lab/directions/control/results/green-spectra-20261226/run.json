@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "control-green-spectra",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/green_spectra.py",
+    "scope": "准一维格林函数、随机透射和反射、三能级透明窗口、带隙集体模与激发交换、腔谱劈裂。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.95.033818",
+  "paper_reproduced": true,
+  "scope": "准一维格林函数、随机透射和反射、三能级透明窗口、带隙集体模与激发交换、腔谱劈裂。",
+  "result": "图 3 规则反射 456/456，图 5 透明谱 667/667，图 6 交换线 2068/2068。图 7 统一按共振衰减率计算，1596/1596 点符合。",
+  "limitations": "含推断设置，作者未确认。随机反射峰高依赖位置布置。图 6(b) 无耦合第一原子只过 24/66，图 6(a) 只读图。按各失谐处指定衰减率时图 7(b) 两条曲线超差。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/green_spectra.py",
+    "--output",
+    "results/green-spectra-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_green_spectra.py"
+  ],
+  "reproduction_guide": "ASENJO_QUASI_1D_GREEN_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/green_spectra.py": "260926fe6d01516ac3237f8231cb5e292f06a3f6c51b494af8aae1b334e4fbed",
+    "tests/test_green_spectra.py": "a6e988797aa625accb728045c1c47c4a3abfd17660c14cb30f8a88bd85a3aa74",
+    "scripts/asenjo_quasi_1d_green.py": "2f5b107d39fe820574c714076f58681755e13d7446f0ac05e0e860351f4c5823",
+    "results/green-spectra-20261226/comparison.png": "ee501fadc6cc0e6f673769de2a552e7f15c6ff2f7820afb1574b27ace3a78455",
+    "results/green-spectra-20261226/curves.csv": "ef88289db5dcd37d7cdc43a192538712deb68b336216b7be8367067970306cb3",
+    "results/green-spectra-20261226/disorder.csv": "ae794b0e0f10ae85b8dfe4f3cd21e1a0c3d861c1f3b72f2723353c940fab1d86",
+    "results/green-spectra-20261226/metrics.json": "84ac77f7fb5138e06b3fe690840fe48a96cec6ca3df238d5ccd38dcf0538bea9",
+    "results/green-spectra-20261226/protocol.md": "47dfd8080797b97916117dbe32e2075c761b6846cc2c46e006c0c1ea72a1e737",
+    "results/green-spectra-20261226/vertices.csv": "bbc538de8266209e1f54debbe26a4a01b5d10147b243dc9b49d209afb5a58115"
+  },
+  "archive_note": "arXiv:1606.04977v2，首次用 --source 和 pdftocairo 26.06.0 提取图 1–7，默认读 vertices.csv。图 3 使用 NumPy default_rng(7) 的 10×20 个相位。",
+  "source_sha256": {
+    "paper.pdf": "e1d849c5b7a89d237e2cff6fe01587390ef16771bf992781caefd7936c7c8da5",
+    "source.tar": "8d4cb2d0427f1e67fd3137c39ef89713828f63447ca739dccb1da20222f948ed"
+  }
+}

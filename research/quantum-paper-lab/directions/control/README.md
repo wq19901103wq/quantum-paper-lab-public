@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Asenjo-Garcia 等的准一维原子与光相互作用](ASENJO_QUASI_1D_GREEN_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 3 规则反射 456/456，图 5 透明窗口 667/667。图 6 无耦合第一原子点线仅过 24/66，图 7 按共振处衰减率时四线吻合。
+
 - [Murao 等的多粒子纠缠纯化](MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)。部分复现。表 I 的 5 个门槛按首个达标格重现，图 2 两路通过 20/20、19/20。三粒子 f=0.51 时直接效率 0.032696，低于间接的 0.034006。四至六粒子 60 点归一化效率均为直接较高。
 
 - [Opatrný、Kurizki 与 Welsch 的减光子传态](OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)。完整复现（含推断设置，作者未确认）。减光子后平均保真度上升 0.09585，条纹可见度上升 20.51 个百分点。原文四个绝对值的严格判据均未过。

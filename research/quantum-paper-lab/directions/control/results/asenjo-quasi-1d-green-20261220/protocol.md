@@ -1,4 +1,4 @@
-# Asenjo-Garcia–Hood–Chang–Kimble 准一维纳米结构原子-光相互作用（Phys. Rev. A 95, 033813；arXiv:1606.04977）判据
+# Asenjo-Garcia–Hood–Chang–Kimble 准一维纳米结构原子-光相互作用（Phys. Rev. A 95, 033818；arXiv:1606.04977）判据
 
 ## 原文模型与主指标
 - 单原子透射（式 13）与 Fano 线形（式 14）：$\frac{t(\Delta_A)}{t_0}=\frac{\Delta_A+i\Gamma'/2}{\Delta_A+J_{1D}+i(\Gamma'+\Gamma_{1D})/2}$，归一化透射率 $\frac{T}{T_0}=\frac{(q+\chi)^2}{1+\chi^2}+\frac{\Gamma'}{\Gamma'+\Gamma_{1D}}\frac{1}{1+\chi^2}$，其中 $\chi=2(\Delta_A+J_{1D})/(\Gamma'+\Gamma_{1D})$、$q=-2J_{1D}/(\Gamma'+\Gamma_{1D})$。

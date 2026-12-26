@@ -9852,7 +9852,7 @@
    }
   },
   {
-   "id": "doi:10.1103/PhysRevA.95.033813",
+   "id": "doi:10.1103/PhysRevA.95.033818",
    "title": "Atom-light interactions in quasi-1D nanostructures: a Green's function perspective",
    "authors": [
     "A. Asenjo-Garcia",
@@ -9860,16 +9860,16 @@
     "D. E. Chang",
     "H. J. Kimble"
    ],
-   "paper_url": "https://doi.org/10.1103/PhysRevA.95.033813",
+   "paper_url": "https://doi.org/10.1103/PhysRevA.95.033818",
    "reading_url": "https://arxiv.org/abs/1606.04977",
-   "reading_version": "Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2",
+   "reading_version": "Physical Review A 95, 033818 (2017)；arXiv:1606.04977v2",
    "direction": "control",
    "platform": "准一维纳米波导/光子晶体中 N 原子的格林函数矩阵、Fano 透射与集体衰减模",
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -9880,32 +9880,70 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "准一维格林函数、集体模与透射谱。",
-   "missing_conditions": "尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。",
-   "comparison_notes": "尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。",
+   "reusable_part": "准一维格林函数、随机透射和反射、三能级透明窗口、带隙集体模与激发交换、腔谱劈裂。",
+   "missing_conditions": "原始随机坐标、图 6 无耦合点线的衰减率与图 7 的归一方式未确认。",
+   "comparison_notes": "含推断设置，作者未确认。随机反射峰高依赖位置布置。图 6(b) 无耦合第一原子只过 24/66，图 6(a) 只读图。按各失谐处指定衰减率时图 7(b) 两条曲线超差。 见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。",
    "sources": [
     {
      "id": "1606.04977",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/1606.04977",
-     "version": "Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2",
-     "location": "式 (8)–(14)、(25)–(29)，图 1–4。"
+     "version": "Physical Review A 95, 033818 (2017)；arXiv:1606.04977v2",
+     "location": "第 5–16 页，式 (12)–(35)，图 1–7。"
     }
    ],
    "document_ids": [
     "asenjo-quasi-1d-green-comparison"
    ],
    "experiments": [
-    "control-asenjo-quasi-1d-green"
+    "control-asenjo-quasi-1d-green",
+    "control-green-spectra"
    ],
-   "implementation_summary": "部分复现。补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。图 3 规则反射 456/456，图 5 透明谱 667/667，图 6 交换线 2068/2068。图 7 统一按共振衰减率计算，1596/1596 点符合。",
    "reproduction_validation": {
-    "paper_version": "Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2",
-    "data_split": "准一维格林函数、集体模与透射谱。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。实算范围与差异见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。",
-    "reported_metrics": "图 1(b) Fano 谱、图 2 5 原子集体模、图 3(a) 20 原子透射谱、图 4(b) 带隙本征值与式 (29a) 近似。",
-    "observed_metrics": "补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。",
-    "remaining_differences": "尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。"
+    "paper_version": "Physical Review A 95, 033818 (2017)；arXiv:1606.04977v2",
+    "data_split": "图 1–7，随机布置种子 7，每组 10 条谱。无训练。",
+    "protocol": "directions/control/results/green-spectra-20261226/protocol.md。",
+    "reported_metrics": "准一维格林函数、随机透射和反射、三能级透明窗口、带隙集体模与激发交换、腔谱劈裂。",
+    "observed_metrics": "图 3 规则反射 456/456，图 5 透明谱 667/667，图 6 交换线 2068/2068。图 7 统一按共振衰减率计算，1596/1596 点符合。",
+    "remaining_differences": "含推断设置，作者未确认。随机反射峰高依赖位置布置。图 6(b) 无耦合第一原子只过 24/66，图 6(a) 只读图。按各失谐处指定衰减率时图 7(b) 两条曲线超差。",
+    "core_conclusions": [
+     {
+      "claim": "图 1 的非对称谱和图 2 的集体模。",
+      "runs": [
+       "control-green-spectra"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 3 的随机透射接近独立基线，反射对布置更敏感。",
+      "runs": [
+       "control-green-spectra"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 4 的长程带隙耦合与短程近似。",
+      "runs": [
+       "control-green-spectra"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 5 的透明窗口和奇偶色散。",
+      "runs": [
+       "control-green-spectra"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 6 的激发交换和图 7 的窄腔双峰。",
+      "runs": [
+       "control-green-spectra"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {
