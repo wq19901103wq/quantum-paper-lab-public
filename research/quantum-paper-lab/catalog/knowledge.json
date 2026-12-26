@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-26",
+ "updated_at": "2026-12-27",
  "path_base": ".",
  "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
  "catalogs": {
@@ -10154,6 +10154,17 @@
     "noise-qec",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "schuld-encoding-comparison",
+   "path": "directions/control/SCHULD_ENCODING_COMPARISON.md",
+   "title": "Schuld 等的重复编码与量子模型频谱",
+   "category": "implementation",
+   "summary": "核对拟合曲线、训练选择和可用频率如何随数据编码与可训练电路变化。",
+   "topic_ids": [
+    "quantum-machine-learning",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -12760,6 +12771,24 @@
       "section": "所有划分上的平均错误率",
       "run_id": "control-schuld-population"
      }
+    },
+    {
+     "catalog": "papers",
+     "id": "schuld-encoding-2021",
+     "reason": "用傅里叶频谱分析变分量子模型的数据编码与表达能力，比较串行和并行拟合。",
+     "task_ids": [
+      "quantum-machine-learning"
+     ],
+     "document_ids": [
+      "schuld-encoding-comparison"
+     ],
+     "answer": {
+      "question": "重复编码五次后，串行和并行量子模型都能稳定拟合五阶目标吗？",
+      "page": 6,
+      "document_id": "schuld-encoding-comparison",
+      "section": "重复次数与末步误差",
+      "run_id": "control-schuld-encoding"
+     }
     }
    ]
   },
@@ -13324,7 +13353,8 @@
     "fujii-phase-comparison",
     "schuld-iris-comparison",
     "schuld-population-comparison",
-    "fujii-lag-comparison"
+    "fujii-lag-comparison",
+    "schuld-encoding-comparison"
    ],
    "relations": [
     {
@@ -13463,6 +13493,16 @@
      "document_ids": [
       "fujii-lag-comparison"
      ]
+    },
+    {
+     "catalog": "papers",
+     "id": "schuld-encoding-2021",
+     "reason": "比较串行与并行重复编码的频谱。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-schuld-encoding",
+     "reason": "图 3–5 的全量训练、抽样和原图对照。"
     }
    ]
   },
@@ -18603,7 +18643,8 @@
     "fujii-lag-comparison",
     "yan-lookup-comparison",
     "yan-mlp-scale-comparison",
-    "yan-mlp-scale-d5-comparison"
+    "yan-mlp-scale-d5-comparison",
+    "schuld-encoding-comparison"
    ],
    "relations": [
     {
@@ -40473,6 +40514,43 @@
     "pages": 5,
     "sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
    }
+  },
+  {
+   "id": "arxiv:2008.08605",
+   "paper_id": "schuld-encoding-2021",
+   "kind": "research-paper",
+   "title": "The effect of data encoding on the expressive power of variational quantum machine learning models",
+   "authors": [
+    "Maria Schuld",
+    "Ryan Sweke",
+    "Johannes Jakob Meyer"
+   ],
+   "doi": "10.1103/PhysRevA.103.032430",
+   "url": "https://doi.org/10.1103/PhysRevA.103.032430",
+   "version": "arXiv:2008.08605v2，Phys. Rev. A 103, 032430 (2021)",
+   "reading_url": "https://arxiv.org/pdf/2008.08605v2",
+   "reading_level": "fulltext-preprint",
+   "read_scope": "频率展开、图 3–5、渐近普适性与附录 B 的测量构造。",
+   "reading_date": "2026-12-27",
+   "document_ids": [
+    "schuld-encoding-comparison"
+   ],
+   "workspace_cache_path": null
+  },
+  {
+   "id": "xanadu-expressive-power",
+   "kind": "author-code",
+   "title": "Xanadu 的量子模型表达能力笔记本",
+   "url": "https://github.com/XanaduAI/expressive_power_of_quantum_models/blob/fe3ad0044b61c3a7ef81a50145aae1c690936bcf/tutorial_expressivity_fourier_series.ipynb",
+   "version": "fe3ad0044b61c3a7ef81a50145aae1c690936bcf",
+   "related_source_ids": [
+    "arxiv:2008.08605"
+   ],
+   "document_ids": [
+    "schuld-encoding-comparison"
+   ],
+   "read_scope": "单元 13、18–33、49–57、60–71。",
+   "workspace_cache_path": null
   }
  ],
  "data_collections": [

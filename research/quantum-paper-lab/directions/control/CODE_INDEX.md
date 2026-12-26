@@ -15736,6 +15736,126 @@ Run the published pre-correction cavity simulator, arXiv:2606.30765v1.
 
 
 
+## [schuld_encoding.py](scripts/schuld_encoding.py)
+
+Schuld, Sweke & Meyer (2008.08605v2). Exact, batched PennyLane circuits.
+
+### `save(path, header, rows)`
+
+
+
+### `target(x, degree, frequency=1, sign=-1)`
+
+
+
+### `model(kind, r, layers=3, scale=1)`
+
+
+
+### `model.block(w)`
+
+
+
+### `model.circuit(w, x)`
+
+
+
+### `spectrum(circuit, w, size)`
+
+
+
+### `class Adam2020(qml.AdamOptimizer)`
+
+PennyLane v0.11 initialized the moments with g and g² on the first update.
+
+### `Adam2020._update_accumulation(self, index, grad)`
+
+
+
+### `train(job)`
+
+
+
+### `fit(out, workers)`
+
+
+
+### `sample(out)`
+
+
+
+## [schuld_encoding_compare.py](scripts/schuld_encoding_compare.py)
+
+Match v2 vector panels to the fixed runs. Only derived summaries are exported.
+
+### `drawing(folder, name)`
+
+
+
+### `line(d, index)`
+
+
+
+### `markers(d, start, count)`
+
+
+
+### `reference(folder)`
+
+
+
+### `coefficients(folder)`
+
+
+
+### `distributions(c, tol)`
+
+
+
+### `distributions.between(a, b)`
+
+
+
+### `distributions.energy(a, b)`
+
+
+
+### `construction(m)`
+
+Two input registers, m Pauli-Z/2 generators per feature in the eigenbasis.
+
+### `load(out, name)`
+
+
+
+### `compare(folder, out)`
+
+
+
+### `extension(out)`
+
+
+
+## [schuld_encoding_plot.py](scripts/schuld_encoding_plot.py)
+
+Draw every preselected trajectory and the separate terminal-error distributions.
+
+### `plot(out, curves, seeds, panels)`
+
+
+
+## [schuld_encoding_seeds.py](scripts/schuld_encoding_seeds.py)
+
+Post hoc Fig. 4 check. Seeds 47–146 are disjoint from the primary comparison.
+
+### `summary(job)`
+
+
+
+### `sweep(out, workers)`
+
+
+
 ## [schuld_iris.py](scripts/schuld_iris.py)
 
 Schuld 等表 II 的配对干涉仿真与随机划分下的误判下界。

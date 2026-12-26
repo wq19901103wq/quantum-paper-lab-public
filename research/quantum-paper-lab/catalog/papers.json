@@ -11103,6 +11103,93 @@
     "observed_metrics": "完整复现。NS1 概率 1/4、c-sign 1/16、BM1 传送 1/2、BMn 成功率 n/(n+1)（n=1,2,3 显式仿真）与傅里叶移位恒等式全部在数值精度内。",
     "remaining_differences": "初版（20261220）复数 permanent 截断、傅里叶移位比较方向、BMn 未显式仿真三处错误已修正，原结果作废。第 VIII 节阈值与资源估计未仿真。"
    }
+  },
+  {
+   "id": "schuld-encoding-2021",
+   "title": "The effect of data encoding on the expressive power of variational quantum machine learning models",
+   "authors": [
+    "Maria Schuld",
+    "Ryan Sweke",
+    "Johannes Jakob Meyer"
+   ],
+   "doi": "10.1103/PhysRevA.103.032430",
+   "paper_url": "https://doi.org/10.1103/PhysRevA.103.032430",
+   "reading_url": "https://arxiv.org/pdf/2008.08605v2",
+   "reading_version": "arXiv:2008.08605v2，Phys. Rev. A 103, 032430 (2021)",
+   "direction": "control",
+   "platform": "量子机器学习中的单比特串行编码和多比特并行编码",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext-preprint",
+   "implementation_status": "reference_run",
+   "paper_reproduced": false,
+   "code": [
+    {
+     "project_id": "xanadu-expressive-power",
+     "relationship": "author",
+     "reason": "沿用作者笔记本指定的 PennyLane 模板、训练条件和采样方法。独立实现批量仿真，复核同期 Adam 的六个示例损失。",
+     "source_url": "https://arxiv.org/pdf/2008.08605v2",
+     "code_url": "https://github.com/XanaduAI/expressive_power_of_quantum_models/blob/fe3ad0044b61c3a7ef81a50145aae1c690936bcf/tutorial_expressivity_fourier_series.ipynb"
+    }
+   ],
+   "author_code_status": "author_code_read",
+   "reusable_part": "图 3–5 的单次编码、重复编码训练和傅里叶系数分布，另算附录 B 有限实例和 100 个新种子。",
+   "missing_conditions": "图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。",
+   "comparison_notes": "[逐图比较与复跑说明](SCHULD_ENCODING_COMPARISON.md)。图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。",
+   "sources": [
+    {
+     "id": "arxiv:2008.08605",
+     "type": "preprint-source",
+     "url": "https://arxiv.org/pdf/2008.08605v2",
+     "version": "arXiv:2008.08605v2，Phys. Rev. A 103, 032430 (2021)",
+     "location": "第 5–7 页图 3–5，附录 B。"
+    },
+    {
+     "id": "xanadu-expressive-power",
+     "type": "author-code",
+     "url": "https://github.com/XanaduAI/expressive_power_of_quantum_models/blob/fe3ad0044b61c3a7ef81a50145aae1c690936bcf/tutorial_expressivity_fourier_series.ipynb",
+     "version": "fe3ad0044b61c3a7ef81a50145aae1c690936bcf",
+     "location": "单元 13、18–33、49–57、60–71。"
+    }
+   ],
+   "document_ids": [
+    "schuld-encoding-comparison"
+   ],
+   "experiments": [
+    "control-schuld-encoding"
+   ],
+   "implementation_summary": "部分复现。图 3 的三行、图 5 的五种非零频率分布得到支持。图 4 五次编码均出现五阶，末步串行 1/5、并行 5/5 达到 RMSE ≤0.05，另取一百个种子为 22/100、73/100。",
+   "reproduction_validation": {
+    "paper_version": "arXiv:2008.08605v2，Phys. Rev. A 103, 032430 (2021)",
+    "data_split": "图 3 每行 50 点，图 4 每格 70 点，均为全量训练和评分，无测试划分。",
+    "protocol": "原模板，Adam 0.3，每次抽 25 点，种子 42–46，100 或 200 步末态。另测五行各 100 套权重。含推断设置，作者未确认。",
+    "reported_metrics": "图 3 三行 RMSE 约 0.01082、0.33230、0.30988。图 4 串行和并行五次约 0.02221、0.02682。图 5 模板与层数距离约 0.01980、0.00306。均从矢量图计算。",
+    "observed_metrics": "图 3 为 0.00898、0.30908、0.30797。图 4 为 0.15978、0.02241。图 5 为 0.01891、0.00212。",
+    "remaining_differences": "图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。图 3 右侧损失刻度与左图全量重算有偏差。",
+    "core_conclusions": [
+     {
+      "claim": "图 3 单次 RX 只拟合匹配的一阶目标。",
+      "runs": [
+       "control-schuld-encoding"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 4 串、并扩展到 r 阶且逐步改善至五次近乎重合。频谱得到支持，串行训练未决。",
+      "runs": [
+       "control-schuld-encoding"
+      ],
+      "consistent": null
+     },
+     {
+      "claim": "图 5 模板限制可用系数，改变模板比分别增加层数更影响分布。",
+      "runs": [
+       "control-schuld-encoding"
+      ],
+      "consistent": true
+     }
+    ]
+   }
   }
  ]
 }

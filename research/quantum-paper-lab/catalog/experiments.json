@@ -5645,6 +5645,13 @@
    "environment": ".venv",
    "script": "scripts/yan_scale.py",
    "scope": "图 3a 码距 5 的两档 Large MLP 各三次整批训练。与码距 3 比较相对匹配的排序，按两档都见过、只有一档见过和都没见过划分同一批输入。"
+  },
+  {
+   "id": "control-schuld-encoding",
+   "direction": "control",
+   "environment": ".venv-encoding",
+   "script": "scripts/schuld_encoding_compare.py",
+   "scope": "图 3–5 的单次编码、重复编码训练和傅里叶系数分布，另算附录 B 有限实例和 100 个新种子。"
   }
  ]
 }

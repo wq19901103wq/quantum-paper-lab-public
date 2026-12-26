@@ -9225,6 +9225,16 @@
    "metrics_path": "directions/qec/results/yan-mlp-scale-d5-20261227/metrics.json",
    "run_path": "directions/qec/results/yan-mlp-scale-d5-20261227/run.json",
    "paper_reproduced": false
+  },
+  {
+   "id": "control-schuld-encoding",
+   "direction": "control",
+   "title": "Schuld 等的重复编码与量子模型频谱",
+   "summary": "图 3 的三行、图 5 的五种非零频率分布得到支持。图 4 五次编码均出现五阶，末步串行 1/5、并行 5/5 达到 RMSE ≤0.05，另取一百个种子为 22/100、73/100。",
+   "limitations": "图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。",
+   "metrics_path": "directions/control/results/schuld-encoding-20261227/metrics.json",
+   "run_path": "directions/control/results/schuld-encoding-20261227/run.json",
+   "paper_reproduced": false
   }
  ]
 }

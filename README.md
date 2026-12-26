@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 906 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **125 篇**，按论文去重，**99 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 47 篇**。当前部分复现 47 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。120 篇有过运行，共 907 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Schuld 等的量子模型数据编码与频谱](research/quantum-paper-lab/directions/control/SCHULD_ENCODING_COMPARISON.md)。新增部分复现。单次编码只拟合匹配的一阶目标。重复五次后，串行和并行都有五阶频率。原图两条曲线的均方根误差约为 0.02221、0.02682，固定末步的五次训练中位数为 0.15978、0.02241。另取 100 个种子，串行 22 次、并行 73 次达到 0.05 以内。
 
 [Yan 图 3a 的两个码距与两档训练规模](research/quantum-paper-lab/directions/qec/YAN_MLP_SCALE_D5_COMPARISON.md)。码距 3 的两档均值跨过了匹配，码距 5 的两档都未跨过。码距 5 的 Large MLP 从十万条扩到五十万条，选模错误率均值从 8.86933% 降到 3.24400%，分别比原图高 1.35265、0.67611 个百分点。独立测试从 9.24200% 降至 3.38533%，仍高于匹配的 1.46800%。
 

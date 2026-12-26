@@ -1,17 +1,17 @@
 # 论文仿真累计进度
 
-截至 2026-12-27 02:32（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-27 06:53（北京时间），五个方向共登记 **125 篇**，按论文去重，**99 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 47 篇**。当前部分复现 47 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 14 | 13 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 38 | 28 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 38 | 29 | 0 | 8 | 0 | 75 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **52** | **46** | **0** | **24** | **2** | **124** |
+| **总计** | **52** | **47** | **0** | **24** | **2** | **125** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**906 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 120 篇共 [**907 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -72,10 +72,11 @@
 | [Dennis 等的拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | 完整复现，限 v1 自身数值。按原连通常数支持 1.14% 充分条件。五个尺寸各 6000 次，时空最短链失败 64、12、2、0、0 次。约 11% 来自引文，熵零点在所引误差范围外。 [时空对照](../directions/qec/results/dennis-spacetime-20261226/matching.csv) · [复跑](../directions/qec/results/dennis-spacetime-20261226/run.json) |
 | [Lewenstein 等的纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md) | 完整复现（横坐标网格为推断设置，作者未确认）。50 档各有 8 个独立零积态。图 1、2 的 200 个值全过 1 pt 和 0.15 pt，最大差 0.09856 pt 以内。两种容噪量同时在 b=0.27 取网格峰值 0.00346374 和 0.00357692。 一般随机秩三投影未算。 [逐点差值](../directions/qec/results/lewenstein-boundaries-20261226/comparison.csv) · [复跑](../directions/qec/results/lewenstein-boundaries-20261226/run.json) |
 
-## 部分复现（46 篇）
+## 部分复现（47 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
+| [Schuld、Sweke 与 Meyer，数据编码及变分量子模型频谱](../directions/control/SCHULD_ENCODING_COMPARISON.md) | 图 3 的失配对照和图 5 五种电路的非零频率均符合。图 4 串行五次的 RMSE 中位数 0.15978，高于原图约 0.02221。五阶可达，训练停步与取例未确认。[逐种子结果](../directions/control/results/schuld-encoding-20261227/training.csv) |
 | [Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 9 的 421 个顶点全部吻合。两族在 p=3、4 换序，但 p=4 的内部态比两端高 0.000031355 nat。图 2 仅 26/106 通过。 [反例矩阵](../directions/control/results/entropy-inversion-20261226/counterexample.json) · [复跑](../directions/control/results/entropy-inversion-20261226/run.json) |
 | [Verstraete 等的四比特九族与混合三缠结](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。 [偏迹](../directions/control/results/verstraete-jordan-20261226/reductions.csv) · [复跑](../directions/control/results/verstraete-jordan-20261226/run.json) |
 | [Douglas 等的光子晶体冷原子多体模型](../directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md) | 部分复现。图 2 的 11,175 个折点和图 3 主图的 380 个归一化形状点吻合。图 3 绝对值按 5、4.56 MHz 只通过 47、61 点。由原图重建 60 个修正后的 FDTD 点。 [逐点对照](../directions/control/results/induced-cavity-20261226/curves.csv) · [复跑](../directions/control/results/induced-cavity-20261226/run.json) |
@@ -165,6 +166,10 @@ Yan 图 3a 码距 5 两档共六次训练已完成，仍列部分复现。
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-27 06:53，新登记 1 篇量子机器学习论文，新增完整复现 0 篇、首次部分达标 1 篇，新增 1 条运行记录。[Schuld 等的量子模型数据编码与频谱](../directions/control/SCHULD_ENCODING_COMPARISON.md)。新增部分复现。单次编码只拟合匹配的一阶目标。重复五次后，串行和并行都有五阶频率。原图两条曲线的均方根误差约为 0.02221、0.02682，固定末步的五次训练中位数为 0.15978、0.02241。另取 100 个种子，串行 22 次、并行 73 次达到 0.05 以内。图 4 按图注的字面公式无法与圆点对齐，按作者笔记本的目标能对齐。图 5 更换电路模板对系数分布的影响大于加深电路。
+
+## 12 月 27 日 02:32 的码距 5 扩样
 
 2026-12-27 02:32，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条仿真记录。Yan 训练结束，仍列部分复现。[Yan 图 3a 的两个码距与两档训练规模](../directions/qec/YAN_MLP_SCALE_D5_COMPARISON.md)。码距 3 的两档均值跨过了匹配，码距 5 的两档都未跨过。码距 5 的 Large MLP 从十万条扩到五十万条，选模错误率均值从 8.86933% 降到 3.24400%，分别比原图高 1.35265、0.67611 个百分点。独立测试从 9.24200% 降至 3.38533%，仍高于匹配的 1.46800%。原图相应两档约为 7.51669%、2.56789%。按码距 3 的全信道计算，两档均未见的输入贡献总降幅的 43.57%。
 

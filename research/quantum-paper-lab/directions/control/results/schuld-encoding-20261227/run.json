@@ -1,0 +1,144 @@
+{
+  "experiment": {
+    "id": "control-schuld-encoding",
+    "direction": "control",
+    "environment": ".venv-encoding",
+    "script": "scripts/schuld_encoding_compare.py",
+    "scope": "图 3–5 的单次编码、重复编码训练和傅里叶系数分布，另算附录 B 有限实例和 100 个新种子。"
+  },
+  "date": "2026-12-27",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "schuld-encoding-2021",
+  "paper_reproduced": false,
+  "scope": "图 3–5 的单次编码、重复编码训练和傅里叶系数分布，另算附录 B 有限实例和 100 个新种子。",
+  "result": "图 3 的三行、图 5 的五种非零频率分布得到支持。图 4 五次编码均出现五阶，末步串行 1/5、并行 5/5 达到 RMSE ≤0.05，另取一百个种子为 22/100、73/100。",
+  "limitations": "图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。",
+  "python": "3.11.15",
+  "dependencies": "requirements-encoding.txt",
+  "command": [
+    "python",
+    "-B",
+    "scripts/schuld_encoding_compare.py",
+    "--figs",
+    "<v2-figs>",
+    "--output",
+    "results/schuld-encoding-20261227/metrics.json"
+  ],
+  "original_commands": [
+    "python scripts/schuld_encoding.py --workers 5",
+    "python scripts/schuld_encoding_seeds.py --workers 6",
+    "python scripts/schuld_encoding_compare.py --figs <v2-figs> --summarize"
+  ],
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_schuld_encoding.py"
+  ],
+  "reproduction_guide": "SCHULD_ENCODING_COMPARISON.md",
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "inputs": {
+    "arxiv": "https://arxiv.org/src/2008.08605v2",
+    "notebook": "https://github.com/XanaduAI/expressive_power_of_quantum_models/blob/fe3ad0044b61c3a7ef81a50145aae1c690936bcf/tutorial_expressivity_fourier_series.ipynb",
+    "notebook_sha256": "27e4fe8d857aee032892cbf0338173aa382f6e8101e9fdfa7e8cdb11f59f7616"
+  },
+  "core_conclusions": [
+    {
+      "claim": "图 3 单次 RX 只拟合匹配的一阶目标。",
+      "runs": [
+        "control-schuld-encoding"
+      ],
+      "consistent": true
+    },
+    {
+      "claim": "图 4 串、并扩展到 r 阶且逐步改善至五次近乎重合。频谱得到支持，串行训练未决。",
+      "runs": [
+        "control-schuld-encoding"
+      ],
+      "consistent": null
+    },
+    {
+      "claim": "图 5 模板限制可用系数，改变模板比分别增加层数更影响分布。",
+      "runs": [
+        "control-schuld-encoding"
+      ],
+      "consistent": true
+    }
+  ],
+  "replay": {
+    "command": "python scripts/schuld_encoding_compare.py --figs <v2-figs> --output <clean>/metrics.json --workers 7",
+    "comparison": "replay.csv",
+    "summary": [
+      {
+        "group": "training",
+        "arm": "caption",
+        "number": 25,
+        "max_diff": 0.0001618344082718881,
+        "flips": 0
+      },
+      {
+        "group": "training",
+        "arm": "demo11",
+        "number": 1,
+        "max_diff": 0.0,
+        "flips": 0
+      },
+      {
+        "group": "training",
+        "arm": "demo40",
+        "number": 1,
+        "max_diff": 0.0,
+        "flips": 0
+      },
+      {
+        "group": "training",
+        "arm": "main",
+        "number": 40,
+        "max_diff": 7.997276618709748e-09,
+        "flips": 0
+      },
+      {
+        "group": "seeds",
+        "arm": "main",
+        "number": 200,
+        "max_diff": 5.041636379210512e-10,
+        "flips": 0
+      },
+      {
+        "group": "seeds",
+        "arm": "modern",
+        "number": 200,
+        "max_diff": 0.00011469359976239157,
+        "flips": 0
+      }
+    ]
+  },
+  "sha256": {
+    "SCHULD_ENCODING_PROTOCOL.md": "4e5df738695607b09250e91d7f3eb177f100e075a7665b40ba3f6bb6a58802ad",
+    "requirements-encoding.txt": "a361cfb149dab76a4bc941c6ed038632664518737d6a1905d3ae05075eccb03f",
+    "results/schuld-encoding-20261227/curves.csv": "d0e5b0f20146c793fb4b709703bc8c01943054802b49bf0998f0dd7ab0cf1eaf",
+    "results/schuld-encoding-20261227/encoding.png": "4f5cac5cb70150acb931e7e9647942965d7fdc5efcf9f12a05c03797fa23f6f5",
+    "results/schuld-encoding-20261227/fit_differences.csv": "a9c73cd7c1287ed7e9195b6514da352288acc8e6acb6287ca3cc5d001b5b4bcb",
+    "results/schuld-encoding-20261227/loss.csv": "5139076bdb188d346fe968983e7d54d6949be9921b18fc070fc7b35684bc5885",
+    "results/schuld-encoding-20261227/metrics.json": "b9f5f6d8d9301546b1e4f9d5bee2f97bfa132e2970b2b614c21553f1817ac2d7",
+    "results/schuld-encoding-20261227/replay.csv": "3fbd5a6dca6f4a0c11531cf2396a86e0fb5ad6ac7cf5c196f71062d7b724f226",
+    "results/schuld-encoding-20261227/samples.csv": "d8fbbdde9409d3105f649948fc8f304662a941c826f1f7f27e1f133be8dce263",
+    "results/schuld-encoding-20261227/seeds.csv": "df1c7face9a00f20efd477bd0b3624df985374058891b3afd6f3c75ebeffdba4",
+    "results/schuld-encoding-20261227/training.csv": "39e10eb2052db070238c9f6623b7b4e3ebc901ca77bd0ad95ea306bcb31a789b",
+    "scripts/schuld_encoding.py": "59a3d248bfee24b558ba280058a3585d448b169d8fa6e1fc5991c4fa4a0ad4ae",
+    "scripts/schuld_encoding_compare.py": "1cb8364d6cd77d60accfdc3d6eb535e296badf7c3b176a288fea99b87343af84",
+    "scripts/schuld_encoding_plot.py": "7ddc7812157edb6ad73d67fa4ec3ff5f4696fdcd4f40bbd25ee53b4c52e44d86",
+    "scripts/schuld_encoding_seeds.py": "9589ad8ad6354b17abf0599b41ed1276c6099376e5faf3cfbc3343a3ecbcb2aa",
+    "tests/test_schuld_encoding.py": "396200055dd57ce72f65fe76c6aae0723eebe2bc2708c1d957628dd28b1111bb"
+  }
+}

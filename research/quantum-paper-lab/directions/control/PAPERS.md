@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-364 项运行记录；完整复现 38 篇。共享基线运行不代表论文方法已实现。
+365 项运行记录；完整复现 38 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`590ffbd1399fe0da1b1fe0670df5be1b8ca523296b2258dccf9cec2aca329313`
+清单 SHA256：`4bc0f0408cce348b0a38f56808cdbabb042f31f48d40f551d96b40ee78ad8ab9`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2365,3 +2365,30 @@
 来源与版本：
 
 - [Nature 409, 46 (2001)；arXiv:quant-ph/0006088](https://arxiv.org/abs/quant-ph/0006088)：式 (8)-(18)、第 V 节、第 VI 节
+
+## The effect of data encoding on the expressive power of variational quantum machine learning models
+
+[论文](https://doi.org/10.1103/PhysRevA.103.032430) · `schuld-encoding-2021`
+
+平台：量子机器学习中的单比特串行编码和多比特并行编码。材料：预印本全文。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。部分复现。图 3 的三行、图 5 的五种非零频率分布得到支持。图 4 五次编码均出现五阶，末步串行 1/5、并行 5/5 达到 RMSE ≤0.05，另取一百个种子为 22/100、73/100。
+
+运行记录：
+
+- [Schuld 等的重复编码与量子模型频谱](results/schuld-encoding-20261227/metrics.json)：图 3 的三行、图 5 的五种非零频率分布得到支持。图 4 五次编码均出现五阶，末步串行 1/5、并行 5/5 达到 RMSE ≤0.05，另取一百个种子为 22/100、73/100。 限制：图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。
+
+可复用源码：
+
+- [Expressive power of quantum models](https://github.com/XanaduAI/expressive_power_of_quantum_models/blob/fe3ad0044b61c3a7ef81a50145aae1c690936bcf/tutorial_expressivity_fourier_series.ipynb)（作者源码；许可：未声明）：沿用作者笔记本指定的 PennyLane 模板、训练条件和采样方法。独立实现批量仿真，复核同期 Adam 的六个示例损失。
+
+可实现部分：图 3–5 的单次编码、重复编码训练和傅里叶系数分布，另算附录 B 有限实例和 100 个新种子。
+
+缺少的条件：图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。
+
+比较方式与限制：[逐图比较与复跑说明](SCHULD_ENCODING_COMPARISON.md)。图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。
+
+来源与版本：
+
+- [arXiv:2008.08605v2，Phys. Rev. A 103, 032430 (2021)](https://arxiv.org/pdf/2008.08605v2)：第 5–7 页图 3–5，附录 B。
+- [fe3ad0044b61c3a7ef81a50145aae1c690936bcf](https://github.com/XanaduAI/expressive_power_of_quantum_models/blob/fe3ad0044b61c3a7ef81a50145aae1c690936bcf/tutorial_expressivity_fourier_series.ipynb)：单元 13、18–33、49–57、60–71。
