@@ -1,0 +1,74 @@
+{
+  "experiment": {
+    "id": "control-dur-loops",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/dur_loops.py",
+    "scope": "式 (9)–(27) 的纯化、连接、逐层资源与时间，图 4、5、7、8、12–14 及第 12 页的三方案比较。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.59.169",
+  "paper_reproduced": false,
+  "scope": "式 (9)–(27) 的纯化、连接、逐层资源与时间，图 4、5、7、8、12–14 及第 12 页的三方案比较。",
+  "result": "图 4、7、8 的 229 点均通过。按图注图 12 通过 83/200，取 p₂²=0.95 后通过 200/200。第 12 页 A、B 四个时间及 C 两个额外槽数符合。",
+  "limitations": "含推断设置，作者未确认。图 14 有 28 个点计入容差后仍低于整步消耗下限。方案 B 的 20,301 组初态均未复现资源量，方案 C 的 Werner 初态首层未达 0.96。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-W",
+    "error::RuntimeWarning",
+    "scripts/dur_loops.py",
+    "--output",
+    "results/dur-loops-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-W",
+    "error::RuntimeWarning",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dur*.py"
+  ],
+  "reproduction_guide": "DUR_QUANTUM_REPEATERS_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/dur_loops.py": "231a542d037736257062b5b42ce8c8bcdafc203590a00f15a22d0a4cb751abf0",
+    "tests/test_dur_loops.py": "a4f0fc9121268d70c1714385b2626ce9d34aa0c8bd5540c960aaab4966d51ef8",
+    "scripts/dur_quantum_repeaters.py": "b22d7c2580d8b40b8c9edf0481d7e57bd91244da2f5c30aeb4b9c2be1de71f7a",
+    "results/dur-loops-20261226/curves.csv": "731c9e354df0d5713ba166ac18f9a14a26f08a67537e0ac09f8b29e92b0f1267",
+    "results/dur-loops-20261226/levels.csv": "e462008561ae15a80b3e72fede548be2c876aecd7a57b63e560decc1ac241ae5",
+    "results/dur-loops-20261226/metrics.json": "6b2c82e936652e848813b60bfca85c9ca0de48d552d765d4112239c765ae3ad9",
+    "results/dur-loops-20261226/protocol.md": "16596c70877409c6b94a6a6e58df9bc743183dc6500fc62cbf9a5afc975c8084",
+    "results/dur-loops-20261226/samples.csv": "be65242e0bea3fe06ca6eeb1fe22b151d06b488f2c00093b5ee4bf35ca54fe3f",
+    "results/dur-loops-20261226/table.csv": "eaa025dfb710aac0ff36ef7585bc0565cfcfee8a5a2cbce64f70053b9ff2386e",
+    "results/dur-loops-20261226/working.csv": "7648c4b9fa6d81f74d1f85ed78a5cb8e06aae97920185d0ffae0e5972a5b2e69"
+  },
+  "archive_note": "quant-ph/9808065v1。首次提取用 --eps 指向 arXiv 源包解压目录。复跑只需 curves.csv 前五列和截顶标记。",
+  "source_sha256": {
+    "paper.pdf": "0d6960ded9777a1c25f9826f1ce6c4f75b5c24bb5f8112f52f41db44f201a6d2",
+    "source.tar": "ad4c4718b129b2c1dc6ec3628e606f4254a15a4e56ee84c2632488627e3a33ba",
+    "prafinal.tex": "277818783e4c5d91840e0865a969d556cc7ff687ea10767f7b6d44803809d433",
+    "BenOxf1.eps": "8d4be2b5d657c18576ca0d4f31549483be4a49264345bdf25c6a30d97d064f53",
+    "BenOxf3.eps": "c806d4e390fd0db8cc8065eed705838f693b64ab2f8490b061898919b631dd40",
+    "Ibk1.eps": "22eaa3ec92ec98e648ff5ca945f8c51f9e12dad2a8799c9dcb9b5b8e7d71e0f6",
+    "IbkOxf1.eps": "d782fa410c9d9dd85ef341a8720c964c520731f88d3bc26a5a254d9dbb6a0b5e",
+    "FIGpuriloop.eps": "997cf1a26f9a7807dd665265d19d203e6d2b9519f0c4faf417a0e2c5f3f76cbb",
+    "BenRes.eps": "98896a32d06729dc24cab7481e8524d87877d1e5d7f1c55f7fa942b454f482e2",
+    "Resources.eps": "06ef5a4212e57f735702f53e10d38be731219241cc18482b9f76caab4ebf7044"
+  }
+}

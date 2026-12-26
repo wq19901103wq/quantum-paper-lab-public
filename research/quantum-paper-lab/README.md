@@ -8,6 +8,8 @@
 
 [HHPW 低空间开销魔态蒸馏](directions/qec/HHPW_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 5.1 九种电路的 27 项资源和阶数、9 项首项系数均与附表相符，曲线 53/54 点通过。协议 23 的最高噪声点 4.2710×10⁻⁹ 对原图 2.7939×10⁻⁹，重复十批仍超差。
 
+[Dür 等的量子中继器、纯化资源与等待时间](directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md)。部分复现。图 4、7、8 的 229 点均通过。按图注图 12 通过 83/200，取 p₂²=0.95 后通过 200/200。第 12 页 A、B 四个时间及 C 两个额外槽数符合。含推断设置，作者未确认。
+
 [Verstraete 等的四比特九族与混合三缠结](directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)。部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。
 
 [Lewenstein 等的纠缠见证优化](directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)。完整复现（横坐标网格为推断设置，作者未确认）。50 档各有 8 个独立零积态。图 1、2 的 200 个值全过 1 pt 和 0.15 pt，最大差 0.09856 pt 以内。两种容噪量同时在 b=0.27 取网格峰值 0.00346374 和 0.00357692。 一般随机秩三投影未算。

@@ -2,6 +2,7 @@
 
 ## 从原图和公式核对仿真
 
+- [Dür 等的量子中继器、纯化资源与等待时间](DUR_QUANTUM_REPEATERS_COMPARISON.md)。部分复现。图 4、7、8 的 229 点均通过。按图注图 12 通过 83/200，取 p₂²=0.95 后通过 200/200。第 12 页 A、B 四个时间及 C 两个额外槽数符合。含推断设置，作者未确认。
 - [Verstraete 等的四比特九族与混合三缠结](VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)。部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。
 
 - [Macchiavello 的 Bell 态纯化与收敛域](MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md)。完整复现。6,160 个过半初态全部收敛。图 1 按原初值 0/22，事后推断初值 22/22，作者未确认。式 (7) 存在取等边，式 (9) 驻点为鞍点。

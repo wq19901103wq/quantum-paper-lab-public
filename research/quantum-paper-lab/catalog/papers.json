@@ -9459,32 +9459,33 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "密度矩阵纯化、交换与嵌套中继资源。",
-   "missing_conditions": "A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。",
-   "comparison_notes": "A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。 详见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。",
+   "reusable_part": "式 (9)–(27) 的纯化、连接、逐层资源与时间，图 4、5、7、8、12–14 及第 12 页的三方案比较。",
+   "missing_conditions": "含推断设置，作者未确认。图 14 有 28 个点计入容差后仍低于整步消耗下限。方案 B 的 20,301 组初态均未复现资源量，方案 C 的 Werner 初态首层未达 0.96。",
+   "comparison_notes": "含推断设置，作者未确认。图 14 有 28 个点计入容差后仍低于整步消耗下限。方案 B 的 20,301 组初态均未复现资源量，方案 C 的 Werner 初态首层未达 0.96。 见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。",
    "sources": [
     {
      "id": "9808065",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/9808065",
      "version": "Physical Review A 59, 169 (1999)；arXiv:quant-ph/9808065v1",
-     "location": "式 (5)–(7)、(9)–(26)，图 3–14，第 12 页大陆级/洲际级资源与时间表格。"
+     "location": "式 (9)–(27) 的纯化、连接、逐层资源与时间，图 4、5、7、8、12–14 及第 12 页的三方案比较。"
     }
    ],
    "document_ids": [
     "dur-quantum-repeaters-comparison"
    ],
    "experiments": [
-    "control-dur-quantum-repeaters"
+    "control-dur-quantum-repeaters",
+    "control-dur-loops"
    ],
-   "implementation_summary": "部分复现。递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。",
+   "implementation_summary": "部分复现。图 4、7、8 的 229 点均通过。按图注图 12 通过 83/200，取 p₂²=0.95 后通过 200/200。第 12 页 A、B 四个时间及 C 两个额外槽数符合。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 59, 169 (1999)；arXiv:quant-ph/9808065v1",
-    "data_split": "密度矩阵纯化、交换与嵌套中继资源。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。实算范围与差异见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。",
-    "reported_metrics": "式 (9) 纯化映射、式 (11)–(12) 不动点与门阈值、式 (19) 交换保真度、式 (20)–(21) 嵌套资源、第 12 页表格与图 13 资源曲线。",
-    "observed_metrics": "递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。",
-    "remaining_differences": "A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。"
+    "data_split": "F=0.96，三项可靠度 0.995，L=2。主比较用 Werner 初态。方案 C 辅助比较为 16 组各 20,000 次。无训练。",
+    "protocol": "directions/control/results/dur-loops-20261226/protocol.md",
+    "reported_metrics": "纯化上下限、闭环可行性、图 13、14 每轮资源、第 12 页每段资源与总秒数。",
+    "observed_metrics": "图 4、7、8 的 229 点均通过。按图注图 12 通过 83/200，取 p₂²=0.95 后通过 200/200。第 12 页 A、B 四个时间及 C 两个额外槽数符合。",
+    "remaining_differences": "含推断设置，作者未确认。图 14 有 28 个点计入容差后仍低于整步消耗下限。方案 B 的 20,301 组初态均未复现资源量，方案 C 的 Werner 初态首层未达 0.96。"
    }
   },
   {

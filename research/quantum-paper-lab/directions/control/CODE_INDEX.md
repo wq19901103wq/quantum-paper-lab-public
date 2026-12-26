@@ -6038,6 +6038,98 @@ Coffman-Kundu-Wootters 3-tangle tau = |sum ...| for a 3-qubit pure state.
 
 
 
+## [dur_loops.py](scripts/dur_loops.py)
+
+Dür et al., quant-ph/9808065v1. Bell basis Phi+, Psi-, Psi+, Phi-.
+
+### `initial(f, shape='W')`
+
+
+
+### `connect(x, p)`
+
+Two copies, two independent readouts. X and Z errors each flip one bit.
+
+### `step(x, y, p)`
+
+DEJMPS with unequal input pairs. Keep the first pair on reported agreement.
+
+### `fixed(x, p, pump)`
+
+
+
+### `loop(x, target, p, scheme)`
+
+
+
+### `expected(probs)`
+
+
+
+### `costs(level)`
+
+
+
+### `levels(scheme, shape, p=0.995, target=0.96)`
+
+
+
+### `simulate(rows, seed, count, offset=0)`
+
+Empirical waiting time recursion (27), redraw BOTH child links for every pair.
+
+### `table()`
+
+
+
+### `polylines(folder, name)`
+
+
+
+### `forward(folder, name)`
+
+
+
+### `references(folder)`
+
+
+
+### `minimum_b(p)`
+
+Threshold for a Werner input to enter B's upper basin.
+
+### `faithful(fig, s, p, x)`
+
+
+
+### `compare_figures(refs)`
+
+
+
+### `summary(rows)`
+
+
+
+### `shape_grid(n=200)`
+
+Diagnostic only: all Bell error splits in units of 0.04/n.
+
+### `write_rows(path, rows)`
+
+
+
+### `close_example(p, f=0.87)`
+
+Fig. 12, L=3 and ideal readout. Stop on return to the original fidelity.
+
+### `working_region()`
+
+
+
+### `run(output, folder=None)`
+
+
+
 ## [dur_quantum_repeaters.py](scripts/dur_quantum_repeaters.py)
 
 Dur, Briegel, Cirac & Zoller, Phys. Rev. A 59, 169 (1999): quantum repeaters based on entanglement purification.
