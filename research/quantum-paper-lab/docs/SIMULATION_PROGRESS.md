@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 12:32（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 36 篇，部分复现 62 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 12:43（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 37 篇，部分复现 61 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 27 | 39 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 28 | 38 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **36** | **62** | **0** | **24** | **2** | **124** |
+| **总计** | **37** | **61** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**867 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**868 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（36 篇）
+## 完整复现（37 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -55,8 +55,9 @@
 | [Kitaev，量子线未配对 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md) | 完整仿真复现。四个区间的劈裂包络长度均为 0.9102392266 个格距，与式 (15) 最大差 2.22×10⁻¹⁶。用 16–32 站预测 33–96 站，64 个能差均符合容差。旧七点直接拟合仍偏高 7.95%。 [逐点表](../directions/control/results/kitaev-splitting-20261226/splitting.csv) · [复跑](../directions/control/results/kitaev-splitting-20261226/run.json) |
 | [Ralph 与 Huntington，无条件连续变量密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 2–3 的 8523 个线段中心均吻合。n=5 时，0.48、0.33 都是两位小数下严格获胜的最大方差。连续上界仍比原文约数高 0.006446、0.005289，超出原 ±0.005。 [方差扫描](../directions/control/results/ralph-variance-20261226/variance.csv) · [复跑](../directions/control/results/ralph-variance-20261226/run.json) |
 | [Adesso、Serafini 与 Illuminati，多模连续变量纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md) | 完整复现。图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合。总模数增大时，双模纠缠趋于零，丢掉一模后的纠缠在 b=1.5 时趋于 0.632227 nat。 [逐柱读数](../directions/control/results/adesso-scaling-20261226/fig2.csv) · [复跑](../directions/control/results/adesso-scaling-20261226/run.json) |
+| [Cochrane、Ralph 与 Milburn，条件传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 4–8 的增益、相位和与数差曲线均吻合。减光子单独超过 2/3 的区间为 (0.18158038, 1/3]，左端为近似值。成功率与奇猫态保留差异。 [逐点对照](../directions/control/results/cochrane-protocols-20261226/curves.csv) · [复跑](../directions/control/results/cochrane-protocols-20261226/run.json) |
 
-## 部分复现（62 篇）
+## 部分复现（61 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -79,7 +80,6 @@
 | [Dell'Anno 等，非高斯资源连续变量传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md) | 已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。 缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。 [结果](../directions/control/results/dellanno-nongaussian-teleportation-20261220/metrics.json) · [复跑](../directions/control/results/dellanno-nongaussian-teleportation-20261220/run.json) |
 | [Eisert 等，纳米机械振子阵列纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md) | 修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。 弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。 [结果](../directions/control/results/eisert-nems-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/eisert-nems-entanglement-20261220/run.json) |
 | [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 1、2、4 的 856 个点吻合。图 5 按门定义积分，正增益从原图 32 个格点变为 26 个。去掉相位里的 h 能重现图线，但该改法与测量定义不一致。 [图 5 逐点表](../directions/control/results/parker-surfaces-20261226/fig5.csv) · [复跑](../directions/control/results/parker-surfaces-20261226/run.json) |
-| [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md) | 按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。 两种最优点不能互换。图 4、5 的扫描尚未对齐。 [结果](../directions/control/results/cochrane-conditional-epr-20261220/metrics.json) · [复跑](../directions/control/results/cochrane-conditional-epr-20261220/run.json) |
 | [Opatrný、Kurizki 与 Welsch，光子减除传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) | 图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。 原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。 [结果](../directions/control/results/opatrny-photon-subtraction-20261220/metrics.json) · [复跑](../directions/control/results/opatrny-photon-subtraction-20261220/run.json) |
 | [Wolf 等，高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) | 修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。 可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。 [结果](../directions/control/results/wolf-gaussian-eof-20261220/metrics.json) · [复跑](../directions/control/results/wolf-gaussian-eof-20261220/run.json) |
 | [Osborne 与 Nielsen，量子相变中的纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) | 临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。 缺完整 XY 参数族和原文有限温度比较。 [结果](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 12:43，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向最接近的 Schuld 仍缺特征预处理和划分，Rethink 仍有多项训练对照待补。全池中[Cochrane 等](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md)补齐条件传态扫描，从部分转为完整，**含推断设置，作者未确认**。图 4–8 与原图相符，成功率、图 2、奇猫态和图 3、9 的偏差保留。
+
+## 12 月 26 日 12:32 的最优传态
 
 2026-12-26 12:32，新增完整和首次部分达标均为 0 篇，新增 1 条运行。AI 主题 31 篇已有实验的未完整论文仍未找到资料齐备且只差一项的候选。全池中[Adesso 与 Illuminati 的最优传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)补齐插图两种非最优制备。三模混态有真正三方纠缠却未在指定网络中超过经典阈值，整篇保留部分复现。
 

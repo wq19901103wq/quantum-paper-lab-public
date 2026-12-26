@@ -7924,8 +7924,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -7936,9 +7936,9 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "条件 EPR 传态的保真度、熵及相位分布。",
-   "missing_conditions": "两种最优点不能互换。图 4、5 的扫描尚未对齐。",
-   "comparison_notes": "两种最优点不能互换。图 4、5 的扫描尚未对齐。 详见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。",
+   "reusable_part": "从作者图 2–9 提取原图坐标，复算两种传态协议、猫态、相位和分布、熵和跨越 2/3 的区间。",
+   "missing_conditions": "v1 的条件保真度主结论已完成。",
+   "comparison_notes": "含推断设置，作者未确认。图 2 的纵轴与归一化概率不符，式 (2) 成功率和奇猫态的一项数值有差异。图 3 有 1 点、图 9 有 3 点超差。图 5 的 0.7 是候选网格峰值。 见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。",
    "sources": [
     {
      "id": "0108051",
@@ -7952,16 +7952,47 @@
     "cochrane-conditional-epr-comparison"
    ],
    "experiments": [
-    "control-cochrane-conditional-epr"
+    "control-cochrane-conditional-epr",
+    "control-cochrane-protocols"
    ],
-   "implementation_summary": "部分复现。按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。图 4、5 共 200 点，图 6 共 2601 个顶点，图 7、8 共 594 点全部通过。减光子单独超过 2/3 的区间为 (0.18158038, 1/3]，左端为近似值。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 65, 062306 (2002)；arXiv:quant-ph/0108051v1",
-    "data_split": "条件 EPR 传态的保真度、熵及相位分布。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/cochrane-conditional-epr-20261220/protocol.md。实算范围与差异见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。",
+    "data_split": "图 2–9 的曲线、相位网格以及 6 个正文保真度，选择最大绝对差而非相对提升。无训练。",
+    "protocol": "directions/control/results/cochrane-protocols-20261226/protocol.md。",
     "reported_metrics": "图 9 相干态平均保真度与 2/3 量子窗口、图 3 冯·诺依曼熵增强、图 6 相位和锐化、图 7-8 数差-相位和协议排序。",
-    "observed_metrics": "按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。",
-    "remaining_differences": "两种最优点不能互换。图 4、5 的扫描尚未对齐。"
+    "observed_metrics": "图 4、5 共 200 点，图 6 共 2601 个顶点，图 7、8 共 594 点全部通过。减光子单独超过 2/3 的区间为 (0.18158038, 1/3]，左端为近似值。",
+    "remaining_differences": "含推断设置，作者未确认。图 2 的纵轴与归一化概率不符，式 (2) 成功率和奇猫态的一项数值有差异。图 3 有 1 点、图 9 有 3 点超差。图 5 的 0.7 是候选网格峰值。",
+    "core_conclusions": [
+     {
+      "claim": "第 7–11 页相干态、猫态的条件保真度改善及图 4、5 指定增益下的衰减振幅峰。",
+      "runs": [
+       "control-cochrane-protocols"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 3、6 的纠缠熵提高和相位和锐化。",
+      "runs": [
+       "control-cochrane-protocols"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 7、8 数差协议的宽区间改善及大 k 下的峰值排序。",
+      "runs": [
+       "control-cochrane-protocols"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 9 的 2/3 窗口与最大绝对差处约 15% 的相对增益。",
+      "runs": [
+       "control-cochrane-protocols"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

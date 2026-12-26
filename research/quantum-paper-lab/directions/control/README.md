@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Cochrane 等，条件传态](COCHRANE_CONDITIONAL_EPR_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 4–8 的增益、相位和与数差曲线均吻合。减光子单独超过 2/3 的区间为 (0.18158038, 1/3]，左端为近似值。成功率与奇猫态保留差异。
+
 - [Adesso 与 Illuminati，最优传态](ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)。部分复现。图 1 九条曲线的 304 个顶点在横纵各 5 单位内。三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，论文网络的最优保真度为 0.498671，未超过 0.5。
 
 - [Adesso 等，多模纠缠标度](ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)。完整复现。图 1 六条曲线的 256 个折点和图 2 的 16 根可测柱均吻合。总模数增大时，双模纠缠趋于零，丢掉一模后的纠缠在 b=1.5 时趋于 0.632227 nat。
@@ -40,8 +42,6 @@
 - [Raussendorf 等，簇态单向量子计算](RAUSSENDORF_CLUSTER_QC_COMPARISON.md)。部分复现。归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。尚缺步骤 3 的 π/2 相位门与最少局域测量数。
 
 - [Olivares、Paris 与 Bonifacio，非结论性光子减除传态](OLIVARES_IPS_TELEPORTATION_COMPARISON.md)。部分复现。截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。图 4 仍缺原曲线的逐点比较。
-
-- [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](COCHRANE_CONDITIONAL_EPR_COMPARISON.md)。部分复现。按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。两种最优点不能互换。图 4、5 的扫描尚未对齐。
 
 - [Duan 等，高斯连续变量纠缠纯化](DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)。完整复现。m 模投影子空间维数为 C(j+m−1,j)。m=16 时每对 2.03237 ebits，初始 2.33691。式 (9) 给出 2.487 至 28.809 ns，原文 8 ns 在窗内。固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。
 

@@ -3235,6 +3235,106 @@ Eqs. (54)-(63): number-difference/phase-sum teleportation fidelity for coherent 
 
 
 
+## [cochrane_protocols.py](scripts/cochrane_protocols.py)
+
+Cochrane et al., quant-ph/0108051v1. Original path extraction and two CV protocols.
+
+### `eps_curves(text, n)`
+
+
+
+### `extract(source)`
+
+
+
+### `camera(ticks)`
+
+
+
+### `camera.world(box)`
+
+
+
+### `camera.project(box)`
+
+
+
+### `phase(phi, lam)`
+
+
+
+### `phase_mesh(data)`
+
+
+
+### `coherent(lam, g, gamma, subtracted, alpha=3.0)`
+
+Complete the square in u=alpha-beta, retaining the full (1+lambda u v*) factor.
+
+### `integrate(lam, g, gamma, subtracted, alpha, parity=0, order=64)`
+
+Integrate the transition amplitude from displaced coherent states, including their phases.
+
+### `number(lam, k, kind, literal=False)`
+
+
+
+### `source_entropy(lam, subtracted)`
+
+
+
+### `curves(data)`
+
+
+
+### `characteristic(lam, alpha, parity, subtracted)`
+
+Independent unit-gain comparison using the resource characteristic function.
+
+### `examples()`
+
+
+
+### `herald(lam, theta)`
+
+Two lossless taps. Reflectivity angle theta, condition on the same event at each tap.
+
+### `gain_scan()`
+
+
+
+### `quantum_window()`
+
+
+
+### `quantum_window.improvement(l)`
+
+
+
+### `stats(rows)`
+
+
+
+### `diagnostic_stats(rows)`
+
+
+
+### `diagnostic_stats.select(f, name=None)`
+
+
+
+### `plot_results(out, rows)`
+
+
+
+### `save(path, rows)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
 ## [compare_boozer_scaling.py](scripts/compare_boozer_scaling.py)
 
 Reproduce the additional four-level curves in quant-ph/0309133v2.

@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "control-cochrane-protocols",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/cochrane_protocols.py",
+    "scope": "从作者图 2–9 提取原图坐标，复算两种传态协议、猫态、相位和分布、熵和跨越 2/3 的区间。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.65.062306",
+  "paper_reproduced": true,
+  "scope": "从作者图 2–9 提取原图坐标，复算两种传态协议、猫态、相位和分布、熵和跨越 2/3 的区间。",
+  "result": "图 4、5 共 200 点，图 6 共 2601 个顶点，图 7、8 共 594 点全部通过。减光子单独超过 2/3 的区间为 (0.18158038, 1/3]，左端为近似值。",
+  "limitations": "含推断设置，作者未确认。图 2 的纵轴与归一化概率不符，式 (2) 成功率和奇猫态的一项数值有差异。图 3 有 1 点、图 9 有 3 点超差。图 5 的 0.7 是候选网格峰值。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/cochrane_protocols.py",
+    "--plot",
+    "--output",
+    "results/cochrane-protocols-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cochrane*.py"
+  ],
+  "reproduction_guide": "COCHRANE_CONDITIONAL_EPR_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/cochrane_protocols.py": "bdbb896d02e04860e603aeed870101f88c607de72d769bdcdb99f9264e8dc379",
+    "scripts/cochrane_conditional_epr.py": "fd25605901778e394affd16e75b46ef1a3d6e4df559f0f82238469b5a04c4c39",
+    "scripts/dellanno_nongaussian_teleportation.py": "bb39922e17dd7c9ef4cb69c9421b42d4039dd6acb346aaeba7fd0535f45dcbcc",
+    "tests/test_cochrane_protocols.py": "030a22ec046061f58c59cb3e80e66ffe784e91a21835681d68c1ae5f31d6ffee",
+    "tests/test_cochrane_conditional_epr.py": "961e23fd958e4a18c2584a113f7c33e8c194e46cef5633748cd13b61340ab0bc",
+    "results/cochrane-protocols-20261226/protocol.md": "a8022e9c26ee43cf320b23fe8587fd9b9044c64240eef86a8a3f801fb69bbcfb",
+    "results/cochrane-protocols-20261226/vertices.json": "7f85bebdc88e4b5e2b174405e194ac5cf21b070ba13909ca8fedfcae80f08976",
+    "results/cochrane-protocols-20261226/curves.csv": "8ca3ceb90f67dc007aec914648d5e527b745399315161624c609b9bc876cbb29",
+    "results/cochrane-protocols-20261226/phase.csv": "db1098f2d05601e733b073a30eb5087fa1c1cc390abc2ec22189957b3d802373",
+    "results/cochrane-protocols-20261226/examples.csv": "7c206eadc648a83ededb5239e844d6ce53f1c47e3cf42e860062ba3a30615868",
+    "results/cochrane-protocols-20261226/grid.csv": "d0a6556746495544b80e6caecc2f22293618d92784bc987043f83837b71ddd1f",
+    "results/cochrane-protocols-20261226/herald.csv": "e492c4ffabbfd5e66a36930237a983fa2190393bc54787cfccef33bcb44d9c07",
+    "results/cochrane-protocols-20261226/protocols.png": "38dababb92fce98d732db18d19181826230695748be5f0bf07e3fb78eac99a35",
+    "results/cochrane-protocols-20261226/metrics.json": "5af8afba4900bbed97e85373e35a0559d04b5d0f1c614c1acaa349d8a2de3013"
+  },
+  "archive_note": "首次用 --source 读取 v1 的八份 PS 图。默认读 vertices.json。",
+  "source_sha256": {
+    "paper.pdf": "64a2dacd1c403ff8e7c821613aa2f62545a1041550c3f570b79992988e9ac10b",
+    "source.tar": "2161c510c7e420b677f04c5edb7c351b6df288e59509d4818c643dd7530f061d"
+  }
+}
