@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 13:31（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 39 篇，部分复现 59 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 13:41（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 40 篇，部分复现 58 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 30 | 36 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 31 | 35 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **39** | **59** | **0** | **24** | **2** | **124** |
+| **总计** | **40** | **58** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**871 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**872 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（39 篇）
+## 完整复现（40 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -58,8 +58,9 @@
 | [Cochrane、Ralph 与 Milburn，条件传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。图 4–8 的增益、相位和与数差曲线均吻合。减光子单独超过 2/3 的区间为 (0.18158038, 1/3]，左端为近似值。成功率与奇猫态保留差异。 [逐点对照](../directions/control/results/cochrane-protocols-20261226/curves.csv) · [复跑](../directions/control/results/cochrane-protocols-20261226/run.json) |
 | [Dell’Anno 等，非高斯传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md) | 完整复现。单光子相对双模真空的增益最高 53.709%。五种输入与减光子的交点均在原文区间内。等权 Bell 态在相干输入 r=0.5 时输给减光子态。 [逐点对照](../directions/control/results/dellanno-properties-20261226/curves.csv) · [复跑](../directions/control/results/dellanno-properties-20261226/run.json) |
 | [Osborne 与 Nielsen，量子相变中的纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。单点纠缠与次近邻峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使并发度从 0.072162 升至 0.079248。两张热图直接读轴通过 719/1200 点，统一换算后全部符合。 [逐点对照](../directions/control/results/osborne-surfaces-20261226/surfaces.csv) · [复跑](../directions/control/results/osborne-surfaces-20261226/run.json) |
+| [Fiurášek，高斯变换与双副本蒸馏](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | 完整复现。192 组固定输入的反馈与条件协方差一致，96 组双副本分步与直接映射吻合。六类输入保留一对就能达到对数负性上界，最大差 1.45×10⁻¹⁵ 比特。 [逐组对照](../directions/control/results/fiurasek-optimum-20261226/cases.csv) · [复跑](../directions/control/results/fiurasek-optimum-20261226/run.json) |
 
-## 部分复现（59 篇）
+## 部分复现（58 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -85,7 +86,6 @@
 | [Wolf 等，高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) | 修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。 可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。 [结果](../directions/control/results/wolf-gaussian-eof-20261220/metrics.json) · [复跑](../directions/control/results/wolf-gaussian-eof-20261220/run.json) |
 | [Dennis、Kitaev、Landahl 与 Preskill，拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。 小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。 [结果](../directions/qec/results/dennis-topological-memory-20261220/metrics.json) · [复跑](../directions/qec/results/dennis-topological-memory-20261220/run.json) |
 | [Browne 等，高斯化与蒸馏](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | 部分复现。两版图 2、3 和 v5 图 4 吻合，含推断设置，作者未确认。v1 增益峰位置 λ=0.411760，高度超差。归一化态收敛有反例。 [两版对照](../directions/control/results/browne-iterations-20261226/curves.csv) · [复跑](../directions/control/results/browne-iterations-20261226/run.json) |
-| [Fiurášek，高斯完全正映射与蒸馏](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。 旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 [结果](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json) · [复跑](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json) |
 | [Volya 与 Zelevinsky，开放多体系统超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md) | 本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。 单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 [结果](../directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json) · [复跑](../directions/control/results/volya-zelevinsky-superradiance-20261220/run.json) |
 |---|---|
 | [Aliferis、Gottesman 与 Preskill，级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md) | 从 EPS 还原 18 位置 Steane 编码器与 575 位置 CNOT 1-exRec。对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项一致（A=35,235，无存储 22,701），阈值 ε0=2.73894×10⁻⁵（原文 2.739×10⁻⁵），无存储时 4.18657×10⁻⁵。退极化加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。 [判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [矩阵对照](../directions/qec/results/agp-threshold-20261219/matrices.csv) · [复跑](../directions/qec/results/agp-threshold-20261219/run.json) |
@@ -165,6 +165,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 13:41，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [Fiurášek](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) 从对称分束器算例扩至一般固定输入反馈及三模分解，完整复现。原文没有数值曲线，非对称输入的可达上界另列为本地推导。
+
+## 12 月 26 日 13:31 的量子相变
 
 2026-12-26 13:31，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行。AI 方向中 Schuld 缺划分与预处理，Rethink 还有多项训练对照。全池中 [Osborne 与 Nielsen](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) 补齐 XY 基态与 Ising 热曲面，由部分转为完整。含推断设置，作者未确认。保留温标偏差和 γ=0、λ=2 时 r=3 无纠缠的反例。
 

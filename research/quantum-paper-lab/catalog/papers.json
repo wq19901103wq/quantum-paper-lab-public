@@ -9012,18 +9012,18 @@
    "id": "doi:10.1103/PhysRevLett.89.137904",
    "title": "Gaussian transformations and distillation of entangled Gaussian states",
    "authors": [
-    "Jaromir Furasek"
+    "Jaromír Fiurášek"
    ],
    "paper_url": "https://doi.org/10.1103/PhysRevLett.89.137904",
    "reading_url": "https://arxiv.org/abs/quant-ph/0204069",
    "reading_version": "Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1",
    "direction": "control",
-   "platform": "高斯完全正映射的 Jamiołkowski 同构协方差矩阵 $\\Gamma=(A,C;C^T,B)$ 与 Schur 补输出变换式 (7)、Bell 测量条件位移式 (8)。",
+   "platform": "高斯完全正映射的 Jamiołkowski 表示，式 (9) 输出协方差、式 (10) 条件位移和图 2 双副本协议。",
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -9034,32 +9034,63 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "高斯映射的 Schur 补与独立双拷贝。",
-   "missing_conditions": "旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。",
-   "comparison_notes": "旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。",
+   "reusable_part": "按图 1、2 比较条件积分与确定性反馈，将局部三模资源分解为两模压缩对和真空，求单、双副本的可达上界。",
+   "missing_conditions": "图 1、2 和固定输入下的主张已复算。",
+   "comparison_notes": "原文是解析协议，未给数值基准。固定输入下等价，增益矩阵依赖输入。对称双副本无增益是原文引用的结果，扩至非对称态的部分转置上界为本地推导。 见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。",
    "sources": [
     {
      "id": "0204069",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0204069",
      "version": "Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1",
-     "location": "式 (3)–(13)、图 1–2。"
+     "location": "第 2–4 页式 (3)–(15)、图 1、2。"
     }
    ],
    "document_ids": [
     "fiurasek-gaussian-cp-maps-comparison"
    ],
    "experiments": [
-    "control-fiurasek-gaussian-cp-maps"
+    "control-fiurasek-gaussian-cp-maps",
+    "control-fiurasek-optimum"
    ],
-   "implementation_summary": "部分复现。Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。",
+   "implementation_summary": "完整复现。192 组固定输入的反馈和条件协方差最大差 4.45×10⁻¹⁶。96 组双副本映射直接与分步计算最大差 2.67×10⁻¹⁵。六类输入保留一对均达到对数负性上界，最大差 1.45×10⁻¹⁵ 比特。",
    "reproduction_validation": {
     "paper_version": "Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1",
-    "data_split": "高斯映射的 Schur 补与独立双拷贝。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/control/results/fiurasek-gaussian-cp-maps-20261220/protocol.md。实算范围与差异见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。",
-    "reported_metrics": "高斯 CP 映射的协方差 Schur 补公式、条件位移与双拷贝高斯蒸馏不可行性。",
-    "observed_metrics": "Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。",
-    "remaining_differences": "旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。"
+    "data_split": "真空、热态、压缩纯态、对称损耗与非对称损耗及相位对照。固定种子 20261226，单、双副本各 96 组，无训练和筛选。",
+    "protocol": "directions/control/results/fiurasek-optimum-20261226/protocol.md。",
+    "reported_metrics": "固定输入输出相同，单份纠缠不增，双份最优协议可省去末端滤波。原文为解析目标。",
+    "observed_metrics": "192 组固定输入的反馈和条件协方差最大差 4.45×10⁻¹⁶。96 组双副本映射直接与分步计算最大差 2.67×10⁻¹⁵。六类输入保留一对均达到对数负性上界，最大差 1.45×10⁻¹⁵ 比特。",
+    "remaining_differences": "原文是解析协议，未给数值基准。固定输入下等价，增益矩阵依赖输入。对称双副本无增益是原文引用的结果，扩至非对称态的部分转置上界为本地推导。",
+    "core_conclusions": [
+     {
+      "claim": "第 2–3 页图 1、式 (9)–(10)，固定输入的高斯概率映射可由确定性反馈实现。",
+      "runs": [
+       "control-fiurasek-optimum"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 3 页及摘要，单份双模高斯纠缠不能由局部高斯操作加经典通信提高。",
+      "runs": [
+       "control-fiurasek-optimum"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 3 页式 (11)–(12)，可分高斯资源的经典位移混合不能增强纠缠。",
+      "runs": [
+       "control-fiurasek-optimum"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 4 页图 2、式 (13)–(15)，双副本的最优协议可简化为局部辛变换、相干测量和位移。",
+      "runs": [
+       "control-fiurasek-optimum"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

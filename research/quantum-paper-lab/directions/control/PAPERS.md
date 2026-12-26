@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-340 项运行记录；完整复现 30 篇。共享基线运行不代表论文方法已实现。
+341 项运行记录；完整复现 31 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`ab5f8f58d687236d83abfdeacc102d32c8e76af896d42911df0ff415a9595e53`
+清单 SHA256：`d25f751326f05eba01eee1052a15d1c2961b3fa5d6e8131c0819e528a6c2c8a3`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1780,27 +1780,28 @@
 
 [论文](https://doi.org/10.1103/PhysRevLett.89.137904) · `doi:10.1103/PhysRevLett.89.137904`
 
-平台：高斯完全正映射的 Jamiołkowski 同构协方差矩阵 $\Gamma=(A,C;C^T,B)$ 与 Schur 补输出变换式 (7)、Bell 测量条件位移式 (8)。。材料：全文。收录：参考库。角色：method。
+平台：高斯完全正映射的 Jamiołkowski 表示，式 (9) 输出协方差、式 (10) 条件位移和图 2 双副本协议。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。
+当前状态：**论文复现已核对**。完整复现。192 组固定输入的反馈和条件协方差最大差 4.45×10⁻¹⁶。96 组双副本映射直接与分步计算最大差 2.67×10⁻¹⁵。六类输入保留一对均达到对数负性上界，最大差 1.45×10⁻¹⁵ 比特。
 
 运行记录：
 
 - [Gaussian transformations and distillation of entangled Gaussian states 的主要定量结果能复现吗？](results/fiurasek-gaussian-cp-maps-20261220/metrics.json)：Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。 限制：旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。
+- [Fiurášek 的高斯变换与双副本蒸馏](results/fiurasek-optimum-20261226/metrics.json)：192 组固定输入的反馈和条件协方差最大差 4.45×10⁻¹⁶。96 组双副本映射直接与分步计算最大差 2.67×10⁻¹⁵。六类输入保留一对均达到对数负性上界，最大差 1.45×10⁻¹⁵ 比特。 限制：原文是解析协议，未给数值基准。固定输入下等价，增益矩阵依赖输入。对称双副本无增益是原文引用的结果，扩至非对称态的部分转置上界为本地推导。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。高斯映射的 Schur 补与独立双拷贝。
 
-可实现部分：高斯映射的 Schur 补与独立双拷贝。
+可实现部分：按图 1、2 比较条件积分与确定性反馈，将局部三模资源分解为两模压缩对和真空，求单、双副本的可达上界。
 
-缺少的条件：旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。
+缺少的条件：图 1、2 和固定输入下的主张已复算。
 
-比较方式与限制：旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。
+比较方式与限制：原文是解析协议，未给数值基准。固定输入下等价，增益矩阵依赖输入。对称双副本无增益是原文引用的结果，扩至非对称态的部分转置上界为本地推导。 见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1](https://arxiv.org/abs/quant-ph/0204069)：式 (3)–(13)、图 1–2。
+- [Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1](https://arxiv.org/abs/quant-ph/0204069)：第 2–4 页式 (3)–(15)、图 1、2。
 
 ## Unpaired Majorana fermions in quantum wires
 

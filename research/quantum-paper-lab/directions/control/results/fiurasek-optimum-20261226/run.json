@@ -1,0 +1,64 @@
+{
+  "experiment": {
+    "id": "control-fiurasek-optimum",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/fiurasek_optimum.py",
+    "scope": "按图 1、2 比较条件积分与确定性反馈，将局部三模资源分解为两模压缩对和真空，求单、双副本的可达上界。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.89.137904",
+  "paper_reproduced": true,
+  "scope": "按图 1、2 比较条件积分与确定性反馈，将局部三模资源分解为两模压缩对和真空，求单、双副本的可达上界。",
+  "result": "192 组固定输入的反馈和条件协方差最大差 4.45×10⁻¹⁶。96 组双副本映射直接与分步计算最大差 2.67×10⁻¹⁵。六类输入保留一对均达到对数负性上界，最大差 1.45×10⁻¹⁵ 比特。",
+  "limitations": "原文是解析协议，未给数值基准。固定输入下等价，增益矩阵依赖输入。对称双副本无增益是原文引用的结果，扩至非对称态的部分转置上界为本地推导。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/fiurasek_optimum.py",
+    "--output",
+    "results/fiurasek-optimum-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fiurasek*.py"
+  ],
+  "reproduction_guide": "FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/fiurasek_optimum.py": "dd2adab63b11ea1d3718039a97bcffcb13ee62ea5875202b9e5216b6d45f24d2",
+    "scripts/fiurasek_gaussian_cp_maps.py": "09c01529651ae812d4537ee08f451b328c61c839dcaef848d69c776e80151dc0",
+    "tests/test_fiurasek_gaussian_cp_maps.py": "b48763dc87deb42c2fec6c597fa55762fab5c99c17e817a9b5bccce5d7ebe05d",
+    "tests/test_fiurasek_optimum.py": "327afd460ea15eb3207c10a34d888ba43acd34a6943818499801f186c4e631c6",
+    "results/fiurasek-gaussian-cp-maps-20261220/metrics.json": "7a17374584cbe348bc932cde1445f981297c9e077dcdbc7360358aa502c704a5",
+    "results/fiurasek-optimum-20261226/cases.csv": "04f944763a71083e2c672370782e5cc950ee29f5ce6e7f1841ce32bc43c669d3",
+    "results/fiurasek-optimum-20261226/comparison.png": "8c9dfa5d6034542b7a23be3291bba480561506d59467732d8ef02e1c805d30b0",
+    "results/fiurasek-optimum-20261226/metrics.json": "3ca41f0122cc85679393b867137ab7081db9f61fe9847007048358405e63eaf0",
+    "results/fiurasek-optimum-20261226/optimum.csv": "be3886c72ada02f29921a40c59184a184c46c3dc4378b91fcc64c1ec2c92bfeb",
+    "results/fiurasek-optimum-20261226/protocol.md": "b99071a7285901cd1b8b58667a34c1d0ec635fa93157d58ca68bd82122e9a994"
+  },
+  "archive_note": "v1 以式 (3) 真空 Γ=I 为单位。两图为协议示意。NumPy default_rng(20261226)，每种输入与副本数 16 组，每组两次 Bell 读数。没有排除样本。",
+  "source_sha256": {
+    "paper.pdf": "63d8b54593aa9476bf74c0c9dfae2e6e8efb43d838d03aa062075487e57764d7",
+    "source.tar": "ed4e277cb444846739c6d134e6820eac045d87fe5035ba6d709d0e649e69ef5c"
+  }
+}

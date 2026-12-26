@@ -1,28 +1,59 @@
-# Fiurášek 高斯完全正映射与蒸馏：Schur 补变换、条件位移与双拷贝无增益对照
+# Fiurášek 的高斯变换与双副本蒸馏
 
-**部分复现**　Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。
+**完整复现。** 给定输入态后，保留全部测量结果、按读数做局部位移，就能得到指定概率映射的归一化输出。两份相同的纠缠对可以简化到原文图 2 的操作。若目标是输出一对的对数负性，直接保留第一对就已达到上界。原文的两个图是操作示意图，没有作者给出的数值曲线。
 
-旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。
+[Gaussian transformations and distillation of entangled Gaussian states](https://arxiv.org/abs/quant-ph/0204069v1)，登记号 [doi:10.1103/PhysRevLett.89.137904](https://doi.org/10.1103/PhysRevLett.89.137904)，以下按预印本 v1。按题名、作者、编号和 GitHub 查找，获得[原文 TeX 和两幅示意图](https://arxiv.org/src/quant-ph/0204069v1)，未找到作者数值实现。沿用本地 ff3e258c、公开 12877e16 的[独立双副本排列、真空投影、双模压缩态和部分转置谱](scripts/fiurasek_gaussian_cp_maps.py)。保留[原协议](results/fiurasek-gaussian-cp-maps-20261220/protocol.md)和[原输出](results/fiurasek-gaussian-cp-maps-20261220/metrics.json)。
 
-## 原文和比较范围
+[本轮判据](results/fiurasek-optimum-20261226/protocol.md) · [逐组结果](results/fiurasek-optimum-20261226/cases.csv) · [可达上界](results/fiurasek-optimum-20261226/optimum.csv) · [汇总](results/fiurasek-optimum-20261226/metrics.json) · [运行记录](results/fiurasek-optimum-20261226/run.json)
 
-[Gaussian transformations and distillation of entangled Gaussian states](https://arxiv.org/abs/quant-ph/0204069)，Physical Review Letters 89, 137904 (2002)，arXiv:quant-ph/0204069v1。式 (3)–(13)、图 1–2。
+## 原文与实算
 
-原文目标包括高斯 CP 映射的协方差 Schur 补公式、条件位移与双拷贝高斯蒸馏不可行性。
+本轮运行 control-fiurasek-optimum。式 (3) 的 Γ 是通常协方差的两倍，真空 Γ=I。旧程序真空为 I/2，单位相差二倍。旧协议把输出协方差和条件位移标作式 (7)、(8)，v1 第 2 页这两个编号实际是特征函数及其变换，输出和条件位移在式 (9)、(10)。旧程序实际算的是后者。旧对称损耗例的部分转置辛值 0.255418 换算为 0.510836，普通辛值 0.578894 换算为 1.157789。两个谱分别衡量纠缠和物理性。
 
-高斯映射的 Schur 补与独立双拷贝。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/fiurasek-gaussian-cp-maps-20261220/protocol.md)。
+| 核心主张与出处 | 原文判据 | 实算与差值，容差 10⁻⁹ | 判断 |
+|---|---|---|---|
+| 第 2–3 页图 1、式 (9)–(10) | 同一已知输入的概率映射和确定性反馈输出相同 | 384 次条件积分与公式的均值、矩阵最大差 3.11×10⁻¹⁵。192 组无条件反馈与条件输出最大差 4.45×10⁻¹⁶ | 支持，补偿后均值归零，无需丢弃读数 |
+| 摘要、第 3 页单副本 | 局部高斯操作与经典通信不能增加单份纠缠 | 96 组单副本纯映射最大增加 3.21×10⁻¹⁶ 比特以内，混合后无额外增益 | 支持，下文给出一般理由 |
+| 第 3 页式 (11)–(12) | 混合映射等于在纯局部映射后混合位移 | 后验积分与直接计算最大差 8.89×10⁻¹⁶。随机位移前后的协方差增量最小特征值 −2.76×10⁻¹⁶ 以上 | 支持，允许位移跨站相关 |
+| 第 4 页式 (13)–(15) 和图 2 | 每站先作双模辛变换、测量第二模，末端单份滤波可省略而不损失最优值 | 96 组双副本分步与直接映射最大差 2.67×10⁻¹⁵。去掉末端滤波最多损失 8.01×10⁻¹⁶ 比特。六类输入可达上界差 ≤1.45×10⁻¹⁵ 比特 | 支持，末端滤波一般改变状态，最优时可省 |
 
-[本次图](results/fiurasek-gaussian-cp-maps-20261220/comparison.png) · [逐项数据](results/fiurasek-gaussian-cp-maps-20261220/comparison.csv) · [计算结果](results/fiurasek-gaussian-cp-maps-20261220/metrics.json) · [运行记录](results/fiurasek-gaussian-cp-maps-20261220/run.json)
+![六类输入的 192 组原始映射、低噪声对照、简化操作与独立计算的上界](results/fiurasek-optimum-20261226/comparison.png)
 
-## 复跑
+图中每类的横向散开仅为分辨 16 组操作。黑线是解析上界及直接保留第一对的可达值。纵轴以比特计，比较一份输入与一份输出。原文在第 4 页引用 [Eisert 等](https://arxiv.org/abs/quant-ph/0204052)的结果，适用于两个相同、协方差对称的双模态。下列部分转置上界和非对称实例是本地补充，未将它们算作原作者给出的数值或定理。
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/fiurasek_gaussian_cp_maps.py)及[测试](tests/test_fiurasek_gaussian_cp_maps.py)。
+## 图 1 的增益依赖输入
+
+记输入为 G，映射对应的高斯资源块为 A、C、B，R 对每个动量反号。Bell 测量读数 d 等于资源输入端坐标减 R 乘待处理的坐标。令 M=A+RGR，K=CᵀM⁻¹。直接积分 W_in(x) W_χ(d+Rx,y)，得条件均值 Kd、条件矩阵 B−KC。脚本用联合精度矩阵完成这次积分，与协方差表达式分开求值。
+
+两端交换读数，各自减去 Kd 对应分量，所有读数得到同一个归一化高斯态。对所有读数平均得到 X=KR、Y=[−K,I] Γ_χ [−K,I]ᵀ，输出 XGXᵀ+Y=B−KC。完全正条件 Y+i(Ω_out−XΩ_in Xᵀ) 的最小特征值在本轮为 0.002866。增益随 G 变，换输入后不可沿用旧增益宣称通道处处等价。非零的已知一阶矩可另作局部平移。可分高斯资源可用本地制备和共享随机位移得到。故单副本的概率操作在该输入上可以替换为确定性局部操作加经典通信，任何对此单调的纠缠量均不增。
+
+式 (11) 的可分高斯资源可写为两站局部纯资源直和加半正定噪声。对位移因子 L=(Lᵢ,Lₒ)ᵀ（按输入、输出分块），设经典变量 z 的协方差为 I/2，位移为 Lz。给定 d 后，z 的两倍后验协方差为 P=(I+LᵢᵀM⁻¹Lᵢ)⁻¹，均值为 P LᵢᵀM⁻¹d。这里 M、K 按纯资源计算。条件中心平移 (Lₒ−KLᵢ)z，在式 (12) 积分增加 (Lₒ−KLᵢ)P(Lₒ−KLᵢ)ᵀ。按先验权重平均会遗漏测量带来的更新。随机局部位移可用经典通信实现，最优时可省去。
+
+## 图 2 的局部三模分解
+
+先把每站纯三模资源的输出块 B 化为 cI，c=√det B。记变换后的输入至输出交叉块为 D，J 为单模辛形式，Ω=J⊕J。纯度关系 ΓΩ₃Γ=Ω₃ 给 DᵀΩD=(1−c²)J。c>1 时 D diag(1,−1)/√(c²−1) 是一对辛基向量。在它的辛正交补中取另一对，交叉块变为一对标准关联和零。由纯度关系的非对角块，第一模协方差为 cI，与第二模解耦。剩余纯单模可化为真空，得到式 (13) 的 a=c、b=1、e₁=e₂=0。c=1 时输出本身为纯态，与输入端分离，另算乘积退化例。重建和辛条件最大差 3.11×10⁻¹⁵。
+
+式 (15) 作用的是高斯**算符的转置**。设输入侧制备算符的实辛矩阵为 Sᵢ，转置在坐标表象中反号动量，转置算符的相空间矩阵便是 R Sᵢ⁻¹ R。用此变换后把第二模投影到真空，再对第一模施加剩余单份映射，等价于直接套用式 (9)。图 2 把投影改为八端口相干测量，测量块多出 I 的真空噪声，按两端结果位移后与真空投影相同，最大差 1.34×10⁻¹⁵ 以内。余下的局部单份映射不能提高纠缠，因此在追求最优纠缠时可以删去。
+
+## 为什么不用随机搜索的最大值
+
+令 Ω₋ 为 Alice 的辛形式与 Bob 的负辛形式的直和。对一份双模输入，取最大的 t∈[0,1] 使 G+i t Ω₋ 半正定。它等于 1 与部分转置最小辛值中的较小者。两个独立同态副本重排后仍满足同一不等式。可分资源的部分转置物理，因而 Γ_χ+i t(Ω₋,in ⊕ Ω₋,out) 半正定。再在输入块加 RGR−i t Ω₋,in，这一项是输入不等式经 R 合同变换所得，故仍半正定。对 M 取 Schur 补，得到 Γ_out+i t Ω₋,out 半正定。
+
+输出仅有一对模式，部分转置后的两个辛值之积为 √det Γ_out ≥1，至多一个低于 1。故 E_N≤−log₂ t。有限高斯资源的界对收敛到有限输出的极限仍成立。单份用恒等操作，双份在图 2 选两站恒等辛变换并测掉独立第二份，恰好达到上界。此论证限定于一对输出和这里的高斯操作。没有把两份输入的总对数负性当成单份输出的可达值。
+
+数值上，先用 Cholesky 分解白化输入不等式，由最小厄米特征值求上界。另对保留的输出计算部分转置辛谱。六类输入依次为真空、可分热态、压缩量 0.6 的纯态、两侧透过率均为 0.7 的旧例、透过率 0.85 和 0.47 的非对称态，以及对后者再作局部旋转和压缩的态。两路线分别得到约 0、0、1.731234、0.969068、0.814490、0.814490 比特。逐项未舍入值见[上界表](results/fiurasek-optimum-20261226/optimum.csv)。
+
+## 失败对照与复跑
+
+- 省掉跨站增益只留对角站块，192 组矩阵都发生偏差，最大 0.517125。直接用实矩阵转置代替算符转置，96 组均超差，最大 0.339029。漏掉 R 的动量反号，前五类输入在协方差上都看不出来，带相位的 32 组却都超差，最大 0.219758。
+- 固定种子 20261226，局部辛矩阵取 exp(0.14 Ω(H+Hᵀ))，H 各元独立标准正态。每组混合资源额外施加三维共享变量，位移因子各元标准差 0.35。纯映射有 127/192 组输出纠缠超过容差，加噪后只剩 1 组。因此在第一次计算后，对全部同一组方向补算 1% 位移方差，有 117 组仍超过容差，混合依然没有带来增益。未剔除零值或更换输入，无训练和选模。旧程序的 20000 次抽样只估计位移协方差，旧差值 0.003579 按原统计限 0.005 通过。本轮直接算条件矩阵，不对抽样误差套用解析容差。
+- [逐组表](results/fiurasek-optimum-20261226/cases.csv)中 phased、双副本、第 0 组输入为 0.814490 比特，图 2 后为 0.443935，加上末端滤波后仅 0.008982。若只做相同分束器的对称算例，就看不到末端操作的损失。
+
+在 directions/control 下用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2 运行[脚本](scripts/fiurasek_optimum.py)和[测试](tests/test_fiurasek_optimum.py)。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/fiurasek_gaussian_cp_maps.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_fiurasek_gaussian_cp_maps.py
+.venv/bin/python -B scripts/fiurasek_optimum.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p 'test_fiurasek*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json)用于追溯，旧结论已由本页更新。

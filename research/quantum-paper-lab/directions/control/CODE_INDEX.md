@@ -6117,6 +6117,94 @@ Project A2 and B2 onto vacuum and retain A1 and B1.
 
 
 
+## [fiurasek_optimum.py](scripts/fiurasek_optimum.py)
+
+Fiurášek quant-ph/0204069v1, Figs. 1 and 2. Gamma = twice the covariance.
+
+### `omega(n)`
+
+
+
+### `err(x)`
+
+
+
+### `least(x)`
+
+
+
+### `sympl(n, rng)`
+
+
+
+### `pairs()`
+
+
+
+### `joint(a, b)`
+
+Local Choi matrices, input modes first and output modes last.
+
+### `bell(chi, g)`
+
+Eqs. (9)-(10). Returns output, feed-forward gain, doubled outcome covariance.
+
+### `precision(chi, g, d, reflected=True)`
+
+Integrate W_in(x) W_chi(d + R x, y) directly, without Schur output formula.
+
+### `feedback(chi, g, k)`
+
+Evaluate the unconditional channel with displacement -K d.
+
+### `mix(pure, g, noise, d)`
+
+Eq. (12), posterior over the displacements given the Bell result d.
+
+### `sqrt_pos(v)`
+
+
+
+### `split(chi)`
+
+Recover S_i, S_o and Eq. (13) from a pure 2+1 mode Choi matrix.
+
+### `reduce_map(chi)`
+
+
+
+### `project(g, sa, sb)`
+
+Figure 2. Eight-port outcomes have one extra vacuum unit of noise.
+
+### `logneg(g)`
+
+
+
+### `bound_slack(g, nu)`
+
+
+
+### `trial(rng, label, pair, n, i)`
+
+
+
+### `optimum(label, pair)`
+
+
+
+### `run(path, draw=False)`
+
+
+
+### `run.values(k)`
+
+
+
+### `plot(path, rows, bounds)`
+
+
+
 ## [fujii_background.py](scripts/fujii_background.py)
 
 Fig.14 background coefficient diagnosis; Python 3.11 standard library.
