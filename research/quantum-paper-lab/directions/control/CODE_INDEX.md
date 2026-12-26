@@ -3017,57 +3017,86 @@ Single-excitation matrix of H = (1/2) sum J_j sigma_j.sigma_{j+1} + sum B_j sigm
 
 ## [cirac_distributed_qc.py](scripts/cirac_distributed_qc.py)
 
-Cirac, Ekert, Huelga & Macchiavello, PRA 59, 4249 (1999): distributed quantum computation over noisy channels.
+Distributed phase estimation. Cirac et al., quant-ph/9803017v2, Figs. 2 and 3.
 
 ### `cost_ratio_ideal(n, X, Y, Z)`
 
-Eq. (12): ideal noiseless cost ratio C2/C1.
+
 
 ### `n_min_approx(X, Y, Z)`
 
-Eq. (13): asymptotic threshold n_min ~ (2Y + X + Z)/(Y + Z).
+
 
 ### `exact_n_min_ideal(X, Y, Z)`
 
-Smallest integer n >= 2 such that C2/C1 < 1 (strictly cheaper with entanglement).
-
-### `p1_ideal(phi, phi1)`
 
 
+### `cost_ratio_noisy(n, P0, Y, Z, xn, gtc=0.0)`
 
-### `p2_noisy(phi, phi2, n, xn)`
-
-Eq. (15): Werner-like n-qubit GHZ-diagonal input.
-
-### `r1_phase_epsilon(eps)`
-
-Optimal R1 = 1/(n*eps^2) at phi - phi1 = pi/2.
-
-### `r2_phase_epsilon(n, eps, xn)`
-
-Eq. (17): optimal R2 = 1/(n^2*eps^2*xn^2).
-
-### `cost_ratio_noisy(n, X, Y, Z, P0, xn)`
-
-Eq. (18): cost ratio with purified pair cost P0 and n-qubit parameter xn.
+Eqs. (18), (27). P0 is already the cost per pair.
 
 ### `r1_dephasing(phi, phi1, n, gtc, eps)`
 
-Eq. (23): exact repetitions under dephasing.
+
 
 ### `r2_dephasing(phi, phi2, n, F, gtc, eps)`
 
-Eq. (24): exact repetitions under dephasing for GHZ fidelity F.
 
-### `interval_scheme_1(X, Y, Z, U, F0=0.8, s_max=12)`
 
-Scheme 1: Fs <= 1-(2/3)^s(1-F0), P0(s) = 2^(s-1)*U; return [n_min, n_max] if nonempty.
+### `repetitions(copies, k, contrast, theta, eps=0.01)`
 
-### `interval_scheme_2(X, Y, Z, b, a=0.7, F0=0.8, s_max=15)`
+Invert the binomial variance with a complex-step phase derivative.
 
-Scheme 2: Fs ~ 1-a^s(1-F0), P0(s) = b^s; return best (n_min, n_max, s).
+### `repetitions.prob(delta)`
 
-### `run(output, plot=False)`
+
+
+### `check_probabilities()`
+
+
+
+### `window(logcost, lower_bound, rate)`
+
+All integer advantages. For n>1/rate, the positive cost prefactor
+before exp(rate*(n-1))/n is increasing, hence no missed later window.
+
+### `purification()`
+
+
+
+### `extract(source)`
+
+
+
+### `coordinates(figures)`
+
+
+
+### `model(n, params, deph, variable)`
+
+
+
+### `fit(pts, variable)`
+
+
+
+### `fit.residual(par)`
+
+
+
+### `comparison(figures)`
+
+
+
+### `comparison.compare(key, label, calc, fit=False)`
+
+
+
+### `plot_curves(out, figures, stats)`
+
+
+
+### `run(output, plot=False, source=None)`
 
 
 

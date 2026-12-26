@@ -9647,8 +9647,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -9659,32 +9659,56 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "分布式计算成本交点和退相位算例。",
-   "missing_conditions": "纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。",
-   "comparison_notes": "纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。",
+   "reusable_part": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。",
+   "missing_conditions": "图 3 的具体纯化成本和参数未知，式 (19) 中 ε₀ 未定义。",
+   "comparison_notes": "含推断设置，作者未确认。gt_c 从首点比值推得。图 3 固定成本留出 0/60，对数成本仅作诊断，无法确定纯化实参。式 (19) 的 ε₀ 未定义。图 2 有一个裁切点超差。 见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。",
    "sources": [
     {
      "id": "9803017",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/9803017",
      "version": "Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2",
-     "location": "式 (1)–(27)、图 2–4。"
+     "location": "第 IV–VI 节，式 (12)–(27)，图 2、3。"
     }
    ],
    "document_ids": [
     "cirac-distributed-qc-comparison"
    ],
    "experiments": [
-    "control-cirac-distributed-qc"
+    "control-cirac-distributed-qc",
+    "control-cirac-node-costs"
    ],
-   "implementation_summary": "部分复现。X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。图 2 的最小整数为 11、93。图 3 两条线按式 (27) 互推，122 个顶点均在线宽内。按原图样条，退相位使上端交点从 966.70 降至 798.24。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2",
-    "data_split": "分布式计算成本交点和退相位算例。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。实算范围与差异见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。",
-    "reported_metrics": "式 (1)–(27) 成本比、图 2 阈值、图 3 纯化区间与退相位影响。",
-    "observed_metrics": "X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。",
-    "remaining_differences": "纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。"
+    "data_split": "两组理想成本、204 组纯化与退相位窗口，图 3 每条线隔点拟合、各留 30 点，无训练。",
+    "protocol": "directions/control/results/cirac-node-costs-20261226/protocol.md。",
+    "reported_metrics": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。",
+    "observed_metrics": "图 2 的最小整数为 11、93。图 3 两条线按式 (27) 互推，122 个顶点均在线宽内。按原图样条，退相位使上端交点从 966.70 降至 798.24。",
+    "remaining_differences": "含推断设置，作者未确认。gt_c 从首点比值推得。图 3 固定成本留出 0/60，对数成本仅作诊断，无法确定纯化实参。式 (19) 的 ε₀ 未定义。图 2 有一个裁切点超差。",
+    "core_conclusions": [
+     {
+      "claim": "第 IV 节图 2，理想信道在节点数超过阈值后使用纠缠可节省成本。",
+      "runs": [
+       "control-cirac-node-costs"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 V 节，纯化成本与保真度决定是否存在有限的节点优势区间。",
+      "runs": [
+       "control-cirac-node-costs"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 VI 节图 3，退相位使成本比增加并缩小优势区间。",
+      "runs": [
+       "control-cirac-node-costs"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

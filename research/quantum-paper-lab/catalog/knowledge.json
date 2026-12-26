@@ -9628,9 +9628,9 @@
   {
    "id": "cirac-distributed-qc-comparison",
    "path": "directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md",
-   "title": "Cirac 等：Distributed Quantum Computation over Noisy Channels 对照",
+   "title": "Cirac 等的噪声信道分布式相位估计",
    "category": "implementation",
-   "summary": "分布式计算成本交点和退相位算例。含原文目标、算法、复跑方法及适用范围。",
+   "summary": "比较理想与纯化后成本区间、退相位倍率和原图交点，区分本地算例与原图。",
    "topic_ids": [
     "quantum-networks",
     "quantum-control",
@@ -17415,7 +17415,7 @@
     {
      "catalog": "documents",
      "id": "cirac-distributed-qc-comparison",
-     "reason": "完整复现对照：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。"
+     "reason": "比较理想与纯化后成本区间、退相位倍率和原图交点，区分本地算例与原图。"
     },
     {
      "catalog": "runs",
@@ -17541,6 +17541,11 @@
      "catalog": "runs",
      "id": "control-entropy-inversion",
      "reason": "按辛谱固定整体与边缘广义熵，复算两族交叉、图 9 的相对误差和内部态的对数负性。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-cirac-node-costs",
+     "reason": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。"
     }
    ]
   },
@@ -20753,7 +20758,7 @@
     {
      "catalog": "documents",
      "id": "cirac-distributed-qc-comparison",
-     "reason": "完整复现对照：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。"
+     "reason": "比较理想与纯化后成本区间、退相位倍率和原图交点，区分本地算例与原图。"
     },
     {
      "catalog": "runs",
@@ -21054,6 +21059,11 @@
      "catalog": "runs",
      "id": "control-entropy-inversion",
      "reason": "按辛谱固定整体与边缘广义熵，复算两族交叉、图 9 的相对误差和内部态的对数负性。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-cirac-node-costs",
+     "reason": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。"
     }
    ]
   },
@@ -25261,7 +25271,7 @@
     {
      "catalog": "documents",
      "id": "cirac-distributed-qc-comparison",
-     "reason": "完整复现对照：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。"
+     "reason": "比较理想与纯化后成本区间、退相位倍率和原图交点，区分本地算例与原图。"
     },
     {
      "catalog": "runs",
@@ -25382,6 +25392,11 @@
      "catalog": "runs",
      "id": "control-wolf-fiber",
      "reason": "按四次驻点方程求双模最优纯态，比较局部操作、混态乘积的联合上下界及图 2–4 的光纤传输。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-cirac-node-costs",
+     "reason": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。"
     }
    ]
   },

@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Cirac 等的噪声信道分布式相位估计](CIRAC_DISTRIBUTED_QC_COMPARISON.md)。完整复现（含推断设置，作者未确认）。理想阈值 11、93。式 (27) 互推通过 122 个点，退相位使优势区间上端从 966.70 降至 798.24。图 3 实际纯化参数未知。
+
 - [Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md)。部分复现。图 9 的 421 个顶点全部吻合。两族在 p=3、4 换序，但 p=4 的内部态比两端高 0.000031355 nat。图 2 仅 26/106 通过。
 
 - [Adesso 与 Illuminati 的高斯纠缠度量与负性排序](ADESSO_GAUSSIAN_ORDERING_COMPARISON.md)。完整复现（含推断设置，作者未确认）。式 (39) 字面仅 145/955 通过，按式 (37) 确定分支后 955 组吻合。严格反转 89 点。百万组均未越界，另有 50 组凸性反例。

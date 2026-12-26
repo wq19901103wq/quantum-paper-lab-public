@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-344 项运行记录；完整复现 33 篇。共享基线运行不代表论文方法已实现。
+345 项运行记录；完整复现 34 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`9a5a5bc89af729acaef9eeb5730905b3df97ef4ca1476e01ac9151efb57b1033`
+清单 SHA256：`b944d770a99d922e684323c7f8006cf89d7d59199f9d93156a55736259717ed8`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1969,25 +1969,26 @@
 
 平台：分布式相位估计中独立输入与纯化纠缠输入的物理操作成本比。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。图 2 的最小整数为 11、93。图 3 两条线按式 (27) 互推，122 个顶点均在线宽内。按原图样条，退相位使上端交点从 966.70 降至 798.24。
 
 运行记录：
 
 - [Distributed Quantum Computation over Noisy Channels 的主要定量结果能复现吗？](results/cirac-distributed-qc-20261220/metrics.json)：X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。 限制：纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。
+- [Cirac 等的噪声信道分布式相位估计](results/cirac-node-costs-20261226/metrics.json)：图 2 的最小整数为 11、93。图 3 两条线按式 (27) 互推，122 个顶点均在线宽内。按原图样条，退相位使上端交点从 966.70 降至 798.24。 限制：含推断设置，作者未确认。gt_c 从首点比值推得。图 3 固定成本留出 0/60，对数成本仅作诊断，无法确定纯化实参。式 (19) 的 ε₀ 未定义。图 2 有一个裁切点超差。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。分布式计算成本交点和退相位算例。
 
-可实现部分：分布式计算成本交点和退相位算例。
+可实现部分：从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。
 
-缺少的条件：纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。
+缺少的条件：图 3 的具体纯化成本和参数未知，式 (19) 中 ε₀ 未定义。
 
-比较方式与限制：纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。gt_c 从首点比值推得。图 3 固定成本留出 0/60，对数成本仅作诊断，无法确定纯化实参。式 (19) 的 ε₀ 未定义。图 2 有一个裁切点超差。 见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2](https://arxiv.org/abs/quant-ph/9803017)：式 (1)–(27)、图 2–4。
+- [Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2](https://arxiv.org/abs/quant-ph/9803017)：第 IV–VI 节，式 (12)–(27)，图 2、3。
 
 ## On the analytical convergence of the QPA procedure
 

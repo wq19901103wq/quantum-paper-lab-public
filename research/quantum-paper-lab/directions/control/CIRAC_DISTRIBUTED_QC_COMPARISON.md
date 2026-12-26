@@ -1,28 +1,46 @@
-# Cirac、Ekert、Huelga 与 Macchiavello：噪声信道上的分布式量子计算
+# Cirac 等的噪声信道分布式相位估计
 
-**部分复现**　X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。
+**完整复现（含推断设置，作者未确认）。** 同样的相位精度下，理想信道的两组成本分别从 11 和 93 个节点起更利于纠缠输入。纯化成本和保真度决定是否存在有限的优势区间。退相位使图 3 的上端交点从约 967 降至 798。原文没有给出图 3 的纯化参数，固定轮数的拟合失败，绝对成本曲线的生成过程仍未确定。
 
-纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。
+[quant-ph/9803017v2](https://arxiv.org/abs/quant-ph/9803017v2) · [Phys. Rev. A 59, 4249](https://doi.org/10.1103/PhysRevA.59.4249) · [判据](results/cirac-node-costs-20261226/protocol.md) · [实算](results/cirac-node-costs-20261226/metrics.json) · [运行及原件摘要](results/cirac-node-costs-20261226/run.json)
 
-## 原文和比较范围
+已查题名、作者及 GitHub，取得 v2 PDF、作者 dqc.tex、fig1.ps 到 fig3.ps，未找到计算程序。图 1 是示意，图 2 是理想条件，图 3 才是退相位对比。旧协议把图 3 当作两个纯化方案的区间图，另列图 4，均已改正。沿用本地 ff3e258c 的式 (12)、(13)、(23)、(24)，在原入口修正噪声成本和两组纯化计算。原结果已看过，本次为事后复核。无训练或抽样。
 
-[Distributed Quantum Computation over Noisy Channels](https://arxiv.org/abs/quant-ph/9803017)，Physical Review A 59, 4249 (1999)，arXiv:quant-ph/9803017v2。式 (1)–(27)、图 2–4。
+## 逐项对照
 
-原文目标包括式 (1)–(27) 成本比、图 2 阈值、图 3 纯化区间与退相位影响。
+基线为独立输入 C₁=R₁[nZ+(n−1)Y]，纠缠输入 C₂=R₂[(n−1)P₀+(2n−3)Y+nZ]。Y、Z 是通信与节点运行成本，理想时分发一对的成本 P₀=X。用二项方差和概率对相位的复步长导数求重复次数。独立输入每轮有 n 次观测，纠缠输入每轮一次。记 h=gt_c，最优相位使正弦平方为 1，故 R₁=exp(2h)/(nε²)，R₂=exp(2nh)/(nεxₙ)²。只计 C₂/C₁ 严格小于 1 的整数 n≥2。
 
-分布式计算成本交点和退相位算例。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/cirac-distributed-qc-20261220/protocol.md)。
+| 核心主张 | 原文与判据 | 实算及差值 | 判断 |
+|---|---|---|---|
+| 第 IV 节、式 (12)–(13)、图 2 | (X,Y,Z)=(100,10,1)、(1000,10,1)，估计 11、92.818，整数差 ≤1 | 连续交点 10.816482、92.717361，整数 11、93，减估计为 0、+0.182 | **支持**。相对图注更粗略的 X/Y 则为 +1、−7。[曲线](results/cirac-node-costs-20261226/curves.csv) |
+| 第 V 节、式 (17)–(20) | 固定纯化轮数，噪声可使优势消失，或只在有限区间有优势 | 方案一的高成本组 12 轮均无优势。方案二第 15 轮为 4–122，前后紧邻成本比 1.19638、1.01880 | **支持**原方向。原文未给这两个算例的端点，数值限本地参数。[全部轮次](results/cirac-node-costs-20261226/windows.csv) |
+| 第 VI 节、式 (21)–(27) | 退相位倍率 exp[2h(n−1)]。公式独立对照差 ≤10⁻¹⁰，重复次数相对差 ≤10⁻¹² | 252 个重复次数最大相对差 1.45×10⁻¹⁵ 以内，42 组成本比的最大绝对差 2.67×10⁻¹⁵ 以内 | **支持**。ε=0.01，n 为 2、3、6、10、90、420、1200，h 为 0、0.0001、0.002，两种对比度，三档相位 |
+| 图 3 与结论 | 退相位压缩优势区间，尤其降低 n_max | 原图三次样条交点从 [173.027,966.699] 到 [184.778,798.241]，差 [+11.752,−168.459]。本地方案二第 15 轮加入 h=0.0001 后为 4–120，上限降低 2 | **支持**。式 (27) 从一条线预测另一条，双向 122/122 在半线宽内 |
 
-[本次图](results/cirac-distributed-qc-20261220/comparison.png) · [逐项数据](results/cirac-distributed-qc-20261220/comparison.csv) · [计算结果](results/cirac-distributed-qc-20261220/metrics.json) · [运行记录](results/cirac-distributed-qc-20261220/run.json)
+![圆圈为作者 PS 折点，右图点线是失败的固定成本拟合，实线为对数有效成本诊断](results/cirac-node-costs-20261226/comparison.png)
+
+## 为什么旧区间需要修正
+
+[旧运行](results/cirac-distributed-qc-20261220/metrics.json)中，重复次数已经除以 xₙ²，但成本比只除以 xₙ。对比度从 1 减半，旧成本只变为两倍，按概率斜率应变为四倍。方案二还把 bs 读成 bˢ。第 10 轮、b=1.5 时，单对成本应为 15，旧程序算成 57.665。旧测试把错误区间固定下来了。现在直接检查次数、平方、线性成本以及窗口两侧相邻点。旧入口可在[原提交](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/12877e16/research/quantum-paper-lab/directions/control/scripts/cirac_distributed_qc.py)复跑。
+
+- 旧例 F₀=0.6、Y=10、Z=1。方案一令未定义的 ε₀=1，取式 (19) 的上界 Fₛ=1−(2/3)ˢ(1−F₀)，同时取成本下界 P₀=2ˢ⁻¹U。这是乐观估计。U=2 时第 7 轮的 23–71 消失。按论文近似 xₙ≈Fₛⁿ⁻¹，1–12 轮只剩第 2 轮 n=2 一个点，成本比 0.986121。按式 (14) 用 xₙ=(Fₙ−2⁻ⁿ)/(1−2⁻ⁿ) 换算后为 1.145254，该点也消失。两者仍共用 Fₙ≈Fₛⁿ⁻¹。U 降至 0.02 时第 12 轮乐观区间为 6–804，U=200 时无优势。
+- 方案二用式 (20) 的 Fₛ≈1−0.8ˢ(1−F₀)，P₀=1.5s。第 10 轮从旧程序的 11–40 变为 4–23，第 15 轮为 4–122。逐轮列出 1–15 轮，不把最宽区间当论文值。排除旧程序自行补入的第 0 轮成本。两方案均在 n>1/[2(h−ln Fₛ)] 且近似成本比已升至 1 以上后才截断。此后指数项除以 n 及其余正成本因子都递增，式 (14) 的换算只会进一步提高成本。
+
+## 图 3 能读出什么
+
+图注只说明两线的区别是计算中是否有退相位。按[PS 坐标](results/cirac-node-costs-20261226/vertices.json)和图轴刻度，各线去重后各 61 点。用第一个共同横坐标 n≈90 的比值计算 h=ln(C有/C无)/[2(n−1)]=0.0000999943，取 0.0001。以另一条线的样条和式 (27) 预测原顶点，最大纵差 0.00454 PS 点以内，半线宽为 0.25。直接按原折线内插，两组交点为 [173.904,966.431]、[184.877,797.710]。与样条相差不足一个节点，退相位上端换成整数时可能差 1。
+
+绝对高度另查。按各线横坐标排序，各取第 1、3、…、61 点联合拟合，其余各 30 点用于留出比较。归一化令 Y+Z=1，固定 P₀ 和 Fₛ 的式 (18) 只通过 2/122 个顶点，留出 0/60，最大留出差 8.137 PS 点以内。失败后检查成本随规模增加的解释。若要求单对误差随 1/(n−1) 缩小，式 (20) 的轮数会随 ln(n−1) 增加。这给出了成本函数的候选形状。沿图 2 的 Y/Z=10，统一取 P₀/(Y+Z)=69.23620+10.01686 ln(n−1)、等效 Fₛ=0.998999976、h=0.000100001 可通过 122/122，含 60 个留出点，最大差 0.00592 PS 点以内。两组交点为 [173.037,966.706]、[184.782,798.248]。此处独立拟合有效保真度与成本，不能据此还原同一组 a、b、s。模型形状在看过残差后提出，留出比较不能充当盲测。整篇判定依据独立成本计算、原图的交点及两线倍率，绝对作图参数未决。
+
+图 2 以 PS 半线宽比较，X=100 通过 38/38，X=1000 通过 28/29，唯一超差点在裁切上边缘，纵差 0.35537 PS 点。成本比 1 的参考线通过 25/25。若把旧协议的 10⁻¹⁰ 直接用于已舍入的 PS 读数，图 2 成本曲线为 0/67，图 3 互推为 0/122，保留该结果。分离公式数值精度和图线显示精度后，交点及方向均可判断。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/cirac_distributed_qc.py)及[测试](tests/test_cirac_distributed_qc.py)。
+在 directions/control 下使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。默认读提取坐标，也可给[脚本](scripts/cirac_distributed_qc.py)加 --source 指向 [v2 原稿](https://arxiv.org/src/quant-ph/9803017v2)解包目录。[测试](tests/test_cirac_distributed_qc.py)覆盖旧错误。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
 .venv/bin/python -B scripts/cirac_distributed_qc.py --output "$out/metrics.json" --plot
 .venv/bin/python -B -m unittest discover -s tests -p test_cirac_distributed_qc.py
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/cirac-distributed-qc-20261220/metrics.json)用于追溯，旧结论已由本页更新。

@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "control-cirac-node-costs",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/cirac_distributed_qc.py",
+    "scope": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.59.4249",
+  "paper_reproduced": true,
+  "scope": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。",
+  "result": "图 2 的最小整数为 11、93。图 3 两条线按式 (27) 互推，122 个顶点均在线宽内。按原图样条，退相位使上端交点从 966.70 降至 798.24。",
+  "limitations": "含推断设置，作者未确认。gt_c 从首点比值推得。图 3 固定成本留出 0/60，对数成本仅作诊断，无法确定纯化实参。式 (19) 的 ε₀ 未定义。图 2 有一个裁切点超差。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/cirac_distributed_qc.py",
+    "--output",
+    "results/cirac-node-costs-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cirac_distributed_qc.py"
+  ],
+  "reproduction_guide": "CIRAC_DISTRIBUTED_QC_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/cirac_distributed_qc.py": "d86ffd0225d94dfc5f682c605dce0708e187c658aa82466f224b323d347f60fb",
+    "tests/test_cirac_distributed_qc.py": "eee7bb90ecd07efefad5ea6962c0867f072c4cc677ca30cb18a5a2aed4bfd0a2",
+    "results/cirac-distributed-qc-20261220/metrics.json": "8a248ec54f1d13bd6c155a49a5de365b323acc30ce4b08cf513865ebd4aaa2fc",
+    "results/cirac-node-costs-20261226/comparison.png": "ddd01eb214ee8cffce25f190a79a784a5e5155f04f12882cf0f6999b885e75d1",
+    "results/cirac-node-costs-20261226/curves.csv": "ecaf2f3da59596768ec8b5adca1b1ffac6fb47356e94d978a8fc287a88effb64",
+    "results/cirac-node-costs-20261226/metrics.json": "3b8a16b0a41e31d5853b79a1f5dfc415d3c4427d9904f7ac526fdf1907e4b750",
+    "results/cirac-node-costs-20261226/protocol.md": "2a01e38448991c5e3bd2e99b7397e95f9b10e2e168132442fc4794aa69254c53",
+    "results/cirac-node-costs-20261226/vertices.json": "10a5d94d04a1aa43d3e8f125ece664775a0e8d1a4b52916e5e166e83f8431737",
+    "results/cirac-node-costs-20261226/windows.csv": "e8ceb533ff62eb3142dc13f9fa98e579bcbe7d4fedd6c71f25f167442fd7d120"
+  },
+  "archive_note": "quant-ph/9803017v2，首次用 --source 提取 PS，默认读 vertices.json。无随机抽样，图 3 每条线自首点起隔点拟合，其余留出。",
+  "source_sha256": {
+    "paper.pdf": "5b00414fc07540688de443348e4b30bdd78d3097928e370038a6118b9d2a9e15",
+    "source.tar": "40bf100ade1d7e3f0eea1a6108a72d82b864edb7126d9e12872d4ed844b57418"
+  }
+}
