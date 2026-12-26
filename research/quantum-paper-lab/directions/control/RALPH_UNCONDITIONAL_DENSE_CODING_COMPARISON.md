@@ -1,28 +1,78 @@
-# Ralph 与 Huntington：无条件连续变量密集编码
+# Ralph 与 Huntington 的无条件连续变量密集编码
 
-**部分复现**　三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。
+**完整复现（含推断设置，作者未确认）。** 在平均光子数为 5 时，论文给出的方差 0.48、0.33 都足以使密集编码严格超过对应基线。把方差各增加 0.01，两项就都失去优势。图 2 中两条基线与理想曲线右侧的交点读作 0.484025、0.332554，按两位小数也得到这两个数。精确等容量边界更高，两项仍超过[原判据](results/ralph-unconditional-dense-coding-20261220/protocol.md)的 ±0.005。
 
-平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。
+[事前判据](results/ralph-variance-20261226/protocol.md) · [结果](results/ralph-variance-20261226/metrics.json) · [图 2 容量](results/ralph-variance-20261226/variance.csv) · [图 3 上界](results/ralph-variance-20261226/thresholds.csv) · [原图坐标](results/ralph-variance-20261226/points.csv) · [逐段对照](results/ralph-variance-20261226/figure.csv) · [复跑配置](results/ralph-variance-20261226/run.json)
 
-## 原文和比较范围
+T. C. Ralph 与 E. H. Huntington，[Unconditional Continuous Variable Dense Coding](https://arxiv.org/abs/quant-ph/0208117v1)，稳定 ID 为 `arxiv:quant-ph/0208117`。本次只判 2002-08-17 的 [v1](https://arxiv.org/pdf/quant-ph/0208117v1)。[期刊版](https://doi.org/10.1103/PhysRevA.66.042321)发表于 2002-10-24，未混用。按作者、题名、预印本号与 GitHub 搜索未确认同版作者程序。[作者源包](https://arxiv.org/src/quant-ph/0208117v1)有 TeX 和三幅 EPS。
 
-[Unconditional Continuous Variable Dense Coding](https://arxiv.org/abs/quant-ph/0208117)，arXiv:quant-ph/0208117v1 (2002)。式 (1)–(8)、脚注 1、图 2–3。
+## 原条件和核心判断
 
-原文目标包括五种信道容量、图 2（n=5）曲线、图 3 阈值曲线、渐近压缩阈值与最小探测效率。
+真空噪声为 1。n 为每单位带宽每秒的平均光子数，不含先分发纠缠的成本。V 是探测前压缩象限方差，b 是超额噪声，η 为含传播损耗的探测效率。原文以式 (8) 的密集编码容量和理想单信道容量比较。图 2 的单位按图记为 bit/s。无训练、随机抽样或选模。
 
-五种容量的交点与压缩阈值。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/ralph-unconditional-dense-coding-20261220/protocol.md)。
+沿用本地 `ff3e258c`、[公开版 12877e16](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/12877e16ffde222ed6a58375ba19a3e3183bf85f)的[五种容量和带损耗最优点](scripts/ralph_unconditional_dense_coding.py)。[本次计算](scripts/ralph_variance.py)独立从两象限接收信号和噪声算容量，在物理区间用 SciPy 有界极值搜索和 Brent 法求右交点，再与二次方程的大根核对。下表对应 `control-ralph-variance`，差值均为实算减原文。
 
-[本次图](results/ralph-unconditional-dense-coding-20261220/comparison.png) · [逐项数据](results/ralph-unconditional-dense-coding-20261220/comparison.csv) · [计算结果](results/ralph-unconditional-dense-coding-20261220/metrics.json) · [运行记录](results/ralph-unconditional-dense-coding-20261220/run.json)
+| 主张和出处 | 原文目标与判据 | 实算和差值 | 判断 |
+|---|---|---|---|
+| 第 3–6 页式 (1)–(7)、脚注 1 | 五种容量与最优式，差 ≤10⁻¹²。正 n 时优于相干外差 | 38 个物理可行值最大差 7.11×10⁻¹⁵。外差对照的 1000 点最小优势 0.003431 | 支持。式 (7) 对数内比式 (4) 多 n² |
+| 第 6 页，超过相干零差、压缩态、Fock 态的正交点 | 0.478、1、1.88，限 0.0005、10⁻¹²、0.005 | 0.477967243、1、1.883485762，差 −0.000032757、−4.44×10⁻¹⁶、+0.003485762 | 支持 |
+| 第 8 页和图 2，较弱压缩也能获胜 | n=5，约 0.48、0.33，要求容量严格更高 | 超出 0.016077、0.018345。原图交点比约数高 0.004025、0.002554 | 支持可行示例。若把约数当作等容量连续根，两项都超差 |
+| 第 8–9 页和图 3，低光子数可能无解，随 n 增大所需压缩减少 | b=0、2、4 或 η=1、0.95、0.9，理论曲线差 ≤10⁻⁸ | 12,000 个条件中 11,441 个可行，559 个无严格优势。独立求法对有无解全部一致，上界最大差 2.05×10⁻¹⁴。各曲线可行段严格上升，增加噪声或损耗没有反向点 | 支持 |
+| 第 8–9 页，大信号渐近方差与最低效率 | 1/2、1/e 和 2/3、e/(1+e)，差 ≤10⁻¹² | 0.5、0.3678794412 和 0.6666666667、0.7310585786，双精度下四项差均为 0 | 支持。达到效率下界本身仍不能严格获胜 |
+| 第 9–10 页，实际效率举例 | 四个大信号约数，限 0.5 个百分点。测得 5 dB、η≈87% 时能超过 Fock 态 | 最大差 0.475214 个百分点。5 dB 按检测后值反推，n=1000 时优势 0.016119 | 支持文中模型下的示例。未用实验记录重算 |
+
+## 为什么两位小数都能获胜
+
+第 8 页先说从图 2 可见在这两个方差下能做演示，下一段才定义图 3 的最大方差。图注明确用严格大于。2026-12-26 在已知旧差值后、重算前，按正文显示精度推断两位小数的最大可行档。也可能是直接读图后四舍五入。作者没有确认选点方法，不能据此推断原图用了 0.01 的步长。
+
+| 图 2 条件 | 基线 | 印刷图右交点 | 连续上界 | 连续值减正文约数 | 最后可行档及容量差 | 下一档及容量差 |
+|---|---|---:|---:|---:|---|---|
+| 理想 | 压缩态 | 0.484025 | 0.486446 | +0.006446 | 0.48，+0.016077 | 0.49，−0.008780 |
+| 理想 | Fock | 0.332554 | 0.335289 | +0.005289 | 0.33，+0.018345 | 0.34，−0.016138 |
+| b=2 | 压缩态 | 0.428691 | 0.431247 | — | 0.43，+0.003383 | 0.44，−0.023495 |
+| b=2 | Fock | 0.290271 | 0.292293 | — | 0.29，+0.008556 | 0.30，−0.028400 |
+| η=0.9 | 压缩态 | 0.357359 | 0.360534 | — | 0.36，+0.001237 | 0.37，−0.021778 |
+| η=0.9 | Fock | 0.178532 | 0.181677 | — | 0.18，+0.003632 | 0.19，−0.018651 |
+
+正文只给前两项。后四项为同一规则的补充检查。理想最优点是 V=1/11，压缩量约 90.91%，远高于这两个可行档的 52%、67%。第 6 页的 0.5、0.33、0.2 属于改变 n 时的最优工作点，三交点实算 V 为 0.511265、0.333333、0.209777，均符合各自显示精度。0.01 至 1 的三次扫描共 300 档，信号为负的 13 档留空，其余 287 档的容量最大差 1.78×10⁻¹⁵。
+
+图 2 和图 3 分别从 PDF 第 14、15 页取两端刻度。保留作者绘图顺序，逐个读取填充六边形和横竖短线段的中心，图 2 两条虚线基线各作为一条路径。相邻中心线性插值得右交点。列出的六位小数用于追溯插值，原图读数精度较低。横纵各计半个轴宽加半个曲线宽。图 2 的横向范围约 ±0.0021 至 ±0.0027，纵向约 ±0.023 至 ±0.030。图 3 分别约 ±0.106 至 ±0.137、±0.00190 至 ±0.00246。用横向区间端点、内部峰值和物理边界算纵向范围。图 2 共 498/498，图 3a 共 4038/4038，图 3b 共 3987/3987 通过。只取横坐标中心时，图 2 最陡处最大差 0.191357，图 3 最大差 0.002820。图线容差与数值求根容差单列。
+
+## 噪声、效率和极限
+
+令 q=2^C−1，C 取基线容量。将式 (8) 的严格不等式乘正分母和 V 后，得到
+
+~~~text
+(1+4q)V² − [4n+2−b−4q(1−η)/η]V + 1 < 0
+~~~
+
+只有两个不同的正根之间可行。固定 b，q/n 分别趋于 2 和 e，所以上界趋于 1/2 或 1/e 再减 (1−η)/η。效率下界由它保持为正给出。独立用两种容量扣除 log₂ n 后的差求零点。n 从 50、200、10⁵ 到 10⁹，最后五组条件两种基线的有限上界与极限最大差 5.63×10⁻¹⁰。效率影响可行范围，固定超额噪声的影响随 n 增大消失。第 9 页形容为指数增加，式 (8) 给出的渐近压缩要求随 1/η 线性变化，并不支持严格的指数律。
+
+| 基线 | η | 第 9–10 页约数 | 渐近压缩量 | 差，百分点 | 旧 n=200 |
+|---|---:|---:|---:|---:|---:|
+| 压缩态 | 85% | 68% | 67.647059% | −0.352941 | 67.735938% |
+| 压缩态 | 95% | 55% | 55.263158% | +0.263158 | 55.305931% |
+| Fock | 85% | 81% | 80.859115% | −0.140885 | 81.042575% |
+| Fock | 95% | 68% | 68.475214% | +0.475214 | 68.568201% |
+
+n=200 最后一项高 0.568201 个百分点，超过原半末位容差。四项都用渐近式。向下取整的压缩量不能当作有限 n 的保证。第 10 页明确用测得的 5 dB，即方差 0.316228。按第 6 页检测模型扣去真空损耗，在 η=0.87 时输入为 0.214055，略低于 0.218454 的极限。若把测得的方差直接当输入再扣一次损耗，n=1000 时反而落后 0.340605。此处假设 b=0、两路等效率。
+
+## 旧实现和原文中的差异
+
+- 第 3 页和源包 `DCv1_resubmit.tex` 第 136 行均写 log₂√(1+4n)。旧协议和旧程序注释声称原文根号外多了 1，属误读。实际旧计算用的容量正确。注释中的 0.478018 也应为 0.477967。
+- 第 5 页式 (7) 上方写 V⁺=Vₛ/2+V/4，V⁻=1/V。逐字代入式 (2)，n=5、V=1/11 得 S/N=120.75。式 (7)、(8) 和图 2 得 30。该中间描述有矛盾。核心比较直接使用作者给出的式 (8)，其最优点、峰值、带噪脚注和两幅图一致。
+- 旧程序判定可行性时漏传 η。用理想效率的峰值会漏报 27 个可行点，例如 n=5、η=0.9 对 Fock 的上界实际是 0.181677。在新旧程序都有返回值的行中，另有一行差值超过 10⁻⁸。n=2.2、η=0.9 对压缩态，理想峰值 5/27 恰好是实际左根，旧程序直接返回了 0.185185。V=0.24 仍可获胜，右根为 9/31 即 0.290323。还有三行仅相切，含两幅图重复的 n=1。旧程序允许相等，新计算按图注要求严格获胜。保留[旧输出](results/ralph-unconditional-dense-coding-20261220/metrics.json)、[图](results/ralph-unconditional-dense-coding-20261220/comparison.png)、[表](results/ralph-unconditional-dense-coding-20261220/comparison.csv)和[命令](results/ralph-unconditional-dense-coding-20261220/run.json)。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/ralph_unconditional_dense_coding.py)及[测试](tests/test_ralph_unconditional_dense_coding.py)。
+在 directions/control 下用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0。默认读取归档的原图坐标。最后三行可用 Poppler 26.06.0 从 v1 PDF 重新提取。PDF 的 SHA256 为 `ea4d4a3ddd61c345d979e70541b222fa43f925ef4ee3f57dbe1e9abdbd54bbb6`。
 
 ~~~sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 out=$(mktemp -d)
-.venv/bin/python -B scripts/ralph_unconditional_dense_coding.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_ralph_unconditional_dense_coding.py
+.venv/bin/python -B scripts/ralph_variance.py --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_ralph*.py'
+pdftocairo -svg -f 14 -l 14 0208117v1.pdf "$out/f14.svg"
+pdftocairo -svg -f 15 -l 15 0208117v1.pdf "$out/f15.svg"
+.venv/bin/python -B scripts/ralph_variance.py --svg-dir "$out" --output "$out/again/metrics.json"
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json)用于追溯，旧结论已由本页更新。

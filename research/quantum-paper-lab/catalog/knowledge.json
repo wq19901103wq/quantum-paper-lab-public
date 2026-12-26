@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-24",
+ "updated_at": "2026-12-26",
  "path_base": ".",
  "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
  "catalogs": {
@@ -9604,9 +9604,9 @@
   {
    "id": "ralph-unconditional-dense-coding-comparison",
    "path": "directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md",
-   "title": "Ralph 与 Huntington：Unconditional Continuous Variable Dense Coding 对照",
+   "title": "Ralph 与 Huntington 的密集编码方差上界",
    "category": "implementation",
-   "summary": "五种容量的交点与压缩阈值。含原文目标、算法、复跑方法及适用范围。",
+   "summary": "比较连续上界和可行档，区分输入方差与探测读数，按原图和信道容量复算。",
    "topic_ids": [
     "quantum-squeezing",
     "quantum-networks",
@@ -20718,7 +20718,12 @@
     {
      "catalog": "documents",
      "id": "ralph-unconditional-dense-coding-comparison",
-     "reason": "完整复现对照：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。"
+     "reason": "比较连续上界和可行档，区分输入方差与探测读数，按原图和信道容量复算。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ralph-variance",
+     "reason": "按式 (8) 求严格超过两条理想基线的方差区间，复算第 8–10 页示例、图 2 和图 3。"
     },
     {
      "catalog": "runs",
@@ -25131,7 +25136,12 @@
     {
      "catalog": "documents",
      "id": "ralph-unconditional-dense-coding-comparison",
-     "reason": "完整复现对照：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。"
+     "reason": "比较连续上界和可行档，区分输入方差与探测读数，按原图和信道容量复算。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ralph-variance",
+     "reason": "按式 (8) 求严格超过两条理想基线的方差区间，复算第 8–10 页示例、图 2 和图 3。"
     },
     {
      "catalog": "runs",
@@ -25970,7 +25980,12 @@
     {
      "catalog": "documents",
      "id": "ralph-unconditional-dense-coding-comparison",
-     "reason": "完整复现对照：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。"
+     "reason": "比较连续上界和可行档，区分输入方差与探测读数，按原图和信道容量复算。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ralph-variance",
+     "reason": "按式 (8) 求严格超过两条理想基线的方差区间，复算第 8–10 页示例、图 2 和图 3。"
     },
     {
      "catalog": "runs",

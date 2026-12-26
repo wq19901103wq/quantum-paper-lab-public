@@ -9180,8 +9180,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -9192,9 +9192,9 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "五种容量的交点与压缩阈值。",
-   "missing_conditions": "平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。",
-   "comparison_notes": "平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。 详见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。",
+   "reusable_part": "按式 (8) 求严格超过两条理想基线的方差区间，复算第 8–10 页示例、图 2 和图 3。",
+   "missing_conditions": "v1 核心仿真已完成，正文两处可行示例的显示规则未经作者确认。",
+   "comparison_notes": "含推断设置，作者未确认。两位小数按最大可行档理解。若直接比较连续上界，仍高 0.006446、0.005289，超过原 ±0.005。第 5 页式 (7) 前的象限方差描述与式 (8) 不符。 见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。",
    "sources": [
     {
      "id": "0208117",
@@ -9208,16 +9208,47 @@
     "ralph-unconditional-dense-coding-comparison"
    ],
    "experiments": [
-    "control-ralph-unconditional-dense-coding"
+    "control-ralph-unconditional-dense-coding",
+    "control-ralph-variance"
    ],
-   "implementation_summary": "部分复现。三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。图 2–3 的 8523 个线段中心均吻合。n=5 时，方差 0.48、0.33 分别比压缩态和 Fock 基线高 0.016077、0.018345 bit/s，下一档均失效。",
    "reproduction_validation": {
     "paper_version": "arXiv:quant-ph/0208117v1 (2002)",
-    "data_split": "五种容量的交点与压缩阈值。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。实算范围与差异见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。",
+    "data_split": "图 2 各 100 档，图 3 每条曲线 1000 个 n。另读两图全部线段中心。无训练与选模。",
+    "protocol": "directions/control/results/ralph-variance-20261226/protocol.md。连续上界和可行示例分别判定。",
     "reported_metrics": "五种信道容量、图 2（n=5）曲线、图 3 阈值曲线、渐近压缩阈值与最小探测效率。",
-    "observed_metrics": "三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。",
-    "remaining_differences": "平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。"
+    "observed_metrics": "图 2–3 的 8523 个线段中心均吻合。n=5 时，方差 0.48、0.33 分别比压缩态和 Fock 基线高 0.016077、0.018345 bit/s，下一档均失效。四个百分比最大差 0.475214 个百分点。",
+    "remaining_differences": "含推断设置，作者未确认。两位小数按最大可行档理解。若直接比较连续上界，仍高 0.006446、0.005289，超过原 ±0.005。第 5 页式 (7) 前的象限方差描述与式 (8) 不符。",
+    "core_conclusions": [
+     {
+      "claim": "第 3–6 页五种容量、脚注 1 和最优信噪比三交点。",
+      "runs": [
+       "control-ralph-variance"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 8 页与图 2 的两处方差均可严格获胜，所需压缩小于最优点。",
+      "runs": [
+       "control-ralph-variance"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 3 的阈值随光子数上升，超额噪声与损耗降低可行上界。",
+      "runs": [
+       "control-ralph-variance"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 8–10 页的大信号上界、效率门槛、四个压缩百分比及测得 5 dB 的示例。",
+      "runs": [
+       "control-ralph-variance"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

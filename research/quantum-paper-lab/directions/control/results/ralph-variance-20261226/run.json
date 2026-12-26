@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "control-ralph-variance",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/ralph_variance.py",
+    "scope": "按式 (8) 求严格超过两条理想基线的方差区间，复算第 8–10 页示例、图 2 和图 3。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0208117",
+  "paper_reproduced": true,
+  "scope": "按式 (8) 求严格超过两条理想基线的方差区间，复算第 8–10 页示例、图 2 和图 3。",
+  "result": "图 2–3 的 8523 个线段中心均吻合。n=5 时，方差 0.48、0.33 分别比压缩态和 Fock 基线高 0.016077、0.018345 bit/s，下一档均失效。",
+  "limitations": "含推断设置，作者未确认。两位小数按最大可行档理解。若直接比较连续上界，仍高 0.006446、0.005289，超过原 ±0.005。第 5 页式 (7) 前的象限方差描述与式 (8) 不符。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/ralph_variance.py",
+    "--output",
+    "results/ralph-variance-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ralph*.py"
+  ],
+  "reproduction_guide": "RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/ralph_variance.py": "9393de8f4ba8ad5719c33c2682175d72611b109448c14c61d867a6199a1925b6",
+    "scripts/ralph_unconditional_dense_coding.py": "12ffc1dfedc7704acf186c7958d8600ae1585af90f1ba59f3bdffaa8b29b54ef",
+    "tests/test_ralph_variance.py": "a0fe6244fd80cf779731810eabcd2562817cdf29c4da73b79935b052830ca150",
+    "tests/test_ralph_unconditional_dense_coding.py": "488e051b495c2396010aa100234d13aab3cca46875b90e75dbf052904f1c310a",
+    "results/ralph-variance-20261226/protocol.md": "54620ed41d14205b3dc9655e818222c36a87cb1ae82aff5cca44394962204514",
+    "results/ralph-variance-20261226/points.csv": "b6d5ae2c56dcf987128f9d6d7bfe5e0be5771cf761c8c25a8e6d9b147ce83346",
+    "results/ralph-variance-20261226/figure.csv": "aaca5527b25d97eba1312f690db4f07995cb321a477406c41d6b7146b368f0cd",
+    "results/ralph-variance-20261226/thresholds.csv": "b116f4c3d9a74986f83e5b5bf1bd3c60d23b0d22e873c44efc83a95df62d1095",
+    "results/ralph-variance-20261226/variance.csv": "cfcd02bcdcd53bc0ca14e30e823789c1c612163a881f9dabe7bd3023f183a6dd",
+    "results/ralph-variance-20261226/metrics.json": "6267271c4847ff4dd843ad7711e833e408efc5995169badf73c53cffdabfe72f"
+  },
+  "archive_note": "最初以 --svg-dir 从第 14、15 页重取图线。默认命令读 points.csv。"
+}

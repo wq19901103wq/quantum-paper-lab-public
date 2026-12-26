@@ -11865,6 +11865,62 @@ Largest V_ne <= 1 such that C_dc(V_ne) >= target, or None if C_dc never reaches 
 
 
 
+## [ralph_variance.py](scripts/ralph_variance.py)
+
+Ralph & Huntington (2002), Eqs. (1)–(8), Figs. 2–3. All variances are in vacuum units.
+
+### `capacity(v, n, b=0, eta=1.0)`
+
+Each of two quadratures carries half of the total modulation variance.
+
+### `numeric(n, key, b=0, eta=1.0)`
+
+Maximize on the physical domain before searching the descending branch.
+
+### `bound(n, key, b=0, eta=1.0)`
+
+Positive signal and strictly higher capacity correspond to an open interval.
+
+### `geometry(path)`
+
+Convert Poppler stroke coordinates and filled hexagons to PDF points.
+
+### `geometry.numbers(text)`
+
+
+
+### `extract(folder, dest)`
+
+
+
+### `figure(source, dest)`
+
+
+
+### `channels()`
+
+
+
+### `fixed(dest)`
+
+
+
+### `thresholds(dest)`
+
+
+
+### `limit(key, eta)`
+
+
+
+### `asymptotic()`
+
+
+
+### `run(output, svg_dir=None)`
+
+
+
 ## [raussendorf_cluster_qc.py](scripts/raussendorf_cluster_qc.py)
 
 Raussendorf, Browne & Briegel, PRA 68, 022312 (2003): measurement-based QC on cluster states.
