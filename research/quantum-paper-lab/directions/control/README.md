@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Murao 等的多粒子纠缠纯化](MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)。部分复现。表 I 的 5 个门槛按首个达标格重现，图 2 两路通过 20/20、19/20。三粒子 f=0.51 时直接效率 0.032696，低于间接的 0.034006。四至六粒子 60 点归一化效率均为直接较高。
+
 - [Opatrný、Kurizki 与 Welsch 的减光子传态](OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)。完整复现（含推断设置，作者未确认）。减光子后平均保真度上升 0.09585，条纹可见度上升 20.51 个百分点。原文四个绝对值的严格判据均未过。
 
 - [Sørensen 与 Mølmer 的热运动离子纠缠门](SORENSEN_MOLMER_GATE_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 3 的 3920 点与图 5 两条解析线 348 点通过。非共振修正把后段均方根差从 0.03204 降至 0.01638。图 4、5 实线仍有逐点偏差。

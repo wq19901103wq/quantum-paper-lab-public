@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "control-ghz-survival",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/ghz_survival.py",
+    "scope": "复算 GHZ 直接纯化与经二体态纯化的表 I 阈值、图 2 归一化效率、实际产率和消耗。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.80.4079",
+  "paper_reproduced": false,
+  "scope": "复算 GHZ 直接纯化与经二体态纯化的表 I 阈值、图 2 归一化效率、实际产率和消耗。",
+  "result": "表 I 五项直接阈值均为各行末位网格的首个达标值。图 2 直接 20/20、间接 19/20 点达标。N=4–6 共 60 点直接路线归一化效率较高。",
+  "limitations": "部分复现。三粒子 f=0.51 的归一化效率直接 0.032696、间接 0.034006，交点在 0.520868 附近。图 2 的间接点最大差 0.011911。原文未说明步长和迭代上限。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/ghz_survival.py",
+    "--output",
+    "results/ghz-survival-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ghz_survival.py"
+  ],
+  "reproduction_guide": "MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/ghz_survival.py": "81f0a265fa3b49dd51ea2891bda6b40c30875746ba52e7ff04f3cd1422d8ac5a",
+    "tests/test_ghz_survival.py": "65f14985bc244c49843dac7938c872259b3b090e1b2ce59b15bba23fcbb0d77e",
+    "scripts/murao_multiparticle_purification.py": "bafbd24bb8b1762a42da0eadf9135a9e7ae79016aac56cd0a3d1bc8b32cda5b9",
+    "results/murao-multiparticle-purification-20261220/fig2_reference.csv": "1797de1f9e76adf8cb337e53265f87cd58779a61250e733d097ea15ee919c777",
+    "../qec/scripts/dejmps.py": "83aa62f9ce085fc8a950008357a5eec600951536ce234225a7a7a654929f2966",
+    "../qec/scripts/bbpssw.py": "1d8c908128e370ea972c72efc90529e0e1be5c369401285280e2ebd1ea6e8ac7",
+    "results/ghz-survival-20261226/comparison.png": "c7ec201c871ddc0f3a0f0688f9ffb8e766c154d24ca88345abae2adabb9a370c",
+    "results/ghz-survival-20261226/curves.csv": "f14708b3a3e2240e75aa6325551241fce4af68abeeee14ad1fde8f1d06b12a88",
+    "results/ghz-survival-20261226/metrics.json": "7081eecb3b7deaa1fa5888c38bd3df510c1125ba6eb799664368bf9d471373f3",
+    "results/ghz-survival-20261226/protocol.md": "5af4536fb269d22acca8f6b5f4c8b88ca94664d5be8240481dbb86d0f36b0760",
+    "results/ghz-survival-20261226/pure.csv": "90e09130cf0cd69d3818551ccf592e5d74b879eb6b11016c512b6a11252ec774",
+    "results/ghz-survival-20261226/sizes.csv": "12944bc9bff8d6677cea6bcc478aab383f8866255e7f5fbce9e0225188f67d02",
+    "results/ghz-survival-20261226/thresholds.csv": "5b517988dd2da545a4e571616bd4cb93770d24da268671f1ea60da07f6cbc306",
+    "results/ghz-survival-20261226/vertices.csv": "0390524344075a09cc999a6e39b5cf8f1e3ace18056a18592db34a96a6264747"
+  },
+  "archive_note": "quant-ph/9712045v1，首次用 --source 提取 EPS，默认读 vertices.csv。物理结果均无随机抽样。密度矩阵递推自测使用种子 9712045。",
+  "source_sha256": {
+    "paper.pdf": "b1024b0862396a1ba9d4a6b8e52281af726d400bd0fe64e716a302d66e509a3e",
+    "source.tar": "290a7805fecd6e45ff9293452625800d862ee29304a6d23fa5ce921c2a9854cb"
+  }
+}

@@ -7800,6 +7800,82 @@ Known-model filter driven only by recorded observations and own actions.
 
 
 
+## [ghz_survival.py](scripts/ghz_survival.py)
+
+Murao et al., quant-ph/9712045v1. GHZ-diagonal populations and actual yields.
+
+### `original(source)`
+
+
+
+### `original.points(marker)`
+
+
+
+### `werner(n, f, omit_minus=False)`
+
+
+
+### `xor_indices(m)`
+
+
+
+### `step(w, op)`
+
+
+
+### `direct(w, ops=(1, 2), limit=100)`
+
+
+
+### `indirect(n, f, bennett=False, final=False)`
+
+
+
+### `transition(n, limit=100)`
+
+
+
+### `density(w)`
+
+
+
+### `reduce_pair(rho, n)`
+
+
+
+### `cases(n, f)`
+
+
+
+### `table(n)`
+
+
+
+### `table.bound(no_pair)`
+
+
+
+### `verify()`
+
+
+
+### `save(path, rows)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
+### `draw(dest, curves, rows, table_rows)`
+
+
+
+### `draw.values(rs, key)`
+
+
+
 ## [hofmann_transfer_operator.py](scripts/hofmann_transfer_operator.py)
 
 Hofmann, Ide, Kobayashi & Furusawa, PRA 62, 062304 (2000): fidelity and information in CV teleportation.

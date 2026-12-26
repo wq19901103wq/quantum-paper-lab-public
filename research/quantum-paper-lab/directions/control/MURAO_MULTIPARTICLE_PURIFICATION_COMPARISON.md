@@ -1,30 +1,58 @@
-# Murao、Plenio、Popescu、Vedral 与 Knight：多粒子纠缠纯化协议
+# Murao 等的多粒子纠缠纯化
 
-**部分复现**　表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。
+**部分复现。** 原图中初始保真度高于 0.5 的 16 个三粒子样本都支持直接路线有更高的归一化效率，但第一个这样的点已是 0.52584。补算 f=0.51 时，直接为 0.032696，间接为 0.034006。上方交点在 0.520868 附近。原图也有一个间接点仍超差。
 
-间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。
+[论文 PDF](https://arxiv.org/pdf/quant-ph/9712045v1) · [源包](https://arxiv.org/src/quant-ph/9712045v1) · [本次判据](results/ghz-survival-20261226/protocol.md) · [结果](results/ghz-survival-20261226/metrics.json) · [图 2 逐点数据](results/ghz-survival-20261226/curves.csv)
 
-## 原文和比较范围
+Multi-Particle Entanglement Purification Protocols，PRL **80**, 4079，`doi:10.1103/PhysRevLett.80.4079`，按 quant-ph/9712045v1。未找到作者的计算程序。本次 `control-ghz-survival` 沿用 `ff3e258c` 的[直接协议密度矩阵](scripts/murao_multiparticle_purification.py)和 `f8cc586f9` 的[两体协议](../qec/scripts/dejmps.py)及其 [Bennett 基线](../qec/scripts/bbpssw.py)。旧版公库对应 `12877e16` 与 `f780f64c7`。保留[旧判断](results/murao-multiparticle-purification-20261220/metrics.json)和[旧协议](results/murao-multiparticle-purification-20261220/protocol.md)。
 
-[Multi-Particle Entanglement Purification Protocols](https://arxiv.org/abs/quant-ph/9712045)，Physical Review Letters 80, 4079 (1998)，arXiv:quant-ph/9712045v1。式 (1)–(3)、图 1–2、表 I。
+![图 2 原始标记与计算曲线，右上放大交点，底行为阈值和规模对照](results/ghz-survival-20261226/comparison.png)
 
-原文目标包括表 I 直接 P1+P2 与两体路线保真度下限、配对态递推、P2 单独纯化阈值、纯态效率比与图 2 归一化效率。
+## 直接与间接路线
 
-P1、P2 投影、Werner 约化与两体路线产率。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/murao-multiparticle-purification-20261220/protocol.md)。
+Werner 型初态为纯 GHZ 态与白噪声的混合，f 是与目标 GHZ 态的重叠。按第 2 页图 1，每轮取两份相同状态。直接路线交替执行 P1 的偶校验和 P2 的全同校验。按 GHZ 基的正负号与其余 N−1 位图样记录概率。P1 要求同号，输出图样异或。P2 要求同图样，输出符号相乘。20 个随机对角态各 6 步与原密度矩阵核对，连同纯态检查最大差 4.45×10⁻¹⁵ 以下，低于 10⁻¹²。种子 9712045 只用于自测。
 
-[图 2 参考值](results/murao-multiparticle-purification-20261220/fig2_reference.csv)取自原文 PDF 第 4 页，两条曲线各 20 个标记。转成矢量坐标后横轴 0.4…0.9 映射 964.678329…2607.799，纵轴 0…0.8 映射 4149.973124…3151.75915。中空圆由右缘减去半径 18.99 取中心。计算时用约化 Werner 态进入两体纯化，每轮消耗和条件成功率分别累计。
+间接路线按第 2–3 页做 X 基测量和相位纠正，得到 N−1 组二体资源。原文同时引用 Bennett 和 Deutsch。先沿用旧版对图 2 的 Deutsch 选择，用四比特密度矩阵复算，另列 Bennett。无训练或挑点，所有条件接受率连乘为 P_J。首次达到 F≥1−10⁻⁷ 即停，直接最多 100 步，两体最多 200 步，未达标时目标产率记零，J 留空。表 I 的精细分界另用 50、100、200 步对照。
 
-[本次图](results/murao-multiparticle-purification-20261220/comparison.png) · [逐项数据](results/murao-multiparticle-purification-20261220/comparison.csv) · [计算结果](results/murao-multiparticle-purification-20261220/metrics.json) · [运行记录](results/murao-multiparticle-purification-20261220/run.json)
+## 表 I 和不同初态
+
+| N | 论文 A 列 ≥ | 本次 200 步分界 | 本次减原文 | 前一格 | 论文 B 列 > | 本次减 B 列 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2 | 0.5395 | 0.539458 | −0.000042 | 0.5394 | 1/2 | +2.22×10⁻¹⁶ |
+| 3 | 0.4073 | 0.407213 | −0.000087 | 0.4072 | 5/12 | +2.22×10⁻¹⁶ |
+| 4 | 0.313 | 0.312972 | −0.000028 | 0.312 | 3/8 | +5.00×10⁻¹⁶ |
+| 5 | 0.245 | 0.244194 | −0.000806 | 0.244 | 17/48 | +6.11×10⁻¹⁶ |
+| 6 | 0.20 | 0.192591 | −0.007409 | 0.19 | 11/32 | +3.89×10⁻¹⁶ |
+
+**支持表中的充分条件。** [逐行结果](results/ghz-survival-20261226/thresholds.csv)显示，按各行最后一位作步长，A 列五个输入分别在 42、34、32、20、15 步达标，前一格全未达标。42 次二分得到的 100 步与 200 步分界最大差小于 10⁻¹¹。按原协议两位有效数字仍仅 4/5，六粒子应舍入为 0.19。采用首个达标格是推断，作者未确认。B 列由实际投影后保真度等于 1/2 求得，均在 10⁻¹² 内。N=2 直接分界更高，N=3–6 更低，不能据此宣称最优阈值。
+
+- **支持配对态与无配对的等权情形。** 式 (3) 的 P1 递推在 20 个例子中最大差 1.34×10⁻¹⁵ 以下。无负配对分量、其余均匀时，P2 在 2⁻⁽ᴺ⁻¹⁾ 处不变，两侧各 0.0001 处方向正确。三粒子以 0.8 起步，从中移 10⁻⁶ 到负配对分量，26 步后两项各 0.5。
+- **无配对态间接阈值有矛盾。** 同样做 X 基测量，N=3、4、5 得 0.4、0.363636、0.347826。第 3 页给 0.4、约 0.35846、约 0.328912，后两项差 +0.005176、+0.018914。原稿还印作 65/23 与 125/377，与旁边的小数不等。这里仅比较该页指定的等权初态，未决的是其他分布。
+- **支持纯态 N−1 倍。** 对 a=0.1、0.3、0.5、0.7 和 N=2–6，分别对纯 GHZ 型态迭代 P1，对对应二体纯态做 Deutsch 操作。[20 组存活率](results/ghz-survival-20261226/pure.csv)按原资源分组后，倍率与 N−1 最大差 4.89×10⁻¹⁴ 以下。这里按论文比较二体达标时的份额。
+
+## 图 2 的超差和交点
+
+原图纵轴为直接 P_J 与间接 P_J/(N−1)。从 `eff-werner.eps` 留下全部 20 对[圆心和点](results/ghz-survival-20261226/vertices.csv)，读图上限沿用 0.01。旧 PDF 提取的两路最大偏差 0.0000278、0.011920，改用原图坐标后为 0.0000119、0.011911。图注单写 P1，只做 P1 通过 3/20。正文 P1+P2 通过 20/20。间接用 Deutsch 通过 19/20，Bennett 通过 3/20，最大差 0.08244。
+
+**未决点。** f=0.466571 时 EPS 读数 0.00000763，和零同属图形量化范围。两体路线 12 步达到 0.999999908，归一化效率 0.011919。改成要求融合后的 GHZ 达标，13 步仍为 0.011919。提前停在 11 步会留下零产率，原文没有给这样的轮数上限，未用它改判。
+
+**图点支持，区间表述有反例。** 0.4<f≤0.5 的四个原图输入，两路实算最大差 0.002296，低于 0.01。图中高于 0.5 的 16 个输入，直接最小优势为 0.000763。分别在 [0.42,0.45]、[0.50,0.54] 求得局部交点 0.429350 和 0.520868。在两者之间，例如 f=0.51，直接比 Deutsch 低 0.001310，融合后再判断仍如此。若采用 Bennett，两体效率只有 0.006110。原稿没有明确图点使用哪种两体实现，按与图中绝大多数点相符的路线，无法支持整个 f>0.5 区间。
+
+## 规模和实际消耗
+
+**支持已测规模的归一化优势。** 在图 2 相同 20 个 f 上，N=4、5、6 各 20/20 点直接较高，最小差 0.005920、0.015972、0.025379。对同一个 f 从三粒子逐步加至六粒子，优势每次至少增加 0.005920。每个间接阈值上方另测 0.00001、0.0001、0.001、0.01、0.03 五档，四至六粒子也都保持优势。见[全部输入、轮数、产率和成本](results/ghz-survival-20261226/sizes.csv)。
+
+**本地消耗对照。** 每轮消耗两份，实际产率还要除以 2ᴶ。按独立 Bell 对融合，令 a 为目标概率、b 为仅有相位翻转的概率，最终保真度为 [(a+b)ᴺ⁻¹+(a−b)ᴺ⁻¹]/2。大批量下每个成功态的期望 CNOT 数从 0 开始，每步按 (2C+本轮门数)/接受率更新，直接每步 N 个，两体每步 2 个。间接最后取 N−1 对并加 N−2 个融合门。
+
+在 f=0.970366 的三粒子例子，直接和间接归一化效率 0.916494、0.466420，达到同一最终要求用 6、5 步，实际产率 0.014320、0.014576。期望 CNOT 数为 200.42、130.79。三粒子同时达标的 19 点中直接只在 6 点更省门。四、五、六粒子分别为 18、19、20 点，共 57/60。原图的归一化优势不能推出每份成功态一定更省门。没有模拟有限批次凑对损失、随机信道或任意粒子数。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/murao_multiparticle_purification.py)及[测试](tests/test_murao_multiparticle_purification.py)。
+在 `directions/control`，Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。[程序](scripts/ghz_survival.py)默认读已提取坐标，追加 `--source /path/to/source.tar` 可从源包重提。[运行记录和哈希](results/ghz-survival-20261226/run.json)
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/murao_multiparticle_purification.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_murao_multiparticle_purification.py
+.venv/bin/python -B scripts/ghz_survival.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_ghz_survival.py
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/murao-multiparticle-purification-20261220/metrics.json)用于追溯，旧结论已由本页更新。

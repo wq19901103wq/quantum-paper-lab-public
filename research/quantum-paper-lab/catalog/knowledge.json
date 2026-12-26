@@ -9580,9 +9580,9 @@
   {
    "id": "murao-multiparticle-purification-comparison",
    "path": "directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md",
-   "title": "Murao 等：Multi-Particle Entanglement Purification Protocols 对照",
+   "title": "Murao 等的多粒子纠缠纯化",
    "category": "implementation",
-   "summary": "P1、P2 投影、Werner 约化与两体路线产率。含原文目标、算法、复跑方法及适用范围。",
+   "summary": "比较直接纯化和二体路线的阈值、归一化效率及融合后的消耗。",
    "topic_ids": [
     "quantum-networks",
     "noise-qec",
@@ -15881,7 +15881,7 @@
     {
      "catalog": "documents",
      "id": "murao-multiparticle-purification-comparison",
-     "reason": "完整复现对照：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。"
+     "reason": "比较直接纯化和二体路线的阈值、归一化效率及融合后的消耗。"
     },
     {
      "catalog": "runs",
@@ -15943,6 +15943,11 @@
      "catalog": "runs",
      "id": "control-kitaev-splitting",
      "reason": "比较闭环拓扑判据、开链两端零模及有限尺寸能差。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ghz-survival",
+     "reason": "复算 GHZ 直接纯化与经二体态纯化的表 I 阈值、图 2 归一化效率、实际产率和消耗。"
     }
    ]
   },
@@ -20713,7 +20718,7 @@
     {
      "catalog": "documents",
      "id": "murao-multiparticle-purification-comparison",
-     "reason": "完整复现对照：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。"
+     "reason": "比较直接纯化和二体路线的阈值、归一化效率及融合后的消耗。"
     },
     {
      "catalog": "runs",
@@ -21064,6 +21069,11 @@
      "catalog": "runs",
      "id": "control-cirac-node-costs",
      "reason": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ghz-survival",
+     "reason": "复算 GHZ 直接纯化与经二体态纯化的表 I 阈值、图 2 归一化效率、实际产率和消耗。"
     }
    ]
   },
@@ -25236,7 +25246,7 @@
     {
      "catalog": "documents",
      "id": "murao-multiparticle-purification-comparison",
-     "reason": "完整复现对照：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。"
+     "reason": "比较直接纯化和二体路线的阈值、归一化效率及融合后的消耗。"
     },
     {
      "catalog": "runs",
@@ -25397,6 +25407,11 @@
      "catalog": "runs",
      "id": "control-cirac-node-costs",
      "reason": "从相位测量的二项方差计算成本比，比较纯化成本与退相位对优势区间的影响。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ghz-survival",
+     "reason": "复算 GHZ 直接纯化与经二体态纯化的表 I 阈值、图 2 归一化效率、实际产率和消耗。"
     }
    ]
   },

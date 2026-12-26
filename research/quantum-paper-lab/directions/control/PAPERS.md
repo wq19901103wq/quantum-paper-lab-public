@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-347 项运行记录；完整复现 36 篇。共享基线运行不代表论文方法已实现。
+348 项运行记录；完整复现 36 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`6e9dc0dd87cc5c4ba242e06075d091f08871d59ee7c232cc426a8329993d95bd`
+清单 SHA256：`8bae2f82a5f7ff8813b1bc4d4d6422ffb63c506f3eb2dde87439d2a01ac85568`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1891,25 +1891,26 @@
 
 平台：N 粒子 GHZ/Werner 型混合态的直接纯化协议 P1+P2 与两体间接纯化路线对照。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。
+当前状态：**参考实现已运行**。部分复现。表 I 五项直接阈值均为各行末位网格的首个达标值。图 2 直接 20/20、间接 19/20 点达标。N=4–6 共 60 点直接路线归一化效率较高。
 
 运行记录：
 
 - [Multi-Particle Entanglement Purification Protocols 的主要定量结果能复现吗？](results/murao-multiparticle-purification-20261220/metrics.json)：表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。 限制：间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。
+- [Murao 等的多粒子纠缠纯化](results/ghz-survival-20261226/metrics.json)：表 I 五项直接阈值均为各行末位网格的首个达标值。图 2 直接 20/20、间接 19/20 点达标。N=4–6 共 60 点直接路线归一化效率较高。 限制：部分复现。三粒子 f=0.51 的归一化效率直接 0.032696、间接 0.034006，交点在 0.520868 附近。图 2 的间接点最大差 0.011911。原文未说明步长和迭代上限。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。P1、P2 投影、Werner 约化与两体路线产率。
 
-可实现部分：P1、P2 投影、Werner 约化与两体路线产率。
+可实现部分：复算 GHZ 直接纯化与经二体态纯化的表 I 阈值、图 2 归一化效率、实际产率和消耗。
 
-缺少的条件：间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。
+缺少的条件：图 2 未注明两体迭代上限，f=0.51 时两体路线归一化效率较高。无配对态部分阈值仍与原文有差异。
 
-比较方式与限制：间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。 详见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。
+比较方式与限制：部分复现。三粒子 f=0.51 的归一化效率直接 0.032696、间接 0.034006，交点在 0.520868 附近。图 2 的间接点最大差 0.011911。原文未说明步长和迭代上限。 见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review Letters 80, 4079 (1998)；arXiv:quant-ph/9712045v1](https://arxiv.org/abs/quant-ph/9712045)：式 (1)–(3)、图 1–2、表 I。
+- [Physical Review Letters 80, 4079 (1998)；arXiv:quant-ph/9712045v1](https://arxiv.org/abs/quant-ph/9712045)：第 2–4 页，式 (2)、(3)、表 I，图 1、2。
 
 ## Entanglement Measures and Purification Procedures
 
