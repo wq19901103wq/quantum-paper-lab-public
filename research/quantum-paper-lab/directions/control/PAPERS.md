@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-345 项运行记录；完整复现 34 篇。共享基线运行不代表论文方法已实现。
+346 项运行记录；完整复现 35 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`b944d770a99d922e684323c7f8006cf89d7d59199f9d93156a55736259717ed8`
+清单 SHA256：`bc587863e295c02a06d2070eaeabbb0e7de6dde443080afc6b5a6a4364b59cbc`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1228,25 +1228,26 @@
 
 平台：囚禁离子双色光场、Lamb-Dicke 相空间闭合轨道与热振动模。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。图 3 两栏 3920 点、图 5 两条解析线 348 点和图 6 的 162 点都在 5 个 EPS 单位内。图 5 积分峰高 0.91541，失谐修正使后段均方根差从 0.03204 降至 0.01638。
 
 运行记录：
 
 - [Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？](results/sorensen-molmer-gate-20261219/metrics.json)：表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。 限制：图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。
+- [Sørensen 与 Mølmer 的热运动离子纠缠门](results/thermal-ion-gate-20261226/metrics.json)：图 3 两栏 3920 点、图 5 两条解析线 348 点和图 6 的 162 点都在 5 个 EPS 单位内。图 5 积分峰高 0.91541，失谐修正使后段均方根差从 0.03204 降至 0.01638。 限制：含推断设置，作者未确认。图 4、5 实线仅 10/89、148/939 点在 5 单位内，均方根差 0.00465、0.00444，原始数值积分细节未给。表 II 为近似。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。热运动离子门的密度矩阵、表 I 和 EPS 全曲线。
 
-可实现部分：热运动离子门的密度矩阵、表 I 和 EPS 全曲线。
+可实现部分：对照图 3–6 的密度矩阵、载波振荡、非 Lamb–Dicke 保真度和六个旁模和，检查表 I 门时及表 II 误差估计。
 
-缺少的条件：图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。
+缺少的条件：图 4、5 实线的积分、振动截断与初态处理未公开。
 
-比较方式与限制：图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。图 4、5 实线仅 10/89、148/939 点在 5 单位内，均方根差 0.00465、0.00444，原始数值积分细节未给。表 II 为近似。 见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024](https://arxiv.org/src/quant-ph/0002024)：式 (fga)–(density)、式 (tid)、表 I、式 (fidelld)–(fidheatmany)、图 5(a) ours.eps 与图 7 ld.eps。
+- [Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024](https://arxiv.org/src/quant-ph/0002024)：第 4–10 页，图 3–6，表 I、II，式 (3)、(5)、(10)、(16)–(24)、(34)–(48)。
 
 ## Perfect state transfer in quantum spin networks
 

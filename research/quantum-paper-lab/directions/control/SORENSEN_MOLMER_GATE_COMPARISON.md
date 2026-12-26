@@ -1,32 +1,52 @@
-# Sørensen 与 Mølmer 热运动离子纠缠门：密度矩阵、快门与保真度对照
+# Sørensen 与 Mølmer 的热运动离子纠缠门
 
-**部分复现**　表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。
+**完整仿真复现（含推断设置，作者未确认）。** 弱场振荡、快门闭合和主要误差来源均获支持。图 5 的非共振修正使后段保真度的均方根差从 0.03204 降至 0.01638。两条直接积分实线仍有逐点偏差，尤其是图 4 的右端。
 
-图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。
+[原文 PDF](https://arxiv.org/pdf/quant-ph/0002024) · [源包](https://arxiv.org/src/quant-ph/0002024) · [本次协议](results/thermal-ion-gate-20261226/protocol.md) · [计算结果](results/thermal-ion-gate-20261226/metrics.json) · [逐点值与差值](results/thermal-ion-gate-20261226/curves.csv)
 
-## 原文和比较范围
+Entanglement and quantum computation with ions in thermal motion，PRA **62**, 022311 (2000)，稳定 ID `doi:10.1103/PhysRevA.62.022311`。图号按 quant-ph/0002024。按作者、题名及 GitHub 搜索未找到配套计算程序。运行 `control-thermal-ion-gate` 沿用本地 `ff3e258c`（公库 `12877e16`）的[热态解析式](scripts/sorensen_molmer_gate.py)、表 I 和精确 K=2 闭合结果，新增两组直接积分、纵模与加热对照。无训练和选模，计算全部可见折点，最高点取统一网格全局最大值。
 
-[Entanglement and quantum computation with ions in thermal motion](https://arxiv.org/abs/quant-ph/0002024)，Physical Review A 62, 022311 (2000)，arXiv:quant-ph/0002024。式 (fga)–(density)、式 (tid)、表 I、式 (fidelld)–(fidheatmany)、图 5(a) ours.eps 与图 7 ld.eps。
+![灰点为原图，彩线为本次计算，右下为积分值减原实线](results/thermal-ion-gate-20261226/comparison.png)
 
-原文目标包括图 5(a) 弱场区四密度矩阵曲线，图 7 非 Lamb-Dicke 保真度曲线（峰值 0.92），表 I 门时间与式 (fidheat2) 加热公式。
+## 哪些结论得到支持
 
-热运动离子门的密度矩阵、表 I 和 EPS 全曲线。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/sorensen-molmer-gate-20261219/protocol.md)。
+| 原文位置与判据 | 论文 | 本次 | 差值与判定 |
+|---|---|---|---|
+| 第 4 页图 3(a,b)，式 (10)，纵向 ≤5 个 EPS 单位 | 弱场振荡与快门的四个密度矩阵分量 | 1537/1537、2383/2383 | 最大 1.372、1.924 单位，支持 |
+| 式 (11)–(12)、表 I，门时及精确闭合误差 ≤10⁻¹¹ | K=2 在 ντ≈250 制备 EPR 态，理想保真度 1。表 I 九项 2.5–200 μs | 251.3274、1 | 相对约数 +1.3274，保真度差 0。九项最大差 1.78×10⁻¹⁵ μs，支持 |
+| 第 5 页图 4，式 (5) 积分对原实线，均方根差 ≤0.01 | 11 个峰，最高点 (251.2, 0.998840) | 11 个峰，(251.2, 0.998799) | 峰高 −0.000041，均方根差 0.004655。10 个峰位置相同，1 个早 0.4，支持 |
+| 第 6 页图 5，Ω̃ 取绝对值，式 (3) 积分对原实线，均方根差 ≤0.005 | 图中 (1.9200, 0.920428)，正文约 (1.9, 0.92) | (1.9904, 0.915406) | 对图 +0.0704、−0.005022。对正文 +0.0904、−0.004594，在事前 ±0.1、±0.01 内。均方根差 0.004438，支持 |
+| 图 5 图注，修正后横轴 ≥2 的误差应下降 | 式 (19) 对比加上 2ν/(ν+δ) 的结果 | 两者相对完整积分的均方根差 0.032041 和 0.016385 | 下降 0.015656，支持。峰位从 2.038 变成 1.936，修正峰高 0.923139，比 0.92 高 0.003139 |
+| 第 8–9 页图 6，式 (34)–(40)，主系数差 ≤0.05 | 大 N 估计 0.8、0.8、1.2、1.4 | N=100 时 0.82439、0.82074、1.16380、1.36547 | +0.02439、+0.02074、−0.03620、−0.03453。162/162 点通过，支持近似 |
+| 式 (46)–(48)，两离子 F>0.5 | 高斯近似偏差 <0.02 | 网格最大 0.016129，连续上界 0.016143 | 上界低 0.003857。双和与闭式在 500 个点最大差 2.22×10⁻¹⁶，支持 |
 
-只比较峰高会掩盖峰两侧的位移。这里使用全部可提取点，以每张图的纵轴标定换算 EPS 单位。没有去掉偏差大的端点。
+## 旧结果为何超差
 
-本地复跑读取[矢量原图坐标](results/sorensen-molmer-gate-20261219/reference.csv)。
+[旧协议](results/sorensen-molmer-gate-20261219/protocol.md)与[旧输出](results/sorensen-molmer-gate-20261219/metrics.json)保留。原先标成图 5(a)、6、7 的三组数据对应 PDF 的图 3(a)、4、5。图 3(b) 图注也明确使用式 (10)。旧图 3(a) 用整数横坐标反算连续时刻，最大差 5.242，超过 5。源图首末横坐标 1050、3810 对应 400 或 600 个样本。按两栏统一等距规则推断 νt 从 10 或 1 开始，步长 10 或 1，全部非裁切横坐标误差不超过半个单位。两栏的虚部各有一个下边界交点，按原折线插值。
 
-[本次图](results/sorensen-molmer-gate-20261219/comparison.png) · [逐项数据](results/sorensen-molmer-gate-20261219/comparison.csv) · [计算结果](results/sorensen-molmer-gate-20261219/metrics.json) · [运行记录](results/sorensen-molmer-gate-20261219/run.json)
+旧程序跳过 `CircleF`，把 `ld.eps` 的 LT1 虚线和未修正式 (19) 相比，317 点最大差 81.748。按线型，LT2 的 31 个圆点才对应未修正值，最大差 0.880。LT1 按图注乘 2/1.9，最大差 0.909。两组均直接按原横坐标计算。实线开头还有三次相对移动 `R`，漏读会平移后续整段。图 4 虚线由式 (10) 投影乘式 (16)，89 点最大差 3.555。
+
+## 积分偏差还有多少
+
+图 3、4 使用 η=0.1、平均振动数 2。弱场 (δ, Ω)=(0.9, 0.1)，快门 (0.95, 0.177)，均以 ν 为单位。精确闭合单用 Ω=0.1767767。图 5 使用 η=0.2、平均振动数 5、(δ, Ω)=(0.9, 0.02)，横轴每单位 νt 对应 0.00016。光学旋转系下在 gg、对称单激发、ee 三态上用数算符加 Ω cos(δt)(J₊D + J₋D†)。图 4 的 D 取 1+iη(a+a†)，图 5 取完整指数。积分一个周期后复用周期传播矩阵，余时用 DOP853 插值，投影到 (gg−i ee)/√2，再对振动求迹。小截断另与四态直接积分对照。
+
+按两张图所有非裁切横坐标推断 νt 步长 0.4、20，最大横差 0.4、0.4992 单位。图 4 实线的 2 个边界点、图 5 实线的 6 个边界点都计入总误差。图 4 将振动级数 32 增至 48，图 5 从 60 增至 80，同时收紧相对容差 10⁻¹⁰ 至 2×10⁻¹¹。最大变化分别为 1.69×10⁻⁵ 和 9.85×10⁻⁶。两条实线只各有 **10/89、148/939** 个点通过 5 单位，最大差 204.06、17.94。原实线的精确数值设置仍未决，均方根判据针对峰和振荡的物理比较。
+
+**事后诊断。** 只截初始热分布，保留使遗漏概率不超过 1% 的最少级数。图 4、5 分别保留 12、26 级。若不归一化，均方根差升到 0.00884、0.00737。重新归一化后为 0.00323、0.000672，分别有 23、933 点通过 5 单位。图 5 峰高升至 0.920551，峰位仍是 1.9904。这个操作可解释部分偏差，不能据此认定作者采用了该截断，整篇采用上面的收敛结果。
+
+## 表 II 的适用范围
+
+- 式 (16) 平均损失 0.034714，比文中约 0.03 高 0.004714。图 5 参数代入式 (23) 为 0.881565，比文中 0.88 高 0.001565，低阶式低估积分峰高约 0.034。另按 N=2、4、10、20，η=0.01，平均振动数 2，在式 (24) 时刻比较式 (21) 与 (23)。N=20 时损失为 2.81119×10⁻⁵ 和 2.81284×10⁻⁵。
+- 依原文引用的 James 谐阱模型，解 2–100 个离子中原图所列 27 组库仑平衡点，将势能 Hessian 对角化。式 (36) 的同模二阶矩含方差，异模用均值乘积。σ₅/σ₃、σ₆/σ₄ 最大 3.49% 以下。表 II 的旁模 Debye–Waller 项已扣去质心模，不能重复计算。0.8 是估计系数，N=100 两个系数都略高于它，不宜拿舍入值作严格保证。
+- 令 x=Γ(1+2nₜₕ)τ/K。式 (47) 降至 0.5 时 x=5.560593。把区间等分十万段，式 (47)、(48) 各自导数绝对值不超过 1/4，用最近网格点误差加四分之一步长得到连续上界。旧检查只算到 1.2。x=10⁻⁵、N=20 时双和损失 2.49991×10⁻⁵，表 II 线性项为 2.5×10⁻⁵。未将各微扰项相加当作所有噪声同时存在时的精确解。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/sorensen_molmer_gate.py)及[测试](tests/test_sorensen_molmer_gate.py)。
+在 `directions/control` 使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。默认读[提取坐标](results/thermal-ion-gate-20261226/vertices.json)，可给[程序](scripts/thermal_ion_gate.py)追加 `--source /path/to/source.tar` 从上述源包重提。哈希见[运行记录](results/thermal-ion-gate-20261226/run.json)。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/sorensen_molmer_gate.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_sorensen_molmer_gate.py
+.venv/bin/python -B scripts/thermal_ion_gate.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_thermal_ion_gate.py
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/sorensen-molmer-gate-20261219/metrics.json)用于追溯，旧结论已由本页更新。

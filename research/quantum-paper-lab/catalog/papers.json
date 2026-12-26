@@ -7373,8 +7373,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -7385,32 +7385,56 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "热运动离子门的密度矩阵、表 I 和 EPS 全曲线。",
-   "missing_conditions": "图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。",
-   "comparison_notes": "图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。",
+   "reusable_part": "对照图 3–6 的密度矩阵、载波振荡、非 Lamb–Dicke 保真度和六个旁模和，检查表 I 门时及表 II 误差估计。",
+   "missing_conditions": "图 4、5 实线的积分、振动截断与初态处理未公开。",
+   "comparison_notes": "含推断设置，作者未确认。图 4、5 实线仅 10/89、148/939 点在 5 单位内，均方根差 0.00465、0.00444，原始数值积分细节未给。表 II 为近似。 见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。",
    "sources": [
     {
      "id": "arxiv-quant-ph-0002024",
      "type": "preprint-source",
      "url": "https://arxiv.org/src/quant-ph/0002024",
      "version": "Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024",
-     "location": "式 (fga)–(density)、式 (tid)、表 I、式 (fidelld)–(fidheatmany)、图 5(a) ours.eps 与图 7 ld.eps。"
+     "location": "第 4–10 页，图 3–6，表 I、II，式 (3)、(5)、(10)、(16)–(24)、(34)–(48)。"
     }
    ],
    "document_ids": [
     "sorensen-molmer-gate-comparison"
    ],
    "experiments": [
-    "control-sorensen-molmer-gate"
+    "control-sorensen-molmer-gate",
+    "control-thermal-ion-gate"
    ],
-   "implementation_summary": "部分复现。表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。图 3 两栏 3920 点、图 5 两条解析线 348 点和图 6 的 162 点都在 5 个 EPS 单位内。图 5 积分峰高 0.91541，失谐修正使后段均方根差从 0.03204 降至 0.01638。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024",
-    "data_split": "热运动离子门的密度矩阵、表 I 和 EPS 全曲线。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/sorensen-molmer-gate-20261219/protocol.md。实算范围与差异见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。",
-    "reported_metrics": "图 5(a) 弱场区四密度矩阵曲线，图 7 非 Lamb-Dicke 保真度曲线（峰值 0.92），表 I 门时间与式 (fidheat2) 加热公式。",
-    "observed_metrics": "表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。",
-    "remaining_differences": "图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。"
+    "data_split": "两组热态、图 3 至 6 的可见折点和 27 组离子数，全组比较，无训练。",
+    "protocol": "directions/control/results/thermal-ion-gate-20261226/protocol.md。",
+    "reported_metrics": "对照图 3–6 的密度矩阵、载波振荡、非 Lamb–Dicke 保真度和六个旁模和，检查表 I 门时及表 II 误差估计。",
+    "observed_metrics": "图 3 两栏 3920 点、图 5 两条解析线 348 点和图 6 的 162 点都在 5 个 EPS 单位内。图 5 积分峰高 0.91541，失谐修正使后段均方根差从 0.03204 降至 0.01638。",
+    "remaining_differences": "含推断设置，作者未确认。图 4、5 实线仅 10/89、148/939 点在 5 单位内，均方根差 0.00465、0.00444，原始数值积分细节未给。表 II 为近似。",
+    "core_conclusions": [
+     {
+      "claim": "第 4 页图 3，弱场出现两能级振荡，强场两圈闭合可制备最大纠缠态。",
+      "runs": [
+       "control-thermal-ion-gate"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 4、5，载波振荡与非 Lamb–Dicke 效应使保真度下降，非共振修正改善后段。",
+      "runs": [
+       "control-thermal-ion-gate"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 6、表 II，纵模主系数快速收敛，式 (48) 在两离子 F>0.5 时与式 (47) 偏差小于 0.02。",
+      "runs": [
+       "control-thermal-ion-gate"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

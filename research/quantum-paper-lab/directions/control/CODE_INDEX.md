@@ -15957,6 +15957,59 @@ Independent matrix ODE check of rotating-frame endpoints and IQ gradients.
 
 
 
+## [thermal_ion_gate.py](scripts/thermal_ion_gate.py)
+
+Sørensen and Mølmer, quant-ph/0002024. Times in units of 1/nu.
+
+### `extract(source)`
+
+
+
+### `propagate(times, cutoff, linear=False, tol=2e-11, resolved=False)`
+
+Solve one period in the oscillator interaction picture, then compose.
+The triplet basis is gg, symmetric single excitation, ee.
+
+### `propagate.rhs(t, flat)`
+
+
+
+### `spectator(count)`
+
+Dimensionless axial Coulomb chain, in units of the trap frequency.
+
+### `spectator.distances(x)`
+
+
+
+### `spectator.force(x)`
+
+
+
+### `spectator.hessian(x)`
+
+
+
+### `thermal_checks()`
+
+
+
+### `rms(z)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
+### `run.compare(name, path, x, f, origin, scale, offset=0, clipped=None)`
+
+
+
+### `draw(curves, dest)`
+
+
+
 ## [train_peters_blocks.py](scripts/train_peters_blocks.py)
 
 One full Peters hot-affine SAC group with a row-blocked Q input layer.

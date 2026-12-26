@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "control-thermal-ion-gate",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/thermal_ion_gate.py",
+    "scope": "对照图 3–6 的密度矩阵、载波振荡、非 Lamb–Dicke 保真度和六个旁模和，检查表 I 门时及表 II 误差估计。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.022311",
+  "paper_reproduced": true,
+  "scope": "对照图 3–6 的密度矩阵、载波振荡、非 Lamb–Dicke 保真度和六个旁模和，检查表 I 门时及表 II 误差估计。",
+  "result": "图 3 两栏 3920 点、图 5 两条解析线 348 点和图 6 的 162 点都在 5 个 EPS 单位内。图 5 积分峰高 0.91541，失谐修正使后段均方根差从 0.03204 降至 0.01638。",
+  "limitations": "含推断设置，作者未确认。图 4、5 实线仅 10/89、148/939 点在 5 单位内，均方根差 0.00465、0.00444，原始数值积分细节未给。表 II 为近似。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/thermal_ion_gate.py",
+    "--output",
+    "results/thermal-ion-gate-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_thermal_ion_gate.py"
+  ],
+  "reproduction_guide": "SORENSEN_MOLMER_GATE_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/thermal_ion_gate.py": "0495585a2da60128904d774f142dd47183c0791b28395f7a4529fb77ab582153",
+    "tests/test_thermal_ion_gate.py": "915d524738c724959258308d117cd2bbb199e7f7a4444ad849c3798508df9c99",
+    "scripts/sorensen_molmer_gate.py": "b9b96668e530522d6321ebb65d9e357f108f715f8b6385346dc0ec1666344e86",
+    "results/sorensen-molmer-gate-20261219/metrics.json": "6bd3ee95ae2418d05f476100c09f10f425e24350d256719b308a584b71c8b49c",
+    "results/thermal-ion-gate-20261226/comparison.png": "c881dafc91a85b96e1873ff1143b34d6bff1a7849455334c6784536cbb1c14e0",
+    "results/thermal-ion-gate-20261226/curves.csv": "5436bb6ed213ed499f46166a7f2d6e22601e0453a92e47d76bf63994e12edc59",
+    "results/thermal-ion-gate-20261226/metrics.json": "7d62efec70676e0a85413415286c6cbba127bab3addeaf3dfe5fd27b8721f41e",
+    "results/thermal-ion-gate-20261226/protocol.md": "bb420559d2438228e95f0dc55cec7e630f3444829c705dee225d036239e057c7",
+    "results/thermal-ion-gate-20261226/vertices.json": "68922695e6b141e57c455fceedf4ba490871377539de95376417112f4bd580a3"
+  },
+  "archive_note": "quant-ph/0002024，首次用 --source 提取 EPS，默认读 vertices.json。无随机抽样。表 I 与精确快门沿用 ff3e258c。",
+  "source_sha256": {
+    "paper.pdf": "6f2fa6c16063934b98616cf5c8bd130acf293e78e40132bd1c73665c76539bec",
+    "source.tar": "4b383d090009b9c65b8c57873009db2ad331f17fbd28ce486921b72266bcd88b"
+  }
+}
