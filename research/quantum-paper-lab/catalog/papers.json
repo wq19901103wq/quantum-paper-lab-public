@@ -9807,32 +9807,33 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "物理噪声信道与 Steane 码逻辑误差。",
-   "missing_conditions": "超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。",
-   "comparison_notes": "超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 详见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。",
+   "reusable_part": "表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。",
+   "missing_conditions": "含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。",
+   "comparison_notes": "含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。 见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。",
    "sources": [
     {
      "id": "1605.03604",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/1605.03604",
      "version": "arXiv:1605.03604v1 (2016)",
-     "location": "式 (1)–(7)、表 I–XIII、图 1–6。"
+     "location": "表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。"
     }
    ],
    "document_ids": [
     "gutierrez-pseudo-thresholds-comparison"
    ],
    "experiments": [
-    "qec-gutierrez-pseudo-thresholds"
+    "qec-gutierrez-pseudo-thresholds",
+    "qec-gutierrez-cat"
    ],
-   "implementation_summary": "部分复现。已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。",
+   "implementation_summary": "部分复现。表 VI 相干 Z 的三次、四次标度符合。系数原文 558、7870，本次 168、4067.125。表 XII 的失真、距离阈值原文 7.92、39.8 毫弧度，本次 11.016、60.673。",
    "reproduction_validation": {
     "paper_version": "arXiv:1605.03604v1 (2016)",
-    "data_split": "物理噪声信道与 Steane 码逻辑误差。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。实算范围与差异见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。",
-    "reported_metrics": "表 II–IX 物理/逻辑 chi 矩阵与误差度量、表 X–XIII 一级伪阈值、图 5–6 标度律。",
-    "observed_metrics": "已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。",
-    "remaining_differences": "超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。"
+    "data_split": "原文表 VI、VII、XII。七数据位、四比特猫态辅助，整轮两次不符取第三次，末次完美纠错。无训练。",
+    "protocol": "directions/qec/results/gutierrez-cat-20261226/protocol.md",
+    "reported_metrics": "表 VI、VII 过程矩阵、平均失真、平均迹距离和半钻石范数的幂与系数，表 XII 伪阈值，图 5、6 三档原图。",
+    "observed_metrics": "表 VI 相干 Z 的三次、四次标度符合。系数原文 558、7870，本次 168、4067.125。表 XII 的失真、距离阈值原文 7.92、39.8 毫弧度，本次 11.016、60.673。",
+    "remaining_differences": "含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。"
    }
   },
   {

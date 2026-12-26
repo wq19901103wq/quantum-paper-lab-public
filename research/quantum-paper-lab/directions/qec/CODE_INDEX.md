@@ -11425,6 +11425,82 @@ Propagate independent faults over 12 detector bits and 1 logical bit.
 
 
 
+## [gutierrez_cat.py](scripts/gutierrez_cat.py)
+
+Faulty Shor EC for Z-axis channels, Gutiérrez et al. 1605.03604 and 1501.00068.
+
+### `noise(rho, qubits, b, h)`
+
+Z probability b and imaginary I,Z cross term +ih in unnormalized Pauli basis.
+
+### `params(theta, channel)`
+
+
+
+### `channel_map(theta, channel='RZC', order='XXXZZZ')`
+
+
+
+### `channel_map.measure(state)`
+
+
+
+### `channel_map.z_block(state)`
+
+
+
+### `decode(retained)`
+
+Apply the reported correction and then perfect recovery, summing actual syndromes.
+
+### `signatures(order)`
+
+
+
+### `coefficients(order)`
+
+
+
+### `coefficients.decode(word)`
+
+
+
+### `coefficients.active(words, last)`
+
+
+
+### `metrics(b, h)`
+
+Uniform pure inputs: mean and SD of infidelity and trace distance, half diamond norm.
+
+### `leading(channel, order)`
+
+
+
+### `crossing(channel, distance)`
+
+Follow the low-noise advantage out to its first sign change on a geometric mesh.
+
+### `crossing.gap(t)`
+
+
+
+### `compare(table, ch, observed, labels, reference, limit)`
+
+
+
+### `figure_data(folder)`
+
+Recover Veusz path vertices. Both PDFs share the same top and plot height.
+
+### `figure_check(folder)`
+
+
+
+### `run(output, folder=None)`
+
+
+
 ## [gutierrez_pseudo_thresholds.py](scripts/gutierrez_pseudo_thresholds.py)
 
 Gutierrez, Smith, Lulushi, Janardan & Brown, arXiv:1605.03604 (2016): errors and pseudo-thresholds for incoherent and coherent noise.

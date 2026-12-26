@@ -1,0 +1,70 @@
+{
+  "experiment": {
+    "id": "qec-gutierrez-cat",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/gutierrez_cat.py",
+    "scope": "表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1605.03604",
+  "paper_reproduced": false,
+  "scope": "表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。",
+  "result": "表 VI 相干 Z 的三次、四次标度符合。系数原文 558、7870，本次 168、4067.125。表 XII 的失真、距离阈值原文 7.92、39.8 毫弧度，本次 11.016、60.673。",
+  "limitations": "含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-W",
+    "error::RuntimeWarning",
+    "scripts/gutierrez_cat.py",
+    "--output",
+    "results/gutierrez-cat-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-W",
+    "error::RuntimeWarning",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_gutierrez*.py"
+  ],
+  "reproduction_guide": "GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/gutierrez_cat.py": "894aab68646a055d28a6a756537dbc822318e9315eb2ebcd132301a05fd279c4",
+    "tests/test_gutierrez_cat.py": "6dcbbd60311e8fd5daf93b256a245ca4485830c1e02d0ff6ca9b005fee6c9a19",
+    "scripts/gutierrez_pseudo_thresholds.py": "93dfa2b84568331727772216a4744d47293a2f69289fc5290b5cb6c0dd960ae3",
+    "results/gutierrez-cat-20261226/comparisons.csv": "98c1996d6cbfe4f4cabb4b82d09fea31b09e5adaecc1debd51f6d77867d9a297",
+    "results/gutierrez-cat-20261226/figures.csv": "3ea22ce38a525912103881c649d601b186253375f6162e99ade426a5b4faf0d5",
+    "results/gutierrez-cat-20261226/leading.csv": "fca5d9b05d3007132dda2edbb896f3a59dcef4802bf2b7a2a99dc1fdaed41a9b",
+    "results/gutierrez-cat-20261226/metrics.json": "8a64dc9ea662e4c5d25f75b34af8aba3238648c12af8248609723aeff8d6f33d",
+    "results/gutierrez-cat-20261226/protocol.md": "9c4000c00173085080aaf64c3feaebe484a8b697c97adaa000621b5b070c0055",
+    "results/gutierrez-cat-20261226/roots.csv": "759ed81624e611c6236d6e9b894d38cdc8c879ffade354926e52c6ce9683dfab",
+    "results/gutierrez-cat-20261226/schedules.csv": "4592434fe9fe3fc66d425083adf5935747fc969759a44b44b7d0e34acd86bd18"
+  },
+  "archive_note": "原文 1605.03604v1，ref19.pdf 为引文 1501.00068v2。首次用 --pdf-dir 指向 v1 源包的 PDF 所在目录。默认仅读取 figures.csv 的曲线名与原图点。",
+  "source_sha256": {
+    "1605.03604.pdf": "e6315655eb81b6d746fade213a5ff254a39b41aed8a9e8d07aa41f5909aea10e",
+    "ref19.pdf": "b40320844bd8067fab651cff75d6b4a0cb03119baea9dca3e4f917f96a8d881e",
+    "main.tar": "33987d5d2e5b48097180f84d50d5328efc4f81d974e4d3fe4d01897eaa8ff4a6",
+    "Gutierrez_Brown.tex": "3923c1ac21ccd61c96b702d536b6b73afccb6a2217ce44f6ce12bb9fc3e0dbdb",
+    "RZC_real_f_D.pdf": "dad4b5117afae7c203a491a336bccd022db718f1e6d29a75592009b7124b2b0e",
+    "RZC_f_D_norm.pdf": "07b528f566db8224dac88cfad6ba3d2f850eae3782b356b97d404e56c828ae1e"
+  }
+}

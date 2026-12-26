@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-378 项运行记录；完整复现 14 篇。共享基线运行不代表论文方法已实现。
+379 项运行记录；完整复现 14 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`dcc40bfaa80ef5862c3573d424d2f2ad1b2d2a7407685e2474e63266246fd03c`
+清单 SHA256：`f791cc65ddf7687b325e49dc1d151d40bf446818d4b824f83ed2faa22cb14552`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1171,25 +1171,26 @@
 
 平台：Steane [[7,1,3]] 码在振幅阻尼、非 Clifford 轴去极化、Z/H 轴相干过转下的全密度矩阵/纯态 QEC 过程层析与伪阈值。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。
+当前状态：**参考实现已运行**。部分复现。表 VI 相干 Z 的三次、四次标度符合。系数原文 558、7870，本次 168、4067.125。表 XII 的失真、距离阈值原文 7.92、39.8 毫弧度，本次 11.016、60.673。
 
 运行记录：
 
 - [Errors and pseudo-thresholds for incoherent and coherent noise 的主要定量结果能复现吗？](results/gutierrez-pseudo-thresholds-20261220/metrics.json)：已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。 限制：超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。
+- [Gutiérrez 等的逐门噪声与 Steane 码伪阈值](results/gutierrez-cat-20261226/metrics.json)：表 VI 相干 Z 的三次、四次标度符合。系数原文 558、7870，本次 168、4067.125。表 XII 的失真、距离阈值原文 7.92、39.8 毫弧度，本次 11.016、60.673。 限制：含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。物理噪声信道与 Steane 码逻辑误差。
 
-可实现部分：物理噪声信道与 Steane 码逻辑误差。
+可实现部分：表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。
 
-缺少的条件：超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。
+缺少的条件：含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。
 
-比较方式与限制：超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 详见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。六个校验的 120 类次序均未解释非对角系数。原始门表、重试规则及其他轴的逐门仿真仍缺。 见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。
 
 来源与版本：
 
-- [arXiv:1605.03604v1 (2016)](https://arxiv.org/abs/1605.03604)：式 (1)–(7)、表 I–XIII、图 1–6。
+- [arXiv:1605.03604v1 (2016)](https://arxiv.org/abs/1605.03604)：表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。
 
 ## Optimization of entanglement witnesses
 

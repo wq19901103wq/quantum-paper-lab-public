@@ -12,6 +12,8 @@
 
 [Verstraete 等的四比特九族与混合三缠结](directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)。部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。
 
+[Gutiérrez 等的逐门噪声与 Steane 码伪阈值](directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md)。部分复现。表 VI 相干 Z 的三次、四次标度符合。系数原文 558、7870，本次 168、4067.125。表 XII 的失真、距离阈值原文 7.92、39.8 毫弧度，本次 11.016、60.673。含推断设置，作者未确认。
+
 [Lewenstein 等的纠缠见证优化](directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)。完整复现（横坐标网格为推断设置，作者未确认）。50 档各有 8 个独立零积态。图 1、2 的 200 个值全过 1 pt 和 0.15 pt，最大差 0.09856 pt 以内。两种容噪量同时在 b=0.27 取网格峰值 0.00346374 和 0.00357692。 一般随机秩三投影未算。
 
 [Dennis 等的拓扑量子存储](directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)。完整复现，限 v1 自身数值。按原连通常数支持 1.14% 充分条件。五个尺寸各 6000 次，时空最短链失败 64、12、2、0、0 次。约 11% 来自引文，熵零点在所引误差范围外。
