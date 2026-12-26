@@ -10088,6 +10088,16 @@
    "topic_ids": [
     "quantum-control"
    ]
+  },
+  {
+   "id": "mot-slow-comparison",
+   "path": "directions/control/MOT_SLOW_COMPARISON.md",
+   "title": "磁光阱图 5a 慢漂移与末步冷却",
+   "category": "implementation",
+   "summary": "图 5a 叠加和替换各七档，每档 110 个同模式读数。另重放两个 32 回合窗口。",
+   "topic_ids": [
+    "quantum-control"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -17214,7 +17224,8 @@
     "mot-fig5a-comparison",
     "mot-limits-comparison",
     "mot-timing-comparison",
-    "mot-adaptation-comparison"
+    "mot-adaptation-comparison",
+    "mot-slow-comparison"
    ],
    "relations": [
     {
@@ -17234,7 +17245,8 @@
       "mot-fig5a-comparison",
       "mot-limits-comparison",
       "mot-timing-comparison",
-      "mot-adaptation-comparison"
+      "mot-adaptation-comparison",
+      "mot-slow-comparison"
      ]
     },
     {
@@ -17713,6 +17725,30 @@
      "reason": "图 5a 两种偏移解释的快漂移与零漂移策略，每种条件 512 个配对输入。",
      "document_ids": [
       "mot-adaptation-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-mot-fig5a-rep-r0.33",
+     "reason": "图 5a 叠加和替换各七档，每档 110 个同模式读数。另重放两个 32 回合窗口。",
+     "document_ids": [
+      "mot-slow-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-mot-fig5a-rep-r-0.33",
+     "reason": "图 5a 叠加和替换各七档，每档 110 个同模式读数。另重放两个 32 回合窗口。",
+     "document_ids": [
+      "mot-slow-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-mot-slow",
+     "reason": "图 5a 叠加和替换各七档，每档 110 个同模式读数。另重放两个 32 回合窗口。",
+     "document_ids": [
+      "mot-slow-comparison"
      ]
     }
    ]

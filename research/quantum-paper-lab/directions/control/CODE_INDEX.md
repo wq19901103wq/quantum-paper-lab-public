@@ -9420,6 +9420,62 @@ All available pairs, no endpoint padding; lag delays local labels.
 
 
 
+## [mot_slow.py](scripts/mot_slow.py)
+
+Fig. 5a slow drifts, with explicit deployment files and a strict 110,000-episode comparison.
+
+### `trace(directory, mode, rate)`
+
+Reject partial, out-of-order or mislabelled deployments before smoothing.
+
+### `longest_zero(rewards)`
+
+
+
+### `ratio(numer, denom)`
+
+
+
+### `summary(x, y)`
+
+
+
+### `folder(mode, rate, slow_date)`
+
+
+
+### `compare(mode, paper, slow_date='20261226', rates=RATES)`
+
+All 110 fixed points are kept, including those with undefined ratios.
+
+### `plot(rows, path)`
+
+Keep large ratios visible and break the line wherever the denominator vanishes.
+
+### `run(out, slow_date)`
+
+
+
+## [mot_slow_cooling.py](scripts/mot_slow_cooling.py)
+
+Post hoc last-action intervention at two adjacent -0.33 replacement grid points.
+
+### `windows()`
+
+
+
+### `load_rows(directory)`
+
+
+
+### `extract(directory, out)`
+
+Advance the original random stream using the actions that actually loaded atoms.
+
+### `run(source, directory, inputs, out)`
+
+Reproduce three logged observables before changing only action 25.
+
 ## [mot_timing.py](scripts/mot_timing.py)
 
 Read episode spacing and drift inputs from the published MOT figure, independently of deployment.
