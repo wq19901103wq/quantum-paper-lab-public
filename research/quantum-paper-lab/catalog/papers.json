@@ -7654,8 +7654,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -7666,32 +7666,63 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "非高斯资源特征函数积分与角度优化。",
-   "missing_conditions": "缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。",
-   "comparison_notes": "缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。",
+   "reusable_part": "用五种输入对照四种常规资源和固定、优化 Bell 态，计算熵、非高斯度和最大真空重叠平方。",
+   "missing_conditions": "v1 的五类输入与资源性质已复算。",
+   "comparison_notes": "固定等权态在相干输入 r=0.5 时输给减光子，压缩数态熵在 r≈0.96348 后也不再最高。图 8 按式 (27) 归一。未另拟三量联合目标，未复算图 2 立体投影。 见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。",
    "sources": [
     {
      "id": "arxiv-0706.3701",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/0706.3701",
      "version": "Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1",
-     "location": "式 (1)–(27)、图 3–8。"
+     "location": "式 (1)–(29)、图 1–11 和第 VIII 节。"
     }
    ],
    "document_ids": [
     "dellanno-nongaussian-teleportation-comparison"
    ],
    "experiments": [
-    "control-dellanno-nongaussian-teleportation"
+    "control-dellanno-nongaussian-teleportation",
+    "control-dellanno-properties"
    ],
-   "implementation_summary": "部分复现。已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。",
+   "implementation_summary": "完整复现。图 1–11 的 63 条二维路径全部通过，各面板内部去重后共 62 条，跨图去重后 59 条。单光子相对双模真空的增益峰为 53.709%，五种输入与减光子相等的位置在 r=0.5493 至 0.8662。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1",
-    "data_split": "非高斯资源特征函数积分与角度优化。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/dellanno-nongaussian-teleportation-20261220/protocol.md。实算范围与差异见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。",
+    "data_split": "五种输入，固定 r、φ=π、θ=0，最大化保真度。图 1–11 二维曲线及 601 点网格。无训练。",
+    "protocol": "directions/control/results/dellanno-properties-20261226/protocol.md。",
     "reported_metrics": "图 3–5 不同输入下四类资源保真度，式 (25)/(26) 最优 delta，图 8 低压缩区相对提升超过 50%。 图 9–11 资源性质。",
-    "observed_metrics": "已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。",
-    "remaining_differences": "缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。"
+    "observed_metrics": "图 1–11 的 63 条二维路径全部通过，各面板内部去重后共 62 条，跨图去重后 59 条。单光子相对双模真空的增益峰为 53.709%，五种输入与减光子相等的位置在 r=0.5493 至 0.8662。",
+    "remaining_differences": "固定等权态在相干输入 r=0.5 时输给减光子，压缩数态熵在 r≈0.96348 后也不再最高。图 8 按式 (27) 归一。未另拟三量联合目标，未复算图 2 立体投影。",
+    "core_conclusions": [
+     {
+      "claim": "第 5–6 页图 3–5 五种输入下减光子在四个参照中并列或单独最优。",
+      "runs": [
+       "control-dellanno-properties"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 7 页式 (24)–(26) 及图 7 的最优角和保真度。",
+      "runs": [
+       "control-dellanno-properties"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 7–8 页图 8 相对双模真空的低压缩增益可超过 50%，与减光子资源重合后增益再回升。",
+      "runs": [
+       "control-dellanno-properties"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 8–10 页图 9–11 两种最优资源在纠缠、非高斯度和真空重叠间的取舍。",
+      "runs": [
+       "control-dellanno-properties"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "id": "control-dellanno-properties",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/dellanno_properties.py",
+    "scope": "用五种输入对照四种常规资源和固定、优化 Bell 态，计算熵、非高斯度和最大真空重叠平方。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.76.022301",
+  "paper_reproduced": true,
+  "scope": "用五种输入对照四种常规资源和固定、优化 Bell 态，计算熵、非高斯度和最大真空重叠平方。",
+  "result": "图 1–11 的 63 条二维路径全部通过，各面板内部去重后共 62 条，跨图去重后 59 条。单光子相对双模真空的增益峰为 53.709%，五种输入与减光子相等的位置在 r=0.5493 至 0.8662。",
+  "limitations": "固定等权态在相干输入 r=0.5 时输给减光子，压缩数态熵在 r≈0.96348 后也不再最高。图 8 按式 (27) 归一。未另拟三量联合目标，未复算图 2 立体投影。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/dellanno_properties.py",
+    "--plot",
+    "--output",
+    "results/dellanno-properties-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dellanno*.py"
+  ],
+  "reproduction_guide": "DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/dellanno_properties.py": "d02870fd8795710ba5bc4cfa8331e3f4a650470f2928ac13070106954500d374",
+    "scripts/dellanno_nongaussian_teleportation.py": "bb39922e17dd7c9ef4cb69c9421b42d4039dd6acb346aaeba7fd0535f45dcbcc",
+    "tests/test_dellanno_properties.py": "6e03d8ad60fc88bbe4e4486d32bfbe1e196e94083d8422b523d66ea4c316b27a",
+    "tests/test_dellanno_nongaussian_teleportation.py": "ca5db4aff051a813a1f82d469b4efcc47b03e1a2d345887a7ecf7b119ab246e1",
+    "results/dellanno-properties-20261226/protocol.md": "16be54fb2d6f0ee36169764757984323c22cc29b5e311d8e32ccec5e6a722943",
+    "results/dellanno-properties-20261226/vertices.json": "8fbd3ed5f5fab2b257f97e635a3350e7cfbe30af4e891c3d3385515f5d32d5e9",
+    "results/dellanno-properties-20261226/curves.csv": "2052458ee23479ecf2f7940efb4a6e8ff82f1407e74598acc2d14f22968e182e",
+    "results/dellanno-properties-20261226/grid.csv": "bec85dc577365786cf23c15a68ca6cf6febbee4028825a0b01b81d9e09749af6",
+    "results/dellanno-properties-20261226/resources.csv": "3939922b83734c46560aaa65533248df3fcc362d472deabed1373365aa800bf3",
+    "results/dellanno-properties-20261226/properties.png": "05b41b30019843c7cb0e9d4ec45c210c64e2304b5ffe39f51abfb7d4722efd00",
+    "results/dellanno-properties-20261226/metrics.json": "e88d68c0f8508dc3b351789fb4f5d675b060444aed5a4f7d58b4de746902399a"
+  },
+  "archive_note": "首次用 --source 读取 v1 的十一份 EPS 图。默认读 vertices.json。",
+  "source_sha256": {
+    "paper.pdf": "e11a5aee0342a2fb13e92600be57d12e0de5757342ec043fccbc6fd523147d4a",
+    "source.tar": "b5a02d0621479abd715fa1da7bb35bc3551016ea451097b2baed0d1784adad45"
+  }
+}

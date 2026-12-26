@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-337 项运行记录；完整复现 28 篇。共享基线运行不代表论文方法已实现。
+338 项运行记录；完整复现 29 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`17810f44281a29f0a437faedaeec997a129448d5ad6257ce4f5d28caa0ebc9ef`
+清单 SHA256：`3701ff892f9bb03667a0cc76ad3701e3a05671f4e7a54c88176cc6b6393e6a64`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1280,25 +1280,26 @@
 
 平台：非高斯压缩数态、光子增/减压缩态与压缩 Bell 型资源的特征函数传态。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。
+当前状态：**论文复现已核对**。完整复现。图 1–11 的 63 条二维路径全部通过，各面板内部去重后共 62 条，跨图去重后 59 条。单光子相对双模真空的增益峰为 53.709%，五种输入与减光子相等的位置在 r=0.5493 至 0.8662。
 
 运行记录：
 
 - [Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？](results/dellanno-nongaussian-teleportation-20261220/metrics.json)：已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。 限制：缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。
+- [Dell’Anno 等的非高斯传态与资源性质](results/dellanno-properties-20261226/metrics.json)：图 1–11 的 63 条二维路径全部通过，各面板内部去重后共 62 条，跨图去重后 59 条。单光子相对双模真空的增益峰为 53.709%，五种输入与减光子相等的位置在 r=0.5493 至 0.8662。 限制：固定等权态在相干输入 r=0.5 时输给减光子，压缩数态熵在 r≈0.96348 后也不再最高。图 8 按式 (27) 归一。未另拟三量联合目标，未复算图 2 立体投影。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。非高斯资源特征函数积分与角度优化。
 
-可实现部分：非高斯资源特征函数积分与角度优化。
+可实现部分：用五种输入对照四种常规资源和固定、优化 Bell 态，计算熵、非高斯度和最大真空重叠平方。
 
-缺少的条件：缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。
+缺少的条件：v1 的五类输入与资源性质已复算。
 
-比较方式与限制：缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。
+比较方式与限制：固定等权态在相干输入 r=0.5 时输给减光子，压缩数态熵在 r≈0.96348 后也不再最高。图 8 按式 (27) 归一。未另拟三量联合目标，未复算图 2 立体投影。 见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1](https://arxiv.org/abs/0706.3701)：式 (1)–(27)、图 3–8。
+- [Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1](https://arxiv.org/abs/0706.3701)：式 (1)–(29)、图 1–11 和第 VIII 节。
 
 ## Towards Quantum Entanglement in Nanoelectromechanical Devices
 

@@ -1,28 +1,63 @@
-# Dell'Anno 等连续变量非高斯资源传态：特征函数保真度与最优 Bell 参数对照
+# Dell’Anno 等的非高斯传态与资源性质
 
-**部分复现**　已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。
+**完整仿真复现。** 固定压缩量 r，减光子在四个常规参照中并列或单独最优。针对输入再优化 Bell 叠加角，可进一步提高保真度。五种输入各有一个与减光子相同的交点。只追求更高纠缠或非高斯度不会保证更高保真度。固定等权叠加有反例，见下文。
 
-缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。
+[原文 0706.3701v1](https://arxiv.org/abs/0706.3701v1) · [期刊 DOI 10.1103/PhysRevA.76.022301](https://doi.org/10.1103/PhysRevA.76.022301) · [开算前的判据](results/dellanno-properties-20261226/protocol.md) · [运行记录](results/dellanno-properties-20261226/run.json)
 
-## 原文和比较范围
+2026-12-26 用题名、作者和 squeezed Bell、teleportation、GitHub 检索，找到了[作者的 TeX 和作图文件](https://arxiv.org/src/0706.3701v1)，未找到配套计算程序。按预印本第 III–VI 节计算。沿用本地 ff3e258c、公库 [12877e16](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/12877e16) 的[特征函数和角度](scripts/dellanno_nongaussian_teleportation.py)作独立对照。[旧运行](results/dellanno-nongaussian-teleportation-20261220/metrics.json)只扫描了前四种输入和四类资源，另抽查了两个最优角和增益。这次补算图 5 的压缩单光子、图 6–8 的全部输入及资源性质。两次均无训练、抽样或选模。
 
-[Continuous variable quantum teleportation with non-Gaussian resources](https://arxiv.org/abs/0706.3701)，Physical Review A 76, 022301 (2007)，arXiv:0706.3701v1。式 (1)–(27)、图 3–8。
+## 原图与实算
 
-原文目标包括图 3–5 不同输入下四类资源保真度，式 (25)/(26) 最优 delta，图 8 低压缩区相对提升超过 50%。 图 9–11 资源性质。
+表中原图数值由 EPS 刻度和折线顶点换算。按每点纵向绝对差 ≤0.001 比较。全部 [11,330 条坐标记录](results/dellanno-properties-20261226/curves.csv)通过。63 条路径中图 1 的加、减光子两次绘制相同的 35 点，各面板内部去重后合计 62 条、11,295 条坐标记录。再跨图比较刻度和整条坐标序列，图 1 与图 9 的减光子熵重合，图 3 I 与图 3 II 的压缩数态保真度分别和图 4 I、图 5 的高斯参照重合，合计 59 条、11,210 条坐标记录。保留每种物理组合的对照。图 2 对照六条截面，不另计三维面。图 11 最优单光子一条只画到 r≈2.95，没把本地 r=3 的结果算进原图。
 
-非高斯资源特征函数积分与角度优化。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/dellanno-nongaussian-teleportation-20261220/protocol.md)。
+| 位置与主张 | 原文 | 实算及差异 | 判断 |
+|---|---|---|---|
+| 第 5–6 页图 3–5，四种参照的排序 | 减光子最高，压缩数态最低 | 五种输入各 601 个 r 全都符合，允许并列。609 个原图顶点最大差 0.000103 以内 | 支持 |
+| 第 7 页式 (24)–(26)、图 7，调整叠加角 | 相干、单光子给出解析角，其余按 δ 最大化 | 两角与解析式最大差 2.78×10⁻¹⁶ rad。图 7 的 3005 点最大差 0.000016 以内 | 支持 |
+| 第 7 页图 8 I，式 (27) 相对压缩真空的提升 | 低压缩超过 50%，单光子峰顶读得 53.70918% | 同一横坐标 r≈0.144996 得 53.70949%，差 +0.00032 个百分点。图 8 两面板 6010 点最大差 0.000152 以内 | 支持 |
+| 第 7–8 页图 8 II，相对减光子 | 在 [0.5,0.9] 降至零，随后回升 | 五个交点均在窗内，角差小于 2×10⁻¹³ rad，后续回升 1.70% 至 3.80% | 支持 |
+| 第 8–9 页图 9、10，纠缠和非高斯度不能单独决定保真度 | 交点前两种最优态这两量高于减光子，之后可逆转 | 图 9 在 r≈1 三个熵读数 3.334003、3.400236、3.534443 bit，复算 3.334031、3.400260、3.534437，依次差 +0.000028、+0.000024、−0.000006。图 10 的 293 点最大差 0.000011 以内 | 支持 |
+| 第 10 页图 11，强压缩下与双模压缩真空的最大重叠平方 | 最优态接近 1，压缩数态恒为 0.25 | 两种最优态极限 0.982769，加、减光子 0.843750，数态 0.250000。304 点最大差 0.000018 以内 | 支持 |
 
-[本次图](results/dellanno-nongaussian-teleportation-20261220/comparison.png) · [逐项数据](results/dellanno-nongaussian-teleportation-20261220/comparison.csv) · [计算结果](results/dellanno-nongaussian-teleportation-20261220/metrics.json) · [运行记录](results/dellanno-nongaussian-teleportation-20261220/run.json)
+![五种输入及资源性质，圆圈为抽取显示的原图顶点，实线为本次计算](results/dellanno-properties-20261226/properties.png)
+
+## 最优态何时与减光子态重合
+
+用式 (9)、(23)，相位 φ=π、θ=0。将输入和资源的高斯因子一起缩放进求积权重，余下多项式每维次数不超过 8，5×5 Gauss–Hermite 即可积分。和旧 64×64 方法按 5 种输入、4 种资源、31 个 r 比较，最大差 9.45×10⁻⁷ 以内。相干态位移的相位在乘积中消去。压缩量 s=0.8，加光子相干态振幅 β=0.3。
+
+令 z=e^(−2r)|λ|²，将 1、z、(1−z)² 分别积分得 A、B、C。保真度为 A cos²δ+B sin(2δ)+C sin²δ。B 非负，θ=0 可实现最大交叉项。最大值为二阶实对称矩阵的最大特征值，最优角为 atan2(2B,A−C)/2。四个参照的角依次为 0、π/2、π/2−atan(tanh r)、atan(tanh r)。因此最优值在每个 r 都不低于任一参照。r 趋向无穷时 z 趋零，所有资源保真度都趋于 1。
+
+对最优角与减光子角的差求根。[扫描表](results/dellanno-properties-20261226/grid.csv)按 0.005 取点。增益在相等处相切，网格中最小正值不能排除精确相等。
+
+| 输入 | 相对双模真空的网格峰值 | 与减光子相等的 r | 相对减光子回升峰值 |
+|---|---:|---:|---:|
+| 相干 | 30.902% | 0.549306 | 1.701% |
+| 压缩真空 | 34.175% | 0.656397 | 2.428% |
+| 单光子 | 53.709% | 0.696464 | 3.594% |
+| 加光子相干 | 44.950% | 0.681883 | 3.250% |
+| 压缩单光子 | 35.052% | 0.866194 | 3.802% |
+
+## 三种资源性质
+
+双模压缩后的同数分量为 sech(r) 乘以 (cosδ−t sinδ)tⁿ+n(1−t²)sinδ tⁿ⁻¹，其中 t=tanh r，n=0 时第二项为零。平方后计算单模熵。图 2 在 r=0、δ=π/4 的峰为 1，按 bit 计。熵在 r≤1 截到 160 项，加减光子谱相差一个空位，熵最大差 1.34×10⁻¹⁵ bit 以内。式 (28) 同时撤掉两态共同的压缩，将匹配协方差的高斯态化成两路热态，用 48 项求迹，另用特征函数独立积分。式 (29) 写成 (1−u²)(cosδ+u sinδ)²，u=tanh(s−r)，取正驻点，数值最大化复核差小于 10⁻⁹。
+
+[资源表](results/dellanno-properties-20261226/resources.csv)中 r=1，减光子的纠缠熵 3.53444 bit 和非高斯度 0.15487 均高于相干输入最优态的 3.33403 和 0.02945，重叠却只有 0.90999，对方为 0.97749。保真度也从最优的 0.928233 降至 0.914117。单光子同样从 0.810575 降至 0.793452。
+
+摘要和第 VIII 节对三种性质的解释有图 9–11 支持。另在三量共有的 201 个 r 上逐一检查，四种常规参照中，没有一种在三量都不低的同时至少一项更高。此项为本地补充。论文没有定义三量的联合权重或距离，无法据此认定唯一的联合最优解。原图比较固定 r，各态的平均光子数不同，结论不外推到等能量比较。
+
+## 原图吻合但文字需要限定的地方
+
+- **矛盾**。第 6 页图 6 的 125 点本身通过。若将等权 Bell 态优于其他资源理解为对每个 r 都成立，相干输入 r=0.5 时等权仅 0.783936，减光子 0.830210，差 −0.046275。逐点优化达 0.830872。第 5 页所述加光子对高斯资源的小幅改善，在压缩真空输入下能观察到，相干输入 601 点均没有。
+- **矛盾**。第 3 页图 1 的压缩数态并非在整个 0<r<1 纠缠熵最高。交点在 0.963477 附近，原图 r≈0.999495 的数态 3.526877 已低于减光子的 3.532942。图 1 和图 2 II 的 889 个坐标最大差不超过 0.000067。此处与图 6 的固定态均不改变论文主张的逐输入优化结果。
+- **矛盾**。图 8 图注漏写相对增益分母，直接用绝对差只能匹配 1000/3005 和 1372/3005。第 8 页把两个最优角的极限写成 1，式 (25)、(26) 中趋于 1 的是反正切的自变量，角为 π/8，与紧接着给出的态一致。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/dellanno_nongaussian_teleportation.py)及[测试](tests/test_dellanno_nongaussian_teleportation.py)。
+在 directions/control 下使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2。[程序](scripts/dellanno_properties.py)默认读[归档坐标](results/dellanno-properties-20261226/vertices.json)，另可传入 `--source 解包目录` 从原始 EPS 重取。[测试](tests/test_dellanno_properties.py) · [分曲线误差和交点](results/dellanno-properties-20261226/metrics.json)
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/dellanno_nongaussian_teleportation.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_dellanno_nongaussian_teleportation.py
+.venv/bin/python -B scripts/dellanno_properties.py --plot --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_dellanno*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/dellanno-nongaussian-teleportation-20261220/metrics.json)用于追溯，旧结论已由本页更新。

@@ -4350,6 +4350,74 @@ Eq. (26).
 
 
 
+## [dellanno_properties.py](scripts/dellanno_properties.py)
+
+Dell'Anno et al. (0706.3701v1), unit-gain teleportation and pure resources.
+
+### `extract(source)`
+
+
+
+### `matrix(inp, r)`
+
+
+
+### `optimal(m)`
+
+
+
+### `fixed(m, d)`
+
+
+
+### `angle(kind, r)`
+
+
+
+### `probabilities(r, d, cutoff=160)`
+
+Squared Schmidt amplitudes for S(-r)(cos d |00> + sin d |11>).
+
+### `entropy(r, d, cutoff=160)`
+
+
+
+### `non_gaussian(d)`
+
+Eq. (28), undo common squeezing and diagonalize the reference covariance.
+
+### `affinity(d)`
+
+
+
+### `compute(fig, key, x)`
+
+
+
+### `compare(vertices)`
+
+
+
+### `scan()`
+
+
+
+### `diagnostics()`
+
+
+
+### `diagnostics.properties(name)`
+
+
+
+### `plot_curves(out, rows)`
+
+
+
+### `run(output, source=None, plot=False)`
+
+
+
 ## [dense_baselines.py](scripts/dense_baselines.py)
 
 Braunstein--Kimble single-mode baselines, in nat/use (no training).
