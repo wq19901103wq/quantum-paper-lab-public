@@ -9400,6 +9400,26 @@ Replay Fig. 4b actions with matched loading noise, changing feedback or step 24 
 
 核对查表数组与原始轨迹，回放五种条件，导出逐种子奖励。
 
+## [mot_reference.py](scripts/mot_reference.py)
+
+Fig. 5a frozen fast-drift policies normalized by three explicitly different references.
+
+### `rules(peak, mode, rate, offsets)`
+
+Keep the same loading peak when isolating the effect of compensating only the drift.
+
+### `rules.command(value)`
+
+
+
+### `normalized(value, reference, zero_value, zero_reference)`
+
+
+
+### `run(source, out)`
+
+
+
 ## [mot_replay_storage.py](scripts/mot_replay_storage.py)
 
 Lossless episode storage for MOT replay; sampling remains in mot.Replay.

@@ -4,6 +4,8 @@
 
 [原文第 7 页图 5a](https://doi.org/10.1038/s41467-024-52775-8) · [事先约定](results/mot-expectation-20261226/protocol.md) · [逐档上下界](results/mot-expectation-20261226/bounds.csv) · [抽样汇总](results/mot-expectation-20261226/metrics.json) · [运行记录](results/mot-expectation-20261226/run.json)
 
+[参考动作归一化对照](MOT_REFERENCE_COMPARISON.md)表明，若另除以随漂移变化的参考奖励，比值可能明显改变，不能继续直接套用下表的上界。
+
 ## 曲线和上界分别告诉我们什么
 
 正文称低于 0.33 Γ/万回合时可以保持接近最优策略。图例写 0.33。按 Γ/(2π) 为 6.063 MHz，[图中另一组相容的漂移输入](MOT_TIMING_COMPARISON.md)为每万回合 2 MHz，即 0.3298697 Γ，严格小于 0.33。两种输入在最后 17 回合的绝对偏移都在 [21.99680, 22.00869] MHz 内。快档已到平台，按 ±30 MHz 和 ±5Γ 两种读法取绝对值范围 [30, 30.315] MHz。整数 MHz 是从图线推断的，尚无作者确认。

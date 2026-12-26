@@ -10108,6 +10108,16 @@
    "topic_ids": [
     "quantum-control"
    ]
+  },
+  {
+   "id": "mot-reference-comparison",
+   "path": "directions/control/MOT_REFERENCE_COMPARISON.md",
+   "title": "磁光阱图 5a 的参考动作与奖励归一化",
+   "category": "implementation",
+   "summary": "检查两种偏移解释下三种参考动作，保留负向两个零分母。",
+   "topic_ids": [
+    "quantum-control"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -17236,7 +17246,8 @@
     "mot-timing-comparison",
     "mot-adaptation-comparison",
     "mot-slow-comparison",
-    "mot-expectation-comparison"
+    "mot-expectation-comparison",
+    "mot-reference-comparison"
    ],
    "relations": [
     {
@@ -17258,7 +17269,8 @@
       "mot-timing-comparison",
       "mot-adaptation-comparison",
       "mot-slow-comparison",
-      "mot-expectation-comparison"
+      "mot-expectation-comparison",
+      "mot-reference-comparison"
      ]
     },
     {
@@ -17769,6 +17781,14 @@
      "reason": "按发布版物理模型求图 5a 六个非零档在两种偏移解释下的末段期望奖励上界，另取 8,192 回合评估无漂移策略。",
      "document_ids": [
       "mot-expectation-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-mot-reference",
+     "reason": "检查两种偏移解释下三种参考动作，保留负向两个零分母。",
+     "document_ids": [
+      "mot-reference-comparison"
      ]
     }
    ]

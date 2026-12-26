@@ -1,0 +1,61 @@
+{
+  "experiment": {
+    "id": "control-mot-reference",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/mot_reference.py",
+    "scope": "检查两种偏移解释下三种参考动作，保留负向两个零分母。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "https://www.nature.com/articles/s41467-024-52775-8",
+  "paper_reproduced": false,
+  "scope": "检查两种偏移解释下三种参考动作，保留负向两个零分母。",
+  "result": "替换模式 +0.82 的冻结末态奖励比为 0.22836，参考动作补偿漂移后为 0.99377，原图为 0.95752。−0.82 同一规则下为 0.58521，原图为 1.02565。",
+  "limitations": "分母的选法仍待确认。",
+  "command": [
+    "python",
+    "-B",
+    "scripts/mot_reference.py",
+    "--source",
+    "<MOT_SOURCE>",
+    "--out",
+    "<out>"
+  ],
+  "inputs": [
+    "control-mot-fig5a-init",
+    "control-mot-adaptation",
+    "control-mot-timing"
+  ],
+  "author_commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
+  "environment": "Python 3.11.15, NumPy 1.26.4, SciPy 1.12.0, PyTorch 2.7.1, h5py 3.16.0",
+  "sha256": {
+    "scripts/mot.py": "40e8f97bf47525ab1b92f9c7d9a5c3773b810539e967a2a520e45c26a50f5553",
+    "scripts/run_mot.py": "1917a135295932a406b86bcd2f9e87d087d1ab2da011e3c844a7e7ccab6089a4",
+    "scripts/mot_limits.py": "61bcc2711d4811343113dc8509556073c090f6771de84039fcdf8fa020f0ebc8",
+    "scripts/mot_adaptation.py": "274de8f809211a7db93cb6fe4247b51887c2976357a2b291b41ba51c6660dbfe",
+    "scripts/mot_fig5a_compare.py": "cfdd01537e86dd6d5e2f893a6a78ee59fb5d46f00dab514f70374ae3710e7426",
+    "results/mot-adaptation-20261226/paired.csv": "ee623f3b70dbb8dfb51884e8679a0a944c4ff734de48f57a0d49d7152676bf38",
+    "results/mot-adaptation-20261226/actions.npz": "175163ba1acb886724b658f6ca827359618090738a6b09b4cead673c390054a7",
+    "results/mot-fig5a-20261211/drift-and-paper-curves.csv": "ec5586c11a4fad01f9991b380e18322df6f5d41efdee663ea578ec8c26b8d0e9",
+    "results/mot-fig5a-init-20261224/evaluations/episode-000200.json": "a242844c74e661037e53faabd91184f233c85dd7280da431fd0c3449aedfb954",
+    "scripts/mot_reference.py": "24a4fb1c6b858f2c24d037fabe94bfe4690ce485d42a56a627ab49ee30308126",
+    "tests/test_mot_reference.py": "1091144d2e03febe5064e5d5bb9ae4df719419db4e47101317e5fef2cf7c0cd7",
+    "results/mot-reference-20261226/metrics.json": "94454caf4c2afb8201631a79f0b8f7de1a995a0b70bc6231b89c14dc83060dd2",
+    "results/mot-reference-20261226/protocol.md": "9585dd6359b8d7d1d5387481ae37808185e316a7c6174eb95aae233d489a4613",
+    "results/mot-reference-20261226/trials.csv": "2dbcd8d8156fc7cf133c6b52dc89d032a997070c1e88af61b7ab1d6de63d9bdb"
+  },
+  "data_sha256": {
+    "LUT_L.npy": "d1c833910b426fed625795d14e0d715a0031a7c98ae58193c263c52b21909fac",
+    "LUT_T.npy": "e442dfe2e4d7f0ff7b0f1e3d5cc0bed94a87d541f99a8777f7e9d038e95c4c43",
+    "N_max.npy": "0c345ddaa46d8d3680eaf1a595ff7ff0769195c21c813a81f545194b78e0e0ee",
+    "det_L.npy": "0a284a3ec085ceee6f23442716a876d7600d98b6348b42068e6cdaa2c3c9418a",
+    "det_T.npy": "fa7e6d8c530c8dfef624bf0f11eb6cf78fcad8230d1b695757188599458a686c"
+  },
+  "supplement_sha256": {
+    "41467_2024_52775_MOESM1_ESM.pdf": "f6ffcd1597145fecaef28667c7a08ac31c7bfa714a06f7ab867cb9620dba1c75",
+    "41467_2024_52775_MOESM2_ESM.pdf": "90947693c504a59b765d3f43191f3b1c606504ead212a4acf7cd7f21510a825a"
+  }
+}
