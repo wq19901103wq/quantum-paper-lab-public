@@ -10,10 +10,16 @@ import sys
 
 import numpy as np
 
+import yan_mlp_d5 as d5
 from yan_mlp_large_compare import CONFIG, SIG, Y, SEEDS, percentage, read, validate_counts
 
 HERE = Path(__file__).resolve().parents[1]/'results/yan-mlp-scale-20261226'
 AXES = {100000: Y, 500000: dict(mean=150.629593, min=154.59857, max=148.49167, MWPM=Y['MWPM'])}
+D5_HERE = HERE.with_name('yan-mlp-scale-d5-20261227')
+D5_AXES = {100000: d5.Y, 500000: dict(mean=74.206026+.37422*130.764253, min=125.059156,
+                                    max=125.059156-.37422*9.051577, MWPM=d5.Y['MWPM'])}
+D5_LARGE = dict(seed=20261102, shots=500000,
+                xy_sha256='ba12a5507eec88574c9577870a35fa767fafd68306f12a056743b0d952738498')
 SPLITS = ('selection', 'final')
 
 
@@ -63,14 +69,20 @@ def crossover(paired):
             < paired['100k_minus_mwpm']['error_count_delta'])
 
 
-def compare(size, actual, mwpm):
+def above_matching(paired):
+    return (paired['500k_minus_100k']['error_count_delta'] < 0
+            < paired['500k_minus_mwpm']['error_count_delta'])
+
+
+def compare(size, actual, mwpm, distance=3):
+    axis, pct = (D5_AXES, d5.percentage) if distance == 5 else (AXES, percentage)
     rows = []
     for key, value in [('mean', mean(actual)), ('min', min(actual)), ('max', max(actual)), ('MWPM', mwpm)]:
-        y = AXES[size][key]
-        q = percentage(y)
+        y = axis[size][key]
+        q = pct(y)
         tolerance = None
         if key in ('mean', 'MWPM'):
-            tolerance = percentage(y-.5)-q + 3*math.sqrt(2*q*(100-q)/50000)
+            tolerance = pct(y-.5)-q + 3*math.sqrt(2*q*(100-q)/50000)
         rows.append(dict(shots=size, metric=key, paper_pct=q, local_pct=value, delta_pp=value-q,
                          tolerance_pp=tolerance, within=abs(value-q) <= tolerance if tolerance else None))
     return rows
@@ -88,7 +100,8 @@ def replay(source, folder, size, sig):
                                                      'train_yan_scale.py') else Path(__file__).with_name(k))
         if large.sha(path) != digest:
             raise ValueError('source changed: '+k)
-    c = q.make_surface_code_circuit(3, 3, .005)
+    d = sig['train']['d']
+    c = q.make_surface_code_circuit(d, d, .005)
     matcher = pymatching.Matching.from_detector_error_model(c.detector_error_model(decompose_errors=True))
     data = {}
     for name, ref in sig['data'].items():
@@ -97,7 +110,7 @@ def replay(source, folder, size, sig):
             raise ValueError('raw samples differ')
         if name != 'train':
             data[name] = (torch.tensor(x).float(), torch.tensor(y).float()), matcher.decode_batch(x)
-    model = q.MLPDecoder(24, ratio=1.).to(sig['device'])
+    model = q.MLPDecoder(c.num_detectors, ratio=1.).to(sig['device'])
     for seed in SEEDS:
         job = folder/f'mlp-seed{seed}'
         state = torch.load(job/'checkpoint.pt', map_location='cpu', weights_only=True)
@@ -114,18 +127,23 @@ def replay(source, folder, size, sig):
                     raise ValueError('best weights, labels or baseline differ')
 
 
-def summarize(root, source=None):
+def summarize(root, source=None, distance=3):
     from run_author_neural import comparison
+    if distance not in (3, 5):
+        raise ValueError('unknown distance')
+    config, reference = (CONFIG, SIG['data']) if distance == 3 else (d5.CONFIG, d5.DATA)
+    large_train = (read(HERE.parent/'yan-lookup-20261226/metrics.json')['data']['train500000']
+                   if distance == 3 else D5_LARGE)
     sigs, rows, runs, common = {}, [], [], {}
     wrong = {name: {} for name in SPLITS}
-    for size in AXES:
+    for size in (100000, 500000):
         folder = root/str(size)
         sig = sigs[size] = read(folder/'signature.json')
         if (sig['source'] != SIG['source'] or sig['seeds'] != SEEDS
-                or sig['train'] != dict(CONFIG['train'], train_size=size)
-                or sig['parameters'] != CONFIG['parameters'] or sig['architecture'] != CONFIG['architecture']
-                or any(sig['data'][k] != SIG['data'][k] for k in SPLITS)
-                or (sig['data']['train']['seed'], sig['data']['train']['shots']) != (20261102, size)):
+                or sig['train'] != dict(config['train'], train_size=size)
+                or sig['parameters'] != config['parameters'] or sig['architecture'] != config['architecture']
+                or any(sig['data'][k] != reference[k] for k in SPLITS)
+                or sig['data']['train'] != (reference['train'] if size == 100000 else large_train)):
             raise ValueError('different data, architecture or budget')
         if source:
             replay(source, folder, size, sig)
@@ -140,7 +158,7 @@ def summarize(root, source=None):
                 raise ValueError('wrong selection')
             for split in SPLITS:
                 counts = rec['sets'][split]
-                validate_counts(counts, SIG['data'][split]['mwpm_errors'])
+                validate_counts(counts, reference[split]['mwpm_errors'])
                 with np.load(job/(split+'.npz')) as f:
                     y, pred, base = f['Y'], f['neural'], f['mwpm']
                 if (any(a.shape != (50000, 1) or not np.isin(a, [0, 1]).all() for a in (y, pred, base))
@@ -155,28 +173,38 @@ def summarize(root, source=None):
         for name in SPLITS:
             wrong[name][size] = np.stack(wrong[name][size])
         rows.extend(compare(size, [r['selection_pct'] for r in runs if r['shots']==size],
-                            float(100*wrong['selection']['mwpm'].mean())))
+                            float(100*wrong['selection']['mwpm'].mean()), distance))
     if any(sigs[100000][k] != sigs[500000][k] for k in ('device', 'versions', 'files')):
         raise ValueError('different device or implementation')
-    lookup = read(HERE.parent/'yan-lookup-20261226/metrics.json')['data']
-    if any(sigs[s]['data']['train'] != lookup[k] for s, k in [(100000,'train'), (500000,'train500000')]):
-        raise ValueError('wrong training samples')
     paired = {name: differences(err) for name, err in wrong.items()}
-    return dict(paper_reproduced=False, runs=runs, comparison=rows, paired=paired,
-                crossover={name: crossover(d) for name, d in paired.items()})
+    result = dict(paper_reproduced=False, runs=runs, comparison=rows, paired=paired,
+                  crossover={name: crossover(d) for name, d in paired.items()})
+    if distance == 5:
+        # Compare with the same device and training budget at d=3, not its earlier CPU run.
+        prev = read(HERE/'100000/signature.json')
+        if any(prev[k] != sigs[100000][k] for k in ('device', 'versions')):
+            raise ValueError('different platform for distance comparison')
+        smaller = summarize(HERE)
+        result['above_matching'] = {name: above_matching(d) for name, d in paired.items()}
+        result['distance_pattern'] = {k: smaller['crossover'][k] and result['above_matching'][k]
+                                      for k in SPLITS}
+    return result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data', type=Path, default=HERE)
+    parser.add_argument('--distance', type=int, choices=[3, 5], default=3)
+    parser.add_argument('--data', type=Path)
     parser.add_argument('--source', type=Path, help='Also audit the full original checkpoints')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    result = summarize(args.data, args.source)
+    result = summarize(args.data or (D5_HERE if args.distance == 5 else HERE), args.source, args.distance)
     args.out.mkdir(exist_ok=True, parents=True)
     (args.out/'metrics.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+'\n')
     with (args.out/'comparison.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=result['comparison'][0], lineterminator='\n')
         writer.writeheader()
         writer.writerows(result['comparison'])
-    print(result['crossover'])
+    print('crossover', result['crossover'])
+    if args.distance == 5:
+        print('distance pattern', result['distance_pattern'])

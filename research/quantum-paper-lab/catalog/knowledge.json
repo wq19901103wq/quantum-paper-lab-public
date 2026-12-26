@@ -10142,6 +10142,18 @@
     "noise-qec",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "yan-mlp-scale-d5-comparison",
+   "path": "directions/qec/YAN_MLP_SCALE_D5_COMPARISON.md",
+   "title": "Yan 图 3a 的两个码距与两档训练规模",
+   "category": "implementation",
+   "summary": "图 3a 码距 5 的两档 Large MLP 各三次整批训练。与码距 3 比较相对匹配的排序，按两档都见过、只有一档见过和都没见过划分同一批输入。",
+   "topic_ids": [
+    "neural-decoding",
+    "noise-qec",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -13904,7 +13916,8 @@
     "yan-figure3-mwpm-comparison",
     "graphqec-d7-endpoint-comparison",
     "yan-lookup-comparison",
-    "yan-mlp-scale-comparison"
+    "yan-mlp-scale-comparison",
+    "yan-mlp-scale-d5-comparison"
    ],
    "relations": [
     {
@@ -14217,6 +14230,14 @@
      "reason": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。",
      "document_ids": [
       "yan-mlp-scale-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-mlp-scale-d5",
+     "reason": "图 3a 码距 5 的两档 Large MLP 各三次整批训练。与码距 3 比较相对匹配的排序，按两档都见过、只有一档见过和都没见过划分同一批输入。",
+     "document_ids": [
+      "yan-mlp-scale-d5-comparison"
      ]
     }
    ]
@@ -14540,7 +14561,8 @@
     "sivak-speed-order-comparison",
     "lahiri-tools-comparison",
     "yan-lookup-comparison",
-    "yan-mlp-scale-comparison"
+    "yan-mlp-scale-comparison",
+    "yan-mlp-scale-d5-comparison"
    ],
    "relations": [
     {
@@ -16185,6 +16207,14 @@
      "reason": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。",
      "document_ids": [
       "yan-mlp-scale-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-mlp-scale-d5",
+     "reason": "图 3a 码距 5 的两档 Large MLP 各三次整批训练。与码距 3 比较相对匹配的排序，按两档都见过、只有一档见过和都没见过划分同一批输入。",
+     "document_ids": [
+      "yan-mlp-scale-d5-comparison"
      ]
     }
    ]
@@ -18572,7 +18602,8 @@
     "eisert-switch-comparison",
     "fujii-lag-comparison",
     "yan-lookup-comparison",
-    "yan-mlp-scale-comparison"
+    "yan-mlp-scale-comparison",
+    "yan-mlp-scale-d5-comparison"
    ],
    "relations": [
     {
@@ -21511,6 +21542,14 @@
      "reason": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。",
      "document_ids": [
       "yan-mlp-scale-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-mlp-scale-d5",
+     "reason": "图 3a 码距 5 的两档 Large MLP 各三次整批训练。与码距 3 比较相对匹配的排序，按两档都见过、只有一档见过和都没见过划分同一批输入。",
+     "document_ids": [
+      "yan-mlp-scale-d5-comparison"
      ]
     }
    ]

@@ -18960,7 +18960,7 @@ Yan et al. Fig. 3a, d=3, Large CNN. Retain one atomic epoch checkpoint per seed.
 
 ## [train_yan_scale.py](scripts/train_yan_scale.py)
 
-Yan Fig. 3a, d=3. Matched full batches on both sides of the MLP crossover.
+Yan Fig. 3a, d=3 and d=5. Matched full batches at both MLP training sizes.
 
 ### `batches(pair, size, device, shuffle=False)`
 
@@ -19681,7 +19681,11 @@ Per-shot mean over fixed seeds, then pair methods on the same 50,000 shots.
 
 
 
-### `compare(size, actual, mwpm)`
+### `above_matching(paired)`
+
+
+
+### `compare(size, actual, mwpm, distance=3)`
 
 
 
@@ -19689,7 +19693,35 @@ Per-shot mean over fixed seeds, then pair methods on the same 50,000 shots.
 
 Verify the actual best weights and all saved predictions on the training device.
 
-### `summarize(root, source=None)`
+### `summarize(root, source=None, distance=3)`
+
+
+
+## [yan_scale_overlap.py](scripts/yan_scale_overlap.py)
+
+On fixed detector inputs, split the LER change by membership in BOTH training sets.
+
+### `samples(c, ref)`
+
+
+
+### `keys(x)`
+
+
+
+### `membership(inputs, small, large)`
+
+
+
+### `contributions(group, wrong, mwpm)`
+
+
+
+### `population(c, trains, tests)`
+
+Use the complete d=3 channel, checking all six predictions on the sampled inputs.
+
+### `analyze(distance, root)`
 
 
 

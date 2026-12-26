@@ -16,10 +16,10 @@ from qec_decoder.train import CosineWarmupSchedule, train_decoder
 from train_yan_scale import batches, large, runner
 
 
-def trial(device):
+def trial(device, d=3):
     torch.set_num_threads(2)
     torch.manual_seed(781)
-    x, y = q.make_surface_code_circuit(3, 3, .005).compile_detector_sampler(seed=56129).sample(
+    x, y = q.make_surface_code_circuit(d, d, .005).compile_detector_sampler(seed=56129).sample(
         21, separate_observables=True)
     data = torch.tensor(x).float(), torch.tensor(y).float()
     loader = list(batches(data, 8, device, True))
@@ -27,13 +27,14 @@ def trial(device):
     return loader, CosineWarmupSchedule(.0005, 5, 80, .000001, 2)
 
 
-def test_full_batch_vs_author(tmp_path):
-    loader, schedule = trial('cpu')
-    src = q.MLPDecoder(24, ratio=1.)
+@pytest.mark.parametrize('d, parameters', [(3, 12648449), (5, 12746753)])
+def test_full_batch_vs_author(tmp_path, d, parameters):
+    loader, schedule = trial('cpu', d)
+    src = q.MLPDecoder(loader[0][0].shape[1], ratio=1.)
     model = copy.deepcopy(src)
-    config = q.make_benchmark_config('mlp', d=3, r=3, ratio=1., epochs=1, max_epochs=1,
+    config = q.make_benchmark_config('mlp', d=d, r=d, ratio=1., epochs=1, max_epochs=1,
                                     batch_size=8, num_workers=0, save_dir=str(tmp_path), log_dir=None)
-    assert q.count_parameters(src) == 12648449 and config.weight_decay == .0001
+    assert q.count_parameters(src) == parameters and config.weight_decay == .0001
     rng = torch.get_rng_state()
     result = train_decoder(src, loader, loader, config)
     torch.set_rng_state(rng)

@@ -5638,6 +5638,13 @@
    "environment": ".venv",
    "script": "scripts/yan_scale_population.py",
    "scope": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。"
+  },
+  {
+   "id": "qec-yan-mlp-scale-d5",
+   "direction": "qec",
+   "environment": ".venv",
+   "script": "scripts/yan_scale.py",
+   "scope": "图 3a 码距 5 的两档 Large MLP 各三次整批训练。与码距 3 比较相对匹配的排序，按两档都见过、只有一档见过和都没见过划分同一批输入。"
   }
  ]
 }

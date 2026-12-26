@@ -9215,6 +9215,16 @@
    "metrics_path": "directions/qec/results/yan-mlp-scale-20261226/population/metrics.json",
    "run_path": "directions/qec/results/yan-mlp-scale-20261226/population/run.json",
    "paper_reproduced": false
+  },
+  {
+   "id": "qec-yan-mlp-scale-d5",
+   "direction": "qec",
+   "title": "Yan 图 3a 的两个码距与两档训练规模",
+   "summary": "码距 5 的 Large MLP 从十万条扩到五十万条，选模错误率均值从 8.86933% 降到 3.24400%，分别比原图高 1.35265、0.67611 个百分点。独立测试从 9.24200% 降至 3.38533%，仍高于匹配的 1.46800%。",
+   "limitations": "码距 5 的两档绝对均值均超差，三次共享测试输入。扩样同时增加更新次数，作者种子未知。两档只覆盖小规模 MLP 对照，结构化模型的饱和与 INT4 准确率和延迟仍未决。",
+   "metrics_path": "directions/qec/results/yan-mlp-scale-d5-20261227/metrics.json",
+   "run_path": "directions/qec/results/yan-mlp-scale-d5-20261227/run.json",
+   "paper_reproduced": false
   }
  ]
 }

@@ -1,4 +1,4 @@
-"""Yan Fig. 3a, d=3. Matched full batches on both sides of the MLP crossover."""
+"""Yan Fig. 3a, d=3 and d=5. Matched full batches at both MLP training sizes."""
 import argparse
 import copy
 from dataclasses import asdict
@@ -31,7 +31,7 @@ def train(q, cfg, sets, baseline, seed, device, job):
     from qec_decoder.train import CosineWarmupSchedule
 
     torch.manual_seed(seed)
-    model = q.MLPDecoder(24, ratio=cfg.ratio).to(device)
+    model = q.MLPDecoder(sets['train'][0].shape[1], ratio=cfg.ratio).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     updates = math.ceil(cfg.train_size / (cfg.batch_size * cfg.accumulation_steps))
     schedule = CosineWarmupSchedule(cfg.lr, cfg.scheduler.warmup_epochs,
@@ -84,7 +84,9 @@ def main():
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--device', choices=['cpu', 'mps'], default='mps')
+    parser.add_argument('--distance', type=int, choices=[3, 5], default=3)
     args = parser.parse_args()
+    d = args.distance
     args.output.mkdir(parents=True, exist_ok=True)
     lock = (args.output/'.lock').open('a')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -100,15 +102,19 @@ def main():
     torch.set_num_threads(2)
     sys.path.insert(0, str(source))
     import qec_decoder as q
-    model = q.MLPDecoder(24, ratio=1.)
-    if q.count_parameters(model) != 12648449:
+    circuit = q.make_surface_code_circuit(d, d, .005)
+    expected = reference['data']
+    if d == 5:
+        from yan_mlp_d5 import DATA
+        expected = DATA
+    model = q.MLPDecoder(circuit.num_detectors, ratio=1.)
+    if circuit.num_detectors != d*(d*d-1) or q.count_parameters(model) != {3:12648449, 5:12746753}[d]:
         raise ValueError('expected Table 4 Large')
-    circuit = q.make_surface_code_circuit(3, 3, .005)
     matcher = pymatching.Matching.from_detector_error_model(circuit.detector_error_model(decompose_errors=True))
     for size in (500000, 100000):
         out = args.output / str(size)
         out.mkdir(exist_ok=True)
-        cfg = q.make_benchmark_config('mlp', d=3, r=3, ratio=1., train_size=size, num_workers=0)
+        cfg = q.make_benchmark_config('mlp', d=d, r=d, ratio=1., train_size=size, num_workers=0)
         sets, baseline, data = {}, {}, {}
         for i, name in enumerate(('train', 'selection', 'final')):
             seed = 20261102 + i
@@ -120,8 +126,8 @@ def main():
             if i:
                 baseline[name] = matcher.decode_batch(x)
                 data[name]['mwpm_errors'] = int(np.count_nonzero(baseline[name] != y))
-            if (i or size == 100000) and data[name] != reference['data'][name]:
-                raise ValueError('samples differ from the 100k comparison')
+            if (i or size == 100000) and data[name] != expected[name]:
+                raise ValueError('samples differ from the reference at this distance')
         signature = dict(source=large.REV, train=asdict(cfg), architecture=model.get_arch_info(),
                          parameters=q.count_parameters(model), seeds=list(large.SEEDS), device=args.device,
                          versions={p: importlib.metadata.version(p) for p in reference['versions']},
