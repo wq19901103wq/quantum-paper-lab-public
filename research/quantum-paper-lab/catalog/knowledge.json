@@ -10067,6 +10067,17 @@
    "topic_ids": [
     "quantum-control"
    ]
+  },
+  {
+   "id": "fujii-lag-comparison",
+   "path": "directions/control/FUJII_LAG_COMPARISON.md",
+   "title": "Fujii 与 Nakajima 图 4c 的时间曲线与表 II",
+   "category": "implementation",
+   "summary": "核对图 4c 的时间曲线、相图和表 II 的六例误差，沿用原训练。",
+   "topic_ids": [
+    "quantum-machine-learning",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -13236,7 +13247,8 @@
     "fujii-mg-comparison",
     "fujii-phase-comparison",
     "schuld-iris-comparison",
-    "schuld-population-comparison"
+    "schuld-population-comparison",
+    "fujii-lag-comparison"
    ],
    "relations": [
     {
@@ -13366,6 +13378,14 @@
      "reason": "固定全体标准化，对 Iris 第 2、3 类与图 4 同心圆的所有 80/20 划分计数，比较基线、先映射与复制态。",
      "document_ids": [
       "schuld-population-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-fujii-lag",
+     "reason": "核对图 4c 的时间曲线、相图和表 II 的六例误差，沿用原训练。",
+     "document_ids": [
+      "fujii-lag-comparison"
      ]
     }
    ]
@@ -18361,7 +18381,8 @@
     "lahiri-tools-comparison",
     "snap-seeds-comparison",
     "schuld-population-comparison",
-    "eisert-switch-comparison"
+    "eisert-switch-comparison",
+    "fujii-lag-comparison"
    ],
    "relations": [
     {
@@ -21260,6 +21281,14 @@
      "reason": "八振子环与开链的无损曲线、线性开关与峰值规则、传播距离、两种温度单位下的马尔可夫参照。",
      "document_ids": [
       "eisert-switch-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-fujii-lag",
+     "reason": "核对图 4c 的时间曲线、相图和表 II 的六例误差，沿用原训练。",
+     "document_ids": [
+      "fujii-lag-comparison"
      ]
     }
    ]

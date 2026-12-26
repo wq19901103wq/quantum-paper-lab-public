@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-fujii-lag",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/fujii_lag.py",
+    "scope": "核对图 4c 的时间曲线、相图和表 II 的六例误差，沿用原训练。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "核对图 4c 的时间曲线、相图和表 II 的六例误差，沿用原训练。",
+  "result": "延迟 17 的案例 2 和 4，仅用前半段时间曲线得到的全段 NMSE 下界为 0.03351 和 0.02557，超过表 II 的 0.025 和 0.017。",
+  "limitations": "原图重算，假定各坐标误差不超过 0.002。图表取例和计分是否一致仍未决。",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/fujii_lag.py",
+    "--figure",
+    "<figure3.pdf>",
+    "--out",
+    "<out>"
+  ],
+  "inputs": [
+    "control-fujii-mg",
+    "control-fujii-phase"
+  ],
+  "source": "https://arxiv.org/e-print/1602.08159v2",
+  "figure_sha256": "82161f7870ad3a1cabd8741295e7b9cefd6ea99b51961f0152830016969b635d",
+  "environment": "Python 3.11.15, NumPy 1.26.4, SciPy 1.12.0",
+  "sha256": {
+    "scripts/fujii_lag.py": "15f35eb9ee60f65024894d5d452e9252e15a3a743e8eaa46a82d61739f62be98",
+    "scripts/fujii_phase.py": "c936547c7296a401bc1f6fa4e1f9e268909430de223b1ea4c5a0e8c40d14158b",
+    "scripts/fujii_mg.py": "0c5553108c6c913097c5fdc32335bd3bb09c0fcd1d48bd911bac94e3f084cdbf",
+    "scripts/fujii_narma.py": "01904cd9bb7f9384c716f7b6200ad888be943f4c55b010fec3d46ad383f1aa68",
+    "tests/test_fujii_lag.py": "dc0f68e3c71881183a776641875591c9a745efd8cee24a798a93e07b08434982",
+    "results/fujii-phase-20261222/reference.csv": "3aa9fac881391d4bad1035cd1263f009ca5a73ddb539142b71773e88ff059cfb",
+    "results/fujii-mg-20261220/trajectories.csv": "00827751dc59e44daa086bcbc5611e74e60f4be364d2188ef602bbd4db9cb5f9",
+    "results/fujii-mg-20261220/metrics.json": "f603e5acfc76fa2ca842618f99685810364e89767f5f1005d50a7ec905e02c26",
+    "results/fujii-lag-20261226/metrics.json": "b8b892d8c2b69bf63b451976f7c81a9cbdde8f423bf2f8a7c3bad15506191eec",
+    "results/fujii-lag-20261226/protocol.md": "387edba964edb5c903617a5a3b3a64341bb623a70bbd15c33ac7f140c5f90eca",
+    "results/fujii-lag-20261226/segments.json": "3e8192c73c049a88b7ea526995ee8b0fa95e030860f5e257c45a27bd741ad520",
+    "results/fujii-lag-20261226/time.csv": "ac904ee8cdad9abfaaa5f8b04926e7704fcbe9c19b501628c97e65bcd348a454"
+  }
+}

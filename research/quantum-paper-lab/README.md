@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Fujii 与 Nakajima 图 4c 的时间曲线与表 II](directions/control/FUJII_LAG_COMPARISON.md)。延迟 17 的案例 2 和 4，仅用前半段时间曲线得到的全段 NMSE 下界为 0.03351 和 0.02557，超过表 II 的 0.025 和 0.017。原图重算，假定各坐标误差不超过 0.002。图表取例和计分是否一致仍未决。
+
 [磁光阱图 5a 的回合计数和漂移单位](directions/control/MOT_TIMING_COMPARISON.md)。图 5a 的 4,226 个奖励路径端点全部与从第 1,200 回合起每 210 回合一个位置相容。按图例给出的漂移速率通过 587/973 点，按整数 MHz 推断通过 971/973 点。原图推断，作者未确认。只对照时间轴、输入和原有初训形状，未按新推断重训。
 
 [Eisert 等的机械链开关与远端纠缠](directions/control/EISERT_SWITCH_COMPARISON.md)。部分复现。图 1 无损曲线通过 2,695/2,700 点，按共同纵轴比例推断可通过全部。图 2 取第一个局部峰通过 0/100。c=0.1 的无限链在 n=504 仍有 0.000002091 的正峰。

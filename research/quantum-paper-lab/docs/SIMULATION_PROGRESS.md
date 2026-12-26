@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-26 19:02（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 45 篇、正在运行 1 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-26 19:15（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 45 篇、正在运行 1 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **52** | **45** | **1** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**894 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**895 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -93,7 +93,7 @@
 | [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 [逐距重算](../directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md)发现排序随训练设置反转。[联合扫描](../directions/qec/SIVAK_JOINT_SWEEP_COMPARISON.md)的五种设置均低于红线，仍未确认七个码距的收敛规律。 |
 | [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_QUTRIT_COMPARISON.md) | 续训后零失谐转移率 94.19%，六段达标点均不含零。原报 45.4 MHz 已撤回。图 5 训练区 748 个数值均在原图笔画内，图 6 不保真度 59/179 点吻合。[修正结果](../directions/control/results/robust-qutrit-20261216/reviewed.json) |
 | [Schuld 等，量子干涉分类器](../directions/control/SCHULD_IRIS_COMPARISON.md) | 表 I 两条电路类别正确。表 II 两组简单 Iris 全对，同心圆误判显著减少。第 2、3 类先映射后多错 379/20,000 次。[固定特征的全部划分](../directions/control/SCHULD_POPULATION_COMPARISON.md)中，平均误判率约从 7.42% 升到 9.45%。直接复制态时接受概率至少为 0.5452，论文为 0.50。作者的映射顺序和划分未确认。 |
-| [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | [图 4c 的相图](../directions/control/FUJII_PHASE_COMPARISON.md)中，两条无需投影的输出都未达到原图的覆盖程度。 [核心结论复核](AI_REVIEW_20261221.md)　表 I 五项随虚拟节点增多而改善。表 II 六组末 200 步误差都高于前 200 步。 [表 II 自主预测](../directions/control/FUJII_MG_COMPARISON.md)六组均超差，四组有输入越界。图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 [图 8 误差棒](../directions/control/FUJII_SPREAD_COMPARISON.md)有 548 个可读点，其中 534 个仿真标准差比原图大。即使 28 个缺失点全部吻合，仍有 55/96 条均值曲线超出误差上限。原文没有给标准差容差。 <br> [图 8 误差棒的两种读法](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)显示，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。 <br> [图 5、8 共用五自旋实例](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)。 <br> [原表 I 的五项线性回归基线和信号起点](../directions/control/FUJII_NARMA_LR_COMPARISON.md)　Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 <br> [图 8 中虚拟节点数对两种容量的影响](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md)　图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 <br> [图 12 五自旋随机输入的五个 NARMA 任务](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md)　量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。 |
+| [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | [图 4c 时间曲线](../directions/control/FUJII_LAG_COMPARISON.md)给出的两个误差下界超过表 II。延迟 16 的目标框与案例 1 错开一步重合。延迟 17 无需投影的例 1 没有达到[原图覆盖程度](../directions/control/FUJII_PHASE_COMPARISON.md)。 [核心结论复核](AI_REVIEW_20261221.md)　表 I 五项随虚拟节点增多而改善。表 II 六组末 200 步误差都高于前 200 步。 [表 II 自主预测](../directions/control/FUJII_MG_COMPARISON.md)六组均超差，四组有输入越界。图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 [图 8 误差棒](../directions/control/FUJII_SPREAD_COMPARISON.md)有 548 个可读点，其中 534 个仿真标准差比原图大。即使 28 个缺失点全部吻合，仍有 55/96 条均值曲线超出误差上限。原文没有给标准差容差。 <br> [图 8 误差棒的两种读法](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)显示，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。 <br> [图 5、8 共用五自旋实例](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)。 <br> [原表 I 的五项线性回归基线和信号起点](../directions/control/FUJII_NARMA_LR_COMPARISON.md)　Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 <br> [图 8 中虚拟节点数对两种容量的影响](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md)　图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 <br> [图 12 五自旋随机输入的五个 NARMA 任务](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md)　量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。 |
 | [Braunstein 与 Kimble，连续变量传态](../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | [网格和光子数对照](../directions/control/BK_MESH_COMPARISON.md)。式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。 [复跑](../directions/control/results/bk-mesh-20261219/run.json) <br> [位移核重算](../directions/control/BK_KERNEL_COMPARISON.md)中，图 2b 的归一化中心高 0.04947。改用等向坐标换元，中心接近原图，仍有 804 个双向距离超出 12 像素。 |
 | [Cirac 等，腔间态传输](../directions/control/CIRAC_TRANSFER_COMPARISON.md) | 补偿后接收振幅与 1 的差约 2.22×10⁻¹⁶。图 2 三条布居曲线未达标。 补充对照见[Cirac 等的腔间传输](../directions/control/CIRAC_PULSES_COMPARISON.md)。首谷的横纵坐标量化与插值合计至多 0.000459，无法解释 0.01029 的偏差。图 3 重跑通过 3/150 点。 |
 | [Birnbaum 等，光子阻塞](../directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md) | 表 I 的 36 组简并度相符。补图 1 黑虚线的关联通过 386/386，透射通过 317/344。 [峰区图上线宽](../directions/control/BIRNBAUM_NORMAL_COMPARISON.md)中，两组折线在图上均覆盖 72/72，纵差仍为 45/72、46/72。 <br> [补图 1 的失谐标定](../directions/control/BIRNBAUM_CALIBRATION_COMPARISON.md)显示，72 点各自都有允许的横坐标，共 137 段。左右峰各取三个点就能排除共同的线性缩放加平移。限于已算稳态折线的支撑范围。原图透射仍为 317/344，关联为 386/386。 <br> [补图 1 峰区横移](../directions/control/BIRNBAUM_QUANTIZATION_COMPARISON.md)。 <br> [补图 1 黑虚线的左右峰共同约束](../directions/control/BIRNBAUM_SYMMETRY_COMPARISON.md)　原坐标透射 317/344，关联 386/386，变化均为 0。若要求共用严格递增的镜像节点，72 个透射峰区顶点最多配成 8 对，386 个关联顶点最多配成 157 对。 <br> [补图 1 双峰的峰高、位置与半高宽](../directions/control/BIRNBAUM_WIDTH_COMPARISON.md)　补图 1 左峰高读图 0.05891418、稳态 0.05956424，差 +0.00065006，超过半线宽 0.00039409。两峰位置差均为 0，半高宽差 −0.00046063、−0.00017844 均能用半线宽内的纵移单独重现。 <br> [理论稿图 6 的反聚束与聚束时段](../directions/control/BIRNBAUM_DELAY_AREA_COMPARISON.md)　图 6 正文约 80 ns，原图上穿 79.9792 ns，本地 79.9934 ns，较原图晚 0.0142 ns。首段负面积绝对值为 39.0520 和 39.2256 ns，差 +0.1736 ns。 |
@@ -125,7 +125,7 @@
 
 ## 正在运行（1 篇）
 
-[Reinschmidt 等的磁光阱控制](../directions/control/MOT_PAIRED_COMPARISON.md)累计列为部分复现。图 4b 补偿 82.90%，原图约 93.98%，转冷提前一步。[图 5a](../directions/control/MOT_FIG5A_COMPARISON.md)已完成叠加七档、替换四档快漂移及同模式零漂移。[快漂移末点](../directions/control/MOT_LIMITS_COMPARISON.md)未恢复。替换模式 ±0.33 两档从同一初训断点续跑，截至 19:02 各至少完成 24,500/110,000 个部署回合，待按 110 个同回合读数比较。图 5b 缺扩展生成器。[图 5a 的回合计数](../directions/control/MOT_TIMING_COMPARISON.md)支持 210 回合间距，作者未确认。
+[Reinschmidt 等的磁光阱控制](../directions/control/MOT_PAIRED_COMPARISON.md)累计列为部分复现。图 4b 补偿 82.90%，原图约 93.98%，转冷提前一步。[图 5a](../directions/control/MOT_FIG5A_COMPARISON.md)已完成叠加七档、替换四档快漂移及同模式零漂移。[快漂移末点](../directions/control/MOT_LIMITS_COMPARISON.md)未恢复。替换模式 ±0.33 两档从同一初训断点续跑，截至 19:15 各至少完成 33,000/110,000 个部署回合，待按 110 个同回合读数比较。图 5b 缺扩展生成器。[图 5a 的回合计数](../directions/control/MOT_TIMING_COMPARISON.md)支持 210 回合间距，作者未确认。
 
 ## 缺少条件（24 篇）
 
@@ -164,6 +164,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-26 19:15，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条原图重算。[Fujii 与 Nakajima 图 4c 的时间曲线与表 II](../directions/control/FUJII_LAG_COMPARISON.md)。延迟 17 的案例 2 和 4，仅用前半段时间曲线得到的全段 NMSE 下界为 0.03351 和 0.02557，超过表 II 的 0.025 和 0.017。原图重算，假定各坐标误差不超过 0.002。图表取例和计分是否一致仍未决。 先查 AI 再查全部部分复现论文，仍无只缺一项、资料齐全的候选。最接近的 Schuld 表 II 还缺原始划分和预处理。
+
+## 12 月 26 日 19:02 的磁光阱时间轴
 
 2026-12-26 19:02，新增完整复现 0 篇、首次部分达标 0 篇，新增 1 条原图与初训对照。AI 方向最接近的 Schuld 表 II 仍缺预处理和原始划分，全池未找到只缺一项且资料齐全的候选。续查[磁光阱图 5a 的回合计数和漂移单位](../directions/control/MOT_TIMING_COMPARISON.md)。图 5a 的 4,226 个奖励路径端点全部与从第 1,200 回合起每 210 回合一个位置相容。按图例给出的漂移速率通过 587/973 点，按整数 MHz 推断通过 971/973 点。原图推断，作者未确认。只对照时间轴、输入和原有初训形状，未按新推断重训。
 

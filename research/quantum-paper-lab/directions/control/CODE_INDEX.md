@@ -6956,6 +6956,42 @@ Conservative closed envelope, including numerical boundary padding.
 
 
 
+## [fujii_lag.py](scripts/fujii_lag.py)
+
+Check whether v2 Fig. 4c and Table II can describe the same autonomous trajectories.
+
+### `extract(pdf, directory, ref)`
+
+Keep only subpath lengths and calibrated time vertices absent from the old archive.
+
+### `extract.parts(i)`
+
+
+
+### `stitch(points, lengths, epsilon=0.0001)`
+
+PDF reverses the subpath order, but draws each subpath forwards.
+
+### `placements(points, missing)`
+
+Enumerate internal omissions only. Both ends must be observed vertices.
+
+### `recover(points)`
+
+Do not interpolate values missing in both coordinates.
+
+### `align(series, time, start)`
+
+Test against every time line of the same delay at each possible origin.
+
+### `score(pred, truth)`
+
+Lower bound uses zero unseen residuals and the largest possible target energy.
+
+### `evaluate(directory)`
+
+
+
 ## [fujii_mg.py](scripts/fujii_mg.py)
 
 Closed-loop Mackey–Glass task, Fujii & Nakajima v2, Appendix A3.
