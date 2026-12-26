@@ -12620,6 +12620,86 @@ Rescore Zen's PRX Appendix M and S circuits under Lahiri v2 Table I.
 
 
 
+## [lewenstein_boundaries.py](scripts/lewenstein_boundaries.py)
+
+Lewenstein et al. (2000), Eqs. (19)–(26) and Figs. 1–2.
+
+### `extract(folder)`
+
+Read the four line segments of each marker directly from the original EPS.
+
+### `reflect(w)`
+
+B partial transpose in the tilde basis, expressed in Eq. (23) coordinates.
+
+### `coefficients(w, k)`
+
+e=(1,x), parity k. Diagonals a+d*x², b+h*x+f*x², coupling g*x.
+
+### `determinant(w, k)`
+
+
+
+### `minimum(poly)`
+
+Sign and contact of an even-degree homogeneous form on the real projective line.
+
+### `margin(w, contacts)`
+
+An existing zero forces a double factor throughout the subtraction.
+
+### `orbit(w, k, x)`
+
+A new product contact and its C3 orbit, in the original real basis.
+
+### `optimize(beta)`
+
+
+
+### `extension(w, rho)`
+
+
+
+### `scores(w, t)`
+
+
+
+### `limits(w, b)`
+
+
+
+### `check_products(w)`
+
+For fixed radius det(W_e - zI) is affine in cos(3 phi). Test both ends.
+
+### `interval(w, bounds)`
+
+At u=t/(1+sqrt(1-t²)), the scaled state is A/u + B + C*u.
+
+### `interval.change(t)`
+
+
+
+### `analytical(b)`
+
+VII.C, printed matrices in the unrotated basis.
+
+### `compare(b)`
+
+
+
+### `table(path, rows)`
+
+
+
+### `plot(path, rows, comparisons)`
+
+
+
+### `run(output, source=None)`
+
+
+
 ## [lewenstein_entanglement_witnesses.py](scripts/lewenstein_entanglement_witnesses.py)
 
 Lewenstein, Kraus, Cirac & Horodecki, PRA 62, 052310 (2000): optimization of entanglement witnesses.

@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "id": "qec-lewenstein-boundaries",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/lewenstein_boundaries.py",
+    "scope": "式 (19)–(26) 及图 1、2。2×4 边沿态族的最优非可分解见证、正映射、检出上界和容噪量。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.052310",
+  "paper_reproduced": true,
+  "scope": "式 (19)–(26) 及图 1、2。2×4 边沿态族的最优非可分解见证、正映射、检出上界和容噪量。",
+  "result": "50 档各有 8 个独立零积态。图 1、2 的 200 个值全过 1 pt 和 0.15 pt，最大差 0.09856 pt 以内。两种容噪量同时在 b=0.27 取网格峰值 0.00346374 和 0.00357692。",
+  "limitations": "按原图中心反读，作者未明列取点。式 (21) 在复基底固定未旋转向量时不成立。未检验一般随机秩三投影。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/lewenstein_boundaries.py",
+    "--output",
+    "results/lewenstein-boundaries-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lewenstein*.py"
+  ],
+  "reproduction_guide": "LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/lewenstein_boundaries.py": "bbe040d0a4fafc55d63e3f00d916e5fe1ba48162af406284286819a67c2ed7b9",
+    "tests/test_lewenstein_boundaries.py": "ac4d688a6a88e40bf7217e5a4d5504b4ff6da53c8ed71a1a1edf180e4ba6fa71",
+    "scripts/lewenstein_entanglement_witnesses.py": "61272ec57fddbc9d8b87389f453048c363e344f61e5e4226e135a0949b6151e8",
+    "tests/test_lewenstein_entanglement_witnesses.py": "212036563036e2d45fc511280b122d075c8514dd1c702614ce630732eaa1026f",
+    "results/lewenstein-boundaries-20261226/comparison.csv": "f17166ffd51148f50b1038491068c15a96f8f5be7419eda900098b37bbe847cc",
+    "results/lewenstein-boundaries-20261226/comparison.png": "3c64948a5108ef549a44e3a0b318950f0df176ddb2b264f0b996293caeaa1b63",
+    "results/lewenstein-boundaries-20261226/metrics.json": "639add4ad9f61b902a3d1ba53e4857d2d3e00c59ebf01eb1fb3e14a1f9a4ad2e",
+    "results/lewenstein-boundaries-20261226/protocol.md": "7fd778b3d28fe348cda8214c8633405fe0e4857ee550df9760f18c6ed12253f7",
+    "results/lewenstein-boundaries-20261226/reference.csv": "2ad1a5af42b75bf1028178307261eab4ffa976b914662d4da21088dd179445a4",
+    "results/lewenstein-boundaries-20261226/steps.csv": "09a07654044a51e4751d9518a08cc7b0cb45a104f3609a1fbdf9085471de6745"
+  },
+  "archive_note": "quant-ph/0005014v3。首次以 --eps 读取原图，复跑用同一 reference.csv。构造参数 50 档和三档首步旧点。",
+  "source_sha256": {
+    "paper.pdf": "a39ae35efcefeeb4adcc7068e7e3c04f1ceccf2841ef56a87504979b4392cbb5",
+    "source.tar": "67090585210082bcc097f46bed3ffef5b9ec80a8b6b5795f23f712bcd831fb3c",
+    "paper.tex": "d3861973ccff3804205c619ed471bebcd1262799a680c207339ca20cd556f94d",
+    "witness.eps": "611deae622e6642f8ae271d6d3bb7856e09c8654372270cb7851bd8efad29d86",
+    "addidentity.eps": "5d45b1f4ec9270b9bb16650de1e717f09e842198372e20f898a81ddde2c565c1"
+  }
+}

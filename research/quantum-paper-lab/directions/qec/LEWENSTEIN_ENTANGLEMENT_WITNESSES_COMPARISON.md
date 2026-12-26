@@ -1,30 +1,53 @@
-# Lewenstein、Kraus、Cirac 与 Horodecki：纠缠见证的优化
+# Lewenstein、Kraus、Cirac 与 Horodecki 的纠缠见证优化
 
-**部分复现**　按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。
+**完整仿真复现（横坐标网格为推断设置，作者未确认），限第 VII 节 2×4 边沿态族的核心数值结论。** 50 个构造参数各得到 8 个独立零积态，正映射的检出区间和容噪量均超过见证。两图四条曲线共 200 个值全部符合，最大差 0.099 个原图 PostScript 点以内。原文只给图。用标记中心读数，小数位用于复算差值。没有作者数值表或作图代码。
 
-交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。
+[quant-ph/0005014v3](https://arxiv.org/pdf/quant-ph/0005014v3) · [期刊](https://doi.org/10.1103/PhysRevA.62.052310) · [原图源包](https://arxiv.org/src/quant-ph/0005014) · [事前判据](results/lewenstein-boundaries-20261226/protocol.md) · [旧报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/2a2fcdee8/research/quantum-paper-lab/directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)
 
-## 原文和比较范围
+## 检出范围与容噪量
 
-[Optimization of entanglement witnesses](https://arxiv.org/abs/quant-ph/0005014)，Physical Review A 62, 052310 (2000)，arXiv:quant-ph/0005014v3。定理 1–2、引理 5–6，式 (10)–(26)。
+![上排为两图的原始标记与计算曲线，下排为每个标记的纵向偏差](results/lewenstein-boundaries-20261226/comparison.png)
 
-原文目标包括定理 1–2、引理 5–6，式 (10)–(26)。 图 1 和图 2 的检出范围与容噪边界。
+图 1 横坐标 b 决定用哪个态来构造见证。纵坐标 b′ 是能检出的被测态参数 t 的上确界。图 2 则把被测态固定在 t=b，求最多可加多少 λI₈。严格检出要求负值，等于零表示临界点。t=0 和 t=1 是可分端点，不算作检出。原文图注的 ≤ 按边界理解。
 
-PPT 边沿态与引理 6 的首步见证。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/lewenstein-entanglement-witnesses-20261220/protocol.md)。
+| 第 10 页的读数 | b | 原图 | 本次 | 本次减原图 | 全线最大绝对差 |
+|---|---:|---:|---:|---:|---:|
+| 图 1，见证上界最高 | 0.99 | 0.99877403 | 0.99875681 | −0.00001722 | 0.00005323 |
+| 图 1，正映射上界最低 | 0.23 | 0.74114210 | 0.74116282 | +0.00002071 | 0.00004920 |
+| 图 2，见证容噪量最高 | 0.27 | 0.003463183 | 0.003463741 | +0.000000559 | 0.000001085 |
+| 图 2，正映射容噪量最高 | 0.27 | 0.003576907 | 0.003576924 | +0.000000017 | 0.000001120 |
 
-按式 (15) 构造两核投影，式 (16) 在复积态上交替最小化。因 Wδ 的迹为 1，减去 εI 后要除以 1−8ε。检出负期望与对所有积态非负是两个条件，随机检查只涉及有限样本。
+[原图标记](results/lewenstein-boundaries-20261226/reference.csv)从 witness.eps、addidentity.eps 两色各四笔线段的中心读取。横向框线从 91.86180 到 538.26180，实读值与 0.01、0.03、…、0.99 最大差 0.000162 以内。作者未明列网格。纵向从 227.69688 到 579.70488，分别映射到 [0.65,1] 和 [0,0.004]。按原定 1 pt 及加严 0.15 pt 都是 200/200。[逐点差值](results/lewenstein-boundaries-20261226/comparison.csv)保留取点和原读数。图 1 的折点附近，b 从 0.23 变到 0.25 时，第二次扣减新出现的零点由单个变为一组三个，正映射界从 0.741163 转升至 0.759650。
 
-[本次图](results/lewenstein-entanglement-witnesses-20261220/comparison.png) · [逐项数据](results/lewenstein-entanglement-witnesses-20261220/comparison.csv) · [计算结果](results/lewenstein-entanglement-witnesses-20261220/metrics.json) · [运行记录](results/lewenstein-entanglement-witnesses-20261220/run.json)
+## 怎样从首步得到最优见证
+
+沿用[式 (23)、(24) 的状态和部分转置](scripts/lewenstein_entanglement_witnesses.py)。用归一化的 V=(I+iJ)/√2，J 反转四维坐标。在式 (23) 实基底中，变换后的 B 部分转置写作 J W^{T_B} J，省略 A 上的单位阵。式 (26) 从核投影与其变换之和出发，先减 ε₁I，再减正交于已知零积态的投影及其变换之和乘以 ε。每步二分到积态非负边界，记录原尺度的四个扣减量。用于比较的见证统一归一到迹 1。
+
+给定第一子系统向量 (1,r exp(iφ))，第二子系统的期望矩阵为 4×4。其特征多项式中相位最高四次。式 (25) 的三重旋转使频率只能是 3 的倍数，实系数矩阵的共轭对称去掉正弦项。因此给定谱参数时行列式是 cos(3φ) 的一次函数。只要两端都正定，对于所有非正谱参数两端的特征行列式都为正，中间也无非正特征值。两端可用有符号实数 x=±r 表示。
+
+实轴上矩阵与 J 对易，分成奇偶两个二阶块。检查两个对角项和四次行列式。用 x 和 1/x 两个区间 [−1,1]，在端点与全部实驻点查符号。已有零点带双因子，寻找新零点时将其除去。最终每步再用**未除因子**的多项式对 W+10⁻¹⁰I 做正定检查，对称化舍弃的矩阵范数低于 10⁻¹¹。此为双精度数值判定。开发时直接做多项式除法，库会裁掉最高次零系数，b=0.25 和 0.8 会漏掉无穷远零点。修正为保留固定次数，测试还检查减去 10⁻⁶I 会破坏积态非负。
+
+[50 档及三个旧点](results/lewenstein-boundaries-20261226/steps.csv)均检出构造态。原图 50 档各有两个单独零点和两组三重轨道，8 列最小奇异值至少 0.01446，零期望最大残差 5.21×10⁻¹⁶。按推论 2 支持最优性。部分转置不变，转置后的见证也最优。将八个归一化积态等权混合，所得可分态满秩、在见证上期望为零，再混入任意正比例的构造态即为 PPT 纠缠态。
+
+[首步旧结果](results/lewenstein-entanglement-witnesses-20261220/metrics.json)的交替最小化仅给上界。b=0.2、0.5、0.8 时，本次首步 ε₁ 按迹 1 折算，与原值差均小于 3×10⁻¹⁷。b=0.5 时，首步允许的 λ 为 0.00085775，优化后为 0.00277804。原文没有这根首步曲线，图中用虚线单列。
+
+## 正映射和见证的差别
+
+式 (19) 按两个子系统的 2×2 分块求 ∑ᵢⱼ Wᵢⱼ⊗ρᵢⱼ。在式 (23) 实基底，式 (21) 两端以式 (22) 的向量 vec(I₄) 联系。转到式 (24) 时 C、B 两端一起变换，该向量为 i vec(J)。若在复基底仍逐字使用未旋转向量，得到 Tr(Wᵀρ)，与 Tr(Wρ) 最大差 0.124804，**这一路未过原阈值**。同步换基后等式残差最大 2.69×10⁻¹⁷，输出谱差不超过 2.23×10⁻¹⁶。两张图只依赖迹或谱，不需要用该向量求边界。
+
+[旧协议](results/lewenstein-entanglement-witnesses-20261220/protocol.md)第 4 项的双向等价与第 VI 节矛盾。取 b=0.01、t=0.70，见证期望 +0.000677495，映射最小本征值 −0.000166209，只有映射检出。旧判据第 3、5 项的 Bell 例子为本地测试，取迹一见证 I₄/2−|Φ⁺⟩⟨Φ⁺|，先混入 1/6 的 I₄/4，再按首次接触恢复原见证。两种维度各测 5000 个随机积态。该测试不计入原图。
+
+图 1 从 t=b 到 1 求零点。另以 u=t/(1+√(1−t²)) 改写 (7t+1)ρₜ/t 为 A/u + B + Cu。这里 A 和 C 分别是 |1⟩⊗(|0⟩±|3⟩)/√2 的投影除以二。对见证取迹后，A 项为零，C 项为正。对正映射，将 A、B、C 换为各自输出。A、C 半正定。在求得的边界 u₀，A+B+Cu₀ 半正定，其零向量 z 满足 Az=0 和 z†Cz>0。于是 0<u<u₀ 时沿 z 必为负，u₀≤u≤1 时矩阵不低于 A+B+Cu₀。50 档残差低于 3×10⁻¹⁵，最小正斜率超过 0.00149。这些边界比较按数值精度理解。图 2 的见证取负期望，正映射用单位阵的输出作正定度量求最小广义本征值并取负。
+
+第 VII.C 节另两矩阵给出 ⟨A⟩=0 和 ⟨B⟩=(1−b−√(1−b²))/(7b+1)<0，所有内点支持。引理 9 使用 x 从正侧趋零，未以有限 x 替代极限。第 VII.B 节最后关于随机秩三投影的观察没有给抽样条件，本次未检验任意随机起点。没有把特定 2×4 族的旋转对称性推广到一般见证。
 
 ## 复跑
 
-在 `directions/qec` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4。运行[脚本](scripts/lewenstein_entanglement_witnesses.py)及[测试](tests/test_lewenstein_entanglement_witnesses.py)。
+[本次程序](scripts/lewenstein_boundaries.py) · [专项测试](tests/test_lewenstein_boundaries.py) · [汇总](results/lewenstein-boundaries-20261226/metrics.json) · [运行记录](results/lewenstein-boundaries-20261226/run.json)。首步旧版对应本地 ff3e258c3、公库 12877e16f。在 directions/qec 使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.9.4。默认沿用已读标记。要重新读图，可在第一条 Python 命令末尾加 `--eps` 和解包两幅 EPS 的目录。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/lewenstein_entanglement_witnesses.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_lewenstein_entanglement_witnesses.py
+.venv/bin/python -B scripts/lewenstein_boundaries.py --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_lewenstein*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json)用于追溯，旧结论已由本页更新。

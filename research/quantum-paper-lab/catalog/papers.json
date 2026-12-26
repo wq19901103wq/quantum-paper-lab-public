@@ -10546,14 +10546,14 @@
    ],
    "paper_url": "https://doi.org/10.1103/PhysRevA.62.052310",
    "reading_url": "https://arxiv.org/abs/quant-ph/0005014",
-   "reading_version": "Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3",
+   "reading_version": "arXiv:quant-ph/0005014v3，Physical Review A 62, 052310 (2000)",
    "direction": "qec",
    "platform": "纠缠见证最优性、2x4 边沿 PPT 纠缠态族与非可分解见证构造、正映射同构",
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -10564,32 +10564,63 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "PPT 边沿态与引理 6 的首步见证。",
-   "missing_conditions": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。",
-   "comparison_notes": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。 详见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。",
+   "reusable_part": "式 (19)–(26) 及图 1、2。2×4 边沿态族的最优非可分解见证、正映射、检出上界和容噪量。",
+   "missing_conditions": "按原图中心反读，作者未明列取点。式 (21) 在复基底固定未旋转向量时不成立。未检验一般随机秩三投影。",
+   "comparison_notes": "按原图中心反读，作者未明列取点。式 (21) 在复基底固定未旋转向量时不成立。未检验一般随机秩三投影。 见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。",
    "sources": [
     {
      "id": "0005014",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0005014",
-     "version": "Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3",
-     "location": "定理 1–2、引理 5–6，式 (10)–(26)。"
+     "version": "arXiv:quant-ph/0005014v3，Physical Review A 62, 052310 (2000)",
+     "location": "第 VI、VII 节，式 (19)–(26)，第 10 页图 1、2。"
     }
    ],
    "document_ids": [
     "lewenstein-entanglement-witnesses-comparison"
    ],
    "experiments": [
-    "qec-lewenstein-entanglement-witnesses"
+    "qec-lewenstein-entanglement-witnesses",
+    "qec-lewenstein-boundaries"
    ],
-   "implementation_summary": "部分复现。按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。",
+   "implementation_summary": "完整仿真复现（取点为推断设置，作者未确认），限 2×4 边沿态族的定量结论。50 档各有 8 个独立零积态。图 1、2 的 200 个值全过 1 pt 和 0.15 pt，最大差 0.09856 pt 以内。两种容噪量同时在 b=0.27 取网格峰值 0.00346374 和 0.00357692。",
    "reproduction_validation": {
-    "paper_version": "Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3",
-    "data_split": "PPT 边沿态与引理 6 的首步见证。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
-    "protocol": "原判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。实算范围与差异见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。",
-    "reported_metrics": "定理 1–2、引理 5–6，式 (10)–(26)。 图 1 和图 2 的检出范围与容噪边界。",
-    "observed_metrics": "按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。",
-    "remaining_differences": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。"
+    "paper_version": "arXiv:quant-ph/0005014v3，Physical Review A 62, 052310 (2000)",
+    "data_split": "原图反读的奇数百分位 50 档和 3 个首步旧点。无训练。",
+    "protocol": "directions/qec/results/lewenstein-boundaries-20261226/protocol.md。",
+    "reported_metrics": "式 (19)–(26) 及图 1、2。2×4 边沿态族的最优非可分解见证、正映射、检出上界和容噪量。",
+    "observed_metrics": "50 档各有 8 个独立零积态。图 1、2 的 200 个值全过 1 pt 和 0.15 pt，最大差 0.09856 pt 以内。两种容噪量同时在 b=0.27 取网格峰值 0.00346374 和 0.00357692。",
+    "remaining_differences": "按原图中心反读，作者未明列取点。式 (21) 在复基底固定未旋转向量时不成立。未检验一般随机秩三投影。",
+    "core_conclusions": [
+     {
+      "claim": "第 VII.B 节，优化得到两条单独的零积态和两组三重轨道，八个独立积态张成全空间。",
+      "runs": [
+       "qec-lewenstein-boundaries"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 1，见证和正映射检出上界，后者范围更大。",
+      "runs": [
+       "qec-lewenstein-boundaries"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "图 2，见证和正映射的容噪量同时在 b=0.27 的采样点最高。",
+      "runs": [
+       "qec-lewenstein-boundaries"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 VII.C 节，在内点构造态上 A 的期望为零、B 的期望为负。",
+      "runs": [
+       "qec-lewenstein-boundaries"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {
