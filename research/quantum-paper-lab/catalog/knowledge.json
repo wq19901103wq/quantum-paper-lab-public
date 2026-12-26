@@ -10118,6 +10118,30 @@
    "topic_ids": [
     "quantum-control"
    ]
+  },
+  {
+   "id": "yan-lookup-comparison",
+   "path": "directions/qec/YAN_LOOKUP_COMPARISON.md",
+   "title": "Yan 图 3a 的逐输入查表与匹配基线",
+   "category": "implementation",
+   "summary": "枚举码距 3 的全部 24 位探测输入及一个逻辑位，按原信道分布比较多数票、匹配和已知真实概率的最优决策。",
+   "topic_ids": [
+    "neural-decoding",
+    "noise-qec",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "yan-mlp-scale-comparison",
+   "path": "directions/qec/YAN_MLP_SCALE_COMPARISON.md",
+   "title": "Yan 图 3a 的 Large MLP 同架构扩样",
+   "category": "implementation",
+   "summary": "按出版版图 3a 及表 4、11 比较两档 Large MLP 的三次整批训练，按五万条选模，另用五万条独立测试。",
+   "topic_ids": [
+    "neural-decoding",
+    "noise-qec",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -13878,7 +13902,9 @@
     "graphqec-bb-weights-comparison",
     "graphqec-bb-subsets-comparison",
     "yan-figure3-mwpm-comparison",
-    "graphqec-d7-endpoint-comparison"
+    "graphqec-d7-endpoint-comparison",
+    "yan-lookup-comparison",
+    "yan-mlp-scale-comparison"
    ],
    "relations": [
     {
@@ -14160,6 +14186,38 @@
      "catalog": "runs",
      "id": "qec-graphqec-d7-endpoint",
      "reason": "从码距 7 颜色码的发布权重推理计数重算图 S1 高噪声端点，与已有码距 7 网络单点、匹配基线和两版作者计数比较。"
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-lookup",
+     "reason": "枚举码距 3 的全部 24 位探测输入及一个逻辑位，按原信道分布比较多数票、匹配和已知真实概率的最优决策。",
+     "document_ids": [
+      "yan-lookup-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-frozen",
+     "reason": "重放十万条历史最佳模型并对所有 16,777,216 个输入分别计分。",
+     "document_ids": [
+      "yan-lookup-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-mlp-scale",
+     "reason": "按出版版图 3a 及表 4、11 比较两档 Large MLP 的三次整批训练，按五万条选模，另用五万条独立测试。",
+     "document_ids": [
+      "yan-mlp-scale-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-scale-population",
+     "reason": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。",
+     "document_ids": [
+      "yan-mlp-scale-comparison"
+     ]
     }
    ]
   },
@@ -14480,7 +14538,9 @@
     "kitaev-majorana-wire-comparison",
     "graphqec-d7-endpoint-comparison",
     "sivak-speed-order-comparison",
-    "lahiri-tools-comparison"
+    "lahiri-tools-comparison",
+    "yan-lookup-comparison",
+    "yan-mlp-scale-comparison"
    ],
    "relations": [
     {
@@ -16094,6 +16154,38 @@
      "catalog": "runs",
      "id": "qec-gutierrez-cat",
      "reason": "表 VI、VII、XII，图 5、6。四比特猫态辅助测量，重试分支和有限角逻辑信道。"
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-lookup",
+     "reason": "枚举码距 3 的全部 24 位探测输入及一个逻辑位，按原信道分布比较多数票、匹配和已知真实概率的最优决策。",
+     "document_ids": [
+      "yan-lookup-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-frozen",
+     "reason": "重放十万条历史最佳模型并对所有 16,777,216 个输入分别计分。",
+     "document_ids": [
+      "yan-lookup-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-mlp-scale",
+     "reason": "按出版版图 3a 及表 4、11 比较两档 Large MLP 的三次整批训练，按五万条选模，另用五万条独立测试。",
+     "document_ids": [
+      "yan-mlp-scale-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-scale-population",
+     "reason": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。",
+     "document_ids": [
+      "yan-mlp-scale-comparison"
+     ]
     }
    ]
   },
@@ -18478,7 +18570,9 @@
     "snap-seeds-comparison",
     "schuld-population-comparison",
     "eisert-switch-comparison",
-    "fujii-lag-comparison"
+    "fujii-lag-comparison",
+    "yan-lookup-comparison",
+    "yan-mlp-scale-comparison"
    ],
    "relations": [
     {
@@ -21385,6 +21479,38 @@
      "reason": "核对图 4c 的时间曲线、相图和表 II 的六例误差，沿用原训练。",
      "document_ids": [
       "fujii-lag-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-lookup",
+     "reason": "枚举码距 3 的全部 24 位探测输入及一个逻辑位，按原信道分布比较多数票、匹配和已知真实概率的最优决策。",
+     "document_ids": [
+      "yan-lookup-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-frozen",
+     "reason": "重放十万条历史最佳模型并对所有 16,777,216 个输入分别计分。",
+     "document_ids": [
+      "yan-lookup-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-mlp-scale",
+     "reason": "按出版版图 3a 及表 4、11 比较两档 Large MLP 的三次整批训练，按五万条选模，另用五万条独立测试。",
+     "document_ids": [
+      "yan-mlp-scale-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-yan-scale-population",
+     "reason": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。",
+     "document_ids": [
+      "yan-mlp-scale-comparison"
      ]
     }
    ]

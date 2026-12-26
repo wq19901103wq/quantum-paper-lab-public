@@ -4,7 +4,11 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 901 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 52 篇，部分复现 46 篇**。当前部分复现 46 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。119 篇有过运行，共 905 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Yan 图 3a 的 Large MLP 同架构扩样](research/quantum-paper-lab/directions/qec/YAN_MLP_SCALE_COMPARISON.md)。码距 3 从 10 万条扩到 50 万条，三次选模错误率均值由 1.83000% 降到 1.55267%，匹配为 1.67000%。独立测试由 1.78667% 降到 1.52867%，匹配为 1.59000%。按全信道加权，平均错误率由 1.82384% 降至 1.61314%，匹配为 1.71751%。
+
+[Yan 图 3a 的历史网络和查表对照](research/quantum-paper-lab/directions/qec/YAN_LOOKUP_COMPARISON.md)。十万条训练后，三份历史网络在已见输入上比匹配少错 0.01376 个百分点，在未见输入上多错 0.13941 个百分点，合计多错 0.12565 个百分点。查表在未见或平票时采用匹配，50 万条的 32 组均胜过匹配。默认输出 0 时全部落后。
 
 [磁光阱图 5a 的参考动作与奖励归一化](research/quantum-paper-lab/directions/control/MOT_REFERENCE_COMPARISON.md)。替换模式 +0.82 的冻结末态奖励比为 0.22836，参考动作补偿漂移后为 0.99377，原图为 0.95752。−0.82 同一规则下为 0.58521，原图为 1.02565。分母的选法仍待确认。
 

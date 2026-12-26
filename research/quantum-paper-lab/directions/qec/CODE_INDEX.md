@@ -18958,6 +18958,26 @@ Yan et al. Fig. 3a, d=3, Large CNN. Retain one atomic epoch checkpoint per seed.
 
 
 
+## [train_yan_scale.py](scripts/train_yan_scale.py)
+
+Yan Fig. 3a, d=3. Matched full batches on both sides of the MLP crossover.
+
+### `batches(pair, size, device, shuffle=False)`
+
+
+
+### `train(q, cfg, sets, baseline, seed, device, job)`
+
+
+
+### `train.evaluate(name)`
+
+
+
+### `main()`
+
+
+
 ## [waiting_cost.py](scripts/waiting_cost.py)
 
 复用延迟丢失样本，解析扫描假设下游存储代价；不是新增量子电路。
@@ -19232,6 +19252,30 @@ Fig. 3 MWPM benchmark. Reuse the two archived selection sets, simulate d=7,9.
 
 
 
+## [yan_frozen.py](scripts/yan_frozen.py)
+
+Score fixed Yan d=3 classifiers by summing over the complete circuit distribution.
+
+### `inputs()`
+
+
+
+### `predict(model, count, batch)`
+
+
+
+### `infer(source, folder, records, samples, dest)`
+
+
+
+### `score(joint, decision, seen, base)`
+
+
+
+### `main()`
+
+
+
 ## [yan_incremental.py](scripts/yan_incremental.py)
 
 Published Yan D.4 arithmetic and explicitly local serial frame timing.
@@ -19349,6 +19393,46 @@ Yan et al. Table 2: layerwise MAC and clock accounting from archived masks.
 
 
 ### `main()`
+
+
+
+## [yan_lookup.py](scripts/yan_lookup.py)
+
+Population error of exact-syndrome memorization on Yan Fig. 3a's d=3 channel.
+
+### `events(dem)`
+
+One independent event per instruction, even when graph edges are separated by ^.
+
+### `walsh(a)`
+
+In-place, unnormalized, with the same bit order as cat_concatenated.fwht.
+
+### `distribution(bits, rates)`
+
+A parity gets a factor 1-2p for each fault that flips it.
+
+### `pack(x)`
+
+
+
+### `all_matching(matcher)`
+
+
+
+### `vote(keys, labels, size)`
+
+
+
+### `evaluate(joint, base, seen, votes, samples)`
+
+
+
+### `run()`
+
+
+
+### `run.sample(name, n, seed)`
 
 
 
@@ -19541,6 +19625,22 @@ Load same-batch archive predictions, or fall back to PyMatching.
 
 
 
+## [yan_prefix.py](scripts/yan_prefix.py)
+
+Pair four nested training sizes within each lookup trial on the d=3 channel.
+
+### `paired_votes(keys, labels, joint, base, sizes=SIZES)`
+
+
+
+### `main()`
+
+
+
+### `main.evaluate(seed, sizes)`
+
+
+
 ## [yan_resources.py](scripts/yan_resources.py)
 
 Yan et al., PMLR 306, Table 2. Count retained TCN MACs, bound layerwise clocks.
@@ -19562,6 +19662,46 @@ Bounds valid even when the layerwise sparsities differ.
 
 
 ### `main()`
+
+
+
+## [yan_scale.py](scripts/yan_scale.py)
+
+Yan Fig. 3a. Compare both training sizes, keeping selection and final tests separate.
+
+### `selected(history, size, seed)`
+
+
+
+### `differences(errors)`
+
+Per-shot mean over fixed seeds, then pair methods on the same 50,000 shots.
+
+### `crossover(paired)`
+
+
+
+### `compare(size, actual, mwpm)`
+
+
+
+### `replay(source, folder, size, sig)`
+
+Verify the actual best weights and all saved predictions on the training device.
+
+### `summarize(root, source=None)`
+
+
+
+## [yan_scale_population.py](scripts/yan_scale_population.py)
+
+Full-channel evaluation for both completed matched MLP training sizes.
+
+### `infer(source, root, dest)`
+
+
+
+### `summarize(dest)`
 
 
 

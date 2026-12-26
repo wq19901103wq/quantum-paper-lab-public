@@ -1,0 +1,76 @@
+{
+  "experiment": {
+    "id": "qec-yan-frozen",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_frozen.py",
+    "scope": "重放十万条历史最佳模型并对所有 16,777,216 个输入分别计分。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "重放十万条历史最佳模型并对所有 16,777,216 个输入分别计分。",
+  "result": "十万条训练的三份历史 Large MLP 平均总体错误率为 1.84316%，比 MWPM 高 0.12565 个百分点。",
+  "limitations": "仅评估原 CPU 分段训练留下的权重，不能代表本次整批训练。",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_frozen.py",
+    "--out",
+    "results/yan-lookup-20261226/frozen"
+  ],
+  "inputs": [
+    "qec-yan-mlp-large-d3-100k",
+    "qec-yan-lookup"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_yan_lookup.py"
+  ],
+  "author_commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+  "source_pdf_sha256": "930c8df103c25a4106249a14161a41537187518dbc3483c99b2e5c295c4ec00a",
+  "python": "Python 3.11.15",
+  "dependencies": {
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "brevitas": "0.12.1"
+  },
+  "sha256": {
+    "results/yan-large-d3-100k-20261217/signature.json": "a061514c6b4815f2ee89256c3a291c581f8f88df04f9879f9206442e225024db",
+    "results/yan-lookup-20261226/frozen/metrics.json": "b29c6fc041b91ff7b575f878708f210536937db83f1ec656b12ca7446e5bb6ee",
+    "results/yan-lookup-20261226/frozen/mlp-seed17.npz": "3edfef5e8168658b37068cc6267d86fafb9f8d48480c31a29e2386feb070db13",
+    "results/yan-lookup-20261226/frozen/mlp-seed29.npz": "85eb466b83ed377d2a1f54e2dbebe00f401d92429707427974d966d918568ce5",
+    "results/yan-lookup-20261226/frozen/mlp-seed43.npz": "54d380f64921f8204a6fc15c01b6a3f7833fd9b4f0d459923bce23da6af3d645",
+    "results/yan-lookup-20261226/protocol.md": "117a8d6fdbff4709a1796eb7a9a52799d2080d73440717652523a49c3e024e54",
+    "results/yan-mlp-large-d3-100k-20261217/records.json": "5e0af6e36cafc1ce03491514a0b7d058013792aeb9e3a2a640e3c6d7ee15faf8",
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "scripts/run_author_neural.py": "27255c83eae796f97017e31f6c9ca8b46c643543198f8aca6e47bf25628fa617",
+    "scripts/yan_figure3_mwpm.py": "d4b45048860b4f2b8ae5c1521b0c0b136ba339328e2be9844de867ef3f02dbc4",
+    "scripts/yan_frozen.py": "4a40d06e7043fc086d3593dcc9ef0dd85090b2ead07a44f500224f0423dbf218",
+    "scripts/yan_large_compare.py": "c69be93b124559a4d815b69c6050a848f569512da755450785951474b4c50816",
+    "scripts/yan_lookup.py": "cd93259c7dcf76e0e9dc32e5e9eafa3408ec423ce187122750f790ff5bb57056",
+    "scripts/yan_mlp_large_compare.py": "87b9b4f0714cab765d8eb0ecaaf5ec5932f0816a3c4499c13d06fa024b8343d3",
+    "tests/test_yan_lookup.py": "2e104930df355c8fdb04b19c1277dd0e63f89a8fa8a9cee1ccf46c7f22d58ebf"
+  },
+  "inference_command": [
+    "python3",
+    "-B",
+    "scripts/yan_frozen.py",
+    "--source",
+    "<author>",
+    "--folder",
+    "<historical_output>",
+    "--out",
+    "replay/yan-frozen"
+  ]
+}

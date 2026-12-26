@@ -5610,6 +5610,34 @@
    "environment": ".venv",
    "script": "scripts/mot_reference.py",
    "scope": "检查两种偏移解释下三种参考动作，保留负向两个零分母。"
+  },
+  {
+   "id": "qec-yan-lookup",
+   "direction": "qec",
+   "environment": ".venv",
+   "script": "scripts/yan_lookup.py",
+   "scope": "枚举码距 3 的全部 24 位探测输入及一个逻辑位，按原信道分布比较多数票、匹配和已知真实概率的最优决策。"
+  },
+  {
+   "id": "qec-yan-frozen",
+   "direction": "qec",
+   "environment": ".venv",
+   "script": "scripts/yan_frozen.py",
+   "scope": "重放十万条历史最佳模型并对所有 16,777,216 个输入分别计分。"
+  },
+  {
+   "id": "qec-yan-mlp-scale",
+   "direction": "qec",
+   "environment": ".venv",
+   "script": "scripts/yan_scale.py",
+   "scope": "按出版版图 3a 及表 4、11 比较两档 Large MLP 的三次整批训练，按五万条选模，另用五万条独立测试。"
+  },
+  {
+   "id": "qec-yan-scale-population",
+   "direction": "qec",
+   "environment": ".venv",
+   "script": "scripts/yan_scale_population.py",
+   "scope": "用两档整批训练得到的模型分别遍历全部 24 位输入，保留两套样本的预测复核。"
   }
  ]
 }

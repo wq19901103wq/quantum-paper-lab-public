@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "qec-yan-lookup",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_lookup.py",
+    "scope": "枚举码距 3 的全部 24 位探测输入及一个逻辑位，按原信道分布比较多数票、匹配和已知真实概率的最优决策。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "枚举码距 3 的全部 24 位探测输入及一个逻辑位，按原信道分布比较多数票、匹配和已知真实概率的最优决策。",
+  "result": "在 32 组嵌套训练样本中，未见或平票时使用匹配，十万条有 19 组胜过 MWPM，五十万条有 32 组。默认输出 0 时五十万条为 0/32。",
+  "limitations": "本地查表只检验记忆的解释，不能代替作者神经网络。",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_lookup.py",
+    "--out",
+    "replay/yan-lookup"
+  ],
+  "inputs": [
+    "qec-yan-figure3-mwpm",
+    "qec-yan-mlp-large-d3-100k"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_yan_lookup.py"
+  ],
+  "author_commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+  "source_pdf_sha256": "930c8df103c25a4106249a14161a41537187518dbc3483c99b2e5c295c4ec00a",
+  "python": "Python 3.11.15",
+  "dependencies": {
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "brevitas": "0.12.1"
+  },
+  "sha256": {
+    "results/yan-large-d3-100k-20261217/signature.json": "a061514c6b4815f2ee89256c3a291c581f8f88df04f9879f9206442e225024db",
+    "results/yan-lookup-20261226/comparison.csv": "581e965e399f7d23709d31a6ef5d331450d5c2186e3fa1943620ce7763b550fc",
+    "results/yan-lookup-20261226/metrics.json": "1ff7bbe7881e6045c9816b83bc144f8eedab7672afb6267c9d3afdb1e380d2d3",
+    "results/yan-lookup-20261226/prefix.csv": "9ec10ea686b72ead50f2422b56e8061617b72c43d1984840028d8f2160bd3f3a",
+    "results/yan-lookup-20261226/prefix.json": "b6a3ea3a3b08a1c80fb010e1e8d50fa1bea5340370a800986cde48edfbcbe28d",
+    "results/yan-lookup-20261226/protocol.md": "117a8d6fdbff4709a1796eb7a9a52799d2080d73440717652523a49c3e024e54",
+    "scripts/yan_figure3_mwpm.py": "d4b45048860b4f2b8ae5c1521b0c0b136ba339328e2be9844de867ef3f02dbc4",
+    "scripts/yan_frozen.py": "4a40d06e7043fc086d3593dcc9ef0dd85090b2ead07a44f500224f0423dbf218",
+    "scripts/yan_lookup.py": "cd93259c7dcf76e0e9dc32e5e9eafa3408ec423ce187122750f790ff5bb57056",
+    "scripts/yan_prefix.py": "ec2ee301de936ef57217ff0b02d1f9978443a8cdbc62a92a7accfe1cf21db012",
+    "tests/test_yan_lookup.py": "2e104930df355c8fdb04b19c1277dd0e63f89a8fa8a9cee1ccf46c7f22d58ebf"
+  },
+  "prefix_command": [
+    "python3",
+    "-B",
+    "scripts/yan_prefix.py",
+    "--out",
+    "replay/yan-lookup"
+  ]
+}
