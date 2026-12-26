@@ -9650,6 +9650,102 @@ Ground-state single-site entropy |0> (broken symmetry for lambda>1), Eq. (33)-(3
 
 
 
+## [osborne_surfaces.py](scripts/osborne_surfaces.py)
+
+Osborne and Nielsen, quant-ph/0202162v1. Compare the seven MATLAB EPS figures.
+
+### `paths(body)`
+
+Matlab MP consumes the starting point and relative steps in stack order.
+
+### `mesh(triangles, fig)`
+
+Use edge displacement in x only. Height does not affect the x projection.
+
+### `extract(src)`
+
+
+
+### `axes(fig, i, j)`
+
+
+
+### `nodes(order)`
+
+
+
+### `xx_kernel(lam, n)`
+
+Zero-temperature gamma=0. Integrate the sign on both sides of the Fermi point.
+
+### `kernel(lam, gamma=1.0, temp=0.0, order=384)`
+
+
+
+### `pairs(g, r, literal=False)`
+
+
+
+### `concurrence(m, xx, yy, zz)`
+
+
+
+### `corr(lam, r, gamma=1.0, temp=0.0, order=384)`
+
+
+
+### `line_rows(v)`
+
+
+
+### `surfaces(v)`
+
+
+
+### `compare(rows, key, tolerance=6)`
+
+
+
+### `rescale(rows)`
+
+
+
+### `critical_window()`
+
+Integrate the Ising modes at high precision on either side of the cusp.
+
+### `distance_scan()`
+
+
+
+### `temperature()`
+
+
+
+### `temperature.fun(t)`
+
+
+
+### `spectrum_check()`
+
+
+
+### `summarize(lines, grid, window, distances, roots, thermal, checks)`
+
+
+
+### `summarize.eof(c)`
+
+
+
+### `plot(folder, lines, grid)`
+
+
+
+### `run(output, source=None, draw=False)`
+
+
+
 ## [parker_cv_entanglement.py](scripts/parker_cv_entanglement.py)
 
 Parker, Bose & Plenio, PRA 61, 032305 (2000): CV entanglement quantification and purification.

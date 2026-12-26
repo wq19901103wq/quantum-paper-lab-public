@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-339 项运行记录；完整复现 29 篇。共享基线运行不代表论文方法已实现。
+340 项运行记录；完整复现 30 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`820a78e27a3ca0826eef41702ebba9086514c6fe9e977d4e031763526545c03b`
+清单 SHA256：`ab5f8f58d687236d83abfdeacc102d32c8e76af896d42911df0ff415a9595e53`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1620,27 +1620,28 @@
 
 [论文](https://doi.org/10.1103/PhysRevA.66.032110) · `doi:10.1103/PhysRevA.66.032110`
 
-平台：一维横场 Ising/XY 链热力学极限 Jordan-Wigner 精确解（$\gamma=1$），单点约化密度矩阵与两点 Toeplitz 行列式关联函数。。材料：全文。收录：参考库。角色：method。
+平台：无限一维 XY 链的 Jordan–Wigner 积分，含 γ=1 的横场 Ising 链与 γ=0 的各向同性极限。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。
+当前状态：**论文复现已核对**。完整复现（含推断设置，作者未确认）。零温图 1–5 的 2442 个点吻合。单点纠缠与次近邻并发度峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使最近邻并发度从 0.072162 升至 0.079248。两张热图统一换算后通过 1200/1200 点。
 
 运行记录：
 
 - [Entanglement in a simple quantum phase transition 的主要定量结果能复现吗？](results/osborne-nielsen-ising-entanglement-20261220/metrics.json)：临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。 限制：缺完整 XY 参数族和原文有限温度比较。
+- [Osborne 与 Nielsen 的量子相变和热纠缠](results/osborne-surfaces-20261226/metrics.json)：零温图 1–5 的 2442 个点吻合。单点纠缠与次近邻并发度峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使最近邻并发度从 0.072162 升至 0.079248。两张热图统一换算后通过 1200/1200 点。 限制：含推断设置，作者未确认。图 6、7 直接代入轴温度仅通过 329、390 点，改用 λ 倍含首尾的等距温度。式 (23)、(44) 的纵向关联有差异。γ=0 时固定 λ=2、r=3 的并发度为零。
 
 可复用源码：
 
 - [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。横场 Ising 基态熵与两点并发度。
 
-可实现部分：横场 Ising 基态熵与两点并发度。
+可实现部分：对照图 1–7 的 Ising 单点熵、两种邻距并发度、XY 基态和 Ising 热曲面，比较两种温标和间距极限。
 
-缺少的条件：缺完整 XY 参数族和原文有限温度比较。
+缺少的条件：图 6、7 的作图温标及行取点未获作者确认。
 
-比较方式与限制：缺完整 XY 参数族和原文有限温度比较。 详见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：含推断设置，作者未确认。图 6、7 直接代入轴温度仅通过 329、390 点，改用 λ 倍含首尾的等距温度。式 (23)、(44) 的纵向关联有差异。γ=0 时固定 λ=2、r=3 的并发度为零。 见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 
-- [Physical Review A 66, 032110 (2002)；arXiv:quant-ph/0202162v1](https://arxiv.org/abs/quant-ph/0202162)：式 (20)–(26)、(33)–(35)、图 1–3。
+- [Physical Review A 66, 032110 (2002)；arXiv:quant-ph/0202162v1](https://arxiv.org/abs/quant-ph/0202162)：式 (1)、(13)–(14)、(20)–(26)、(33)–(35)、(42)–(45)，图 1–7。
 
 ## Entanglement of Formation of an Arbitrary State of Two Qubits
 

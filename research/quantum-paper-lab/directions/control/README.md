@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Osborne 与 Nielsen 的量子相变和热纠缠](OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)。完整复现（含推断设置，作者未确认）。单点纠缠与次近邻峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使并发度从 0.072162 升至 0.079248。两张热图直接读轴通过 719/1200 点，统一换算后全部符合。
+
 - [Browne 等，高斯化与蒸馏](BROWNE_GAUSSIFICATION_COMPARISON.md)。部分复现。两版图 2、3 和 v5 图 4 吻合，含推断设置，作者未确认。v1 增益峰位置 λ=0.411760，高度超差。归一化态收敛有反例。
 
 - [Dell’Anno 等，非高斯传态与资源性质](DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)。完整复现。单光子相对双模真空的增益最高 53.709%。五种输入与减光子的交点均在原文区间内。等权 Bell 态在相干输入 r=0.5 时输给减光子态。
@@ -34,8 +36,6 @@
 - [Simon，连续变量 Peres–Horodecki 判据](SIMON_PERES_HORODECKI_CV_COMPARISON.md)。完整复现。500 个物理样本中 215 个纠缠，式 (34) 与部分转置谱分歧 0。另有 300 个物理可分样本和 100 组标准形检查。可分组方差和最小 5.29819，高于下界 4。随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。
 
 - [Vidal 与 Werner，可计算纠缠度量](VIDAL_WERNER_NEGATIVITY_COMPARISON.md)。完整复现。纯态与同向态负性公式最大误差分别为 1.00×10⁻¹⁵、6.67×10⁻¹⁶。传态上界成立。r=0.6、透射率 0.7 时对数负性 0.969068 bit，符合解析值。高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。
-
-- [Osborne 与 Nielsen，量子相变中的纠缠](OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)。部分复现。临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。缺完整 XY 参数族和原文有限温度比较。
 
 - [Wootters，双量子比特形成纠缠](WOOTTERS_EOF_COMPARISON.md)。完整仿真复现。18 个输入的显式分解均达到下界，平均熵与闭式最大相差 3.37×10⁻¹⁵ bit，360 个随机分解均符合原容差。[旧优化与旧闭式](results/wootters-eof-20261220/metrics.json)的最大差为 1.25×10⁻⁸ bit，超过 10⁻⁹。固定优化输出，改用稳定闭式后最大差降至 6.16×10⁻¹³ bit。[逐态对照](results/wootters-optimal-20261226/comparison.csv)
 

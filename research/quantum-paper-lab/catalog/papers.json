@@ -8520,12 +8520,12 @@
    "reading_url": "https://arxiv.org/abs/quant-ph/0202162",
    "reading_version": "Physical Review A 66, 032110 (2002)；arXiv:quant-ph/0202162v1",
    "direction": "control",
-   "platform": "一维横场 Ising/XY 链热力学极限 Jordan-Wigner 精确解（$\\gamma=1$），单点约化密度矩阵与两点 Toeplitz 行列式关联函数。",
+   "platform": "无限一维 XY 链的 Jordan–Wigner 积分，含 γ=1 的横场 Ising 链与 γ=0 的各向同性极限。",
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -8536,32 +8536,63 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "横场 Ising 基态熵与两点并发度。",
-   "missing_conditions": "缺完整 XY 参数族和原文有限温度比较。",
-   "comparison_notes": "缺完整 XY 参数族和原文有限温度比较。 详见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。",
+   "reusable_part": "对照图 1–7 的 Ising 单点熵、两种邻距并发度、XY 基态和 Ising 热曲面，比较两种温标和间距极限。",
+   "missing_conditions": "图 6、7 的作图温标及行取点未获作者确认。",
+   "comparison_notes": "含推断设置，作者未确认。图 6、7 直接代入轴温度仅通过 329、390 点，改用 λ 倍含首尾的等距温度。式 (23)、(44) 的纵向关联有差异。γ=0 时固定 λ=2、r=3 的并发度为零。 见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。",
    "sources": [
     {
      "id": "0202162",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0202162",
      "version": "Physical Review A 66, 032110 (2002)；arXiv:quant-ph/0202162v1",
-     "location": "式 (20)–(26)、(33)–(35)、图 1–3。"
+     "location": "式 (1)、(13)–(14)、(20)–(26)、(33)–(35)、(42)–(45)，图 1–7。"
     }
    ],
    "document_ids": [
     "osborne-nielsen-ising-entanglement-comparison"
    ],
    "experiments": [
-    "control-osborne-nielsen-ising"
+    "control-osborne-nielsen-ising",
+    "control-osborne-surfaces"
    ],
-   "implementation_summary": "部分复现。临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。",
+   "implementation_summary": "完整复现（含推断设置，作者未确认）。零温图 1–5 的 2442 个点吻合。单点纠缠与次近邻并发度峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使最近邻并发度从 0.072162 升至 0.079248。两张热图统一换算后通过 1200/1200 点。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 66, 032110 (2002)；arXiv:quant-ph/0202162v1",
-    "data_split": "横场 Ising 基态熵与两点并发度。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/control/results/osborne-nielsen-ising-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。",
-    "reported_metrics": "横场 Ising 链基态单点熵临界峰、NN/NNN 并发度峰位置与热纠缠临界温度。",
-    "observed_metrics": "临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。",
-    "remaining_differences": "缺完整 XY 参数族和原文有限温度比较。"
+    "data_split": "图 1–3 的 1242 个点和四张 30×20 的曲面。有限温度同时比较两种能量约定。无训练或选模。",
+    "protocol": "directions/control/results/osborne-surfaces-20261226/protocol.md。",
+    "reported_metrics": "λ=1 时 C₁=0.1946、C₂=0.0044，单点纠缠与次近邻并发度在该处达峰。λ=1.4 时升温可增强纠缠。",
+    "observed_metrics": "零温图 1–5 的 2442 个点吻合。单点纠缠与次近邻并发度峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使最近邻并发度从 0.072162 升至 0.079248。两张热图统一换算后通过 1200/1200 点。",
+    "remaining_differences": "含推断设置，作者未确认。图 6、7 直接代入轴温度仅通过 329、390 点，改用 λ 倍含首尾的等距温度。式 (23)、(44) 的纵向关联有差异。γ=0 时固定 λ=2、r=3 的并发度为零。",
+    "core_conclusions": [
+     {
+      "claim": "第 7 页图 1 破缺态单点纠缠在临界点达峰，热基态单点熵在大 λ 时趋于 1。",
+      "runs": [
+       "control-osborne-surfaces"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "摘要和第 9–10 页图 2、3，Ising 次近邻并发度峰在临界点，最近邻峰在较小的 λ。",
+      "runs": [
+       "control-osborne-surfaces"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 10–11 页图 4、5，XY 零温并发度随 λ 与各向异性变化的两张曲面。",
+      "runs": [
+       "control-osborne-surfaces"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 11–12 页图 6、7，低温临界附近纠缠较强，λ=1.4 时存在升温增强，高于能隙仍有纠缠。",
+      "runs": [
+       "control-osborne-surfaces"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {

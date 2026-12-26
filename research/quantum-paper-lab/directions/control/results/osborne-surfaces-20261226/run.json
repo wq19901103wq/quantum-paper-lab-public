@@ -1,0 +1,69 @@
+{
+  "experiment": {
+    "id": "control-osborne-surfaces",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/osborne_surfaces.py",
+    "scope": "对照图 1–7 的 Ising 单点熵、两种邻距并发度、XY 基态和 Ising 热曲面，比较两种温标和间距极限。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.66.032110",
+  "paper_reproduced": true,
+  "scope": "对照图 1–7 的 Ising 单点熵、两种邻距并发度、XY 基态和 Ising 热曲面，比较两种温标和间距极限。",
+  "result": "零温图 1–5 的 2442 个点吻合。单点纠缠与次近邻并发度峰在 λ=1，最近邻峰在 0.795986。λ=1.4 时升温使最近邻并发度从 0.072162 升至 0.079248。两张热图统一换算后通过 1200/1200 点。",
+  "limitations": "含推断设置，作者未确认。图 6、7 直接代入轴温度仅通过 329、390 点，改用 λ 倍含首尾的等距温度。式 (23)、(44) 的纵向关联有差异。γ=0 时固定 λ=2、r=3 的并发度为零。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, mpmath 1.3.0, Matplotlib 3.7.2",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/osborne_surfaces.py",
+    "--output",
+    "results/osborne-surfaces-20261226/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_osborne*.py"
+  ],
+  "reproduction_guide": "OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg"
+  },
+  "sha256": {
+    "scripts/osborne_surfaces.py": "e5ddb824e4c97a229a42a0a22ee07da437ff296449dadbd661a4d146c89b245e",
+    "scripts/osborne_nielsen_ising_entanglement.py": "cf59a8c6f5ad1447a78d03964fa148d3aca62a55d7f6ce810037c490af5f523a",
+    "tests/test_osborne_nielsen_ising_entanglement.py": "abeb09ee3d47eb16f1b33c836952e6c9bc6882756a770ba4982c4e987f0ebc10",
+    "tests/test_osborne_surfaces.py": "2aef1d21e688183bba31c62d32da70a10d0c458c1aab102b255171049a925547",
+    "results/osborne-nielsen-ising-entanglement-20261220/metrics.json": "b3ce3bf58f2e79b05b5384c0c111380dd893a38a4f8f52394582c4d0127df9e9",
+    "results/osborne-surfaces-20261226/comparison.png": "474c073d7e7f86b7b89593df478a9ec5ed0737793b875a9d84f6fa802fdf7801",
+    "results/osborne-surfaces-20261226/critical.csv": "6cdf809ae58e42827ce14af0fe5d3376ee73236fa7c9fb6cc642f7c3821202fc",
+    "results/osborne-surfaces-20261226/distance.csv": "c97cc9246aadb77698ad77cdc48e07640ef164e16ee0d02dd7563d6788c6ffef",
+    "results/osborne-surfaces-20261226/lines.csv": "5116be17f56b022368d7a72ea04a9ecdb8ca998bbf1e7747a26123fd2eeedd33",
+    "results/osborne-surfaces-20261226/metrics.json": "33b87f7b8cdd6ef632f6a41a5c8a899e22dd43ff4b19892b1ab0c24faf20ac76",
+    "results/osborne-surfaces-20261226/protocol.md": "4dab10522572143c6449d234e0043971d229a7319b682764e0355429698caf2a",
+    "results/osborne-surfaces-20261226/roots.csv": "2298c27a8993003e0c87c832f02f9462022f4625083ced96429e13f22b8eea54",
+    "results/osborne-surfaces-20261226/spectrum.csv": "ab7c108b486c285b0e510df5b877cf37c736930290e280831c71a81d3202c44a",
+    "results/osborne-surfaces-20261226/surfaces.csv": "b8101cec49922ed757cc7cd02befd5ae93022bba03d194ff823b8797934739c5",
+    "results/osborne-surfaces-20261226/vertices.json": "e054fc58a4e1737e95e3f73d75da3df8967f7aa7f1c29f05cf6f8d0d4719c5dc"
+  },
+  "archive_note": "从 quant-ph/0202162v1 的 fig1.eps 至 fig7.eps 用 --source 提取，默认读 vertices.json。",
+  "source_sha256": {
+    "paper.pdf": "53de6ac40ba18bc32cf39757ed6010df49c3c8f368449e4269317fc21a2f5f6f",
+    "source.tar": "3ad5eb22ce121fd3dc8c1c6623cba11fe5acdef76ac4f73ffd0601d1a282acac"
+  }
+}

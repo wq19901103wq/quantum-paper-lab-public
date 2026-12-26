@@ -1,28 +1,58 @@
-# Osborne 与 Nielsen 量子相变中的纠缠：横场 Ising 链临界点与热纠缠对照
+# Osborne 与 Nielsen 的量子相变和热纠缠
 
-**部分复现**　临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。
+**完整复现（含推断设置，作者未确认）。** 在横场 Ising 链中，单点纠缠与次近邻并发度都在 λ=1 达峰，最近邻的峰移到 λ≈0.796。λ=1.4 时，稍微升温能让最近邻并发度提高约 9.82%。这两项判断都不依赖原图温度单位的推断。
 
-缺完整 XY 参数族和原文有限温度比较。
+[Entanglement in a simple quantum phase transition](https://arxiv.org/abs/quant-ph/0202162v1)，登记号 [doi:10.1103/PhysRevA.66.032110](https://doi.org/10.1103/PhysRevA.66.032110)。本次按预印本 v1。按题名、作者和 GitHub 查找，找到[作者的 TeX 和 MATLAB EPS](https://arxiv.org/src/quant-ph/0202162v1)，没有找到作图程序。沿用本地 ff3e258c、公开 12877e16 的[旧积分与自旋翻转谱](scripts/osborne_nielsen_ising_entanglement.py)，保留[旧结果](results/osborne-nielsen-ising-entanglement-20261220/metrics.json)和[原协议](results/osborne-nielsen-ising-entanglement-20261220/protocol.md)。本轮 control-osborne-surfaces 从源图提取坐标，独立计算各点，未用作者数值作求解输入。
 
-## 原文和比较范围
+[本轮判据](results/osborne-surfaces-20261226/protocol.md) · [实算值](results/osborne-surfaces-20261226/metrics.json) · [逐点曲线](results/osborne-surfaces-20261226/lines.csv) · [逐点曲面与失败项](results/osborne-surfaces-20261226/surfaces.csv) · [运行记录](results/osborne-surfaces-20261226/run.json)
 
-[Entanglement in a simple quantum phase transition](https://arxiv.org/abs/quant-ph/0202162)，Physical Review A 66, 032110 (2002)，arXiv:quant-ph/0202162v1。式 (20)–(26)、(33)–(35)、图 1–3。
+## 同条件比较
 
-原文目标包括横场 Ising 链基态单点熵临界峰、NN/NNN 并发度峰位置与热纠缠临界温度。
+无限一维 XY 链，式 (1)、(13)–(14)、(20)–(26)。场强为 1，交换项系数 λ，各向异性 γ。用 Jordan–Wigner 积分求关联，再对两自旋约化态的两个区块求并发度 C。γ=1 是 Ising 链。单点熵取二进制对数，破缺对称基态在 λ>1 时有额外磁化 (1−λ⁻²)¹ᐟ⁸。两点按热平衡态的零温极限计算，简并区对单个破缺态只给下界。基准为论文曲线、解析临界值和同一 λ 的零温值。无训练、随机抽样、择优种子或额外基线。
 
-横场 Ising 基态熵与两点并发度。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/osborne-nielsen-ising-entanglement-20261220/protocol.md)。
+| 主张与原文位置 | 原值或判据 | 本次和差值 | 判断与记录 |
+|---|---|---|---|
+| 第 7 页图 1 单点熵 | 纯态峰在 1，大 λ 时纯态趋 0、热基态趋 1 | 峰位差 0，S=0.6837604581 与 h₂(½+1/π) 一致。λ=4 时分别为 0.000528、0.988517 | 支持，纯态 1001/1001、混合极限 80/80 点在线宽内。混态熵包含经典混合 |
+| 摘要、第 9–10 页图 2、3 | 最近邻峰偏离 1，次近邻峰在 1。λ=1 时 C₁=0.1946、C₂=0.0044，容差各 0.00005 | 峰值 0.25819148、0.00435434，位置 0.79598563、约 1。临界值 0.19460300、0.00435434，差 +0.00000300、−0.00004566 | 支持，81/81 和 80/80 点符合。[峰两侧](results/osborne-surfaces-20261226/critical.csv)均低于中心 |
+| 第 10–11 页图 4、5，XY 基态 | 两种距离对 λ、γ 的完整曲面，每轴误差 ≤6 设备单位 | 各 600/600，最大纵向偏差 1.0182 和 0.9943 | 支持，按原图 γ=0.05 至 1，γ=0 单列 |
+| 第 11–12 页图 6、7，热纠缠范围 | 临界点附近低温区出现较大值，升温后有消失边界 | 推断取点各 600/600，最大纵向偏差 1.0000 和 4.8644 以内。零温行最大值在 λ=0.8333、1。λ=1 的两温度根为 0.517560、0.064359 | 支持有限区域及峰的位置。直接代入图轴温度仅 329/600、390/600，[60 个根](results/osborne-surfaces-20261226/roots.csv)两侧分支换号 |
+| 第 11–12 页的两个热效应 | λ=1.4 时存在升温增强，高于能隙仍有纠缠 | C₁ 从 0.072162 增至 0.079248，差 +0.007086。温度 0.5 高于能隙 0.4 时 C₁=0.023510 | 支持，使用式 (20) 温标。论文未给峰高和温度根的精确值 |
 
-[本次图](results/osborne-nielsen-ising-entanglement-20261220/comparison.png) · [逐项数据](results/osborne-nielsen-ising-entanglement-20261220/comparison.csv) · [计算结果](results/osborne-nielsen-ising-entanglement-20261220/metrics.json) · [运行记录](results/osborne-nielsen-ising-entanglement-20261220/run.json)
+![图 1 至 3 曲线和图 4 至 7 的原图顶点与实算值，热曲面按推断取点](results/osborne-surfaces-20261226/comparison.png)
+
+图上方每条线叠加原图点，图 1 虚线每八点标一个空心圆，比较使用全体点。下两行按相同色标分别画原图和计算。单点的临界行为不对称。[高精度积分](results/osborne-surfaces-20261226/critical.csv)给出 λ=1±10⁻⁶ 时纯态熵的下降量，左侧 0.000005147、右侧 0.032381。左侧下降量除以偏移，从 10⁻² 到 10⁻¹⁰ 由 2.01 增至 8.33，未支持第 7 页严格线性斜率的读法。共享纠缠达到理论上界是原文猜想，未证明。形成纠缠按 h₂((1+√(1−C²))/2) 换算，临界两值为 0.077855、0.00009067 比特。
+
+旧积分加优化得到次近邻峰位 1.0000005335。新积分在 [0.05,4] 连续寻优得 0.9999999956，高度与解析中心仅差 1.1×10⁻¹⁵。再以 42 位精度在奇点附近分段求积，偏离 ±10⁻⁶ 已低约 6.88×10⁻¹³，偏离 ±10⁻¹⁰ 仍低约 1.19×10⁻²⁰。浮点求峰的微小偏移不能分辨真实的峰位移动。旧脚本注释中的 0.670873 也与解析式不符，旧输出正确。
+
+## 热曲面为什么会错位
+
+图 1–3 的 λ 步长由横向刻度和顶点数推得，图 1 虚线 0.004，其余 0.05。图 4–7 每张由 1102 个三角形组成。按水平位移区分两个格点方向，从最左端连通恢复 30×20 个[唯一顶点](results/osborne-surfaces-20261226/vertices.json)。只用投影轴和网格，不按仿真高度选择点。i、j 从 1 起，λ 范围上限图 4、5 为 4，图 6、7 为 2.5，按 i/30 取点。纵深图 4–6 按 j/20，图 7 按 (j−1)/19。四图投影横向误差至多 0.741，纵向偏差用计算值减原图高度再乘 EPS 比例尺。原判据为每轴 6 个设备单位，图 1 虚线 10.8。原图坐标取整会使估计的零值略小于零，未裁掉这些点。
+
+| 两张热图的同一规则 | 图 6 通过数和最大纵差 | 图 7 通过数和最大纵差 |
+|---|---:|---:|
+| 式 (20)、(24) 直接读轴，tanh(ω/2T) | 329，177.13 | 390，119.20 |
+| 式 (13) 的 2ω 激发，tanh(ω/T) | 160，131.25 | 296，266.38 |
+| 式 (20) 按 λ 乘图轴温度 | 468，19.56 | 600，4.86 |
+| λ T_max (j−1)/20 | 509，17.53 | 543，35.16 |
+| λ T_max (j−1)/19 | 600，1.00 | 600，4.86 |
+
+**含推断设置，作者未确认。** 初次看过两张图后才做的推断。式 (1) 之后将 λ 称作外场强度的倒数。如果温度以固定交换能计，转为场强单位要乘 λ。图 6 首行虽画在 0.05，λ=1 处原图 C≈0.194760，更接近零温的 0.194603，直接读轴得 0.192188。单点不足以定标。λ=5/12、第 15 行原图约 0.076522，直接读轴得 0，改用含首尾的 20 行等距温度得 0.076646。两图分别按坐标上限 1、0.2 取 T_max，统一换算后连同原来吻合的点一起核对。两图共同支持这种解释，无法排除作者改变哈密顿量整体单位或作图时另设坐标。未取得作者程序，不能唯一还原设置。
+
+λ=1.4 时在式 (20) 温标 T≈0.212409 达到升温峰，T≈0.308139 回落至零温值，T≈0.569424 消失。对应推断网格温度根 0.406732。式 (13) 写出 2ω 的激发能，同一热态的温度与能隙都翻倍，T=1 高于 0.8，温度根为 1.138848。λ=0 的单自旋 H=−Z 直接给出 |m|=tanh(1/T)，可区分这两种温标。Sachdev 区域只作定性比较，原文没有给边界精度，未验证区域严格相等。旧程序求 C=10⁻⁷，新程序用截零前分支求零点。λ=0.8、1、1.5 的根分别增加 1.57、1.90、3.19 乘 10⁻⁷，详见运行结果的 thermal.prior。
+
+## 关联函数和间距的限制
+
+- 式 (20) 的整体磁化符号不影响熵或并发度。用 Pauli 磁化时，若按式 (23) 的 4m²−GᵣG₋ᵣ，直接读轴的 2400 个曲面点有 2349 个约化态的最小特征值低于 −10⁻⁹。λ=0、T=0 的乘积态会得到 zz=4。沿用 Wick 收缩 m²−GᵣG₋ᵣ，最小特征值约 7.85×10⁻¹²。临界 Gₙ=(−1)ⁿ/[π(n+½)] 给出 zz=4/π²·(1+1/(4r²−1))，与式 (44) 印刷的 4/[π(4r²−1)] 不同，后者在远距离趋零。用修订关联可重现第 10 页的两项 C。[自适应积分与四维谱](results/osborne-surfaces-20261226/spectrum.csv)的 10 组比较最大差 7.49×10⁻¹⁵。曲面求积从 384 加至 768 阶，最大变化 8.28×10⁻¹⁴ 以内。
+- [间距扫描](results/osborne-surfaces-20261226/distance.csv)中，Ising 链 λ=0.05 至 4 的 80 个取点，r=3 至 12 的 800 项 C 均为零。**第 11 页 γ=0 的“所有间距”若指固定任意 λ 同时成立，结果矛盾。** λ=2 时 r=3 截零前为 −0.133643，C=0。λ=1.01 时 r=11 为 0.002257，r=12 已为零。λ=1.0001 时 r=1 至 12 均为正。
+- 若允许随间距选择外场，结果支持另一种解释。令 λ=sec k，k 从正侧趋于 0。γ=0 时分段积分有 G₀=1−2k/π、Gₙ=2(−1)ⁿ⁺¹ sin(nk)/(nπ)。固定有限 r 时 Toeplitz 行列式的一阶非零项来自唯一的跨角元素，xx=yy=2k/π+O(k²)，zz=1−4k/π+O(k⁴)，因此 Cᵣ=2k/π+O(k²)。这里余项依赖 r。临界极限本身 C=0。该延伸讨论不改变图 4、5 的计算域或摘要关于 Ising 峰位的判断。
 
 ## 复跑
 
-在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/osborne_nielsen_ising_entanglement.py)及[测试](tests/test_osborne_nielsen_ising_entanglement.py)。
+在 directions/control 下使用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、mpmath 1.3.0、Matplotlib 3.7.2。[脚本](scripts/osborne_surfaces.py)默认读归档坐标，也可加 `--source` 指向 v1 解包后含 fig1.eps 至 fig7.eps 的目录。原文件摘要见运行记录。[测试](tests/test_osborne_surfaces.py)含错误投影、错误温标和非物理约化态。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/osborne_nielsen_ising_entanglement.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_osborne_nielsen_ising_entanglement.py
+.venv/bin/python -B scripts/osborne_surfaces.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p 'test_osborne*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/osborne-nielsen-ising-entanglement-20261220/metrics.json)用于追溯，旧结论已由本页更新。
