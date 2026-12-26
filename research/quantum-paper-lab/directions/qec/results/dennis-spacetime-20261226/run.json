@@ -1,0 +1,62 @@
+{
+  "experiment": {
+    "id": "qec-dennis-spacetime",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/dennis_spacetime.py",
+    "scope": "第 III–VII、X 节，码参数、最优同调类、时空最短链及存储错误率的充分条件。"
+  },
+  "date": "2026-12-26",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1063/1.1499754",
+  "paper_reproduced": true,
+  "scope": "第 III–VII、X 节，码参数、最优同调类、时空最短链及存储错误率的充分条件。",
+  "result": "两类码的参数符合。按文中连通常数计算，完美和含噪测量的组合界为 0.0373170 与 0.0115277，支持文中 3.73% 和 1.14% 的充分条件。有限尺寸下 p=q=1.14% 的失败数从 64/6000 降至 0/6000。",
+  "limitations": "约 11% 来自引文，熵零点 0.11002786 超出所引 0.1094±0.0002。有限尺寸不代替临界点外推。时向周期、抽样和匹配器简并处理为本地设置。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, PyMatching 2.4.0, Matplotlib 3.9.4",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/dennis_spacetime.py",
+    "--output",
+    "results/dennis-spacetime-20261226/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dennis*.py"
+  ],
+  "reproduction_guide": "DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "scripts/dennis_spacetime.py": "f1f202953b2c920dcc41f92ab42db25b8646604a037281a71bde5ac1212dfd41",
+    "tests/test_dennis_spacetime.py": "7c7ff16d7b03339532651f29c475728b35e6faf770a823cdd074e41b11daf18d",
+    "scripts/dennis_topological_memory.py": "d334cb303de7702161e0f92378ef42dcf13058d703aaf74a7b4305af8331713f",
+    "tests/test_dennis_topological_memory.py": "ab23953fdc5692f214ee83475d39586a60303f09cc088f5c5ebc54204376f951",
+    "results/dennis-spacetime-20261226/comparison.png": "8f67edbb308551c5440e19696493e38f65ed1f3de183803a912202274f54b0cf",
+    "results/dennis-spacetime-20261226/matching.csv": "4d4dc011b908b03160d712b5f64d43c45c03e9bde1866ca2f27c22f9c856444c",
+    "results/dennis-spacetime-20261226/metrics.json": "1cc2702086ae60583ebdb47f836b78f537206f39393687e72a58d2be3630685e",
+    "results/dennis-spacetime-20261226/optimal.csv": "bc706ac6e9b5dd321c077bb51e0fcb0507136fa071e1eb4f54f93e5119172731",
+    "results/dennis-spacetime-20261226/protocol.md": "41710c6950739e22905f19845f0bcfeff6b8a4195c9fc4df2d518fbe4fb76a93"
+  },
+  "archive_note": "quant-ph/0110143v1。种子 20261226，按 L、万分率与任务编号派生。最短链 530000 次，最优同调类 43008 次。",
+  "source_sha256": {
+    "paper.pdf": "1be59bbc46ec6abd33b1e9bf0ad2e2a5ed905e03337a3f46d89ceaa4e984db59",
+    "source.tar": "70bf59629e09a0e71e71e9fe1c6be4323aa3c0fe2c48629fda49cdc2b71cf7a1",
+    "toric.tex": "23ed49146d60c07dc66bd9b2722c2c5f5a785cf4dd7da0ce0694714ff9b4262a"
+  }
+}

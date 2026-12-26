@@ -6084,6 +6084,66 @@ Hidden histories are used only by the physical simulator/evaluator.
 
 
 
+## [dennis_spacetime.py](scripts/dennis_spacetime.py)
+
+Dennis et al. v1, storage bounds and finite-size tests of Eqs. (35), (46).
+
+### `lattice(size, noisy)`
+
+Periodic square or cubic lattice. First link direction runs along columns.
+
+### `matching_data(links, order)`
+
+
+
+### `interval(fails, n)`
+
+
+
+### `mwpm(size, rate, noisy, n)`
+
+
+
+### `classes(edges, size, p)`
+
+Sum plaquette boundaries with the two possible twists on each seam.
+
+Spins on plaquettes toggle the four bordering errors. The factors in a
+row are horizontal errors between consecutive spin rows, then vertical
+errors within the new row. A global flip counts each boundary twice.
+
+### `optimal(size, rate)`
+
+
+
+### `exhaustive()`
+
+
+
+### `planar(size)`
+
+
+
+### `parameters(size, torus)`
+
+
+
+### `bounds()`
+
+
+
+### `write(path, rows)`
+
+
+
+### `run(output)`
+
+
+
+### `plot(path, ml, matches)`
+
+
+
 ## [dennis_topological_memory.py](scripts/dennis_topological_memory.py)
 
 Dennis, Kitaev, Landahl & Preskill, J. Math. Phys. 43, 4452 (2002): topological quantum memory.

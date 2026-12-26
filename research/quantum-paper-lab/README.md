@@ -8,6 +8,8 @@
 
 [HHPW 低空间开销魔态蒸馏](directions/qec/HHPW_COMPARISON.md)。完整复现（含推断设置，作者未确认）。图 5.1 九种电路的 27 项资源和阶数、9 项首项系数均与附表相符，曲线 53/54 点通过。协议 23 的最高噪声点 4.2710×10⁻⁹ 对原图 2.7939×10⁻⁹，重复十批仍超差。
 
+[Dennis 等的拓扑量子存储](directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)。完整复现，限 v1 自身数值。按原连通常数支持 1.14% 充分条件。五个尺寸各 6000 次，时空最短链失败 64、12、2、0、0 次。约 11% 来自引文，熵零点在所引误差范围外。
+
 [Volya 与 Zelevinsky 的开放多体系统超辐射相变](directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)。部分复现。图 5 两种间距都分出 35 个快态和 35 个慢态。图 6 重现有效占据数越界。图 7 间距 50 时原图升高 84.18 个百分点，32 个样本只升高 39.48–62.35 个百分点。
 
 [AGP 距离三纠错码的阈值与辅助态制备](directions/qec/AGP_THRESHOLD_COMPARISON.md)。完整仿真复现（含推断设置，作者未确认）。三张矩阵 84 格按印刷精度吻合。CNOT 和辅助态分别为 35235、2330 对，定理 3 的下界成立。式 (35) 的倒数比式 (36) 低 5.71×10⁻¹⁰，旧临界率容差 1/4。
@@ -188,7 +190,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 50 篇，部分复现 48 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
+五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 51 篇，部分复现 47 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
 
 [Sanders 初版](directions/control/SNAP_STUDENT_COMPARISON.md)按核心仿真结论计入完整复现，**含推断设置，作者未确认**。4 位首轮 0.010273，五次均值 0.008267。[Reinschmidt 磁光阱控制](directions/control/MOT_PAIRED_COMPARISON.md)列为部分复现。固定噪声分别比较反馈和转冷时机，仍缺持续学习对照。
 

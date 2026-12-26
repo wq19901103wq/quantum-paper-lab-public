@@ -1,30 +1,65 @@
-# Dennis、Kitaev、Landahl 与 Preskill 拓扑量子存储：表面码参数、精确恢复阈值与散列界对照
+# Dennis、Kitaev、Landahl 与 Preskill 的拓扑量子存储
 
-**部分复现**　L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。
+**完整仿真复现，限 v1 自身的定量结论。** 完美读出时，原文给出的保守充分条件为 p<3.73%。数据与测量错误率相同时，充分条件为 p=q<1.14%。两项均由论文的链计数界得到。约 11% 来自引文，本文未做相应的大尺寸临界点拟合。补充的有限尺寸结果支持低噪声下增大环面能压低逻辑失败率。式 (43) 后关于统计误差的比较不成立，详见下表。
 
-小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。
+[quant-ph/0110143v1](https://arxiv.org/pdf/quant-ph/0110143v1) · [期刊登记](https://doi.org/10.1063/1.1499754) · [源包](https://arxiv.org/src/quant-ph/0110143) · [事前判据](results/dennis-spacetime-20261226/protocol.md) · [旧报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/d98c3ade8/research/quantum-paper-lab/directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)
 
-## 原文和比较范围
+## 哪些数是本文算的
 
-[Topological quantum memory](https://arxiv.org/abs/quant-ph/0110143)，Journal of Mathematical Physics 43, 4452 (2002)，arXiv:quant-ph/0110143v1。式 (1)–(5)、图 1–4、散列界与 1.14% 下界。
+第 IV.F–G 节区分了最可能的同调类和最轻的一条链。前者累加每类全部候选的概率，后者选取单条概率最大的链。式 (41) 的临界点 0.1094±0.0002 引自 Honecker 等人的二维随机键 Ising 模型。零温约 0.105±0.002 引自 Kawashima 与 Aoki。作者明确说三维无序规范模型的数值研究仍在进行。第 XI 节也没有为通用计算给出精确阈值。原文的核心是表面码存储存在非零阈值，以及在局部门、可靠即时经典处理和文中噪声假设下能给出的充分条件。这里复算数值，没有重做无限系统证明或两篇引文的原始计算。
 
-原文目标包括环面/平面表面码参数、完美 syndrome 恢复阈值约 11% 与最优/最小重量解码比较。
+| 原文出处和主张 | 原文值 | 本次 | 差值与判断 |
+|---|---:|---:|---|
+| III.A–B，环面和有边界平面 | (2L²,2,L)、(L²+(L−1)²,1,L) | L=2…7 共 12 组 | 参数各差 0，支持 |
+| 式 (42)–(43)，1−2H₂(p) 的零点 | 0.1100 | 0.1100278644 | +0.0000278644，按四位小数支持 |
+| 式 (43) 后，和式 (41) 在统计误差内一致 | 中心 0.1094，半宽 0.0002 | 差 0.0006278644 | 比上端高 0.0004278644，按所列误差矛盾 |
+| 式 (63)–(64)，含噪测量 | p,q<0.0114 | 等权小根 0.011527675 | 多 0.000127675，支持充分条件 |
+| 式 (66)–(67)，完美测量 | p<0.0373 | 小根 0.037317036 | 多 0.000017036，支持充分条件 |
+| 式 (89)–(90)，纵向关联误差界 | 3.5×10⁻⁴ | 3.515625×10⁻⁴ | 多 1.5625×10⁻⁶，在文中一阶近似下支持 |
+| 式 (91)，CNOT 错误可忽略 | 存储临界率大于 1.7×10⁻⁴ | 式 (90) 给 1.75×10⁻⁴ | 多 5×10⁻⁶，同条件支持 |
+| 式 (123)，四维局部恢复 | μ₄⁻⁴≈4.8×10⁻⁴ | 4.760421×10⁻⁴ | −3.96×10⁻⁶，按约数支持 |
 
-环面综合征分组、相对闭链与最轻解码。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/dennis-topological-memory-20261220/protocol.md)。
+[逐项数据](results/dennis-spacetime-20261226/metrics.json)。用环面和开链校验构造两套矩阵，验对易和二元秩。每个方向找 L 条互不相交且等价的逻辑代表，和对偶方向逐对取奇交。非平凡错误必须穿过某一族的全部 L 条代表，且直线可取到长度 L。旧运行中的平面参数、两种距离直接来自公式，本次直接核算。
 
-同一综合征的错误先与固定代表元异或，得到闭链后再归入同调类。p=0.02 时零错和单错概率之和为 0.950491，旧最轻解码 0.8881 违反这个下界。
+第 V 节在等权情形要求 4μ²p(1−p)<1。代入二维 μ₂≈2.638、三维 μ₃≈4.684，在 0.0373 和 0.0114 处分别为 0.999561 和 0.989052。未取整的 p(1−p) 边界为 0.03592447、0.01139479。第 20 页的 .0359 和 .0113 都低于直接计算值，特别是后者与最近四位小数 .0114 有别。以上使用论文引用的连通常数估计，未证明这些常数的严格上限。式 (123) 用 μ₄≈6.77，只核算四维模型的表达式。
 
-[本次图](results/dennis-topological-memory-20261220/comparison.png) · [逐项数据](results/dennis-topological-memory-20261220/comparison.csv) · [计算结果](results/dennis-topological-memory-20261220/metrics.json) · [运行记录](results/dennis-topological-memory-20261220/run.json)
+第 VII 节在单点水平和竖直错误界取 9/1600、1/400 时，式 (88) 两个关联项的右侧分别为 0.00052734375、0.0003515625。令 c 为 CNOT 错误率，s 为存储错误率。按原文一阶表达式，在 3c+2s=0.00035 的两个端点检查，5c+7s 最大为 0.001225，4c+6s 最大为 0.00105，2c+s 最大为 0.00023334 以内。这些项对 c、s 都是线性的。制备和测量还须满足 pₚ+pₘ+4c+6s<0.0025。未计高阶项，不能对任意相关噪声套用此结论。
+
+## 从同一综合征到四类概率
+
+沿用[旧脚本](scripts/dennis_topological_memory.py)的边编号、秩函数、熵函数和原 7 档输入。本次重算 L=3 全部 262144 个错误，得到 256 种综合征。按第 V.A 节的随机选最短链，取每条最短链等概率，故每类权重正比于该类的最短链条数。旧程序在同重时挑后验最高的类，保留作本地参照。
+
+| p | 随机最短链成功率 | 旧规则成功率 | 最优类成功率 |
+|---:|---:|---:|---:|
+| 0.02 | 0.99111418 | 0.99111526 | 0.99111526 |
+| 0.11 | 0.73566775 | 0.73592149 | 0.73627702 |
+
+按式 (35) 对给定错误加上所有面边界，再加两条独立绕行环的四种组合。逐行累加周期和反周期边界的权重，每个面自旋整体翻转会重复一次，除以 2。每档用各综合征的一个代表与穷举结果对齐全部四个相对类，后验最大差 5.56×10⁻¹⁶ 以内，总概率最大差 8.89×10⁻¹⁶ 以内，均小于 10⁻¹⁰。没有把散列界当成解码结果。
+
+## 有限尺寸下的存储
+
+![三个解码实验的逻辑失败率](results/dennis-spacetime-20261226/comparison.png)
+
+这部分为本地补充。论文未规定尺寸、时长或采样预算。无训练和择优。模拟一个独立的 CSS 分量，两个空间绕向任一残留即为失败。完美读出是二维环面。测量有错时用三维周期格，时间长度取 L，通过闭合时间方向模拟无端点历史。没有给解码器最终无误读数，也没有运行第 VI 节的重叠窗口方案。这里不计只绕时间的链。
+
+- **最优类。** 每档独立产生 2048 个错误，从综合征求四类后验，以 1 减最大后验为条件失败率，再平均。[21 组样本](results/dennis-spacetime-20261226/optimal.csv)给出标准误，图中误差棒为 1.96 倍标准误。
+- **最短链。** 按式 (46) 取对数似然权重。测量完美时没有时间边，p=q 时所有边权相同，两者可统一用单位权。采用 [PyMatching](https://pymatching.readthedocs.io/en/stable/toric-code-example.html) 求最小权完美匹配，每档分四批随机排列边的插入顺序。匹配器的简并选择未保证对所有最短链均匀，和小环面穷举单列。[65 组失败数与 Wilson 95% 区间](results/dennis-spacetime-20261226/matching.csv)包括全部取点。
+
+| 本地条件 | 尺寸变化 | 低错误率时的失败率 | 高错误率时的失败率 |
+|---|---|---|---|
+| 完美读出，最优类 | 3 → 7 | p=0.06，8.88% → 3.43% | p=0.14，37.36% → 47.51% |
+| 完美读出，最短链 | 5 → 21 | p=0.06，543 → 13 次，每档 10000 次 | p=0.14，4452 → 6769 次 |
+| 含噪读出，时空最短链 | 3 → 11 | p=q=0.006，18 → 0 次，每档 6000 次 | p=q=0.05，1566 → 4415 次 |
+
+各组两端尺寸的区间分离，低噪声下随尺寸增加而改善，高噪声下反向。p=q=0.0114 时，L=3、5、7、9、11 的失败数为 64、12、2、0、0，各 6000 次。两次零失败的区间上界均为 0.064% 左右。完美读出时，p=0.1094 的最优类失败率为 25.41%、28.08%、27.75%，这组尺寸不足以验证引文的小数精度。未把有限尺寸结果计为无穷系统阈值。
 
 ## 复跑
 
-在 `directions/qec` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4。运行[脚本](scripts/dennis_topological_memory.py)及[测试](tests/test_dennis_topological_memory.py)。
+未找到本文作者的计算程序。[本次脚本](scripts/dennis_spacetime.py) · [测试](tests/test_dennis_spacetime.py) · [运行 qec-dennis-spacetime](results/dennis-spacetime-20261226/run.json)。沿用本地 ff3e258c3、公库 12877e16f 的[旧结果](results/dennis-topological-memory-20261220/run.json)。在 directions/qec 用 Python 3.11.15、NumPy 1.26.4、SciPy 1.12.0、PyMatching 2.4.0、Matplotlib 3.9.4。各档按种子 20261226、L、万分率和任务编号派生随机流。
 
 ~~~sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MPLBACKEND=Agg
 out=$(mktemp -d)
-.venv/bin/python -B scripts/dennis_topological_memory.py --output "$out/metrics.json" --plot
-.venv/bin/python -B -m unittest discover -s tests -p test_dennis_topological_memory.py
+.venv/bin/python -B scripts/dennis_spacetime.py --output "$out/metrics.json"
+.venv/bin/python -B -m unittest discover -s tests -p 'test_dennis*.py'
 ~~~
-
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/results/dennis-topological-memory-20261220/metrics.json)用于追溯，旧结论已由本页更新。

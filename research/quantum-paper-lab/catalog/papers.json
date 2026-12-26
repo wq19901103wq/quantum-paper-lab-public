@@ -8961,14 +8961,14 @@
    ],
    "paper_url": "https://doi.org/10.1063/1.1499754",
    "reading_url": "https://arxiv.org/abs/quant-ph/0110143",
-   "reading_version": "Journal of Mathematical Physics 43, 4452 (2002)；arXiv:quant-ph/0110143v1",
+   "reading_version": "arXiv:quant-ph/0110143v1，Journal of Mathematical Physics 43, 4452 (2002)",
    "direction": "qec",
    "platform": "环面与平面 Kitaev 表面码稳定子、同调非平凡环路与独立比特翻转/相位翻转噪声下的 syndrome 恢复。",
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -8979,32 +8979,63 @@
     }
    ],
    "author_code_status": "not_confirmed",
-   "reusable_part": "环面综合征分组、相对闭链与最轻解码。",
-   "missing_conditions": "小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。",
-   "comparison_notes": "小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。 详见 directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md。",
+   "reusable_part": "第 III–VII、X 节，码参数、最优同调类、时空最短链及存储错误率的充分条件。",
+   "missing_conditions": "约 11% 来自引文，熵零点 0.11002786 超出所引 0.1094±0.0002。有限尺寸不代替临界点外推。时向周期、抽样和匹配器简并处理为本地设置。",
+   "comparison_notes": "约 11% 来自引文，熵零点 0.11002786 超出所引 0.1094±0.0002。有限尺寸不代替临界点外推。时向周期、抽样和匹配器简并处理为本地设置。 见 directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md。",
    "sources": [
     {
      "id": "0110143",
      "type": "preprint-source",
      "url": "https://arxiv.org/abs/quant-ph/0110143",
-     "version": "Journal of Mathematical Physics 43, 4452 (2002)；arXiv:quant-ph/0110143v1",
-     "location": "式 (1)–(5)、图 1–4、散列界与 1.14% 下界。"
+     "version": "arXiv:quant-ph/0110143v1，Journal of Mathematical Physics 43, 4452 (2002)",
+     "location": "第 III–VII、X 节，式 (35)、(41)–(46)、(63)–(67)、(88)–(91)、(123)。"
     }
    ],
    "document_ids": [
     "dennis-topological-memory-comparison"
    ],
    "experiments": [
-    "qec-dennis-topological-memory"
+    "qec-dennis-topological-memory",
+    "qec-dennis-spacetime"
    ],
-   "implementation_summary": "部分复现。L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。",
+   "implementation_summary": "完整仿真复现，限 v1 自身的定量结论。两类码的参数符合。按文中连通常数计算，完美和含噪测量的组合界为 0.0373170 与 0.0115277，支持文中 3.73% 和 1.14% 的充分条件。有限尺寸下 p=q=1.14% 的失败数从 64/6000 降至 0/6000。",
    "reproduction_validation": {
-    "paper_version": "Journal of Mathematical Physics 43, 4452 (2002)；arXiv:quant-ph/0110143v1",
-    "data_split": "环面综合征分组、相对闭链与最轻解码。按所列参数和取点计算。无模型训练。",
-    "protocol": "原判据见 directions/qec/results/dennis-topological-memory-20261220/protocol.md。实算范围与差异见 directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md。",
-    "reported_metrics": "环面/平面表面码参数、完美 syndrome 恢复阈值约 11% 与最优/最小重量解码比较。",
-    "observed_metrics": "L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。",
-    "remaining_differences": "小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。"
+    "paper_version": "arXiv:quant-ph/0110143v1，Journal of Mathematical Physics 43, 4452 (2002)",
+    "data_split": "小环面穷举。有限尺寸补充 530000 次最短链、43008 次最优类抽样。无训练。",
+    "protocol": "directions/qec/results/dennis-spacetime-20261226/protocol.md。",
+    "reported_metrics": "第 III–VII、X 节，码参数、最优同调类、时空最短链及存储错误率的充分条件。",
+    "observed_metrics": "两类码的参数符合。按文中连通常数计算，完美和含噪测量的组合界为 0.0373170 与 0.0115277，支持文中 3.73% 和 1.14% 的充分条件。有限尺寸下 p=q=1.14% 的失败数从 64/6000 降至 0/6000。",
+    "remaining_differences": "约 11% 来自引文，熵零点 0.11002786 超出所引 0.1094±0.0002。有限尺寸不代替临界点外推。时向周期、抽样和匹配器简并处理为本地设置。",
+    "core_conclusions": [
+     {
+      "claim": "第 III 节，环面和平面的码参数及距离随 L 的变化。",
+      "runs": [
+       "qec-dennis-spacetime"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 V 节，按论文的连通常数，完美与含噪测量的充分条件分别为 3.73% 与 1.14%。",
+      "runs": [
+       "qec-dennis-spacetime"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 VII 节，给定一阶独立门噪声预算，纵向关联错误率小于 3.5×10⁻⁴ 的条件成立。",
+      "runs": [
+       "qec-dennis-spacetime"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "第 X 节，四维局部存储的估计为 4.8×10⁻⁴。",
+      "runs": [
+       "qec-dennis-spacetime"
+      ],
+      "consistent": true
+     }
+    ]
    }
   },
   {
