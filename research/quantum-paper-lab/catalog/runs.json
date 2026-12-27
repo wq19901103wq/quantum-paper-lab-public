@@ -9245,6 +9245,36 @@
    "metrics_path": "directions/control/results/tacchino-perceptron-20261227/metrics.json",
    "run_path": "directions/control/results/tacchino-perceptron-20261227/run.json",
    "paper_reproduced": false
+  },
+  {
+   "id": "control-nakajima-multiplexing",
+   "direction": "control",
+   "title": "Nakajima 等空间复用量子储备池的记忆容量与 NARMA",
+   "summary": "图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文；图 5 的 NARMA 5/10/15/20 全部 V 下随阶数下降；记忆函数形状与 ESN 参照吻合。",
+   "limitations": "V=25 的记忆容量全部五阶系统性偏高约 25–30%。NARMA2 高 V 下略升，NARMA5 V=25 改进幅度强于原文。h/Δ=0.5 等推断设置，作者未确认。",
+   "metrics_path": "directions/control/results/nakajima-multiplexing-20261227/metrics.json",
+   "run_path": "directions/control/results/nakajima-multiplexing-20261227/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-wise-spectrum",
+   "direction": "control",
+   "title": "Wise 等 LSTM 噪声谱提取的误差统计",
+   "summary": "1/f 与 Lorentzian 两类 δ 近似误差 9.11%/27.34% 对原文 10.2%/28.4% 一致，NN 远低于 δ 近似的排序成立；误差分布结构与原文一致。",
+   "limitations": "拉伸指数类 δ 近似 67.45% 与原文 17.6% 矛盾，反演谱方向相反，该类谱生成方式未解决。NN 绝对误差高 3–7 倍，超参与预算为推断设置。图 4 未算。",
+   "metrics_path": "directions/control/results/wise-spectrum-20261227/metrics.json",
+   "run_path": "directions/control/results/wise-spectrum-20261227/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "qec-nbp-toric",
+   "direction": "qec",
+   "title": "Liu–Poulin 神经置信传播解码器的环面码失败率",
+   "summary": "自检通过：BP 总失败率 7.04% 对原文约 7%。训练收敛后总失败率降到 0.32%，等价恢复从 0.027% 升到 1.75%。",
+   "limitations": "总失败率降幅约 11–22 倍，非原文约 1,000 倍；有标记失败终值差约 60 倍；无标记失败未上升。共享粒度与损失变体为推断设置。图 4、图 5 未算。",
+   "metrics_path": "directions/qec/results/nbp-toric-20261227/metrics.json",
+   "run_path": "directions/qec/results/nbp-toric-20261227/run.json",
+   "paper_reproduced": false
   }
  ]
 }

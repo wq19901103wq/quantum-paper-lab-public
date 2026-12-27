@@ -11278,6 +11278,215 @@
      }
     ]
    }
+  },
+  {
+   "id": "arxiv:1803.04574",
+   "title": "Boosting computational power through spatial multiplexing in quantum reservoir computing",
+   "authors": [
+    "Kohei Nakajima",
+    "Keisuke Fujii",
+    "Makoto Negoro",
+    "Kosuke Mitarai",
+    "Masahiro Kitagawa"
+   ],
+   "doi": "10.1103/PhysRevApplied.11.034021",
+   "paper_url": "https://doi.org/10.1103/PhysRevApplied.11.034021",
+   "reading_url": "https://arxiv.org/pdf/1803.04574v1",
+   "reading_version": "arXiv:1803.04574v1，Phys. Rev. Applied 11, 034021 (2019)",
+   "direction": "control",
+   "platform": "五比特横场 Ising 储备池的空间复用与联合最小二乘读出",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext-preprint",
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
+   "code": [],
+   "author_code_status": "not_public",
+   "reusable_part": "图 3A/3B 记忆函数与记忆容量、图 5 NARMA NMSE、附录 B ESN 参照的五比特储备池空间复用仿真，含时间复用采样与嵌套抽样。",
+   "missing_conditions": "附录 A 其余 τΔ 与图 6–11 的工程化组合分析未算。V=25 的记忆容量系统性偏高约 25–30% 未解决。推断设置（h/Δ=0.5、NARMA 姊妹论文约定、嵌套抽样、rcond=1e-15 秩截断），作者未确认。",
+   "comparison_notes": "[逐图比较](NAKAJIMA_MULTIPLEXING_COMPARISON.md)。图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文，V=25 全部五阶系统性偏高约 25–30%。图 5 的 NARMA 5/10/15/20 在全部 V 下随阶数下降，NARMA2 高 V 下略升。ESN 参照吻合。",
+   "sources": [
+    {
+     "id": "arxiv:1803.04574",
+     "type": "preprint-source",
+     "url": "https://arxiv.org/pdf/1803.04574v1",
+     "version": "arXiv:1803.04574v1，Phys. Rev. Applied 11, 034021 (2019)",
+     "location": "正文、图 3–5 与附录 A/B 的实验设置。"
+    }
+   ],
+   "document_ids": [
+    "nakajima-multiplexing-comparison"
+   ],
+   "experiments": [
+    "control-nakajima-multiplexing"
+   ],
+   "implementation_summary": "完整仿真复现（含推断设置，作者未确认）。图 3B 三种 V 的记忆容量严格随阶数上升；图 5 的 NARMA 5/10/15/20 在全部 V 下随阶数下降；记忆函数形状与 ESN 参照吻合。保留差异：V=25 的记忆容量偏高约 25–30%、NARMA2 高 V 下略升、NARMA5 V=25 改进幅度更强。",
+   "reproduction_validation": {
+    "paper_version": "arXiv:1803.04574v1，Phys. Rev. Applied 11, 034021 (2019)",
+    "data_split": "washout/train/eval 各 2000 步，每设置 100 次试验，无测试划分。",
+    "protocol": "全连接横场 Ising 储备池，混合态注入，时间复用采样式 (13)，空间复用 1–5 池联合最小二乘读出。沿用本仓库 Fujii 2017 复现的 h/Δ=0.5 与 NARMA 姊妹论文约定（推断设置）。经 codex astra 评审并修正下标、时序、数值秩与读数后确认。",
+    "reported_metrics": "图 3B 记忆容量随阶数：V=1 为 4.5/7.5/10/12.5/14.5，V=5 为 14/20.5/25/29.5/33，V=25 为 15.5/22/27/31/34.5。图 5 NARMA 各任务 NMSE 随阶数下降。附录 B ESN 参照 10/18/23/26.5/30/40.5。",
+    "observed_metrics": "图 3B：V=1 为 4.9/8.3/11.3/13.9/16.1，V=5 为 14.8/22.7/28.3/32.4/35.5，V=25 为 20.6/29.0/35.1/39.7/42.8。图 5 的 NARMA 5/10/15/20 全部 V 下随阶数下降，NARMA15 V=25 与 NARMA20 V=1 几乎逐点吻合。ESN 参照 10.0/18.5/23.8/28.3/31.5/42.8。",
+    "remaining_differences": "V=25 的记忆容量全部五阶系统性偏高约 25–30%，超出图上误差条。NARMA2 在 V=5/25 随阶数略升。NARMA5 V=25 的阶数增益约 32 倍，强于原文约 6–10 倍。附录 A 其余 τΔ 与图 6–11 未算。",
+    "core_conclusions": [
+     {
+      "claim": "空间复用提升记忆容量：三种 V 的记忆容量随阶数严格单调上升，V=1 与 V=5 各阶在 10–15% 内吻合原文。",
+      "runs": [
+       "control-nakajima-multiplexing"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "空间复用提升 NARMA 性能：NARMA5/10/15/20 在全部 V 下 NMSE 随阶数下降。",
+      "runs": [
+       "control-nakajima-multiplexing"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "记忆函数形状与附录 B 的 ESN 参照一致。",
+      "runs": [
+       "control-nakajima-multiplexing"
+      ],
+      "consistent": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "arxiv:2005.01144",
+   "title": "Using deep learning to understand and mitigate the qubit noise environment",
+   "authors": [
+    "David F. Wise",
+    "John J. L. Morton",
+    "Siddharth Dhomkar"
+   ],
+   "paper_url": "https://arxiv.org/abs/2005.01144v1",
+   "reading_url": "https://arxiv.org/pdf/2005.01144v1",
+   "reading_version": "arXiv:2005.01144v1（2020-05-03）",
+   "direction": "control",
+   "platform": "LSTM 从 Hahn echo 衰减反演量子比特噪声谱",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext-preprint",
+   "implementation_status": "reference_run",
+   "paper_reproduced": false,
+   "code": [],
+   "author_code_status": "not_public",
+   "reusable_part": "表 I 的 δ 近似基线与单 LSTM 反演误差统计、图 3 误差分布与 50% 分位谱对照的三类噪声谱仿真。",
+   "missing_conditions": "谱参数分布、网络超参与训练预算原文未公开（W&B 贝叶斯搜索），按推断设置执行。拉伸指数类的训练谱生成方式存在未解决歧义。图 4 的 CPMG-32 跨序列泛化未算。",
+   "comparison_notes": "[逐图比较](WISE_SPECTROSCOPY_COMPARISON.md)。1/f 与 Lorentzian 两类的 δ 近似误差 9.11%/27.34% 对原文 10.2%/28.4% 一致，NN 远低于 δ 近似的排序成立。拉伸指数类 δ 近似 67.45% 对原文 17.6% 矛盾，反演谱随频率上升与原文图 3c/d 下降曲线方向相反。NN 绝对误差比原文高 3–7 倍。",
+   "sources": [
+    {
+     "id": "arxiv:2005.01144",
+     "type": "preprint-source",
+     "url": "https://arxiv.org/pdf/2005.01144v1",
+     "version": "arXiv:2005.01144v1（2020-05-03）",
+     "location": "正文方法、图 2、3 和表 I。"
+    }
+   ],
+   "document_ids": [
+    "wise-spectroscopy-comparison"
+   ],
+   "experiments": [
+    "control-wise-spectrum"
+   ],
+   "implementation_summary": "部分复现。1/f 与 Lorentzian 两类的 δ 近似统计与 NN/δ 排序达到原文数值；拉伸指数类的训练谱生成与原文不一致（未解决差异）；NN 绝对精度差 3–7 倍。",
+   "reproduction_validation": {
+    "paper_version": "arXiv:2005.01144v1（2020-05-03）",
+    "data_split": "三类噪声谱各训练 6,000、验证 1,000、测试 8,500 条，单一网络同时训练三类。",
+    "protocol": "Hahn echo 衰减按式 (2) 数值积分，δ 近似按式 (3)，LSTM（1 层 128 单元）+ Dense(50) + 指数输出，对数谱 L1 损失，评估用每谱网格平均相对误差。谱参数范围按推断设置。经 codex astra 评审，δ 近似实现与误差统计定义通过，拉伸指数类谱形状不成立。",
+    "reported_metrics": "表 I：拉伸指数 NN 0.098±0.1、δ 近似 17.6±12.2；1/f NN 0.10±0.1、δ 近似 10.2±5.0；Lorentzian NN 0.39±0.21、δ 近似 28.4±13.7（%，测试集均值±标准差）。",
+    "observed_metrics": "表 I：拉伸指数 NN 0.446±0.395、δ 近似 67.45±7.10；1/f NN 0.74±0.80、δ 近似 9.11±2.29；Lorentzian NN 1.16±0.92、δ 近似 27.34±7.88。",
+    "remaining_differences": "拉伸指数类 δ 近似 67.45% 与原文 17.6% 矛盾，反演谱随频率上升与原文下降曲线方向相反，约五分之一样本前向 T₂ 低于原文下界。NN 绝对误差比原文高 3–7 倍（超参与预算为推断设置）。图 4 的 CPMG-32 跨序列泛化未算。",
+    "core_conclusions": [
+     {
+      "claim": "1/f 与 Lorentzian 两类 δ 近似误差与原文一致，且 NN 显著优于 δ 近似、Lorentzian 是 NN 最难的一类。",
+      "runs": [
+       "control-wise-spectrum"
+      ],
+      "consistent": true
+     },
+     {
+      "claim": "三类训练谱经统一前向管线后，拉伸指数类的 δ 近似误差为 17.6%。",
+      "runs": [
+       "control-wise-spectrum"
+      ],
+      "consistent": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "arxiv:1811.07835",
+   "title": "Neural Belief-Propagation Decoders for Quantum Error-Correcting Codes",
+   "authors": [
+    "Ye-Hua Liu",
+    "David Poulin"
+   ],
+   "doi": "10.1103/PhysRevLett.122.200501",
+   "paper_url": "https://doi.org/10.1103/PhysRevLett.122.200501",
+   "reading_url": "https://arxiv.org/pdf/1811.07835v2",
+   "reading_version": "arXiv:1811.07835v2，Phys. Rev. Lett. 122, 200501 (2019)",
+   "direction": "qec",
+   "platform": "环面码 Tanner 图上训练置信传播消息权重（NBP）",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext-preprint",
+   "implementation_status": "reference_run",
+   "paper_reproduced": false,
+   "code": [],
+   "author_code_status": "not_public",
+   "reusable_part": "图 2 的 L=8 环面码 BP 与训练后 NBP 解码失败率统计（有标记、无标记、等价恢复），权重文件可复用。",
+   "missing_conditions": "权重共享粒度按基本域 2×2 实现（推断设置，作者未确认），补充材料未随 v2 取得，损失循环平均形式为推断。图 4、图 5 未算。原文超参数除图 2 注外未公开。",
+   "comparison_notes": "[逐图比较](NBP_DECODERS_COMPARISON.md)。自检通过：BP 总失败率 7.04% 对原文约 7%。总失败率 7.04% → 0.32%（原文约 7% → 约 0.008%），有标记失败 3.57% → 0.31%（原文约 0.005%），无标记失败保持 0（原文升到约 0.0024%），等价恢复 1.75% 对原文约 3.7%。",
+   "sources": [
+    {
+     "id": "arxiv:1811.07835",
+     "type": "preprint-source",
+     "url": "https://arxiv.org/pdf/1811.07835v2",
+     "version": "arXiv:1811.07835v2，Phys. Rev. Lett. 122, 200501 (2019)",
+     "location": "正文、图 1–4 与式 (1)–(8)。"
+    }
+   ],
+   "document_ids": [
+    "nbp-decoders-comparison"
+   ],
+   "experiments": [
+    "qec-nbp-toric"
+   ],
+   "implementation_summary": "部分复现。自检通过，训练收敛，总失败率降两个数量级、等价恢复从 0.027% 升到 1.75%。主指标三个数量级的降幅、有标记失败终值、无标记失败上升与等价恢复比例未复现。",
+   "reproduction_validation": {
+    "paper_version": "arXiv:1811.07835v2，Phys. Rev. Lett. 122, 200501 (2019)",
+    "data_split": "训练 minibatch 120 个错误图样，p∈[0.01,0.05] 六档各 20；测试 p=0.01，NBP 侧 40 万次、BP 侧 100 万次，X、Z 两侧独立解码后合并。",
+    "protocol": "环面码 L=8，式 (1)–(3) 的 LLR 消息，NBP 每轮可训练权重按基本域 2×2 共享，损失按式 (8) 对 25 轮循环平均，lr=2×10⁻⁴，10,000 minibatch。推断设置：共享粒度与损失变体，作者未确认。",
+    "reported_metrics": "图 2：BP 总失败率约 7%；NBP 约 0.008%（三个数量级）。有标记失败约 7% → 约 0.005%；无标记失败约 0.00013% → 约 0.0024%。等价恢复约 3.7%（L=8）。",
+    "observed_metrics": "BP 总失败率 7.04%。NBP 总失败率两侧计数求和 0.646%、两侧平均 0.323%。有标记失败 3.57% → 0.31%。无标记失败 0.0001% → 0.0%。等价恢复 1.75%。",
+    "remaining_differences": "总失败率降幅约 11–22 倍，非约 1,000 倍；有标记失败终值差约 60 倍；无标记失败未上升；等价恢复低约 2.1 倍。共享粒度、损失变体与训练调度为推断设置，未逐项扫描。图 4、图 5 未算。",
+    "core_conclusions": [
+     {
+      "claim": "训练显著改善 BP：总失败率从约 7% 降到约 0.008%（三个数量级），图 2a。",
+      "runs": [
+       "qec-nbp-toric"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "有标记失败大幅下降而无标记失败仅小幅上升，收益远大于代价，图 2b/2d。",
+      "runs": [
+       "qec-nbp-toric"
+      ],
+      "consistent": false
+     },
+     {
+      "claim": "训练后等价恢复比例升至约 3.7%（L=8），图 2c。",
+      "runs": [
+       "qec-nbp-toric"
+      ],
+      "consistent": false
+     }
+    ]
+   }
   }
  ]
 }
