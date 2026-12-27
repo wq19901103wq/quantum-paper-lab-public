@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **129 篇**，按论文去重，**103 篇已有仿真成果**。**累计完整复现 54 篇，部分复现 49 篇**。当前部分复现 49 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。124 篇有过运行，共 911 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **129 篇**，按论文去重，**103 篇已有仿真成果**。**累计完整复现 54 篇，部分复现 49 篇**。当前部分复现 49 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。124 篇有过运行，共 919 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[12 月 28 日的八篇对照](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)均为已有部分复现的续算。Schuld 的五阶串行电路可达到近零误差，固定预算训练仍未稳定达到原图水平。Wise 逐条校准 T₂ 后，δ 误差仍为 67.455%。Liu–Poulin 的 BP 双侧失败率为 7.06619%，旧训练的漏检和计数口径已更正。
 
 [Tacchino 等 v1 的量子感知机与二值图案识别](research/quantum-paper-lab/directions/control/TACCHINO_PERCEPTRON_COMPARISON.md)。预印本核心仿真完整复现。图 4 的八个样本和全部 65,536 个输入的分类都符合，十字和反色共有 274 个正例。图 3d 柱高只通过 216/256，128 个概率恰为 0.25，反驳正文的严格小于。附加采样解释含推断设置，作者未确认。期刊版的训练另列。
 

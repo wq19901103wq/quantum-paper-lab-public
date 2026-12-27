@@ -13934,6 +13934,158 @@ Exhaustive one-endpoint rewiring of printed MEK Fig. 8b circuit 3.
 
 
 
+## [nbp_sectors.py](scripts/nbp_sectors.py)
+
+Stratified X/Z BP baseline for Liu–Poulin Fig. 2.
+
+### `logical_checks(graph)`
+
+Select both quotient generators using binary rank.
+
+### `classify(residual, graph, checks)`
+
+
+
+### `legacy_checks(graph)`
+
+Parallel loops used by the archived L=8 readout, before binary rank selection.
+
+### `sector(graph, draws, seed, epsilon)`
+
+
+
+### `sector_estimate(counts, mass)`
+
+Estimate class probabilities and their multinomial covariance.
+
+### `joint_estimate(x, z, cx, cz)`
+
+Use class priority over independent sectors, propagating sampling error.
+
+### `summary(rates, covariance)`
+
+
+
+### `main()`
+
+
+
+## [nbp_toric.py](scripts/nbp_toric.py)
+
+Independent simulation of Liu & Poulin, arXiv:1811.07835v2, Fig. 2.
+
+Neural belief-propagation decoding of the toric code: BP message passing
+on the error Tanner graph is generalized with per-iteration trainable
+weights and biases (paper Eqs. 1-8).  All weights are initialized to 1 and
+biases to 0, which reduces NBP to exactly the standard BP algorithm.
+Weights are shared by translation G = (2i, 2j): one scalar per
+(orientation, x mod 2, y mod 2) edge class per iteration (inferred
+sharing; the paper's Fig. 3 uses the same G).
+
+Error model and decoding (paper Sec. "Toric code"): independent X and Z
+errors at rate p_err are decoded separately.  X errors are detected by
+the plaquette (Z) stabilizers, syndrome s = H_Z e; decoding succeeds when
+e + e_inf lies in the span of the star (X) stabilizers, equivalently
+H_Z (e + e_inf) = 0 with even overlap on both Z-logical loop strings.
+Z errors use the dual graph (checks = stars, stabilizer span =
+plaquettes, dual logical strings).
+
+Loss (paper Eq. 8): L = sum_i f(sum_k C_ik (e_k + sigma(mu_k))) with
+f(x) = |sin(pi x / 2)| and C = [H_check; logicals], weighted over the
+Nc = 25 message cycles.  Training minibatches: 120 patterns drawn from 6
+physical error rates uniform in [0.01, 0.05]; learning rate 2e-4; ~10000
+minibatches.  Tested at p_err = 0.01 (Fig. 2).
+
+Failure taxonomy (paper Sec. "Toric code"):
+* flagged: decoding leaves a non-trivial syndrome;
+* unflagged: syndrome-free but a logical string has odd overlap;
+* degenerate success: e + e_inf is a non-zero stabilizer (Fig. 2c).
+
+The paper does not publish random seeds; fixed seeds are used.
+
+### `h_var(l_size, d, x, y)`
+
+
+
+### `tanner_from_checks(l_size, check_faces, face_offset)`
+
+Build a Tanner-graph dict from a list of check faces.
+
+check_faces: list of (dir, ex, ey) edge triples per check; the check
+index is its position.  face_offset (cx0, cy0) gives each check a
+geometric centre for the weight-sharing classes.
+
+### `_gf2_rref(M)`
+
+Reduced row echelon form of a binary matrix (rows as equations).
+
+### `_gf2_ker_basis(M)`
+
+Basis of {x : M x = 0} over GF(2).
+
+### `_gf2_in_span(basis_rows, vec)`
+
+True if vec lies in the GF(2) span of basis_rows.
+
+### `_logical_reps(ker_of, independent_of)`
+
+Extend the checks by two independent rows over GF(2).
+
+### `toric_graphs(l_size)`
+
+Return (graph_x, graph_z): Tanner graphs for X- and Z-error decoding.
+
+Both share the same stabilizer/logical data; graph_x has stabilizer span
+= stars, graph_z has stabilizer span = plaquettes.  The logical test
+vectors are computed by GF(2) linear algebra (any independent pair from
+the right quotient spaces characterizes the stabilizer span exactly).
+
+### `class NBP(torch.nn.Module)`
+
+Weighted BP with per-iteration per-class scalar weights and biases.
+
+### `NBP.__init__(self, graph, cycles=CYCLES, n_classes=8)`
+
+
+
+### `NBP.forward(self, prior, syndrome)`
+
+prior, syndrome: (batch, n_vars) / (batch, n_checks) float.
+
+Returns soft posteriors sigma(mu) of shape (batch, cycles, n_vars).
+
+### `sample_errors(rng, n, p, n_vars)`
+
+
+
+### `decode_stats(graph, posts, errors)`
+
+Classify decoding outcomes from soft posteriors (batch, n_vars).
+
+### `bp_decode(graph, priors, synds, cycles=CYCLES, epsilon=EPSILON)`
+
+Pure-numpy BP (all weights 1, biases 0); returns soft posteriors.
+
+### `run_decoder(graph, model, n_samples, p, seed, batch=4000)`
+
+Decode n_samples error patterns with BP (model=None) or NBP.
+
+### `train(graph, seed=SEED, batches=TRAIN_BATCHES, minibatch=MINIBATCH)`
+
+
+
+### `counts_to_rates(c)`
+
+
+
+### `add_counts(a, b)`
+
+
+
+### `main()`
+
+
+
 ## [neural_decoders.py](scripts/neural_decoders.py)
 
 历史小规模神经解码探索，保留旧网络与单处去极化模型供追溯。

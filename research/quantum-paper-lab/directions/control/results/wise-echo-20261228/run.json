@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-wise-echo",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/wise_echo.py",
+    "scope": "同一批 8,500 条测试谱在 Hahn echo 前向标定前后的相对误差及 T₂ 范围。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2005.01144",
+  "paper_reproduced": false,
+  "scope": "同一批 8,500 条测试谱在 Hahn echo 前向标定前后的相对误差及 T₂ 范围。",
+  "result": "T₂ 越界从 1,748 条降至 0 条。δ 平均误差仍为 67.455%，原文 17.6%，差 +49.855 个百分点。",
+  "limitations": "仅用旧推断分布，未重训 LSTM。图 3 谱方向仍相反，图 4 未算。",
+  "python": "3.11.15",
+  "reproduction_guide": "WISE_ECHO_COMPARISON.md",
+  "previous_run": "control-wise-spectrum",
+  "previous_commit": "c6b7dae98",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/wise_echo.py",
+    "--output",
+    "results/wise-echo-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_wise_echo.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "2a071bf8ed9bc0566925c639e153d8a6b8796d728158a6713de30badca3072ed",
+  "metrics_sha256": "ede5eac72409ea3c2bac4e00b2fb5ed315d56f4531f3d669b42190eab8134291"
+}

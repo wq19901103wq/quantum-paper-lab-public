@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-browne-limit",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/browne_limit.py",
+    "scope": "对比 v1 与 v5，用三组双模输入比较逐项极限和全光子数支撑的保真度。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.67.062320",
+  "paper_reproduced": false,
+  "scope": "对比 v1 与 v5，用三组双模输入比较逐项极限和全光子数支撑的保真度。",
+  "result": "临界振幅约 3.088277。第 15 轮截断至 32,768 光子时保真度接近 1，算全后仅约 0.000606，极限为 0。",
+  "limitations": "初版预期趋于 1，极限差 −1。v5 只要求固定项收敛。沿用初版登记，图 4 峰高差异保留。",
+  "python": "3.11.15",
+  "reproduction_guide": "BROWNE_LIMIT_COMPARISON.md",
+  "previous_run": "control-browne-iterations",
+  "previous_commit": "3d91bf50c",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/browne_limit.py",
+    "--output",
+    "results/browne-limit-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_browne_limit.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "6abe1937faa0c3ef53bfdbd47a707328ebc5d794cc93b8b044e9d42011de96b0",
+  "metrics_sha256": "5cb45a91dcd14722aa3577c78d5425094ff15b96d37bc2d8e452916ee3829214"
+}

@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-adesso-window",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/adesso_window.py",
+    "scope": "按 v4 三模网络独立求真正三方纠缠门槛与最优保真度跨过 1/2 的门槛。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.95.150503",
+  "paper_reproduced": false,
+  "scope": "按 v4 三模网络独立求真正三方纠缠门槛与最优保真度跨过 1/2 的门槛。",
+  "result": "热噪声 (1,2) 下，平均压缩 r 在 (ln(2)/4, ln(11/4)/4] 时有真正三方纠缠而最优 F≤1/2。r=0.25 时 F=0.498671，差 −0.001329。",
+  "limitations": "反例限于该态族及规定的辅助测量。一般混态的充分方向与期刊版表述未决。",
+  "python": "3.11.15",
+  "reproduction_guide": "ADESSO_WINDOW_COMPARISON.md",
+  "previous_run": "control-adesso-teleportation",
+  "previous_commit": "860229961",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/adesso_window.py",
+    "--output",
+    "results/adesso-window-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_adesso_window.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "ac149340de2c2d53404885459720fc08f9b6e6dcfedcbbac9ba2aabd91d50b34",
+  "metrics_sha256": "bf40e7932670ebfb8421baa76c43dc5a2b74d4d6cce65f2375cda17d51866f0b"
+}

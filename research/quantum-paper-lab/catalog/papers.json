@@ -7450,7 +7450,7 @@
    "author_code_status": "not_confirmed",
    "reusable_part": "复算图 1 九条路径，比较分束器方差、条件辛谱、三种制备和真正三方纠缠。",
    "missing_conditions": "v4 的三模混态必要性与实际网络结果冲突，未核定期刊版是否修改表述。",
-   "comparison_notes": "三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，式 (11) 最优保真度为 0.498671。该例限于 v4 传态网络。式 (8) 分母与分束器不一致。 见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。",
+   "comparison_notes": "三模混态 n₁=1、n₂=2、r=0.25 有真正三方纠缠，式 (11) 最优保真度为 0.498671。该例限于 v4 传态网络。式 (8) 分母与分束器不一致。 见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。 [Adesso 与 Illuminati 的混态传态](ADESSO_WINDOW_COMPARISON.md)。热噪声 (1,2) 下，平均压缩 r 在 (ln(2)/4, ln(11/4)/4] 时有真正三方纠缠而最优 F≤1/2。r=0.25 时 F=0.498671，差 −0.001329。",
    "sources": [
     {
      "id": "arxiv-quant-ph-0412125",
@@ -7461,11 +7461,13 @@
     }
    ],
    "document_ids": [
-    "adesso-optimal-teleportation-comparison"
+    "adesso-optimal-teleportation-comparison",
+    "adesso-window-comparison"
    ],
    "experiments": [
     "control-adesso-optimal-teleportation",
-    "control-adesso-teleportation"
+    "control-adesso-teleportation",
+    "control-adesso-window"
    ],
    "implementation_summary": "部分复现。图 1 的 304 个顶点在横纵各 5 单位内。5 dB 时最优、无偏、等压缩保真度为 0.725708、0.724965、0.723416。",
    "reproduction_validation": {
@@ -7479,7 +7481,8 @@
      {
       "claim": "式 (7)、(9)–(12) 的最优保真度与条件双模辛谱。",
       "runs": [
-       "control-adesso-teleportation"
+       "control-adesso-teleportation",
+       "control-adesso-window"
       ],
       "consistent": true
      },
@@ -7507,7 +7510,8 @@
      {
       "claim": "第 3 页任意对称混态的真正多方纠缠必带来非经典传态保真度。",
       "runs": [
-       "control-adesso-teleportation"
+       "control-adesso-teleportation",
+       "control-adesso-window"
       ],
       "consistent": false
      }
@@ -8053,7 +8057,7 @@
    "author_code_status": "not_confirmed",
    "reusable_part": "复算高斯核和猫态熵，从逆门做双模测量积分，对照图 1、2、4、5 及交换前参照面。",
    "missing_conditions": "图 5 测量值 a 的坐标换算或同版绘图代码未经确认。",
-   "comparison_notes": "图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。 见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
+   "comparison_notes": "图 5 的正增益分支从图示 32 个变为实算 26 个。仅去掉相位里的 h 才能在所查方案中对齐全部格点，作者未确认。平衡态熵 0.948418 高于正文 0.881。 见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。 [Parker 等图 5 的读数坐标](PARKER_PHASE_COMPARISON.md)。图 4 通过 121/121 点。图 5 按波包中心通过 11/121 点，正增益 26 个，比原图少 6 个。按相位重标记通过 121/121 点。",
    "sources": [
     {
      "id": "arxiv-quant-ph-9906098",
@@ -8064,11 +8068,13 @@
     }
    ],
    "document_ids": [
-    "parker-cv-entanglement-comparison"
+    "parker-cv-entanglement-comparison",
+    "parker-phase-comparison"
    ],
    "experiments": [
     "control-parker-cv-entanglement",
-    "control-parker-surfaces"
+    "control-parker-surfaces",
+    "control-parker-phase"
    ],
    "implementation_summary": "部分复现。图 1、2、4 的 856 个点全部吻合。按门定义计算，μ=0 和 0.5 的峰值增益为 0.162749 和 0.129507 ebit。",
    "reproduction_validation": {
@@ -8096,7 +8102,8 @@
      {
       "claim": "图 4 的纯化分支和图 5 的峰值增益下降。",
       "runs": [
-       "control-parker-surfaces"
+       "control-parker-surfaces",
+       "control-parker-phase"
       ],
       "consistent": true
      },
@@ -8110,7 +8117,8 @@
      {
       "claim": "图 5 在所标测量坐标上的可纯化区域。",
       "runs": [
-       "control-parker-surfaces"
+       "control-parker-surfaces",
+       "control-parker-phase"
       ],
       "consistent": false
      },
@@ -9257,7 +9265,7 @@
    "author_code_status": "not_confirmed",
    "reusable_part": "分别对照初版与后版的成功概率、保真度、增益与双点击混态三轮蒸馏，检查逐项和归一化态的收敛。",
    "missing_conditions": "v1 图 4 的作图计算未确认，归一化态收敛有反例。v5 的结果单列。",
-   "comparison_notes": "含推断设置，作者未确认。v1 图 4 两种熵单位各仅 30/84 点吻合，分束器振幅越界，归一化态收敛有反例。v5 命题 4 限逐项收敛。 见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
+   "comparison_notes": "含推断设置，作者未确认。v1 图 4 两种熵单位各仅 30/84 点吻合，分束器振幅越界，归一化态收敛有反例。v5 命题 4 限逐项收敛。 见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。 [Browne 等命题 4 的收敛条件](BROWNE_LIMIT_COMPARISON.md)。临界振幅约 3.088277。第 15 轮截断至 32,768 光子时保真度接近 1，算全后仅约 0.000606，极限为 0。",
    "sources": [
     {
      "id": "0211173",
@@ -9275,11 +9283,13 @@
     }
    ],
    "document_ids": [
-    "browne-gaussification-comparison"
+    "browne-gaussification-comparison",
+    "browne-limit-comparison"
    ],
    "experiments": [
     "control-browne-gaussification",
-    "control-browne-iterations"
+    "control-browne-iterations",
+    "control-browne-limit"
    ],
    "implementation_summary": "部分复现。两版图 2、3 全部吻合。v1 增益最优 λ=0.411760，原文约 0.4。v5 图 4 的熵比和概率 103 点均通过。",
    "reproduction_validation": {
@@ -9307,7 +9317,8 @@
      {
       "claim": "给定初态低阶系数的固定点及逐项收敛。",
       "runs": [
-       "control-browne-iterations"
+       "control-browne-iterations",
+       "control-browne-limit"
       ],
       "consistent": true
      },
@@ -9321,7 +9332,8 @@
      {
       "claim": "初版命题 4 对一般输入的归一化态收敛。",
       "runs": [
-       "control-browne-iterations"
+       "control-browne-iterations",
+       "control-browne-limit"
       ],
       "consistent": false
      },
@@ -9651,7 +9663,7 @@
    "author_code_status": "not_confirmed",
    "reusable_part": "复算 GHZ 直接纯化与经二体态纯化的表 I 阈值、图 2 归一化效率、实际产率和消耗。",
    "missing_conditions": "图 2 未注明两体迭代上限，f=0.51 时两体路线归一化效率较高。无配对态部分阈值仍与原文有差异。",
-   "comparison_notes": "部分复现。三粒子 f=0.51 的归一化效率直接 0.032696、间接 0.034006，交点在 0.520868 附近。图 2 的间接点最大差 0.011911。原文未说明步长和迭代上限。 见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。",
+   "comparison_notes": "部分复现。三粒子 f=0.51 的归一化效率直接 0.032696、间接 0.034006，交点在 0.520868 附近。图 2 的间接点最大差 0.011911。原文未说明步长和迭代上限。 见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。 [Murao 等表 I 与无配对分量的阈值](GHZ_THRESHOLD_COMPARISON.md)。表 I B 列 5/5 符合。无配对分量的四、五粒子门槛为 4/11、8/23，比第 3 页小数高 0.005176、0.018914。",
    "sources": [
     {
      "id": "9712045",
@@ -9662,11 +9674,13 @@
     }
    ],
    "document_ids": [
-    "murao-multiparticle-purification-comparison"
+    "murao-multiparticle-purification-comparison",
+    "ghz-threshold-comparison"
    ],
    "experiments": [
     "control-murao-multiparticle-purification",
-    "control-ghz-survival"
+    "control-ghz-survival",
+    "control-ghz-threshold"
    ],
    "implementation_summary": "部分复现。表 I 五项直接阈值均为各行末位网格的首个达标值。图 2 直接 20/20、间接 19/20 点达标。N=4–6 共 60 点直接路线归一化效率较高。",
    "reproduction_validation": {
@@ -9680,14 +9694,16 @@
      {
       "claim": "表 I，N=3–6 的直接纯化保真度阈值低于二体路线。",
       "runs": [
-       "control-ghz-survival"
+       "control-ghz-survival",
+       "control-ghz-threshold"
       ],
       "consistent": true
      },
      {
       "claim": "配对态、无配对等权态的直接纯化条件和纯态份额倍率。",
       "runs": [
-       "control-ghz-survival"
+       "control-ghz-survival",
+       "control-ghz-threshold"
       ],
       "consistent": true
      },
@@ -9708,7 +9724,8 @@
      {
       "claim": "第 3 页的无配对态间接阈值和第 4 页的资源优势。",
       "runs": [
-       "control-ghz-survival"
+       "control-ghz-survival",
+       "control-ghz-threshold"
       ],
       "consistent": false
      }
@@ -10261,7 +10278,7 @@
    "author_code_status": "not_confirmed",
    "reusable_part": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。",
    "missing_conditions": "单带绝对耦合的场归一与实际线宽尚未确认，完整 MPB、FDTD 和 3 THz 输入未取得。",
-   "comparison_notes": "部分复现。图 3 主图绝对耦合以 5、4.56 MHz 分别通过 47/380、61/380。未独立复算 MPB、FDTD 和 3 THz 场。S5 低频带边超差，高频带边为事后推断。 见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
+   "comparison_notes": "部分复现。图 3 主图绝对耦合以 5、4.56 MHz 分别通过 47/380、61/380。未独立复算 MPB、FDTD 和 3 THz 场。S5 低频带边超差，高频带边为事后推断。 见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。 [Douglas 等图 3b 的耦合幅值](CAVITY_SCALE_COMPARISON.md)。固定参数通过 61/380 点，最小二乘通过 371 点。共同乘数区间约为 [1.2324134, 1.2379640]，中点通过 380 点。",
    "sources": [
     {
      "id": "1312.2435",
@@ -10272,11 +10289,13 @@
     }
    ],
    "document_ids": [
-    "douglas-photonic-crystal-comparison"
+    "douglas-photonic-crystal-comparison",
+    "cavity-scale-comparison"
    ],
    "experiments": [
     "control-douglas-photonic-crystal",
-    "control-induced-cavity"
+    "control-induced-cavity",
+    "control-cavity-scale"
    ],
    "implementation_summary": "部分复现。修正 β 与布居归一化，图 2 的 11175 点、图 3 主图归一化形状 380 点与图 4 的 819 点均符合。由原图空心点重建修正后的 60 个 FDTD 值，最大差 0.02525。",
    "reproduction_validation": {
@@ -10311,7 +10330,8 @@
      {
       "claim": "图 3 的单带耦合绝对值与器件模拟的定量比较。",
       "runs": [
-       "control-induced-cavity"
+       "control-induced-cavity",
+       "control-cavity-scale"
       ],
       "consistent": false
      }
@@ -11135,7 +11155,7 @@
    "author_code_status": "author_code_read",
    "reusable_part": "图 3–5 的单次编码、重复编码训练和傅里叶系数分布，另算附录 B 有限实例和 100 个新种子。",
    "missing_conditions": "图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。",
-   "comparison_notes": "[逐图比较与复跑说明](SCHULD_ENCODING_COMPARISON.md)。图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。",
+   "comparison_notes": "[逐图比较与复跑说明](SCHULD_ENCODING_COMPARISON.md)。图 4 白点符合作者笔记本，与图注字面目标不符。串行五次的末步 RMSE 中位数 0.15978，原图约 0.02221。原图各格种子、停步和挑选方式未确认。 [Schuld 等图 4 的串行编码](ENCODING_ORDER_COMPARISON.md)。按图中目标构造五次串行电路，RMSE 为 9.32×10⁻¹⁶。按字面图注，最低为 0.16577。",
    "sources": [
     {
      "id": "arxiv:2008.08605",
@@ -11153,10 +11173,12 @@
     }
    ],
    "document_ids": [
-    "schuld-encoding-comparison"
+    "schuld-encoding-comparison",
+    "encoding-order-comparison"
    ],
    "experiments": [
-    "control-schuld-encoding"
+    "control-schuld-encoding",
+    "control-encoding-order"
    ],
    "implementation_summary": "部分复现。图 3 的三行、图 5 的五种非零频率分布得到支持。图 4 五次编码均出现五阶，末步串行 1/5、并行 5/5 达到 RMSE ≤0.05，另取一百个种子为 22/100、73/100。",
    "reproduction_validation": {
@@ -11177,7 +11199,8 @@
      {
       "claim": "图 4 串、并扩展到 r 阶且逐步改善至五次近乎重合。频谱得到支持，串行训练未决。",
       "runs": [
-       "control-schuld-encoding"
+       "control-schuld-encoding",
+       "control-encoding-order"
       ],
       "consistent": null
      },
@@ -11375,7 +11398,7 @@
    "author_code_status": "not_public",
    "reusable_part": "表 I 的 δ 近似基线与单 LSTM 反演误差统计、图 3 误差分布与 50% 分位谱对照的三类噪声谱仿真。",
    "missing_conditions": "谱参数分布、网络超参与训练预算原文未公开（W&B 贝叶斯搜索），按推断设置执行。拉伸指数类的训练谱生成方式存在未解决歧义。图 4 的 CPMG-32 跨序列泛化未算。",
-   "comparison_notes": "[逐图比较](WISE_SPECTROSCOPY_COMPARISON.md)。1/f 与 Lorentzian 两类的 δ 近似误差 9.11%/27.34% 对原文 10.2%/28.4% 一致，NN 远低于 δ 近似的排序成立。拉伸指数类 δ 近似 67.45% 对原文 17.6% 矛盾，反演谱随频率上升与原文图 3c/d 下降曲线方向相反。NN 绝对误差比原文高 3–7 倍。",
+   "comparison_notes": "[逐图比较](WISE_SPECTROSCOPY_COMPARISON.md)。1/f 与 Lorentzian 两类的 δ 近似误差 9.11%/27.34% 对原文 10.2%/28.4% 一致，NN 远低于 δ 近似的排序成立。拉伸指数类 δ 近似 67.45% 对原文 17.6% 矛盾，反演谱随频率上升与原文图 3c/d 下降曲线方向相反。NN 绝对误差比原文高 3–7 倍。 [Wise 等表 I 的拉伸指数谱](WISE_ECHO_COMPARISON.md)。T₂ 越界从 1,748 条降至 0 条。δ 平均误差仍为 67.455%，原文 17.6%，差 +49.855 个百分点。",
    "sources": [
     {
      "id": "arxiv:2005.01144",
@@ -11386,10 +11409,12 @@
     }
    ],
    "document_ids": [
-    "wise-spectroscopy-comparison"
+    "wise-spectroscopy-comparison",
+    "wise-echo-comparison"
    ],
    "experiments": [
-    "control-wise-spectrum"
+    "control-wise-spectrum",
+    "control-wise-echo"
    ],
    "implementation_summary": "部分复现。1/f 与 Lorentzian 两类的 δ 近似统计与 NN/δ 排序达到原文数值；拉伸指数类的训练谱生成与原文不一致（未解决差异）；NN 绝对精度差 3–7 倍。",
    "reproduction_validation": {
@@ -11410,7 +11435,8 @@
      {
       "claim": "三类训练谱经统一前向管线后，拉伸指数类的 δ 近似误差为 17.6%。",
       "runs": [
-       "control-wise-spectrum"
+       "control-wise-spectrum",
+       "control-wise-echo"
       ],
       "consistent": false
      }
@@ -11438,8 +11464,8 @@
    "code": [],
    "author_code_status": "not_public",
    "reusable_part": "图 2 的 L=8 环面码 BP 与训练后 NBP 解码失败率统计（有标记、无标记、等价恢复），权重文件可复用。",
-   "missing_conditions": "权重共享粒度按基本域 2×2 实现（推断设置，作者未确认），补充材料未随 v2 取得，损失循环平均形式为推断。图 4、图 5 未算。原文超参数除图 2 注外未公开。",
-   "comparison_notes": "[逐图比较](NBP_DECODERS_COMPARISON.md)。自检通过：BP 总失败率 7.04% 对原文约 7%。总失败率 7.04% → 0.32%（原文约 7% → 约 0.008%），有标记失败 3.57% → 0.31%（原文约 0.005%），无标记失败保持 0（原文升到约 0.0024%），等价恢复 1.75% 对原文约 3.7%。",
+   "missing_conditions": "旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。",
+   "comparison_notes": "[旧训练与更正](NBP_DECODERS_COMPARISON.md)。 [Liu–Poulin 图 2 的双侧解码](NBP_SECTORS_COMPARISON.md)。图 2a 的 BP 约 6.958%，双侧实算 7.06619%，差 +0.108 个百分点。旧 NBP 双侧有标记失败已达 0.64571%，原图约 0.00528%。",
    "sources": [
     {
      "id": "arxiv:1811.07835",
@@ -11450,40 +11476,49 @@
     }
    ],
    "document_ids": [
-    "nbp-decoders-comparison"
+    "nbp-decoders-comparison",
+    "nbp-sectors-comparison"
    ],
    "experiments": [
-    "qec-nbp-toric"
+    "qec-nbp-toric",
+    "qec-nbp-sectors"
    ],
-   "implementation_summary": "部分复现。自检通过，训练收敛，总失败率降两个数量级、等价恢复从 0.027% 升到 1.75%。主指标三个数量级的降幅、有标记失败终值、无标记失败上升与等价恢复比例未复现。",
+   "implementation_summary": "部分复现。图 2a 的 BP 约 6.958%，双侧实算 7.06619%，差 +0.108 个百分点。旧 NBP 双侧有标记失败已达 0.64571%，原图约 0.00528%。",
    "reproduction_validation": {
     "paper_version": "arXiv:1811.07835v2，Phys. Rev. Lett. 122, 200501 (2019)",
-    "data_split": "训练 minibatch 120 个错误图样，p∈[0.01,0.05] 六档各 20；测试 p=0.01，NBP 侧 40 万次、BP 侧 100 万次，X、Z 两侧独立解码后合并。",
-    "protocol": "环面码 L=8，式 (1)–(3) 的 LLR 消息，NBP 每轮可训练权重按基本域 2×2 共享，损失按式 (8) 对 25 轮循环平均，lr=2×10⁻⁴，10,000 minibatch。推断设置：共享粒度与损失变体，作者未确认。",
-    "reported_metrics": "图 2：BP 总失败率约 7%；NBP 约 0.008%（三个数量级）。有标记失败约 7% → 约 0.005%；无标记失败约 0.00013% → 约 0.0024%。等价恢复约 3.7%（L=8）。",
-    "observed_metrics": "BP 总失败率 7.04%。NBP 总失败率两侧计数求和 0.646%、两侧平均 0.323%。有标记失败 3.57% → 0.31%。无标记失败 0.0001% → 0.0%。等价恢复 1.75%。",
-    "remaining_differences": "总失败率降幅约 11–22 倍，非约 1,000 倍；有标记失败终值差约 60 倍；无标记失败未上升；等价恢复低约 2.1 倍。共享粒度、损失变体与训练调度为推断设置，未逐项扫描。图 4、图 5 未算。",
+    "data_split": "训练 minibatch 120 个错误图样，p∈[0.01,0.05] 六档各 20；测试 p=0.01，NBP 侧 40 万次、BP 侧 100 万次，X、Z 两侧独立解码后合并。 新 BP 按重量 0–3 精确计数，4–10 每层每侧抽取 50,000 个。",
+    "protocol": "环面码 L=8，25 轮消息迭代。新版按注 [40] 截断，按二元秩判定两条逻辑检验向量。旧版偏置、损失与逻辑检查均有偏差。",
+    "reported_metrics": "图 2a–d 的 L=8，BP 总失败约 6.958%，NBP 约 0.00771%，NBP 有标记约 0.00528%，无标记约 0.00244%，等价恢复约 3.756%。",
+    "observed_metrics": "图 2a 的 BP 约 6.958%，双侧实算 7.06619%，差 +0.108 个百分点。旧 NBP 双侧有标记失败已达 0.64571%，原图约 0.00528%。",
+    "remaining_differences": "旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。",
     "core_conclusions": [
+     {
+      "claim": "图 2a 的 BP 基线约 7%，沿用 6–8% 粗判据。",
+      "runs": [
+       "qec-nbp-sectors"
+      ],
+      "consistent": true
+     },
      {
       "claim": "训练显著改善 BP：总失败率从约 7% 降到约 0.008%（三个数量级），图 2a。",
       "runs": [
        "qec-nbp-toric"
       ],
-      "consistent": false
+      "consistent": null
      },
      {
       "claim": "有标记失败大幅下降而无标记失败仅小幅上升，收益远大于代价，图 2b/2d。",
       "runs": [
        "qec-nbp-toric"
       ],
-      "consistent": false
+      "consistent": null
      },
      {
       "claim": "训练后等价恢复比例升至约 3.7%（L=8），图 2c。",
       "runs": [
        "qec-nbp-toric"
       ],
-      "consistent": false
+      "consistent": null
      }
     ]
    }

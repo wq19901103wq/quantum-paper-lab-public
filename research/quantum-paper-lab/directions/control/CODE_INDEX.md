@@ -350,6 +350,22 @@ Special case with a pure collective mode. The tail bound requires exact vacuum s
 
 
 
+## [adesso_window.py](scripts/adesso_window.py)
+
+Bound the three-mode counterexample window in quant-ph/0412125v4.
+
+### `evaluate(r)`
+
+
+
+### `summarize()`
+
+
+
+### `main()`
+
+
+
 ## [analyze_nv_sensing.py](scripts/analyze_nv_sensing.py)
 
 Recount the three-model NV sensing benchmarks in arXiv:2607.25145v1.
@@ -2796,6 +2812,34 @@ Vacuum projection on two copies. Factorial scaling turns the sum into convolutio
 
 
 
+## [browne_limit.py](scripts/browne_limit.py)
+
+Full-support vacuum fidelity for Browne et al.'s two-copy projection.
+
+### `critical_input()`
+
+Solve -log(1-x) = 2x for the nonzero root.
+
+### `log_amplitudes(a, copies)`
+
+Yield log of vacuum-relative amplitudes at photon numbers 2j.
+
+### `log_norm_squared(logs, cutoff)`
+
+
+
+### `sample(a, rounds)`
+
+
+
+### `calculate(detailed=False)`
+
+
+
+### `main()`
+
+
+
 ## [cavalcanti_steering_criteria.py](scripts/cavalcanti_steering_criteria.py)
 
 Cavalcanti, Jones, Wiseman & Reid, PRA 80, 032112 (2009): experimental criteria for steering and the EPR paradox.
@@ -2876,6 +2920,26 @@ Direct evaluation of steering criteria LHS/RHS for rho_W = mu|psi-><psi-| + (1-m
 Locate a sign change on the physical Werner interval by bisection.
 
 ### `run(output, plot=False, source=None)`
+
+
+
+## [cavity_scale.py](scripts/cavity_scale.py)
+
+One shared normalization test for Douglas et al. Fig. 3(b) theory lines.
+
+### `analytic(r_over_a, detuning_ghz, linewidth_mhz=LINEWIDTH_MHZ)`
+
+Eq. (4) at equivalent lattice sites; frequencies are divided by 2 pi.
+
+### `read_main_lines(path)`
+
+
+
+### `compare(groups, tolerance=TOLERANCE)`
+
+
+
+### `main()`
 
 
 
@@ -6366,6 +6430,46 @@ The printed peak rule and the resolution-sensitive distance check.
 
 
 
+## [encoding_order.py](scripts/encoding_order.py)
+
+Figure 4 projection bounds and deterministic single-qubit RX synthesis.
+
+### `target(x, caption=False)`
+
+
+
+### `basis(x, order)`
+
+
+
+### `rmse(residual)`
+
+
+
+### `spectral_factor(series)`
+
+
+
+### `rot_angles(unitary)`
+
+
+
+### `synthesize(coeff)`
+
+Real DC/cos/sin coefficients with a strict triangle bound below 1.
+
+### `serial(x, angles)`
+
+Evolve |0> with explicit RX and PennyLane-convention Rot matrices.
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [entropy_inversion.py](scripts/entropy_inversion.py)
 
 Adesso, Serafini & Illuminati, quant-ph/0402124v3. Vacuum I. Logs in nats.
@@ -8164,6 +8268,46 @@ Murao et al., quant-ph/9712045v1. GHZ-diagonal populations and actual yields.
 
 
 
+## [ghz_threshold.py](scripts/ghz_threshold.py)
+
+Threshold diagnostics for Murao et al., quant-ph/9712045v1, Table I and p. 3.
+
+### `trajectory(n, f, budget, omit_minus=False)`
+
+
+
+### `bisect(predicate, low, high, iterations=34)`
+
+
+
+### `convergence(n, budget)`
+
+
+
+### `convergence.final(f)`
+
+
+
+### `pair_fidelity(n, f, omit_minus)`
+
+
+
+### `pair_boundary(n, omit_minus)`
+
+
+
+### `no_pair(n, fraction, decimal)`
+
+
+
+### `grid_diagnostic(label, steps)`
+
+
+
+### `run()`
+
+
+
 ## [green_spectra.py](scripts/green_spectra.py)
 
 Quasi-1D Green functions, scattering, EIT and cavity spectra (arXiv:1606.04977v2).
@@ -9779,6 +9923,134 @@ Protocol P2: bilateral CNOT, keep target copy in 00..0 or 11..1 (all target bits
 
 
 
+## [nakajima_multiplexing.py](scripts/nakajima_multiplexing.py)
+
+Independent simulation of Nakajima et al., arXiv:1803.04574v1, Figs. 3 and 5.
+
+Spatial multiplexing in quantum reservoir computing: C independent 5-qubit
+transverse-field Ising reservoirs are driven by a common input stream and read
+out jointly with linear least-squares weights (paper Eqs. 9-20, Sec. III).
+
+Settings:
+* H = sum_{i<j} J_ij X_i X_j + h sum Z_i, J_ij ~ U(-J/2, J/2), J/Delta = 1,
+  h/Delta = 0.5 (same convention as the Fujii & Nakajima 2017 reproduction in
+  this repository; the paper fixes only the dimensionless combinations),
+  tau*Delta = 1 (memory capacity, Fig. 3) or 2 (NARMA, Fig. 5);
+* input u_k ~ U[0, 1] injected on the first qubit as the mixed state
+  rho_u = (I + (1-2u) Z)/2 (paper Eq. 9);
+* temporal multiplexing: V in {1, 5, 25} samples of <Z_i> at t = v*tau/V
+  (paper Eq. 13).  A single run samples all v = 1..25 and the smaller V
+  values reuse the corresponding subsets;
+* spatial multiplexing order c = 1..5 uses c reservoirs with independent
+  couplings (nested within each trial: 5 reservoirs are simulated, the first
+  c are combined; the paper draws fresh systems per order, which is
+  statistically equivalent);
+* washout 2000, train 2000, eval 2000; 100 trials per setting;
+* memory capacity: targets u_{k-d} for d = 0..150, MF_d = cov^2/(var var) on
+  the eval phase, MC = sum_d MF_d (paper Eqs. 17-18);
+* NARMA2 (paper Eq. 19) and NARMA n = 5, 10, 15, 20 (paper Eq. 20) with the
+  input linearly scaled to [0, 0.2]; NMSE = eval residual SS / target SS
+  (uncentered, same convention as scripts/fujii_narma.py);
+* ESN reference for Fig. 3B (paper Appendix B): W ~ U[-1, 1] rescaled to
+  spectral radius 0.9, input weights ~ U[-0.01, 0.01], 100 ESNs per node
+  count, same memory-capacity procedure.
+
+The paper does not publish random seeds; seeds are derived deterministically
+from the trial index.
+
+### `hamiltonian(rng)`
+
+5-qubit fully connected transverse-field Ising matrix (h/Delta = 0.5).
+
+### `trial_operators(matrix, tau)`
+
+Precompute per-trial operators.
+
+Returns (blocks, obs0, obs1):
+* blocks[e, k]: 16x16 Kraus blocks of U = e^{-iH tau}, row e, column k
+  (qubit 1 is the most significant tensor factor);
+* obs0[i, v] / obs1[i, v]: 16x16 diagonal blocks of
+  O[i, v] = U(t_v)^dagger Z_i U(t_v), t_v = v*tau/25.
+The state is propagated on the 16x16 reduced density operator rest:
+    rest' = sum_k d_k sum_e B[e,k] rest B[e,k]^dagger,
+which equals Tr_1[U (diag(d) (x) rest) U^dagger] exactly, because
+Tr[O (d (x) rest)] = sum_k d_k Tr[O_kk rest] uses only the diagonal
+blocks of O (the paper reads out single-qubit Z expectations).
+
+### `reservoir_features(matrix, inputs, tau)`
+
+Return (kept_len, N_QUBITS, V_MAX) expectations <Z_i> at v*tau/25.
+
+Kept row i corresponds to input index WASHOUT+i (0-based); samples are
+taken after injecting that input and evolving by t_v = v*tau/25 in the
+Heisenberg picture on the reduced state, which is exact for the
+single-qubit Z readout (see trial_operators).
+
+### `mc_targets(inputs, kept_len)`
+
+Target matrix (kept_len, MC_DELAYS); column d = u_{k-d}, k = kept index.
+
+### `orders_lsq(design, targets, nodes_per_reservoir)`
+
+Least-squares readout per spatial-multiplexing order.
+
+design: (TRAIN+EVAL, 1 + 5*nodes_per_reservoir) with bias column first;
+targets either (TRAIN+EVAL, MC_DELAYS) for memory capacity or
+(TRAIN+EVAL,) for NARMA.  Returns {order: predictions_on_eval}.
+
+The orders are nested column subsets, so one thin QR of the full training
+design serves all orders: X[:, :n] = Q[:, :n] R[:n, :n], hence the
+weights are the pseudoinverse solve pinv(R[:n, :n]) @ (Q^T Y)[:n] with
+the same rcond as np.linalg.lstsq.  At V = 25 the design is numerically
+rank-deficient (the 32-dimensional quantum state sampled 25 times), so
+the cutoff matters and np.linalg.solve would amplify null-space noise.
+
+### `memory_functions(pred, true)`
+
+MF_d = cov^2/(var var) per delay column on the eval phase.
+
+### `narma_targets(u, task)`
+
+NARMA targets following the sister-paper convention.
+
+Nakajima 2018 Eqs. (19)-(20) print the same dynamical system as
+Fujii & Nakajima 2017 (this repository's scripts/fujii_narma.py,
+Eqs. (17)-(18) there), whose Table I this convention reproduced.
+The printed indices of Eq. (20) are internally inconsistent (the y
+terms are shifted relative to the input term), so we adopt the Fujii
+convention exactly, with one-step-ahead targets: kept row i, having
+consumed inputs through 0-based index k = WASHOUT+i, targets y[k+1]:
+
+    NARMA2: y[k+1] = .4 y[k] + .4 y[k] y[k-1] + .6 s[k]^3 + .1
+    NARMA n: y[k+1] = .3 y[k] + .05 y[k] sum_{j=0}^{n-1} y[k-j]
+             + 1.5 s[k-n+1] s[k] + .1
+
+with y[j] = 0 and s[j] = 0 for j < 0, s = 0.2*u.
+Returns y[1..L+1] (length len(u)+1; index k holds y[k]).
+
+### `trial_mc(trial)`
+
+Memory-capacity run; returns {order: MF array (V=25)} plus per-V MC.
+
+For each V the readout sees only that V's virtual-node subset of the
+features (paper Eq. 13), and MC sums MF_d over ALL delays d = 0..150.
+
+### `trial_narma(trial)`
+
+NARMA run; returns {task: {V: {order: NMSE}}}.
+
+### `esn_memory_capacity(nodes, index)`
+
+One ESN trial (Appendix B): spectral radius 0.9, sigma = 0.01.
+
+### `_limit_blas_threads()`
+
+One BLAS thread per worker: the pool already occupies all cores.
+
+### `main()`
+
+
+
 ## [neutral_bath.py](scripts/neutral_bath.py)
 
 Finite optical modes for the static branches of Duan, Wang & Kimble Fig. 3.
@@ -10926,6 +11198,54 @@ Von Neumann entropy of the reduced kernel for Eq. (23) with real A0, A1 = sqrt(1
 Eq. (47) at mu = a = b = 0 (outer-branch overlap factor exp(-2 d^2) as printed in Eq. (47)).
 
 ### `run(output, plot=False)`
+
+
+
+## [parker_phase.py](scripts/parker_phase.py)
+
+Parker v1: zero-gain contours and the density of the Gaussian readout.
+
+### `class Readout()`
+
+
+
+### `Readout.__init__(self, mu)`
+
+
+
+### `Readout.amplitudes(self, b)`
+
+
+
+### `Readout.polynomial(self, b)`
+
+
+
+### `Readout.evaluate(self, a, b)`
+
+
+
+### `Readout.crossings(self, b, limit)`
+
+
+
+### `Readout.mass(self)`
+
+Integrate each pair of Gaussian terms over the whole readout plane.
+
+### `probabilities(readout, n)`
+
+Midpoint integration split at both exact window edges in physical a.
+
+### `compare(readout, rows, scale, details)`
+
+
+
+### `write_json(path, data)`
+
+
+
+### `main()`
 
 
 
@@ -18620,6 +18940,136 @@ Upper bound of (||D||-k||P||)/S on a whole closed box.
 
 
 ### `run(output)`
+
+
+
+## [wise_echo.py](scripts/wise_echo.py)
+
+Wise et al. stretched-spectrum calibration diagnostic (arXiv:2005.01144v1).
+
+Reuses Eq. (1)-(3), the prior run's grids and an 8,500-spectrum test
+budget. No neural-network training or parameter fitting is performed.
+
+### `kernel()`
+
+
+
+### `crossing_t2(chi)`
+
+
+
+### `delta_spectrum(chi)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [wise_spectrum_lstm.py](scripts/wise_spectrum_lstm.py)
+
+Independent simulation of Wise, Morton & Dhomkar, arXiv:2005.01144v1,
+Table I and Fig. 3: LSTM extraction of qubit noise spectra from Hahn-echo
+coherence decays, compared with the delta-function approximation.
+
+Pipeline (paper Sec. "Proposed methodology"):
+* noise spectra of three forms: (1) delta-approx-inverted stretched
+  exponentials C(t) = exp(-(t/T2)^p); (2) 1/f^alpha; (3) Lorentzian
+  (Delta^2 tau_c/pi)/(1 + (omega tau_c)^2);
+* coherence decays C(t) = exp(-chi(t)) with chi(t) = integral of
+  S(omega) F(omega t)/omega^2 d omega / 2 pi and the Hahn-echo filter
+  F from paper Eq. (1) with n = 1 and pi-pulse duration tau_pi = 100 ns
+  (Fig. 1 settings);
+* T2 is pinned into the paper's training range 120-600 us by rescaling
+  the spectrum amplitude (inferred setting; the paper quotes the range
+  but not the parameter distributions);
+* a single LSTM (1 layer, 64 units) + dense(50) + exponential output is
+  trained on all three classes with mean absolute percentage error on the
+  spectrum grid (paper Fig. 2c);
+* the delta-function approximation S(omega0) = -pi ln C(t) / t at
+  omega0 = pi/t (paper Eq. (3)) is evaluated on the same grid;
+* per-spectrum error = grid mean of |S_pred/S_true - 1| in %, matching
+  the Table I statistics.
+
+The paper does not publish its W&B-tuned hyperparameters or random
+seeds; fixed seeds are used and every inferred setting is flagged.
+
+### `hahn_filter(w, t)`
+
+Hahn-echo filter function, paper Eq. (1) with n = 1.
+
+### `chi_from_spectrum(w, spectrum, t_grid=T_GRID)`
+
+chi(t) = ∫ dω/(2π) S(ω) F(ωt)/ω² with log-trapezoid integration.
+
+### `delta_approx(chi, t_grid=T_GRID, w_out=W_OUT)`
+
+S_delta(ω0) = π χ(t)/t at ω0 = π/t, log-log interpolated.
+
+### `make_stretched(rng)`
+
+Spectrum from a stretched-exponential decay via the delta approx.
+
+The target spectrum is S(ω) = π χ(t)/t at ω = π/t with χ(t) = (t/T2)^p
+(paper data-generation item 1), i.e. S(ω) = (ω/π)^{1-p} (π/(ω T2))^p π/ω
+on any grid.  The input decay is the forward propagation of this spectrum
+through Eq. (2), so the delta-function approximation has a nonzero error
+for this class just like the other two (Table I shows 17.6%, not 0).
+
+### `make_stretched.s_of(w)`
+
+
+
+### `make_one_over_f(rng)`
+
+S = A / ω^α with A calibrated so the forward decay has chi(T2) = 1.
+
+### `make_lorentzian(rng)`
+
+S = (Δ²τc/π)/(1+(ωτc)²) with Δ calibrated so chi(T2) = 1.
+
+### `generate(count, seed)`
+
+Generate one dataset split; returns arrays per class.
+
+### `dataset(seed, train=TRAIN_PER_CLASS, val=VAL_PER_CLASS, test=TEST_PER_CLASS)`
+
+
+
+### `stack(split)`
+
+Network input is chi(t) = -ln C(t), the sufficient statistic of the
+decay curve; targets are the spectra on W_OUT.
+
+### `train_lstm(x_train, y_train, x_val, y_val, epochs=30, seed=SEED, device='cpu')`
+
+LSTM(64) + dense(50) + exp output; MAPE loss on the spectrum grid.
+
+### `class train_lstm.Net(torch.nn.Module)`
+
+
+
+### `train_lstm.Net.__init__(self)`
+
+
+
+### `train_lstm.Net.forward(self, x)`
+
+
+
+### `predict(net, x)`
+
+
+
+### `percent_errors(pred, true)`
+
+Per-spectrum mean |S_pred/S_true - 1| in %.
+
+### `main()`
 
 
 

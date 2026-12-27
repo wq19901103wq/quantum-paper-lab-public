@@ -1,0 +1,59 @@
+{
+  "experiment": {
+    "id": "qec-nbp-sectors",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/nbp_sectors.py",
+    "scope": "L=8、p=0.01，分层复算 25 轮 BP，区分单侧、双侧、等价恢复与未标记失败。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1811.07835",
+  "paper_reproduced": false,
+  "scope": "L=8、p=0.01，分层复算 25 轮 BP，区分单侧、双侧、等价恢复与未标记失败。",
+  "result": "图 2a 的 BP 约 6.958%，双侧实算 7.06619%，差 +0.108 个百分点。旧 NBP 双侧有标记失败已达 0.64571%，原图约 0.00528%。",
+  "limitations": "旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。",
+  "python": "3.11.15",
+  "reproduction_guide": "NBP_SECTORS_COMPARISON.md",
+  "previous_run": "qec-nbp-toric",
+  "previous_commit": "c6b7dae98",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/nbp_sectors.py",
+    "--output",
+    "results/nbp-sectors-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_nbp*.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "a09f4880b90eaef6dca183a77f14f15209380ddce844feca787dfab9d0fee17d",
+  "metrics_sha256": "86a52df7bb0ae9da15747c8c6031de33c68218d218956683b02ee642cb57a971",
+  "epsilon_comparison_command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/nbp_sectors.py",
+    "--output",
+    "results/nbp-sectors-20261228/legacy_epsilon.json",
+    "--epsilon",
+    "1e-9"
+  ],
+  "adapter_sha256": {
+    "scripts/nbp_toric.py": "5f0a84623298402d8f4d8101d80b91f95298fb336346f96a5016b61591cbc080"
+  }
+}

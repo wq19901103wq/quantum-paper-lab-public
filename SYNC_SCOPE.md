@@ -4,6 +4,12 @@
 
 [仓库首页](README.md#公开范围)说明已收录的研究材料。Kimble 全文取得记录描述研究时的阅读档案；可从[来源清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)访问出版机构与作者链接。
 
+## 2026 年 12 月 28 日的收录范围
+
+[八篇新增对照](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)均通过 Codex Astra 逐篇评审，仍归部分复现。五个方向共登记 129 篇，103 篇已有仿真成果，其中 54 篇完整复现、49 篇部分复现。另有 24 篇缺少条件、2 篇为背景或综述。[运行记录](research/quantum-paper-lab/catalog/runs.json)增至 919 条。
+
+本次更正了 [Liu–Poulin 图 2 的解码统计](research/quantum-paper-lab/directions/qec/NBP_SECTORS_COMPARISON.md)。旧报告的 0.32338% 是两侧失败率的平均值，按独立噪声模型推算，至少一侧有标记失败的比例约为 0.64571%。旧逻辑检查还漏掉一个方向。原始残差未留存，无法恢复准确的总失败率。此次保留旧记录，并提供修正后的代码、BP 分层复算和测试，尚未用修正版重训 NBP。
+
 ## 2026 年 12 月 27 日的收录范围
 
 [Nakajima 等的空间复用量子储备池](research/quantum-paper-lab/directions/control/NAKAJIMA_MULTIPLEXING_COMPARISON.md)完整复现（含推断设置，作者未确认）：图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文，图 5 的 NARMA 5/10/15/20 全部 V 下随阶数下降，记忆函数与附录 B 的 ESN 参照吻合；保留 V=25 记忆容量偏高约 25–30% 等差异，经 codex astra 评审修正后确认。

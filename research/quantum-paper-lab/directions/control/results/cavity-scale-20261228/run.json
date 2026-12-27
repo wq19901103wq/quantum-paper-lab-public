@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-cavity-scale",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/cavity_scale.py",
+    "scope": "按 4.56 MHz 线宽检验四档失谐的共同耦合乘数是否能在原定 ±0.012 以内覆盖 380 点。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nphoton.2015.57",
+  "paper_reproduced": false,
+  "scope": "按 4.56 MHz 线宽检验四档失谐的共同耦合乘数是否能在原定 ±0.012 以内覆盖 380 点。",
+  "result": "固定参数通过 61/380 点，最小二乘通过 371 点。共同乘数区间约为 [1.2324134, 1.2379640]，中点通过 380 点。",
+  "limitations": "乘数由原图反推，不能解释绝对耦合偏差的来源。独立 MPB 和 FDTD 仍缺。",
+  "python": "3.11.15",
+  "reproduction_guide": "CAVITY_SCALE_COMPARISON.md",
+  "previous_run": "control-induced-cavity",
+  "previous_commit": "a723784af",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/cavity_scale.py",
+    "--output",
+    "results/cavity-scale-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cavity_scale.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "78e7df8d2d812c5b7a31fcfb9512f8576d91914f7e692fb95ec3dd6c8800b4bd",
+  "metrics_sha256": "3e58e279c19731acafa93613476d0086af0be6bbc7a6711f5d6210efe52a2ebd"
+}

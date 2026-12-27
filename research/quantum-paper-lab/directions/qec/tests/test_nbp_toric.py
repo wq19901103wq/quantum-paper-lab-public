@@ -28,7 +28,7 @@ class TestNBPToric(unittest.TestCase):
         self.assertTrue((np.bincount(g["edge_check"]) == 4).all())
         self.assertTrue((np.bincount(g["edge_var"]) == 2).all())
         # stabilizer span has rank L^2 - 1 on each side
-        self.assertEqual(np.linalg.matrix_rank(g["h_stab"].astype(float)), 15)
+        self.assertEqual(len(nb._gf2_rref(g["h_stab"])[1]), 15)
 
     def test_css_commutation(self):
         # plaquettes commute with stars: H_Z H_X^T = 0 mod 2
@@ -43,14 +43,28 @@ class TestNBPToric(unittest.TestCase):
             self.assertEqual(((row @ g["h_check"].T) % 2).sum(), 0)
             self.assertEqual(((row @ g["logicals"].T) % 2).sum(), 0)
         # ...and the two logical reps are independent of the check rows
-        rank = np.linalg.matrix_rank(
-            np.concatenate([g["h_check"], g["logicals"]]).astype(float))
-        self.assertEqual(rank, 17)  # 15 checks + 2 independent logical reps
+        rank = len(nb._gf2_rref(g["c_mat"])[1])
+        self.assertEqual(rank, 17)
         # the reps commute with the stabilizers (valid logical operators)
         self.assertEqual(((g["logicals"] @ g["h_stab"].T) % 2).sum(), 0)
         # a logical rep must NOT be in the stabilizer span
         for row in g["logicals"]:
-            self.assertFalse(nb._gf2_in_span(g["h_stab"], row))
+            self.assertFalse(nb._gf2_in_span(g["h_check"], row))
+
+    def test_trained_bias_translation(self):
+        # At L=8, a flattened check index modulo four would depend only on x.
+        rng = np.random.default_rng(12)
+        for graph in nb.toric_graphs(8):
+            model = nb.NBP(graph, cycles=3)
+            prior = torch.full((1, 128), 2.0)
+            synd = torch.tensor(rng.integers(0, 2, (1, 64)), dtype=torch.float32)
+            with torch.no_grad():
+                model.b_cv[:] = torch.tensor([-.2, -.4, -.6, -.8])
+                base = model(prior, synd).reshape(3, 2, 8, 8)
+                for axis in (-1, -2):
+                    shifted = synd.reshape(8, 8).roll(2, axis).reshape(1, 64)
+                    out = model(prior, shifted).reshape_as(base)
+                    torch.testing.assert_close(out, base.roll(2, axis))
 
     def test_nbp_matches_bp_at_initialization(self):
         g = self.graph_x

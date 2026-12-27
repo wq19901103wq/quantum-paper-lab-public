@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 129 篇，911 项运行记录（含本地模拟与分析）；完整复现 54 篇。
+共 129 篇，919 项运行记录（含本地模拟与分析）；完整复现 54 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 78 | 368 项运行记录；完整复现 40 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 32 | 385 项运行记录；完整复现 14 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 78 | 375 项运行记录；完整复现 40 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 32 | 386 项运行记录；完整复现 14 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -937,4 +937,12 @@
 - [Tacchino 等 v1 的量子感知机与二值图案识别](directions/control/results/tacchino-perceptron-20261227/metrics.json)：两种电路的 256 组概率都符合平方内积，图 4 八项采样和分类均通过。十字权重下共有 274 个正例，分类无误。 限制：图 3d 按 ±0.005 只通过 216/256。128 项精确等于 0.25，与文字严格小于矛盾。8,192 次仅为图 3d 的事后诊断，含推断设置，作者未确认。期刊版图 5 另有训练，不在 v1 范围。
 - [Nakajima 等空间复用量子储备池的记忆容量与 NARMA](directions/control/results/nakajima-multiplexing-20261227/metrics.json)：图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文；图 5 的 NARMA 5/10/15/20 全部 V 下随阶数下降；记忆函数形状与 ESN 参照吻合。 限制：V=25 的记忆容量全部五阶系统性偏高约 25–30%。NARMA2 高 V 下略升，NARMA5 V=25 改进幅度强于原文。h/Δ=0.5 等推断设置，作者未确认。
 - [Wise 等 LSTM 噪声谱提取的误差统计](directions/control/results/wise-spectrum-20261227/metrics.json)：1/f 与 Lorentzian 两类 δ 近似误差 9.11%/27.34% 对原文 10.2%/28.4% 一致，NN 远低于 δ 近似的排序成立；误差分布结构与原文一致。 限制：拉伸指数类 δ 近似 67.45% 与原文 17.6% 矛盾，反演谱方向相反，该类谱生成方式未解决。NN 绝对误差高 3–7 倍，超参与预算为推断设置。图 4 未算。
-- [Liu–Poulin 神经置信传播解码器的环面码失败率](directions/qec/results/nbp-toric-20261227/metrics.json)：自检通过：BP 总失败率 7.04% 对原文约 7%。训练收敛后总失败率降到 0.32%，等价恢复从 0.027% 升到 1.75%。 限制：总失败率降幅约 11–22 倍，非原文约 1,000 倍；有标记失败终值差约 60 倍；无标记失败未上升。共享粒度与损失变体为推断设置。图 4、图 5 未算。
+- [Liu–Poulin 神经置信传播解码器的环面码失败率](directions/qec/results/nbp-toric-20261227/metrics.json)：旧训练两侧平均失败率为 0.32338%，按双侧独立模型换算的有标记失败为 0.64571%。保留原始计数。 限制：旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。
+- [Schuld 等图 4 的串行编码](directions/control/results/encoding-order-20261228/metrics.json)：按图中目标构造五次串行电路，RMSE 为 9.32×10⁻¹⁶。按字面图注，最低为 0.16577。 限制：原图约 0.02221，原预算串行训练中位数 0.15978，差 +0.13757。作者各格的停止与选择规则未知。
+- [Wise 等表 I 的拉伸指数谱](directions/control/results/wise-echo-20261228/metrics.json)：T₂ 越界从 1,748 条降至 0 条。δ 平均误差仍为 67.455%，原文 17.6%，差 +49.855 个百分点。 限制：仅用旧推断分布，未重训 LSTM。图 3 谱方向仍相反，图 4 未算。
+- [Liu–Poulin 图 2 的双侧解码](directions/qec/results/nbp-sectors-20261228/metrics.json)：图 2a 的 BP 约 6.958%，双侧实算 7.06619%，差 +0.108 个百分点。旧 NBP 双侧有标记失败已达 0.64571%，原图约 0.00528%。 限制：旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。
+- [Parker 等图 5 的读数坐标](directions/control/results/parker-phase-20261228/metrics.json)：图 4 通过 121/121 点。图 5 按波包中心通过 11/121 点，正增益 26 个，比原图少 6 个。按相位重标记通过 121/121 点。 限制：相位比例 32/41 来自推导，作者未确认原图采用这种坐标。读出概率只适用于本地滤波实现。
+- [Murao 等表 I 与无配对分量的阈值](directions/control/results/ghz-threshold-20261228/metrics.json)：表 I B 列 5/5 符合。无配对分量的四、五粒子门槛为 4/11、8/23，比第 3 页小数高 0.005176、0.018914。 限制：表 I A 列按各行末位向上取格为 5/5，原判据 4/5，作者未确认取格方式。图 2 的 f=0.51 反例仍在。
+- [Douglas 等图 3b 的耦合幅值](directions/control/results/cavity-scale-20261228/metrics.json)：固定参数通过 61/380 点，最小二乘通过 371 点。共同乘数区间约为 [1.2324134, 1.2379640]，中点通过 380 点。 限制：乘数由原图反推，不能解释绝对耦合偏差的来源。独立 MPB 和 FDTD 仍缺。
+- [Browne 等命题 4 的收敛条件](directions/control/results/browne-limit-20261228/metrics.json)：临界振幅约 3.088277。第 15 轮截断至 32,768 光子时保真度接近 1，算全后仅约 0.000606，极限为 0。 限制：初版预期趋于 1，极限差 −1。v5 只要求固定项收敛。沿用初版登记，图 4 峰高差异保留。
+- [Adesso 与 Illuminati 的混态传态](directions/control/results/adesso-window-20261228/metrics.json)：热噪声 (1,2) 下，平均压缩 r 在 (ln(2)/4, ln(11/4)/4] 时有真正三方纠缠而最优 F≤1/2。r=0.25 时 F=0.498671，差 −0.001329。 限制：反例限于该态族及规定的辅助测量。一般混态的充分方向与期刊版表述未决。

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-27",
+ "updated_at": "2026-12-28",
  "path_base": ".",
  "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
  "catalogs": {
@@ -10209,6 +10209,99 @@
     "neural-decoding",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "encoding-order-comparison",
+   "path": "directions/control/ENCODING_ORDER_COMPARISON.md",
+   "title": "Schuld 等图 4 的串行编码",
+   "category": "implementation",
+   "summary": "比较五阶目标、字面图注的频带下界与确定性 RX 电路，并对照五个种子的 200 步末态。",
+   "topic_ids": [
+    "quantum-machine-learning",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "wise-echo-comparison",
+   "path": "directions/control/WISE_ECHO_COMPARISON.md",
+   "title": "Wise 等表 I 的拉伸指数谱",
+   "category": "implementation",
+   "summary": "同一批 8,500 条测试谱在 Hahn echo 前向标定前后的相对误差及 T₂ 范围。",
+   "topic_ids": [
+    "quantum-machine-learning",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "nbp-sectors-comparison",
+   "path": "directions/qec/NBP_SECTORS_COMPARISON.md",
+   "title": "Liu–Poulin 图 2 的双侧解码",
+   "category": "implementation",
+   "summary": "L=8、p=0.01，分层复算 25 轮 BP，区分单侧、双侧、等价恢复与未标记失败。",
+   "topic_ids": [
+    "neural-decoding",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "parker-phase-comparison",
+   "path": "directions/control/PARKER_PHASE_COMPARISON.md",
+   "title": "Parker 等图 5 的读数坐标",
+   "category": "implementation",
+   "summary": "从门和投影求相位、概率密度与零增益边界，分别按波包中心和相位比较两图。",
+   "topic_ids": [
+    "quantum-squeezing",
+    "quantum-networks",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "ghz-threshold-comparison",
+   "path": "directions/control/GHZ_THRESHOLD_COMPARISON.md",
+   "title": "Murao 等表 I 与无配对分量的阈值",
+   "category": "implementation",
+   "summary": "用 200、400 步夹逼表 I 两侧固定点，以 X 基投影独立核对无配对分量的间接阈值。",
+   "topic_ids": [
+    "quantum-networks",
+    "noise-qec",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "cavity-scale-comparison",
+   "path": "directions/control/CAVITY_SCALE_COMPARISON.md",
+   "title": "Douglas 等图 3b 的耦合幅值",
+   "category": "implementation",
+   "summary": "按 4.56 MHz 线宽检验四档失谐的共同耦合乘数是否能在原定 ±0.012 以内覆盖 380 点。",
+   "topic_ids": [
+    "quantum-nanophotonics",
+    "quantum-control",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "browne-limit-comparison",
+   "path": "directions/control/BROWNE_LIMIT_COMPARISON.md",
+   "title": "Browne 等命题 4 的收敛条件",
+   "category": "implementation",
+   "summary": "对比 v1 与 v5，用三组双模输入比较逐项极限和全光子数支撑的保真度。",
+   "topic_ids": [
+    "quantum-squeezing",
+    "quantum-networks",
+    "reproduction-methods"
+   ]
+  },
+  {
+   "id": "adesso-window-comparison",
+   "path": "directions/control/ADESSO_WINDOW_COMPARISON.md",
+   "title": "Adesso 与 Illuminati 的混态传态",
+   "category": "implementation",
+   "summary": "按 v4 三模网络独立求真正三方纠缠门槛与最优保真度跨过 1/2 的门槛。",
+   "topic_ids": [
+    "quantum-squeezing",
+    "quantum-networks",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -13417,7 +13510,9 @@
     "schuld-population-comparison",
     "fujii-lag-comparison",
     "schuld-encoding-comparison",
-    "tacchino-perceptron-comparison"
+    "tacchino-perceptron-comparison",
+    "encoding-order-comparison",
+    "wise-echo-comparison"
    ],
    "relations": [
     {
@@ -13576,6 +13671,16 @@
      "catalog": "runs",
      "id": "control-tacchino-perceptron",
      "reason": "逐个检查图 3d 全矩阵与图 4 输入。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-encoding-order",
+     "reason": "比较五阶目标、字面图注的频带下界与确定性 RX 电路，并对照五个种子的 200 步末态。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-wise-echo",
+     "reason": "同一批 8,500 条测试谱在 Hahn echo 前向标定前后的相对误差及 T₂ 范围。"
     }
    ]
   },
@@ -14030,7 +14135,8 @@
     "graphqec-d7-endpoint-comparison",
     "yan-lookup-comparison",
     "yan-mlp-scale-comparison",
-    "yan-mlp-scale-d5-comparison"
+    "yan-mlp-scale-d5-comparison",
+    "nbp-sectors-comparison"
    ],
    "relations": [
     {
@@ -14352,6 +14458,11 @@
      "document_ids": [
       "yan-mlp-scale-d5-comparison"
      ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-nbp-sectors",
+     "reason": "L=8、p=0.01，分层复算 25 轮 BP，区分单侧、双侧、等价恢复与未标记失败。"
     }
    ]
   },
@@ -14675,7 +14786,8 @@
     "lahiri-tools-comparison",
     "yan-lookup-comparison",
     "yan-mlp-scale-comparison",
-    "yan-mlp-scale-d5-comparison"
+    "yan-mlp-scale-d5-comparison",
+    "ghz-threshold-comparison"
    ],
    "relations": [
     {
@@ -17482,7 +17594,8 @@
     "mot-adaptation-comparison",
     "mot-slow-comparison",
     "mot-expectation-comparison",
-    "mot-reference-comparison"
+    "mot-reference-comparison",
+    "cavity-scale-comparison"
    ],
    "relations": [
     {
@@ -18718,7 +18831,15 @@
     "yan-mlp-scale-comparison",
     "yan-mlp-scale-d5-comparison",
     "schuld-encoding-comparison",
-    "tacchino-perceptron-comparison"
+    "tacchino-perceptron-comparison",
+    "encoding-order-comparison",
+    "wise-echo-comparison",
+    "nbp-sectors-comparison",
+    "parker-phase-comparison",
+    "ghz-threshold-comparison",
+    "cavity-scale-comparison",
+    "browne-limit-comparison",
+    "adesso-window-comparison"
    ],
    "relations": [
     {
@@ -25170,7 +25291,11 @@
     "fiurasek-gaussian-cp-maps-comparison",
     "kitaev-majorana-wire-comparison",
     "volya-zelevinsky-superradiance-comparison",
-    "eisert-switch-comparison"
+    "eisert-switch-comparison",
+    "parker-phase-comparison",
+    "ghz-threshold-comparison",
+    "browne-limit-comparison",
+    "adesso-window-comparison"
    ],
    "relations": [
     {
@@ -26033,6 +26158,11 @@
      "document_ids": [
       "eisert-switch-comparison"
      ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-ghz-threshold",
+     "reason": "用 200、400 步夹逼表 I 两侧固定点，以 X 基投影独立核对无配对分量的间接阈值。"
     }
    ]
   },
@@ -26099,7 +26229,8 @@
     "related-neural-radiance-2026",
     "related-laughlin-arrays-2025",
     "related-solid-bath-2025",
-    "related-lambda-relaxation-2025"
+    "related-lambda-relaxation-2025",
+    "cavity-scale-comparison"
    ],
    "relations": [
     {
@@ -26421,6 +26552,11 @@
      "catalog": "runs",
      "id": "control-induced-cavity",
      "reason": "原子诱导腔的布居、长度、协作度与单带相互作用，四档失谐下的原图 FDTD 对照、双指数近似和弱无序局域长度。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-cavity-scale",
+     "reason": "按 4.56 MHz 线宽检验四档失谐的共同耦合乘数是否能在原定 ±0.012 以内覆盖 380 点。"
     }
    ]
   },
@@ -26515,7 +26651,10 @@
     "vidal-werner-negativity-comparison",
     "hofmann-transfer-operator-comparison",
     "browne-gaussification-comparison",
-    "fiurasek-gaussian-cp-maps-comparison"
+    "fiurasek-gaussian-cp-maps-comparison",
+    "parker-phase-comparison",
+    "browne-limit-comparison",
+    "adesso-window-comparison"
    ],
    "relations": [
     {
@@ -26962,6 +27101,21 @@
      "catalog": "runs",
      "id": "control-entropy-inversion",
      "reason": "按辛谱固定整体与边缘广义熵，复算两族交叉、图 9 的相对误差和内部态的对数负性。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-parker-phase",
+     "reason": "从门和投影求相位、概率密度与零增益边界，分别按波包中心和相位比较两图。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-browne-limit",
+     "reason": "对比 v1 与 v5，用三组双模输入比较逐项极限和全光子数支撑的保真度。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-adesso-window",
+     "reason": "按 v4 三模网络独立求真正三方纠缠门槛与最优保真度跨过 1/2 的门槛。"
     }
    ]
   },

@@ -14,10 +14,10 @@ the plaquette (Z) stabilizers, syndrome s = H_Z e; decoding succeeds when
 e + e_inf lies in the span of the star (X) stabilizers, equivalently
 H_Z (e + e_inf) = 0 with even overlap on both Z-logical loop strings.
 Z errors use the dual graph (checks = stars, stabilizer span =
-plaquettes, same logical strings).
+plaquettes, dual logical strings).
 
 Loss (paper Eq. 8): L = sum_i f(sum_k C_ik (e_k + sigma(mu_k))) with
-f(x) = |sin(pi x / 2)| and C = [H_check; logicals], averaged over the
+f(x) = |sin(pi x / 2)| and C = [H_check; logicals], weighted over the
 Nc = 25 message cycles.  Training minibatches: 120 patterns drawn from 6
 physical error rates uniform in [0.01, 0.05]; learning rate 2e-4; ~10000
 minibatches.  Tested at p_err = 0.01 (Fig. 2).
@@ -41,6 +41,7 @@ import torch
 
 SEED = 181107835
 CYCLES = 25
+EPSILON = 1e-4  # v2, note [40]
 LEARNING_RATE = 2e-4
 MINIBATCH = 120
 TRAIN_BATCHES = 10000
@@ -135,20 +136,11 @@ def _gf2_in_span(basis_rows, vec):
     """True if vec lies in the GF(2) span of basis_rows."""
     if len(basis_rows) == 0:
         return not vec.any()
-    a = np.linalg.matrix_rank(basis_rows.astype(float))
-    b = np.linalg.matrix_rank(
-        np.concatenate([basis_rows, vec[None, :]]).astype(float))
-    return a == b
+    return len(_gf2_rref(basis_rows)[1]) == len(_gf2_rref(np.vstack([basis_rows, vec]))[1])
 
 
 def _logical_reps(ker_of, independent_of):
-    """Two independent representatives from ker(ker_of) \ span(independent_of).
-
-    Used as logical test vectors: for X-error decoding any two independent
-    elements of ker(H_stab) \\ span(H_check) satisfy
-    ker([H_check; Q]) == span(H_stab) exactly (dimensions 2*L^2 - 15 - 2 =
-    15 = dim span(H_stab) and span(H_stab) subset ker([H_check; Q]) by CSS).
-    """
+    """Extend the checks by two independent rows over GF(2)."""
     reps = []
     for v in _gf2_ker_basis(ker_of):
         basis = np.concatenate(
@@ -159,6 +151,8 @@ def _logical_reps(ker_of, independent_of):
             reps.append(v)
         if len(reps) == 2:
             break
+    if len(reps) != 2:
+        raise ValueError("Expected two logical checks for the torus")
     return np.array(reps)
 
 
@@ -226,6 +220,7 @@ class NBP(torch.nn.Module):
         self.sib_vc = torch.tensor(graph["sib_vc"])
         self.cv_class = torch.tensor(graph["cv_class"])
         self.vc_class = torch.tensor(graph["vc_class"])
+        self.check_class = self.cv_class % 4  # drop orientation, keep (x % 2, y % 2)
         self.edge_var = torch.tensor(graph["edge_var"])
         self.edge_check = torch.tensor(graph["edge_check"])
 
@@ -245,10 +240,10 @@ class NBP(torch.nn.Module):
             sib_a = a_dom[:, self.sib_cv]           # (batch, n_edges, deg-1)
             w = self.w_cv[t][self.cv_class].view(1, -1, 1)
             a_sum = (w * sib_a).sum(dim=-1) \
-                + self.b_cv[t][self.edge_check % 4].view(1, -1)
+                + self.b_cv[t][self.check_class].view(1, -1)
             # clamp before exp: atanh'(1) diverges, so the saturated branch
             # must be cut off to keep gradients finite
-            a_sum = torch.clamp(a_sum, max=math.log(1 - 1e-6))
+            a_sum = torch.clamp(a_sum, max=math.log1p(-EPSILON))
             sgn = (syndrome[:, self.edge_check] > 0.5).float()
             sib_neg = (mu_vc[:, self.sib_cv] < 0).float().sum(-1)
             flip = (sgn + sib_neg) % 2
@@ -291,7 +286,7 @@ def decode_stats(graph, posts, errors):
     }
 
 
-def bp_decode(graph, priors, synds, cycles=CYCLES):
+def bp_decode(graph, priors, synds, cycles=CYCLES, epsilon=EPSILON):
     """Pure-numpy BP (all weights 1, biases 0); returns soft posteriors."""
     m = priors.shape[0]
     mu_vc = np.zeros((m, graph["n_edges"]))
@@ -305,7 +300,7 @@ def bp_decode(graph, priors, synds, cycles=CYCLES):
         sib_neg = (mu_vc[:, sib_cv] < 0).sum(axis=-1)
         flip = (sgn + sib_neg) % 2
         mu_cv = np.where(flip > 0.5, -1.0, 1.0) * 2 * np.arctanh(
-            np.minimum(np.exp(a_sum), 1 - 1e-9))
+            np.minimum(np.exp(a_sum), 1 - epsilon))
         mu_vc = priors[:, edge_var] + mu_cv[:, sib_vc].sum(axis=-1)
     acc = np.zeros((m, graph["n_vars"]))
     for e, v in enumerate(edge_var):
@@ -361,9 +356,9 @@ def train(graph, seed=SEED, batches=TRAIN_BATCHES, minibatch=MINIBATCH):
         # available); weighting later cycles more focuses training on the
         # output that is actually decoded
         weights = torch.linspace(0.2, 1.0, posts.shape[1]).view(1, -1, 1)
-        soft = soft * weights
         z = soft @ c_mat.T               # (batch, cycles, rows)
-        loss = torch.abs(torch.sin(math.pi * z / 2)).sum(dim=-1).mean()
+        # Weight each loss, never the parity argument: f(2) must stay zero.
+        loss = (torch.abs(torch.sin(math.pi * z / 2)) * weights).sum(dim=-1).mean()
         opt.zero_grad()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -396,7 +391,7 @@ def main():
                         help="per decoding side")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--output", type=Path,
-                        default=Path("results/nbp-toric-20261227"))
+                        required=True)
     args = parser.parse_args()
 
     out = args.output
@@ -410,14 +405,12 @@ def main():
 
     metrics = {"l": args.l, "test_p": TEST_P, "cycles": CYCLES, "sides": {}}
     nbp_all = {"n": 0, "flagged": 0, "unflagged": 0, "degenerate": 0}
-    bp_x = run_decoder(graph_x, None, args.bp_samples, TEST_P, args.seed)
-    bp_z = run_decoder(graph_z, None, args.bp_samples, TEST_P, args.seed + 7)
     metrics["bp"] = {
         "x": {"counts": bp_x, "rates": counts_to_rates(bp_x)},
         "z": {"counts": bp_z, "rates": counts_to_rates(bp_z)},
     }
-    fx = bp_x["flagged"] / max(bp_x["n"], 1)
-    fz = bp_z["flagged"] / max(bp_z["n"], 1)
+    fx = (bp_x["flagged"] + bp_x["unflagged"]) / max(bp_x["n"], 1)
+    fz = (bp_z["flagged"] + bp_z["unflagged"]) / max(bp_z["n"], 1)
     metrics["bp"]["combined_total_pct"] = 100 * (1 - (1 - fx) * (1 - fz))
     print("BP:", metrics["bp"], flush=True)
     for side, graph in (("X", graph_x), ("Z", graph_z)):
@@ -426,7 +419,7 @@ def main():
                       batches=args.batches)
         torch.save(model.state_dict(), out / f"nbp_weights_{side}.pt")
         counts = run_decoder(graph, model, args.test_samples, TEST_P,
-                             args.seed + 1)
+                             args.seed + (1 if side == "X" else 8))
         metrics["sides"][side] = {"counts": counts,
                                   "rates": counts_to_rates(counts)}
         print(side, counts, flush=True)
@@ -452,9 +445,9 @@ def main():
             "direction": "qec",
             "environment": ".venv",
             "script": "scripts/nbp_toric.py",
-            "scope": "图 2 的 L=8 环面码 BP/NBP 解码失败率（X、Z 两侧独立训练与解码，计数两侧求和）",
+            "scope": "图 2 的 L=8 环面码 BP/NBP 解码失败率（X、Z 两侧独立训练与解码，按双侧并集统计）",
         },
-        "date": "2026-12-27",
+        "date": time.strftime("%Y-%m-%d"),
         "status": "passed",
         "status_scope": "execution",
         "exit_code": 0,
@@ -466,8 +459,9 @@ def main():
                        "图 4、图 5 其他码未算。",
         "python": ".".join(map(str, os.sys.version_info[:3])),
         "command": ["python", "-B", "scripts/nbp_toric.py", "--l",
-                    str(args.l), "--batches", str(args.batches),
-                    "--output", str(out)],
+                    str(args.l), "--batches", str(args.batches), "--seed", str(args.seed),
+                    "--test-samples", str(args.test_samples), "--bp-samples", str(args.bp_samples),
+                    "--output", "<new-directory>"],
         "test_command": ["python", "-B", "-m", "unittest",
                          "tests.test_nbp_toric"],
     }

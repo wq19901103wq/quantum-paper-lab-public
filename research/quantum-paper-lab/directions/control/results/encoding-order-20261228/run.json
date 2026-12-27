@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-encoding-order",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/encoding_order.py",
+    "scope": "比较五阶目标、字面图注的频带下界与确定性 RX 电路，并对照五个种子的 200 步末态。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "schuld-encoding-2021",
+  "paper_reproduced": false,
+  "scope": "比较五阶目标、字面图注的频带下界与确定性 RX 电路，并对照五个种子的 200 步末态。",
+  "result": "按图中目标构造五次串行电路，RMSE 为 9.32×10⁻¹⁶。按字面图注，最低为 0.16577。",
+  "limitations": "原图约 0.02221，原预算串行训练中位数 0.15978，差 +0.13757。作者各格的停止与选择规则未知。",
+  "python": "3.11.15",
+  "reproduction_guide": "ENCODING_ORDER_COMPARISON.md",
+  "previous_run": "control-schuld-encoding",
+  "previous_commit": "b71b48975",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/encoding_order.py",
+    "--output",
+    "results/encoding-order-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_encoding_order.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "902d6331162fbe555f3aad95a03ec0f77be66a9910c35a2d2ea45e1abe385fa3",
+  "metrics_sha256": "b3cd8d88feab3f6a6b74a4e000438bd245dccb598d9ee924cced67be0282a662"
+}

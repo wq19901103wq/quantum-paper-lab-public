@@ -9270,10 +9270,90 @@
    "id": "qec-nbp-toric",
    "direction": "qec",
    "title": "Liu–Poulin 神经置信传播解码器的环面码失败率",
-   "summary": "自检通过：BP 总失败率 7.04% 对原文约 7%。训练收敛后总失败率降到 0.32%，等价恢复从 0.027% 升到 1.75%。",
-   "limitations": "总失败率降幅约 11–22 倍，非原文约 1,000 倍；有标记失败终值差约 60 倍；无标记失败未上升。共享粒度与损失变体为推断设置。图 4、图 5 未算。",
+   "summary": "旧训练两侧平均失败率为 0.32338%，按双侧独立模型换算的有标记失败为 0.64571%。保留原始计数。",
+   "limitations": "旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。",
    "metrics_path": "directions/qec/results/nbp-toric-20261227/metrics.json",
    "run_path": "directions/qec/results/nbp-toric-20261227/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-encoding-order",
+   "direction": "control",
+   "title": "Schuld 等图 4 的串行编码",
+   "summary": "按图中目标构造五次串行电路，RMSE 为 9.32×10⁻¹⁶。按字面图注，最低为 0.16577。",
+   "limitations": "原图约 0.02221，原预算串行训练中位数 0.15978，差 +0.13757。作者各格的停止与选择规则未知。",
+   "metrics_path": "directions/control/results/encoding-order-20261228/metrics.json",
+   "run_path": "directions/control/results/encoding-order-20261228/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-wise-echo",
+   "direction": "control",
+   "title": "Wise 等表 I 的拉伸指数谱",
+   "summary": "T₂ 越界从 1,748 条降至 0 条。δ 平均误差仍为 67.455%，原文 17.6%，差 +49.855 个百分点。",
+   "limitations": "仅用旧推断分布，未重训 LSTM。图 3 谱方向仍相反，图 4 未算。",
+   "metrics_path": "directions/control/results/wise-echo-20261228/metrics.json",
+   "run_path": "directions/control/results/wise-echo-20261228/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "qec-nbp-sectors",
+   "direction": "qec",
+   "title": "Liu–Poulin 图 2 的双侧解码",
+   "summary": "图 2a 的 BP 约 6.958%，双侧实算 7.06619%，差 +0.108 个百分点。旧 NBP 双侧有标记失败已达 0.64571%，原图约 0.00528%。",
+   "limitations": "旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。",
+   "metrics_path": "directions/qec/results/nbp-sectors-20261228/metrics.json",
+   "run_path": "directions/qec/results/nbp-sectors-20261228/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-parker-phase",
+   "direction": "control",
+   "title": "Parker 等图 5 的读数坐标",
+   "summary": "图 4 通过 121/121 点。图 5 按波包中心通过 11/121 点，正增益 26 个，比原图少 6 个。按相位重标记通过 121/121 点。",
+   "limitations": "相位比例 32/41 来自推导，作者未确认原图采用这种坐标。读出概率只适用于本地滤波实现。",
+   "metrics_path": "directions/control/results/parker-phase-20261228/metrics.json",
+   "run_path": "directions/control/results/parker-phase-20261228/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-ghz-threshold",
+   "direction": "control",
+   "title": "Murao 等表 I 与无配对分量的阈值",
+   "summary": "表 I B 列 5/5 符合。无配对分量的四、五粒子门槛为 4/11、8/23，比第 3 页小数高 0.005176、0.018914。",
+   "limitations": "表 I A 列按各行末位向上取格为 5/5，原判据 4/5，作者未确认取格方式。图 2 的 f=0.51 反例仍在。",
+   "metrics_path": "directions/control/results/ghz-threshold-20261228/metrics.json",
+   "run_path": "directions/control/results/ghz-threshold-20261228/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-cavity-scale",
+   "direction": "control",
+   "title": "Douglas 等图 3b 的耦合幅值",
+   "summary": "固定参数通过 61/380 点，最小二乘通过 371 点。共同乘数区间约为 [1.2324134, 1.2379640]，中点通过 380 点。",
+   "limitations": "乘数由原图反推，不能解释绝对耦合偏差的来源。独立 MPB 和 FDTD 仍缺。",
+   "metrics_path": "directions/control/results/cavity-scale-20261228/metrics.json",
+   "run_path": "directions/control/results/cavity-scale-20261228/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-browne-limit",
+   "direction": "control",
+   "title": "Browne 等命题 4 的收敛条件",
+   "summary": "临界振幅约 3.088277。第 15 轮截断至 32,768 光子时保真度接近 1，算全后仅约 0.000606，极限为 0。",
+   "limitations": "初版预期趋于 1，极限差 −1。v5 只要求固定项收敛。沿用初版登记，图 4 峰高差异保留。",
+   "metrics_path": "directions/control/results/browne-limit-20261228/metrics.json",
+   "run_path": "directions/control/results/browne-limit-20261228/run.json",
+   "paper_reproduced": false
+  },
+  {
+   "id": "control-adesso-window",
+   "direction": "control",
+   "title": "Adesso 与 Illuminati 的混态传态",
+   "summary": "热噪声 (1,2) 下，平均压缩 r 在 (ln(2)/4, ln(11/4)/4] 时有真正三方纠缠而最优 F≤1/2。r=0.25 时 F=0.498671，差 −0.001329。",
+   "limitations": "反例限于该态族及规定的辅助测量。一般混态的充分方向与期刊版表述未决。",
+   "metrics_path": "directions/control/results/adesso-window-20261228/metrics.json",
+   "run_path": "directions/control/results/adesso-window-20261228/run.json",
    "paper_reproduced": false
   }
  ]

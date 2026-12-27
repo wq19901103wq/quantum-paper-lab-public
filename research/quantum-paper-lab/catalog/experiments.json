@@ -5680,6 +5680,62 @@
    "environment": ".venv",
    "script": "scripts/nbp_toric.py",
    "scope": "图 2 的 L=8 环面码 BP/NBP 解码失败率（X、Z 两侧独立训练与解码，计数两侧求和）"
+  },
+  {
+   "id": "control-encoding-order",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/encoding_order.py",
+   "scope": "比较五阶目标、字面图注的频带下界与确定性 RX 电路，并对照五个种子的 200 步末态。"
+  },
+  {
+   "id": "control-wise-echo",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/wise_echo.py",
+   "scope": "同一批 8,500 条测试谱在 Hahn echo 前向标定前后的相对误差及 T₂ 范围。"
+  },
+  {
+   "id": "qec-nbp-sectors",
+   "direction": "qec",
+   "environment": ".venv",
+   "script": "scripts/nbp_sectors.py",
+   "scope": "L=8、p=0.01，分层复算 25 轮 BP，区分单侧、双侧、等价恢复与未标记失败。"
+  },
+  {
+   "id": "control-parker-phase",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/parker_phase.py",
+   "scope": "从门和投影求相位、概率密度与零增益边界，分别按波包中心和相位比较两图。"
+  },
+  {
+   "id": "control-ghz-threshold",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/ghz_threshold.py",
+   "scope": "用 200、400 步夹逼表 I 两侧固定点，以 X 基投影独立核对无配对分量的间接阈值。"
+  },
+  {
+   "id": "control-cavity-scale",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/cavity_scale.py",
+   "scope": "按 4.56 MHz 线宽检验四档失谐的共同耦合乘数是否能在原定 ±0.012 以内覆盖 380 点。"
+  },
+  {
+   "id": "control-browne-limit",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/browne_limit.py",
+   "scope": "对比 v1 与 v5，用三组双模输入比较逐项极限和全光子数支撑的保真度。"
+  },
+  {
+   "id": "control-adesso-window",
+   "direction": "control",
+   "environment": ".venv",
+   "script": "scripts/adesso_window.py",
+   "scope": "按 v4 三模网络独立求真正三方纠缠门槛与最优保真度跨过 1/2 的门槛。"
   }
  ]
 }

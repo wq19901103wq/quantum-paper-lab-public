@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-ghz-threshold",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/ghz_threshold.py",
+    "scope": "用 200、400 步夹逼表 I 两侧固定点，以 X 基投影独立核对无配对分量的间接阈值。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.80.4079",
+  "paper_reproduced": false,
+  "scope": "用 200、400 步夹逼表 I 两侧固定点，以 X 基投影独立核对无配对分量的间接阈值。",
+  "result": "表 I B 列 5/5 符合。无配对分量的四、五粒子门槛为 4/11、8/23，比第 3 页小数高 0.005176、0.018914。",
+  "limitations": "表 I A 列按各行末位向上取格为 5/5，原判据 4/5，作者未确认取格方式。图 2 的 f=0.51 反例仍在。",
+  "python": "3.11.15",
+  "reproduction_guide": "GHZ_THRESHOLD_COMPARISON.md",
+  "previous_run": "control-ghz-survival",
+  "previous_commit": "a439d3caa",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/ghz_threshold.py",
+    "--output",
+    "results/ghz-threshold-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ghz_threshold.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "13e3172186138daff51de15bc9e966e89bca9bb3525ae95047d51a37b7c385a6",
+  "metrics_sha256": "2424deb061c39b839e5edb2c256a223f7295c5805f873c07eea1e44ae1138cf3"
+}

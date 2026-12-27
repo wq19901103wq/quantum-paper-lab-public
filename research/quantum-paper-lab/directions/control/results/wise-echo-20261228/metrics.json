@@ -1,0 +1,80 @@
+{
+  "paper": "arXiv:2005.01144v1",
+  "scope": "stretched class only; Eq. (1)-(3), prior grids, 8500 spectra; no retraining",
+  "seed": 200501144,
+  "n": 8500,
+  "ranges": {
+    "input_T2_us": [
+      120,
+      600
+    ],
+    "p": [
+      0.8,
+      1.0
+    ],
+    "T_us": [
+      3,
+      900
+    ],
+    "omega_rad_s": [
+      314.1592653589792,
+      314159265.3589795
+    ],
+    "spectrum_grid_rad_s": [
+      4999.999999999999,
+      1000000.0
+    ]
+  },
+  "analytic": {
+    "S_delta": "pi^p * T2^(-p) * omega^(1-p)",
+    "log_slope_range": [
+      1.3042468138208101e-05,
+      0.19995588945514922
+    ],
+    "direction": "nondecreasing for 0.8<=p<=1; flat only at p=1"
+  },
+  "paired_test": {
+    "seed_sequence": [
+      200501144,
+      3
+    ],
+    "original_T2_us_range": [
+      56.868535048837614,
+      381.1385707762628
+    ],
+    "original_outside": 1748,
+    "max_abs_replay_minus_archive_pp": 1.4921397450962104e-13,
+    "max_abs_calibrated_minus_replay_pp": 1.4921397450962104e-13,
+    "max_abs_T2_interpolation_error_us": 1.0842021724855044e-13
+  },
+  "t2_calibrated": {
+    "measured_T2_us_min": 120.0141453712577,
+    "measured_T2_us_median": 357.99020051065503,
+    "measured_T2_us_max": 599.9726279251131,
+    "outside_120_600_count": 0,
+    "outside_120_600_rate": 0.0,
+    "delta_mape_percent_mean": 67.45472265423587,
+    "delta_mape_percent_sd": 7.0969092909888785,
+    "delta_mape_percent_min": 55.94580369546357,
+    "delta_mape_percent_max": 80.48978130728119
+  },
+  "comparison": {
+    "paper_table_I_stretched_delta_mean_sd_percent": [
+      17.6,
+      12.2
+    ],
+    "new_minus_paper_mean_sd_percentage_points": [
+      49.854722654235864,
+      -5.103090709011121
+    ],
+    "prior_run_delta_mean_sd_percent": [
+      67.45472265423585,
+      7.0969092909888785
+    ],
+    "new_minus_prior_mean_sd_percentage_points": [
+      1.4210854715202004e-14,
+      0.0
+    ]
+  },
+  "interpretation": "forward-T2 normalization fixes the T2 range but leaves relative spectral error essentially unchanged; this diagnostic does not identify the paper's unexplained training-spectrum recipe"
+}

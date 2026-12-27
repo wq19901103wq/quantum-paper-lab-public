@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-parker-phase",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/parker_phase.py",
+    "scope": "从门和投影求相位、概率密度与零增益边界，分别按波包中心和相位比较两图。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.61.032305",
+  "paper_reproduced": false,
+  "scope": "从门和投影求相位、概率密度与零增益边界，分别按波包中心和相位比较两图。",
+  "result": "图 4 通过 121/121 点。图 5 按波包中心通过 11/121 点，正增益 26 个，比原图少 6 个。按相位重标记通过 121/121 点。",
+  "limitations": "相位比例 32/41 来自推导，作者未确认原图采用这种坐标。读出概率只适用于本地滤波实现。",
+  "python": "3.11.15",
+  "reproduction_guide": "PARKER_PHASE_COMPARISON.md",
+  "previous_run": "control-parker-surfaces",
+  "previous_commit": "3c677b345",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/parker_phase.py",
+    "--output",
+    "results/parker-phase-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_parker_phase.py"
+  ],
+  "environment_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "c5fe895c9474fd38669a33ef97978e7bcc0c2b5b7e6c14619bb25e55bedd1ef2",
+  "metrics_sha256": "1061182666fd2b737c5cc31c9b1f2268727a91283912b05d32ba7a7e796fd100"
+}
