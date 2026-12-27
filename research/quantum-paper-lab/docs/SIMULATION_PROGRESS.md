@@ -171,6 +171,8 @@ Yan 图 3a 码距 5 两档共六次训练已完成，仍列部分复现。
 
 ## 本次变更
 
+2026-12-27 15:52，新增完整复现 0 篇、首次部分达标 0 篇，新增 0 条运行记录；经 codex astra 协助排查三篇最接近论文的缺口。Schuld 干涉分类器表 II 穷搜作者材料（arXiv 源包、EPL 附件、合著者本科论文仓库 QML_Thesis、Medium 教程、数据归档平台）均未找到生成程序，并新增与 Iris 数值无关的 Gram 秩下界：固定四维单位向量做 u⊗u 后普通随机划分的平均接受概率至少 0.621212，数学上排除原表 0.50，见[表 2 全部划分](directions/control/SCHULD_POPULATION_COMPARISON.md)。Schuld 频谱图 4 核对作者仓库 figures 与 notebook checkpoint，无可追溯的原图训练记录。astra 对 47 篇部分复现独立复核确认仍无"只差一次本地计算"的候选，推进顺序建议为 Schuld 频谱图 4、DEJMPS 正文约千倍、Schuld 表 II。
+
 2026-12-27 15:52，新登记 3 篇，新增完整复现 1 篇、首次部分达标 2 篇，新增 3 条运行记录，均为接手今日早些时候的未提交成果复核后登记。[Nakajima 等的空间复用量子储备池](../directions/control/NAKAJIMA_MULTIPLEXING_COMPARISON.md)完整复现：图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文，图 5 的 NARMA 5/10/15/20 全部 V 下随阶数下降，记忆函数与 ESN 参照吻合；保留 V=25 记忆容量偏高约 25–30% 等差异，含推断设置，作者未确认。[Wise 等的 LSTM 噪声谱提取](../directions/control/WISE_SPECTROSCOPY_COMPARISON.md)首次部分达标：1/f 与 Lorentzian 两类的 δ 近似误差 9.11%、27.34% 对原文 10.2%、28.4% 一致，拉伸指数类的谱生成方式未解决。[Liu–Poulin 的神经置信传播解码器](../directions/qec/NBP_DECODERS_COMPARISON.md)首次部分达标：自检 7.04% 对原文约 7%，训练后总失败率降两个数量级但终值差约 60 倍。三篇均经 codex astra 评审，修正后重送确认。
 
 2026-12-27 07:25，新登记 1 篇，新增完整复现 1 篇、首次部分达标 0 篇，新增 1 条运行记录。[Tacchino 等 v1 的量子感知机与二值图案识别](../directions/control/TACCHINO_PERCEPTRON_COMPARISON.md)。预印本核心仿真完整复现。图 4 的八个样本和全部 65,536 个输入的分类都符合，十字和反色共有 274 个正例。图 3d 柱高只通过 216/256，128 个概率恰为 0.25，反驳正文的严格小于。附加采样解释含推断设置，作者未确认。期刊版的训练另列。图 4 各测 8,192 次，本次与原文采样概率最大绝对差 0.009077 以内。

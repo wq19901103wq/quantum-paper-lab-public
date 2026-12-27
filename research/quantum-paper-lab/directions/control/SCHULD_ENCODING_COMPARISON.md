@@ -45,6 +45,8 @@ Schuld、Sweke、Meyer，*The effect of data encoding on the expressive power of
 
 按同期实现，并行有 27 次曾达标却在末步超差。原文只说最多 200 步，笔记本示例跑 60 步后画末态，还提醒有些初值会不收敛。缺原图各格的随机状态、实际停步、是否挑选种子或中途权重。两种结构都能画出近乎重合的例子，现有材料无法确认这些例子如何选出。五种子中位数是本地预设的稳定性要求，不能把未通过写成作者声称的成功率被推翻。[400 次附加训练](results/schuld-encoding-20261227/seeds.csv)
 
+2026-12-27 又核对了[作者仓库](https://github.com/XanaduAI/expressive_power_of_quantum_models)的 `figures/` 与 `.ipynb_checkpoints/` 目录：`figures/` 只有示意图 PNG（scheme、parallel_model 等），`.ipynb_checkpoints/` 的 checkpoint 是同一教程笔记本的执行输出（degree=1 演示），都不含原图任何一格的训练记录、权重或种子。原图各格的随机状态与选取规则无可追溯的公开来源。
+
 ## 单次编码与损失刻度
 
 图 3 每行 50 点，100 步。目标为 0.1 加上各阶 0.3[cos(nx)−sin(nx)]。第二行只把量子门改成 RX(2x)，目标保持一阶，第三行保留 RX(x)，目标增加到二阶。图上右侧标 MSE，作者代码最小化半均方误差。两种口径都保留。
