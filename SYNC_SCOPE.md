@@ -4,6 +4,16 @@
 
 [仓库首页](README.md#公开范围)说明已收录的研究材料。Kimble 全文取得记录描述研究时的阅读档案；可从[来源清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)访问出版机构与作者链接。
 
+## 2026 年 12 月 27 日的收录范围
+
+[Nakajima 等的空间复用量子储备池](research/quantum-paper-lab/directions/control/NAKAJIMA_MULTIPLEXING_COMPARISON.md)完整复现（含推断设置，作者未确认）：图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文，图 5 的 NARMA 5/10/15/20 全部 V 下随阶数下降，记忆函数与附录 B 的 ESN 参照吻合；保留 V=25 记忆容量偏高约 25–30% 等差异，经 codex astra 评审修正后确认。
+
+[Wise 等的 LSTM 噪声谱提取](research/quantum-paper-lab/directions/control/WISE_SPECTROSCOPY_COMPARISON.md)与 [Liu–Poulin 的神经置信传播解码器](research/quantum-paper-lab/directions/qec/NBP_DECODERS_COMPARISON.md)首次部分达标：前者的 1/f 与 Lorentzian 两类 δ 近似误差 9.11%、27.34% 对原文 10.2%、28.4% 一致，拉伸指数类的谱生成方式未解决；后者自检 7.04% 对原文约 7%，训练后总失败率降两个数量级但终值差约 60 倍。三篇复现均随库提供判据、脚本、测试和逐点结果。
+
+[Schuld 等的量子干涉分类器](research/quantum-paper-lab/directions/control/SCHULD_POPULATION_COMPARISON.md)追加与 Iris 数值无关的 Gram 秩下界：固定四维实单位向量做 u⊗u 复制编码后，普通随机划分的平均接受概率至少 0.621212，数学上排除原表 0.50。穷搜作者材料（arXiv 源包、EPL 附件、合著者本科论文仓库、Medium 教程、数据归档平台）均无表 II 生成程序。[重复编码频谱](research/quantum-paper-lab/directions/control/SCHULD_ENCODING_COMPARISON.md)核对作者仓库 figures 与 notebook checkpoint，无可追溯的原图训练记录。[Deutsch 等的“约千倍”](research/quantum-paper-lab/directions/qec/DEJMPS_STOPPING_COMPARISON.md)取得 1998 勘误全文（仅补协议出处引文）并核尽版本渠道：固定十轮上界 3.273340 排除紧邻读法，首达 F≈0.90 在 A=0.55 得 1049.24，是唯一接近 0.5 的自洽解释。
+
+[五个方向的 129 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [911 份指标](research/quantum-paper-lab/catalog/runs.json)。按论文去重，103 篇已有仿真成果，54 篇完整复现，49 篇部分复现。其余 24 篇缺少条件，2 篇是背景或综述。本轮经验（约数主张先用解析上界排除读法、Gram 秩下界、作者仓库排查边界）记入[复现经验](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)。
+
 ## 2026 年 12 月 23 日的收录范围
 
 [Schuld 等的量子干涉分类器](research/quantum-paper-lab/directions/control/SCHULD_POPULATION_COMPARISON.md)仍为部分复现。期刊表 2 说 Iris 第 2、3 类的错误率从 7% 降至零。固定全体标准化，等概率抽取测试集，先做二阶映射使平均错误率提高约 2.01–2.05 个百分点。

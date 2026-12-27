@@ -4,7 +4,7 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **126 篇**，按论文去重，**100 篇已有仿真成果**。**累计完整复现 53 篇，部分复现 47 篇**。当前部分复现 47 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。121 篇有过运行，共 908 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **129 篇**，按论文去重，**103 篇已有仿真成果**。**累计完整复现 54 篇，部分复现 49 篇**。当前部分复现 49 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。124 篇有过运行，共 911 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
 
 [Tacchino 等 v1 的量子感知机与二值图案识别](research/quantum-paper-lab/directions/control/TACCHINO_PERCEPTRON_COMPARISON.md)。预印本核心仿真完整复现。图 4 的八个样本和全部 65,536 个输入的分类都符合，十字和反色共有 274 个正例。图 3d 柱高只通过 216/256，128 个概率恰为 0.25，反驳正文的严格小于。附加采样解释含推断设置，作者未确认。期刊版的训练另列。
 
