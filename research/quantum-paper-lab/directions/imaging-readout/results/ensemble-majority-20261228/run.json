@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "imaging-readout-ensemble-majority",
+    "direction": "imaging-readout",
+    "environment": ".venv",
+    "script": "scripts/ensemble_majority.py",
+    "scope": "按图 5a 比较 40 个失谐点的集成与单网 RMSE，对 160 项配对差同时估计测试抽样误差。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1361-6455/aeb055",
+  "paper_reproduced": false,
+  "scope": "按图 5a 比较 40 个失谐点的集成与单网 RMSE，对 160 项配对差同时估计测试抽样误差。",
+  "result": "固定作者模型和三组重训模型，图 5a 留出测试中集成分别在 33、17、17、13 档胜过单网。40 档胜出数的近似 95% 同时区间分别为 32–34、12–21、16–21、12–13。",
+  "limitations": "作者模型支持多数档更准。重训 260123 的上界仅 13 档，另两组能否达到 21 档未决。只重算两批既有仿真输出，未重新训练。",
+  "python": "3.11.15",
+  "reproduction_guide": "ENSEMBLE_MAJORITY_COMPARISON.md",
+  "previous_runs": {
+    "imaging-readout-ensemble-selection": "611b57d48",
+    "imaging-readout-ensemble-holdout": "95a44f40b"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/ensemble_majority.py",
+    "--output",
+    "results/ensemble-majority-20261228/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ensemble_majority.py"
+  ],
+  "script_sha256": "697c8feb626d17528b37294a7db0dda40f3bdd941931b9ed26f279b10a6758e7",
+  "metrics_sha256": "2c0298fb764fc66b308b44fd708f431e2e565f7fe5cb026a18ce6c85ec32a5b7",
+  "input_sha256": {
+    "results/ensemble-holdout-20261223/blocks.npz": "dbcf7c5d64caca419a3a888208aed8c3959f075e20dc6bc60a4df1a5551fbeb1",
+    "results/ensemble-selection-20261221/estimates.csv": "ee2914131cc05fbf34b2260ca10154e2e259a7b46901a96be9dd3ef6ae94c4fb",
+    "results/ensemble-label-retrain-20261211/training-plan.json": "5dffc6830b232b8566b89f8ec831398cb1d34fde7f3e740cfcab96406cbc9157",
+    "results/ensemble-holdout-20261223/comparison.csv": "e805b0684a5e431d6b0ea87358a4598b78d002b05ac2495bd49581cf67a1250e",
+    "results/ensemble-holdout-20261223/run.json": "b61d14a2fd3c548b9b9bb12465b5483bbbaef657693180b53c54dca55505b6f7",
+    "scripts/ensemble_holdout.py": "0783a2e9051dba4b3f7242800ecadf88d59f7440531f2dec2dfe2fbc610e7b89"
+  }
+}

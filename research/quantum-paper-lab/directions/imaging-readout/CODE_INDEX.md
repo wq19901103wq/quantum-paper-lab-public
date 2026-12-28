@@ -1198,6 +1198,28 @@ Check the histogram shortcut, then keep paired error moments for every 100 rows.
 
 
 
+## [ensemble_majority.py](scripts/ensemble_majority.py)
+
+Recount Anteneh Fig. 5a wins and bound fixed-model wins jointly.
+
+### `win_bounds(lower, upper)`
+
+A strict win requires a negative ensemble-minus-single gap.
+
+### `simultaneous(mse, repeats=REPEATS, seed=SEED)`
+
+Paired block bootstrap for RMSE gaps, with a fixed delta-method scale.
+
+mse axes are group, detuning, single/ensemble, and aligned block.
+
+### `verify_points(old, fresh)`
+
+Compare all published rows, including order, model identity and differences.
+
+### `run(output)`
+
+
+
 ## [ensemble_noise_retrain_compare.py](scripts/ensemble_noise_retrain_compare.py)
 
 Compare the independently trained one-parameter networks with paper Figs. 4 and 5.

@@ -10302,6 +10302,17 @@
     "quantum-networks",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "ensemble-majority-comparison",
+   "path": "directions/imaging-readout/ENSEMBLE_MAJORITY_COMPARISON.md",
+   "title": "Anteneh 图 5a 的多数失谐点复算",
+   "category": "implementation",
+   "summary": "按图 5a 比较 40 个失谐点的集成与单网 RMSE，对 160 项配对差同时估计测试抽样误差。",
+   "topic_ids": [
+    "imaging-readout",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -17112,7 +17123,8 @@
     "zhou-ramsey-comparison",
     "zhou-rabi-comparison",
     "ensemble-selection-comparison",
-    "ensemble-holdout-comparison"
+    "ensemble-holdout-comparison",
+    "ensemble-majority-comparison"
    ],
    "relations": [
     {
@@ -17301,6 +17313,14 @@
      "reason": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。",
      "document_ids": [
       "ensemble-holdout-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "imaging-readout-ensemble-majority",
+     "reason": "按图 5a 比较 40 个失谐点的集成与单网 RMSE，对 160 项配对差同时估计测试抽样误差。",
+     "document_ids": [
+      "ensemble-majority-comparison"
      ]
     }
    ]
@@ -18839,7 +18859,8 @@
     "ghz-threshold-comparison",
     "cavity-scale-comparison",
     "browne-limit-comparison",
-    "adesso-window-comparison"
+    "adesso-window-comparison",
+    "ensemble-majority-comparison"
    ],
    "relations": [
     {
@@ -21786,6 +21807,14 @@
      "reason": "图 3a 码距 5 的两档 Large MLP 各三次整批训练。与码距 3 比较相对匹配的排序，按两档都见过、只有一档见过和都没见过划分同一批输入。",
      "document_ids": [
       "yan-mlp-scale-d5-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "imaging-readout-ensemble-majority",
+     "reason": "按图 5a 比较 40 个失谐点的集成与单网 RMSE，对 160 项配对差同时估计测试抽样误差。",
+     "document_ids": [
+      "ensemble-majority-comparison"
      ]
     }
    ]

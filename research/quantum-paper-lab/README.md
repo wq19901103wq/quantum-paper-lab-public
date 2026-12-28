@@ -6,7 +6,9 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
-[12 月 28 日的八篇对照](docs/SIMULATION_PROGRESS.md#本次变更)均为已有部分复现的续算。Schuld 的五阶串行电路可达到近零误差，固定预算训练仍未稳定达到原图水平。Wise 逐条校准 T₂ 后，δ 误差仍为 67.455%。Liu–Poulin 的 BP 双侧失败率为 7.06619%，旧训练的漏检和计数口径已更正。
+[Anteneh 图 5a 的多数档对照](docs/SIMULATION_PROGRESS.md#本次变更)中，作者集成在留出测试的 40 档中赢了 33 档，三组重训分别赢了 17、17、13 档。第三组即使计入测试抽样误差也未过半，整篇仍为部分复现。
+
+[12 月 28 日凌晨的八篇对照](docs/SIMULATION_PROGRESS.md#12-月-28-日凌晨的八篇对照)均为已有部分复现的续算。Schuld 的五阶串行电路可达到近零误差，固定预算训练仍未稳定达到原图水平。Wise 逐条校准 T₂ 后，δ 误差仍为 67.455%。Liu–Poulin 的 BP 双侧失败率为 7.06619%，旧训练的漏检和计数口径已更正。
 
 [Tacchino 等 v1 的量子感知机与二值图案识别](directions/control/TACCHINO_PERCEPTRON_COMPARISON.md)。预印本核心仿真完整复现。图 4 的八个样本和全部 65,536 个输入的分类都符合，十字和反色共有 274 个正例。图 3d 柱高只通过 216/256，128 个概率恰为 0.25，反驳正文的严格小于。附加采样解释含推断设置，作者未确认。期刊版的训练另列。
 

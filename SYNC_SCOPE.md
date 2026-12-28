@@ -6,7 +6,11 @@
 
 ## 2026 年 12 月 28 日的收录范围
 
-[八篇新增对照](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)均通过 Codex Astra 逐篇评审，仍归部分复现。五个方向共登记 129 篇，103 篇已有仿真成果，其中 54 篇完整复现、49 篇部分复现。另有 24 篇缺少条件、2 篇为背景或综述。[运行记录](research/quantum-paper-lab/catalog/runs.json)增至 919 条。
+[Anteneh 图 5a 的胜出档数](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_MAJORITY_COMPARISON.md)沿用两批各 40 万条模拟轨迹。固定作者模型在两批中均胜出 33/40 档。三组重训在留出测试中胜出 17、17、13 档。估计测试抽样误差后，第三组仍无法达到多数。整篇维持部分复现。登记共 129 篇，累计 54 篇完整、49 篇部分复现，共 [920 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[本轮五篇的对照和资料缺口](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+
+### 凌晨的八篇对照
+
+[八篇新增对照](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#12-月-28-日凌晨的八篇对照)均通过 Codex Astra 逐篇评审，仍归部分复现。五个方向共登记 129 篇，103 篇已有仿真成果，其中 54 篇完整复现、49 篇部分复现。另有 24 篇缺少条件、2 篇为背景或综述。[运行记录](research/quantum-paper-lab/catalog/runs.json)增至 919 条。
 
 本次更正了 [Liu–Poulin 图 2 的解码统计](research/quantum-paper-lab/directions/qec/NBP_SECTORS_COMPARISON.md)。旧报告的 0.32338% 是两侧失败率的平均值，按独立噪声模型推算，至少一侧有标记失败的比例约为 0.64571%。旧逻辑检查还漏掉一个方向。原始残差未留存，无法恢复准确的总失败率。此次保留旧记录，并提供修正后的代码、BP 分层复算和测试，尚未用修正版重训 NBP。
 

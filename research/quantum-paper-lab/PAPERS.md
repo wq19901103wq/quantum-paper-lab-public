@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 129 篇，919 项运行记录（含本地模拟与分析）；完整复现 54 篇。
+共 129 篇，920 项运行记录（含本地模拟与分析）；完整复现 54 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,7 +11,7 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 51 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 78 | 375 项运行记录；完整复现 40 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 32 | 386 项运行记录；完整复现 14 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
@@ -946,3 +946,4 @@
 - [Douglas 等图 3b 的耦合幅值](directions/control/results/cavity-scale-20261228/metrics.json)：固定参数通过 61/380 点，最小二乘通过 371 点。共同乘数区间约为 [1.2324134, 1.2379640]，中点通过 380 点。 限制：乘数由原图反推，不能解释绝对耦合偏差的来源。独立 MPB 和 FDTD 仍缺。
 - [Browne 等命题 4 的收敛条件](directions/control/results/browne-limit-20261228/metrics.json)：临界振幅约 3.088277。第 15 轮截断至 32,768 光子时保真度接近 1，算全后仅约 0.000606，极限为 0。 限制：初版预期趋于 1，极限差 −1。v5 只要求固定项收敛。沿用初版登记，图 4 峰高差异保留。
 - [Adesso 与 Illuminati 的混态传态](directions/control/results/adesso-window-20261228/metrics.json)：热噪声 (1,2) 下，平均压缩 r 在 (ln(2)/4, ln(11/4)/4] 时有真正三方纠缠而最优 F≤1/2。r=0.25 时 F=0.498671，差 −0.001329。 限制：反例限于该态族及规定的辅助测量。一般混态的充分方向与期刊版表述未决。
+- [Anteneh 图 5a 的多数失谐点复算](directions/imaging-readout/results/ensemble-majority-20261228/metrics.json)：固定作者模型和三组重训模型，图 5a 留出测试中集成分别在 33、17、17、13 档胜过单网。40 档胜出数的近似 95% 同时区间分别为 32–34、12–21、16–21、12–13。 限制：作者模型支持多数档更准。重训 260123 的上界仅 13 档，另两组能否达到 21 档未决。只重算两批既有仿真输出，未重新训练。

@@ -8,6 +8,12 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 怎样判断多数档更准
+
+[Anteneh 图 5a](../directions/imaging-readout/ENSEMBLE_MAJORITY_COMPARISON.md)的重训 260122 在留出集的 40 档全部低于噪声门槛，集成却只在 17 档胜过单网。平均 RMSE 高出 0.009571，也不能单凭均值排除多数档更准。对 4 组固定模型、40 档配对差一起估计抽样误差后，该组可能胜出 16–21 档，仍跨过半数界线。另一组 260123 最多只赢 13 档。
+
+这种算法适用于同档共用测试轨迹且样本块可交换的比较。重抽时保留轨迹的配对顺序。把一侧块顺序反转，两个 RMSE 均不变，[四块小例](../directions/imaging-readout/tests/test_ensemble_majority.py)里的差值标准误却增至十倍以上。重抽测试块不能增加训练次数。[实际分块和输入](../directions/imaging-readout/results/ensemble-majority-20261228/run.json)
+
 ## 什么能解释差距，什么只能重现图线
 
 - [Schuld 等图 4](../directions/control/ENCODING_ORDER_COMPARISON.md)中，五次串行编码用确定构造可达 9.32×10⁻¹⁶，200 步训练的中位误差却是 0.15978。对同一测量的有界三角多项式，可在原网格算投影下界，再用真实门序验证可达性。用整周期积分代替原网格会把一阶下界从 0.18904 抬到 0.2。构造不计入原训练。
