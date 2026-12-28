@@ -6,7 +6,9 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
-[Anteneh 图 5a 的多数档对照](docs/SIMULATION_PROGRESS.md#本次变更)中，作者集成在留出测试的 40 档中赢了 33 档，三组重训分别赢了 17、17、13 档。第三组即使计入测试抽样误差也未过半，整篇仍为部分复现。
+[Arlt 等的非局域光子门](directions/control/NONLOCAL_GATES_COMPARISON.md)中，13 张图的 90 个基输入全部符合。若只固定光子总数，8 张图仍可能让多个光子走同一路。一般串接的筛选条件未决，整篇部分复现。
+
+[Anteneh 图 5a 的多数档对照](docs/SIMULATION_PROGRESS.md#12-月-28-日晚的五篇核对)中，作者集成在留出测试的 40 档中赢了 33 档，三组重训分别赢了 17、17、13 档。第三组即使计入测试抽样误差也未过半，整篇仍为部分复现。
 
 [12 月 28 日凌晨的八篇对照](docs/SIMULATION_PROGRESS.md#12-月-28-日凌晨的八篇对照)均为已有部分复现的续算。Schuld 的五阶串行电路可达到近零误差，固定预算训练仍未稳定达到原图水平。Wise 逐条校准 T₂ 后，δ 误差仍为 67.455%。Liu–Poulin 的 BP 双侧失败率为 7.06619%，旧训练的漏检和计数口径已更正。
 
@@ -228,7 +230,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 **129 篇**，按论文去重，**103 篇已有仿真成果**。**累计完整复现 54 篇，部分复现 49 篇**。当前部分复现 49 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
+五个方向共登记 **130 篇**，按论文去重，**104 篇已有仿真成果**。**累计完整复现 54 篇，部分复现 50 篇**。当前部分复现 50 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
 
 [Sanders 初版](directions/control/SNAP_STUDENT_COMPARISON.md)按核心仿真结论计入完整复现，**含推断设置，作者未确认**。4 位首轮 0.010273，五次均值 0.008267。[Reinschmidt 磁光阱控制](directions/control/MOT_PAIRED_COMPARISON.md)列为部分复现。固定噪声分别比较反馈和转冷时机，[持续学习](directions/control/MOT_FIG5A_COMPARISON.md)未重现快漂移后的恢复。
 

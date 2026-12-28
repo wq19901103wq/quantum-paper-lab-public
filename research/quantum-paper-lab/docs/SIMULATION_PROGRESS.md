@@ -1,17 +1,17 @@
 # 论文仿真累计进度
 
-截至 2026-12-28 21:56（北京时间），五个方向共登记 **129 篇**，按论文去重，**103 篇已有仿真成果**。**累计完整复现 54 篇，部分复现 49 篇**。当前部分复现 49 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-28 23:30（北京时间），五个方向共登记 **130 篇**，按论文去重，**104 篇已有仿真成果**。**累计完整复现 54 篇，部分复现 50 篇**。当前部分复现 50 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 14 | 14 | 0 | 3 | 1 | 32 |
-| [控制与优化](../directions/control/PAPERS.md) | 40 | 30 | 0 | 8 | 0 | 78 |
+| [控制与优化](../directions/control/PAPERS.md) | 40 | 31 | 0 | 8 | 0 | 79 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **54** | **49** | **0** | **24** | **2** | **129** |
+| **总计** | **54** | **50** | **0** | **24** | **2** | **130** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 124 篇共 [**920 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 125 篇共 [**921 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -74,10 +74,11 @@
 | [Tacchino 等 v1，量子感知机与二值图案识别](../directions/control/TACCHINO_PERCEPTRON_COMPARISON.md) | 2018 年 v1 核心仿真完整复现。图 4 八组采样均符合，穷举得 274 个正例。图 3d 的严格柱高只过 216/256，有 128 项取等反例。图 3d 的附加采样解释含推断设置，作者未确认。[逐格记录](../directions/control/results/tacchino-perceptron-20261227/fig3.csv) |
 | [Nakajima 等，空间复用量子储备池](../directions/control/NAKAJIMA_MULTIPLEXING_COMPARISON.md) | 完整仿真复现（含推断设置，作者未确认）。图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文，V=25 全部五阶偏高约 25–30%。图 5 的 NARMA 5/10/15/20 在全部 V 下随阶数下降，NARMA15 V=25 与 NARMA20 V=1 几乎逐点吻合；记忆函数形状与附录 B ESN 参照吻合。保留差异：V=25 记忆容量超差、NARMA2 高 V 略升、NARMA5 V=25 改进约 32 倍强于原文约 6–10 倍。附录 A 其余 τΔ 与图 6–11 未算。经 codex astra 评审修正下标、时序、数值秩与读数后确认。 [判据](../directions/control/NAKAJIMA_MULTIPLEXING_PROTOCOL.md) · [结果](../directions/control/results/nakajima-multiplexing-20261227/metrics.json) · [复跑](../directions/control/results/nakajima-multiplexing-20261227/run.json) |
 
-## 部分复现（49 篇）
+## 部分复现（50 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
+| [Arlt 等，自动设计非局域光子门](../directions/control/NONLOCAL_GATES_COMPARISON.md) | 图 1–4 共 13 张图，在每路一个光子的条件下，714 个矩阵元素与目标的最大差为 0。逐路移位后可延后筛选。若只限制总数，图 3d 两门串联的扩展算例多出 01→00 和 11→10。一般串接未决。 |
 | [Schuld、Sweke 与 Meyer，数据编码及变分量子模型频谱](../directions/control/SCHULD_ENCODING_COMPARISON.md) | 图 3 的失配对照和图 5 五种电路的非零频率均符合。图 4 串行五次的 RMSE 中位数 0.15978，高于原图约 0.02221。五阶可达，训练停步与取例未确认。[逐种子结果](../directions/control/results/schuld-encoding-20261227/training.csv) [Schuld 等图 4 的串行编码](../directions/control/ENCODING_ORDER_COMPARISON.md)。按图中目标构造五次串行电路，RMSE 为 9.32×10⁻¹⁶。按字面图注，最低为 0.16577。 |
 | [Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 9 的 421 个顶点全部吻合。两族在 p=3、4 换序，但 p=4 的内部态比两端高 0.000031355 nat。图 2 仅 26/106 通过。 [反例矩阵](../directions/control/results/entropy-inversion-20261226/counterexample.json) · [复跑](../directions/control/results/entropy-inversion-20261226/run.json) |
 | [Verstraete 等的四比特九族与混合三缠结](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 部分复现。九个显式映射及四个代表态的 40 个偏迹指标均符合。按印刷式，九族 Jordan 块符合 8/9，G 的零三缠结分解通过 0/12。按超行列式求根后通过 12/12。 [偏迹](../directions/control/results/verstraete-jordan-20261226/reductions.csv) · [复跑](../directions/control/results/verstraete-jordan-20261226/run.json) |
@@ -169,6 +170,12 @@ Yan 图 3a 码距 5 两档共六次训练已完成，仍列部分复现。
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-28 23:30（北京时间），新增 1 篇自动实验设计论文、1 条运行，新增完整复现 0 篇，部分复现 1 篇。原有篇目状态不变。
+
+[Arlt、Krenn 与 Gu 的光子门](../directions/control/NONLOCAL_GATES_COMPARISON.md)按[原文图 1–4](https://arxiv.org/pdf/2511.04648v1)枚举全部 311 个完美匹配。含推断设置，作者未确认。每张图取一个共同非零振幅后，传态、交换、受控加法、Toffoli、Fredkin 的 90 个基输入全部符合，三维受控加法和三种三光子门的辅助光子均为 4 个，与原文差 0。只固定输出总数时 8 张图有非零错误占据。后续逐路保光子数时可以延后判断，通用串接尚缺条件。未重跑 AI 搜图。[逐图数值与串接例子](../directions/control/results/nonlocal-gates-20261228/metrics.json) · [复跑记录](../directions/control/results/nonlocal-gates-20261228/run.json)
+
+## 12 月 28 日晚的五篇核对
 
 2026-12-28 21:56（北京时间），从部分复现篇目中优先核对了 5 篇 AI 论文。1 篇具备补算条件，另 4 篇只补查原始资料。新增 1 条仿真复算记录，累计 920 条。新增完整复现 0 篇，首次部分达标 0 篇。未新增训练、测试轨迹或实验数据重算。Codex Astra 已通过图 5a 对照的复审。不同 NumPy 版本复算的最大数值差约为 3.16×10⁻¹⁴，胜出档数和判定一致。
 

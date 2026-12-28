@@ -11525,6 +11525,107 @@
      }
     ]
    }
+  },
+  {
+   "id": "arxiv:2511.04648",
+   "title": "Automated Discovery of Non-local Photonic Gates",
+   "authors": [
+    "Sören Arlt",
+    "Mario Krenn",
+    "Xuemei Gu"
+   ],
+   "doi": null,
+   "paper_url": "https://arxiv.org/abs/2511.04648v1",
+   "reading_url": "https://arxiv.org/pdf/2511.04648v1",
+   "reading_version": "arXiv:2511.04648v1（2025-11-06）",
+   "direction": "control",
+   "platform": "PyTheus 自动设计光子门与非局域量子光学实验",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext-preprint",
+   "implementation_status": "author_partial",
+   "paper_reproduced": false,
+   "code": [
+    {
+     "project_id": "pytheus",
+     "relationship": "author",
+     "reason": "调用作者团队的完美匹配枚举与边覆盖枚举，输入由论文四幅原图抽取。",
+     "source_url": "https://github.com/artificial-scientist-lab/PyTheus/blob/845af31f7eb158afe544fe8a982a309f746a66e8/pytheus/theseus.py",
+     "code_url": "https://github.com/artificial-scientist-lab/PyTheus/tree/845af31f7eb158afe544fe8a982a309f746a66e8"
+    }
+   ],
+   "author_code_status": "author_code_run",
+   "reusable_part": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
+   "missing_conditions": "只固定输出光子总数时 8 张图有非零错误占据。图 3d 两门直接串接的扩展算例多出两个输出项。一般串接条件未决，未重跑 AI 搜索。",
+   "comparison_notes": "[Arlt 等的非局域光子门与延后符合计数](NONLOCAL_GATES_COMPARISON.md)。含推断设置，作者未确认。",
+   "sources": [
+    {
+     "id": "arxiv:2511.04648",
+     "type": "preprint-source",
+     "url": "https://arxiv.org/pdf/2511.04648v1",
+     "version": "arXiv:2511.04648v1（2025-11-06）",
+     "location": "第 1–6 页正文与图 1–4 的源图，式 (1)–(4) 和第 2 页关于延后筛选的表述。"
+    },
+    {
+     "id": "nonlocal-gates-figures",
+     "type": "figure-source",
+     "url": "https://arxiv.org/src/2511.04648v1",
+     "version": "arXiv v1 源包",
+     "location": "fig1.pdf 至 fig4.pdf 的矢量边、负号和端口。"
+    }
+   ],
+   "document_ids": [
+    "nonlocal-gates-comparison"
+   ],
+   "experiments": [
+    "control-nonlocal-gates"
+   ],
+   "implementation_summary": "部分复现。13 张图的 90 个基输入都符合，714 个矩阵元素在各图共同振幅下最大差为 0。逐路移位后再筛选，13 张仍符合。",
+   "reproduction_validation": {
+    "paper_version": "arXiv:2511.04648v1（2025-11-06）",
+    "data_split": "逐个计算所有基输入与输出。无训练或抽样。",
+    "protocol": "每顶点一次的全部完美匹配相干相加，全矩阵只许一个共同非零倍数。等模正负号按绘图约定推断，作者未确认。",
+    "reported_metrics": "图 1 的恒等传态及式 (1)–(4) 的精确逻辑变换。三维 CX 和图 4 各用四个辅助光子。第 2 页称可把符合筛选延至电路后。",
+    "observed_metrics": "13 张图的 90 个基输入都符合，714 个矩阵元素在各图共同振幅下最大差为 0。逐路移位后再筛选，13 张仍符合。",
+    "remaining_differences": "只固定输出光子总数时 8 张图有非零错误占据。图 3d 两门直接串接的扩展算例多出两个输出项。一般串接条件未决，未重跑 AI 搜索。",
+    "core_conclusions": [
+     {
+      "claim": "图 1、2 的传态与二、三维交换成立，合并的三维设计节省辅助光子。",
+      "consistent": true,
+      "runs": [
+       "control-nonlocal-gates"
+      ]
+     },
+     {
+      "claim": "图 3 的受控加法和人工 2×2k 构造成立，人工构造用 4k 个辅助光子。",
+      "consistent": true,
+      "runs": [
+       "control-nonlocal-gates"
+      ]
+     },
+     {
+      "claim": "图 4 的两个 Toffoli 和一个 Fredkin 各用四个辅助光子。",
+      "consistent": true,
+      "runs": [
+       "control-nonlocal-gates"
+      ]
+     },
+     {
+      "claim": "在图模型中不需输入间连边、预共享纠缠对或贝尔投影。",
+      "consistent": true,
+      "runs": [
+       "control-nonlocal-gates"
+      ]
+     },
+     {
+      "claim": "第 2 页所有门的延后筛选能否推广至一般电路，仍缺串接时排除错误占据的条件。",
+      "consistent": null,
+      "runs": [
+       "control-nonlocal-gates"
+      ]
+     }
+    ]
+   }
   }
  ]
 }

@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-375 项运行记录；完整复现 40 篇。共享基线运行不代表论文方法已实现。
+376 项运行记录；完整复现 40 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`8f9e20641cbc7350219b539500993f47a33c94d868b5005251bf5244e096e72d`
+清单 SHA256：`0d270bec7c0504b3547e4fbc07f389e0fe4fcfdee7023438d4e1865cf0cac776`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2478,3 +2478,30 @@
 来源与版本：
 
 - [arXiv:2005.01144v1（2020-05-03）](https://arxiv.org/pdf/2005.01144v1)：正文方法、图 2、3 和表 I。
+
+## Automated Discovery of Non-local Photonic Gates
+
+[论文](https://arxiv.org/abs/2511.04648v1) · `arxiv:2511.04648`
+
+平台：PyTheus 自动设计光子门与非局域量子光学实验。材料：预印本全文。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。部分复现。13 张图的 90 个基输入都符合，714 个矩阵元素在各图共同振幅下最大差为 0。逐路移位后再筛选，13 张仍符合。
+
+运行记录：
+
+- [Arlt 等的非局域光子门与延后符合计数](results/nonlocal-gates-20261228/metrics.json)：13 张图的 90 个基输入都符合，714 个矩阵元素在各图共同振幅下最大差为 0。逐路移位后再筛选，13 张仍符合。 限制：只固定输出光子总数时 8 张图有非零错误占据。图 3d 两门直接串接的扩展算例多出两个输出项。一般串接条件未决，未重跑 AI 搜索。
+
+可复用源码：
+
+- [PyTheus](https://github.com/artificial-scientist-lab/PyTheus/tree/845af31f7eb158afe544fe8a982a309f746a66e8)（作者源码；许可：MIT）：调用作者团队的完美匹配枚举与边覆盖枚举，输入由论文四幅原图抽取。
+
+可实现部分：用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。
+
+缺少的条件：只固定输出光子总数时 8 张图有非零错误占据。图 3d 两门直接串接的扩展算例多出两个输出项。一般串接条件未决，未重跑 AI 搜索。
+
+比较方式与限制：[Arlt 等的非局域光子门与延后符合计数](NONLOCAL_GATES_COMPARISON.md)。含推断设置，作者未确认。
+
+来源与版本：
+
+- [arXiv:2511.04648v1（2025-11-06）](https://arxiv.org/pdf/2511.04648v1)：第 1–6 页正文与图 1–4 的源图，式 (1)–(4) 和第 2 页关于延后筛选的表述。
+- [arXiv v1 源包](https://arxiv.org/src/2511.04648v1)：fig1.pdf 至 fig4.pdf 的矢量边、负号和端口。

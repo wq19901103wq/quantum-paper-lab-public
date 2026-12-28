@@ -6,7 +6,11 @@
 
 ## 2026 年 12 月 28 日的收录范围
 
-[Anteneh 图 5a 的胜出档数](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_MAJORITY_COMPARISON.md)沿用两批各 40 万条模拟轨迹。固定作者模型在两批中均胜出 33/40 档。三组重训在留出测试中胜出 17、17、13 档。估计测试抽样误差后，第三组仍无法达到多数。整篇维持部分复现。登记共 129 篇，累计 54 篇完整、49 篇部分复现，共 [920 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[本轮五篇的对照和资料缺口](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+[Arlt 等的非局域光子门](research/quantum-paper-lab/directions/control/NONLOCAL_GATES_COMPARISON.md)收录 13 张彩色图的数值转录、原图读取程序、仿真和测试。90 个基输入在每路一个光子的条件下全部符合，直接串接时如何排除错误占据仍未决。未分发原文 PDF 和第三方源码。累计登记 130 篇，完整复现 54 篇、部分复现 50 篇，[运行记录](research/quantum-paper-lab/catalog/runs.json) 921 条。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+
+### 晚间的五篇核对
+
+[Anteneh 图 5a 的胜出档数](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_MAJORITY_COMPARISON.md)沿用两批各 40 万条模拟轨迹。固定作者模型在两批中均胜出 33/40 档。三组重训在留出测试中胜出 17、17、13 档。估计测试抽样误差后，第三组仍无法达到多数。整篇维持部分复现。登记共 129 篇，累计 54 篇完整、49 篇部分复现，共 [920 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[本轮五篇的对照和资料缺口](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#12-月-28-日晚的五篇核对)
 
 ### 凌晨的八篇对照
 

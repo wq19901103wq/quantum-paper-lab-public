@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "control-nonlocal-gates",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/nonlocal_gates.py",
+    "scope": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。"
+  },
+  "date": "2026-12-28",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2511.04648",
+  "paper_reproduced": false,
+  "scope": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
+  "result": "13 张图的 90 个基输入都符合，714 个矩阵元素在各图共同振幅下最大差为 0。逐路移位后再筛选，13 张仍符合。",
+  "limitations": "只固定输出光子总数时 8 张图有非零错误占据。图 3d 两门直接串接的扩展算例多出两个输出项。一般串接条件未决，未重跑 AI 搜索。",
+  "python": "3.11.15",
+  "reproduction_guide": "NONLOCAL_GATES_COMPARISON.md",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/nonlocal_gates.py",
+    "--output",
+    "results/nonlocal-gates-20261228/metrics.json"
+  ],
+  "author_check_options": [
+    "--pytheus",
+    "<PyTheus checkout>"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_nonlocal_gates.py"
+  ],
+  "script_sha256": "5d952f0f4749c6388c5a7bd735236a9531471a5727b007f17d22ca17e9a2665d",
+  "metrics_sha256": "bf1855779793a9a82bbdaf0d63d4605ecfd94ba4ad15de17d04c279e87a0656b",
+  "input_sha256": {
+    "references/nonlocal-gates.json": "f446b3643d185b0baa2855657f88f773b017418fabd843f8a8e9bc9f97e3de66",
+    "scripts/extract_nonlocal_gates.py": "3077bfb67672ccafd07bb93b67c55edeca6b2840c78096127ade04c65332286f"
+  },
+  "sources": {
+    "pdf": "https://arxiv.org/pdf/2511.04648v1",
+    "pdf_sha256": "ee2d279b3d0b42ec3c07e3157d42cb12cec5d060a1d09a59fd6ca4f88769f4b3",
+    "archive": "https://arxiv.org/src/2511.04648v1",
+    "archive_sha256": "e99ffa0596152faf3ff7b701bb45a50b24ce4b490c3fd245c98b107c7c686824",
+    "PyMuPDF": "1.25.5",
+    "numpy": "1.26.4",
+    "repository": "https://github.com/artificial-scientist-lab/PyTheus",
+    "commit": "845af31f7eb158afe544fe8a982a309f746a66e8",
+    "theseus_sha256": "cac1b54a056f1a0bfc6e07bb8e520cf47e6dc4658e5c21a7578b6fd82c97e12a"
+  },
+  "crosscheck": "PyTheus findPerfectMatchings 与本地逐匹配相同，图 3d 另用 findEdgeCovers 对照两侧。"
+}

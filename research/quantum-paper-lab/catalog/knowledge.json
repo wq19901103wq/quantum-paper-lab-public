@@ -10313,6 +10313,19 @@
     "imaging-readout",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "nonlocal-gates-comparison",
+   "path": "directions/control/NONLOCAL_GATES_COMPARISON.md",
+   "title": "Arlt 等的非局域光子门与延后符合计数",
+   "category": "implementation",
+   "summary": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
+   "topic_ids": [
+    "ai-quantum-papers",
+    "autonomous-experiments",
+    "quantum-control",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -11440,7 +11453,8 @@
    ],
    "document_ids": [
     "ai-quantum-bibliography",
-    "ai-review-20261221"
+    "ai-review-20261221",
+    "nonlocal-gates-comparison"
    ],
    "relations": [
     {
@@ -12954,6 +12968,24 @@
       "document_id": "tacchino-perceptron-comparison",
       "section": "八个图案的测量结果",
       "run_id": "control-tacchino-perceptron"
+     }
+    },
+    {
+     "catalog": "papers",
+     "id": "arxiv:2511.04648",
+     "reason": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
+     "document_ids": [
+      "nonlocal-gates-comparison"
+     ],
+     "task_ids": [
+      "autonomous-experiments"
+     ],
+     "answer": {
+      "question": "PyTheus 设计的光子门可以等到电路末端再做符合筛选吗？",
+      "page": 2,
+      "document_id": "nonlocal-gates-comparison",
+      "section": "哪些电路可以在末端筛选",
+      "run_id": "control-nonlocal-gates"
      }
     }
    ]
@@ -17615,7 +17647,8 @@
     "mot-slow-comparison",
     "mot-expectation-comparison",
     "mot-reference-comparison",
-    "cavity-scale-comparison"
+    "cavity-scale-comparison",
+    "nonlocal-gates-comparison"
    ],
    "relations": [
     {
@@ -18157,6 +18190,14 @@
      "reason": "检查两种偏移解释下三种参考动作，保留负向两个零分母。",
      "document_ids": [
       "mot-reference-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-nonlocal-gates",
+     "reason": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
+     "document_ids": [
+      "nonlocal-gates-comparison"
      ]
     }
    ]
@@ -18860,7 +18901,8 @@
     "cavity-scale-comparison",
     "browne-limit-comparison",
     "adesso-window-comparison",
-    "ensemble-majority-comparison"
+    "ensemble-majority-comparison",
+    "nonlocal-gates-comparison"
    ],
    "relations": [
     {
@@ -21816,6 +21858,14 @@
      "document_ids": [
       "ensemble-majority-comparison"
      ]
+    },
+    {
+     "catalog": "runs",
+     "id": "control-nonlocal-gates",
+     "reason": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
+     "document_ids": [
+      "nonlocal-gates-comparison"
+     ]
     }
    ]
   },
@@ -22103,7 +22153,8 @@
     "core-topic-coverage",
     "nv-sensing-comparison",
     "moon-autodot-sim-comparison",
-    "moon-random-comparison"
+    "moon-random-comparison",
+    "nonlocal-gates-comparison"
    ],
    "relations": [
     {
@@ -22265,6 +22316,14 @@
      "catalog": "runs",
      "id": "control-moon-random",
      "reason": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
+    },
+    {
+     "catalog": "runs",
+     "id": "control-nonlocal-gates",
+     "reason": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
+     "document_ids": [
+      "nonlocal-gates-comparison"
+     ]
     }
    ]
   },
@@ -40845,6 +40904,27 @@
     "tacchino-perceptron-comparison"
    ],
    "read_scope": "核对正式版新增图 5 训练与代码可用性，未合并到预印本。",
+   "workspace_cache_path": null
+  },
+  {
+   "id": "arxiv:2511.04648",
+   "paper_id": "arxiv:2511.04648",
+   "kind": "research-paper",
+   "title": "Automated Discovery of Non-local Photonic Gates",
+   "authors": [
+    "Sören Arlt",
+    "Mario Krenn",
+    "Xuemei Gu"
+   ],
+   "url": "https://arxiv.org/abs/2511.04648v1",
+   "version": "arXiv:2511.04648v1（2025-11-06）",
+   "reading_url": "https://arxiv.org/pdf/2511.04648v1",
+   "reading_level": "fulltext-preprint",
+   "read_scope": "第 1–6 页正文与图 1–4 的源图，式 (1)–(4) 和第 2 页关于延后筛选的表述。",
+   "reading_date": "2026-12-28",
+   "document_ids": [
+    "nonlocal-gates-comparison"
+   ],
    "workspace_cache_path": null
   }
  ],

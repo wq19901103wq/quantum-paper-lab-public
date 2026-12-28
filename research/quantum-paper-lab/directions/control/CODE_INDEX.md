@@ -6574,6 +6574,26 @@ Map tick positions to data. Widths read from EPS strokes.
 
 
 
+## [extract_nonlocal_gates.py](scripts/extract_nonlocal_gates.py)
+
+Read the signed two-ended edges from the four arXiv:2511.04648v1 vector figures.
+
+### `rgb(d)`
+
+
+
+### `center(d)`
+
+
+
+### `extract(path, panels)`
+
+
+
+### `extract.locate(p)`
+
+
+
 ## [fiurasek_gaussian_cp_maps.py](scripts/fiurasek_gaussian_cp_maps.py)
 
 Fiurášek, PRL 89, 137904 (2002): Gaussian transformations and distillation of Gaussian states.
@@ -10604,6 +10624,62 @@ Returns a dict with keys
     loss      : sum_n w_n loss_n
     empirical : sum_{n>=1} w_n/(1 + n g^2)  (paper's original form, n=0 out)
     balance   : sum_n w_n balance_n (energy residual, diagnostic)
+
+## [nonlocal_gates.py](scripts/nonlocal_gates.py)
+
+Coherent matching sums for Arlt, Krenn & Gu, arXiv:2511.04648v1.
+
+### `ideal(gate, dims)`
+
+
+
+### `covers(edges, required, free=())`
+
+Exactly one hit at each required port, arbitrary multiplicity at free ports.
+
+### `boundary(cover, n)`
+
+
+
+### `author_check(th, edges, local, free=())`
+
+Compare actual multisets of colored edge sets, before summing amplitudes.
+
+### `author_check.signature(collection)`
+
+
+
+### `amplitudes(matches, n, unsigned=False)`
+
+
+
+### `compare(amps, target)`
+
+
+
+### `evaluate(edges, gate, dims, th=None)`
+
+
+
+### `double_teleport(edges, d)`
+
+
+
+### `blocks(d)`
+
+Fig. 3f repeated motif. For odd d omit the unused input and its shifted output.
+
+### `cascade(edges, th=None)`
+
+Two copies of Fig. 3d. Keep exactly two photons at the interface.
+
+### `cascade.paths(first)`
+
+
+
+### `run(th=None)`
+
+
 
 ## [odd_cat_transfer.py](scripts/odd_cat_transfer.py)
 
