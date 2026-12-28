@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-386 项运行记录；完整复现 14 篇。共享基线运行不代表论文方法已实现。
+387 项运行记录；完整复现 15 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`0d270bec7c0504b3547e4fbc07f389e0fe4fcfdee7023438d4e1865cf0cac776`
+清单 SHA256：`f2647e97e92daba1d3e7077738d6395b928b8b0828dd65c8bbaf372db66e9edb`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1250,3 +1250,30 @@
 来源与版本：
 
 - [arXiv:1811.07835v2，Phys. Rev. Lett. 122, 200501 (2019)](https://arxiv.org/pdf/1811.07835v2)：正文、图 1–4 与式 (1)–(8)。
+
+## Neural Syndrome Decoding Versus Minimum-Weight Matching: A Controlled Benchmark for Quantum Repetition Codes
+
+[论文](https://ijsrcse.isroset.org/index.php/j/article/view/914) · `ijsrcse:914`
+
+平台：量子重复码的神经综合征解码与 MWPM。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。
+
+运行记录：
+
+- [重复码的神经解码与最小权完美匹配](results/repetition-neural-20261229/metrics.json)：四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。 限制：含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。
+
+可复用源码：
+
+- [Stim](https://github.com/quantumlib/Stim)（可借用工具；许可：Apache-2.0）：生成五轮重复码检测事件、逻辑翻转和电路错误模型。
+- [PyMatching](https://github.com/oscarhiggott/PyMatching)（可借用工具；许可：Apache-2.0）：从训练电路构建匹配图，噪声偏移时冻结图和权重。
+
+可实现部分：按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。
+
+缺少的条件：含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。
+
+比较方式与限制：[重复码的神经解码与最小权完美匹配](REPETITION_NEURAL_COMPARISON.md)。含推断设置，作者未确认。
+
+来源与版本：
+
+- [IJSRCSE 14(5), 34–45，2026-10-31](https://ijsrcse.isroset.org/index.php/j/article/download/914/677/1747)：期刊全文，§4.1–4.6 的电路、分层划分与选模，表 3–11 和图 1–9。

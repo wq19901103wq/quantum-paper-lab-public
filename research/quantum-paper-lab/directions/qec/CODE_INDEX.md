@@ -14647,6 +14647,106 @@ Match a marker on its visible area only. Pixel indices denote centers.
 
 
 
+## [repetition_exact.py](scripts/repetition_exact.py)
+
+Additional d=3 check for the same five fits. Sum all detector and observable patterns.
+
+### `distribution(p)`
+
+
+
+### `check(records)`
+
+
+
+### `check.error(pred)`
+
+
+
+## [repetition_neural.py](scripts/repetition_neural.py)
+
+Retrain the repetition-code decoders of Jarapla & Gundu (IJSRCSE 14(5), 914).
+
+### `memory(d, p)`
+
+
+
+### `sample(d, p, n, seed)`
+
+
+
+### `split(y, seed, fit80=False)`
+
+
+
+### `class Sequence(nn.Module)`
+
+
+
+### `Sequence.__init__(self, name, d)`
+
+
+
+### `Sequence.forward(self, x)`
+
+
+
+### `network(name, d)`
+
+
+
+### `threshold(probs, labels)`
+
+Strict > cut. Sweep groups of tied probabilities together, highest cut first.
+
+### `predict(net, x)`
+
+
+
+### `fit_model(name, d, x, y, fit, val, seed)`
+
+
+
+### `metrics(y, pred, probs=None)`
+
+
+
+### `fingerprint(x, y)`
+
+
+
+### `evaluate(x, y, matching, nets, info)`
+
+
+
+### `matcher(d, p)`
+
+
+
+### `train_case(job)`
+
+
+
+### `jobs(work)`
+
+
+
+## [repetition_report.py](scripts/repetition_report.py)
+
+Score the saved fits, time warmed-up single-thread decoders, compare with Tables 3/7/9/10 and Figs. 7/8.
+
+### `latency(work, d, run, paired=False)`
+
+
+
+### `compare(records, times)`
+
+
+
+### `collect(work)`
+
+
+
 ## [run_adaptive_rl_baseline.py](scripts/run_adaptive_rl_baseline.py)
 
 Stationary MWPM diagnostic for IJCET_17_05_007 Table 1, not CMDA.

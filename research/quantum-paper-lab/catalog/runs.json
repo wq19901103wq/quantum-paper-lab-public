@@ -9375,6 +9375,16 @@
    "metrics_path": "directions/control/results/nonlocal-gates-20261228/metrics.json",
    "run_path": "directions/control/results/nonlocal-gates-20261228/run.json",
    "paper_reproduced": false
+  },
+  {
+   "id": "qec-repetition-neural",
+   "direction": "qec",
+   "title": "重复码的神经解码与最小权完美匹配",
+   "summary": "四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。",
+   "limitations": "含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。",
+   "metrics_path": "directions/qec/results/repetition-neural-20261229/metrics.json",
+   "run_path": "directions/qec/results/repetition-neural-20261229/run.json",
+   "paper_reproduced": true
   }
  ]
 }

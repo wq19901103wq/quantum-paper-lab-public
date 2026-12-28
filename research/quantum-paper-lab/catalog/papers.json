@@ -11626,6 +11626,120 @@
      }
     ]
    }
+  },
+  {
+   "id": "ijsrcse:914",
+   "title": "Neural Syndrome Decoding Versus Minimum-Weight Matching: A Controlled Benchmark for Quantum Repetition Codes",
+   "authors": [
+    "Swathi Jarapla",
+    "Srinivasa Rao Gundu"
+   ],
+   "doi": null,
+   "paper_url": "https://ijsrcse.isroset.org/index.php/j/article/view/914",
+   "reading_url": "https://ijsrcse.isroset.org/index.php/j/article/download/914/677/1747",
+   "reading_version": "IJSRCSE 14(5), 34–45，2026-10-31",
+   "direction": "qec",
+   "platform": "量子重复码的神经综合征解码与 MWPM",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext",
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
+   "code": [
+    {
+     "project_id": "stim",
+     "relationship": "tool",
+     "reason": "生成五轮重复码检测事件、逻辑翻转和电路错误模型。",
+     "source_url": "https://github.com/quantumlib/Stim",
+     "code_url": "https://github.com/quantumlib/Stim"
+    },
+    {
+     "project_id": "pymatching",
+     "relationship": "tool",
+     "reason": "从训练电路构建匹配图，噪声偏移时冻结图和权重。",
+     "source_url": "https://github.com/oscarhiggott/PyMatching",
+     "code_url": "https://github.com/oscarhiggott/PyMatching"
+    }
+   ],
+   "author_code_status": "not_confirmed",
+   "reusable_part": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
+   "missing_conditions": "含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。",
+   "comparison_notes": "[重复码的神经解码与最小权完美匹配](REPETITION_NEURAL_COMPARISON.md)。含推断设置，作者未确认。",
+   "sources": [
+    {
+     "id": "ijsrcse:914",
+     "type": "journal",
+     "url": "https://ijsrcse.isroset.org/index.php/j/article/download/914/677/1747",
+     "version": "IJSRCSE 14(5), 34–45，2026-10-31",
+     "location": "期刊全文，§4.1–4.6 的电路、分层划分与选模，表 3–11 和图 1–9。"
+    }
+   ],
+   "document_ids": [
+    "repetition-neural-comparison"
+   ],
+   "experiments": [
+    "qec-repetition-neural"
+   ],
+   "implementation_summary": "完整复现。四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。",
+   "reproduction_validation": {
+    "paper_version": "IJSRCSE 14(5), 34–45，2026-10-31",
+    "data_split": "E1、E2 分层 3200/800/1000，五种子。E3 三种子，统一留出另抽 5000 条，分别以 80% 和 64% 拟合。E4 五档噪声、三种子，每档每次一万条。",
+    "protocol": "Stim 五轮重复码，每个 CNOT 后双比特去极化。三种网络加权 BCE，Adam 0.001，128 条一批，最多 100 轮，验证损失耐心 15，按验证 LER 选择阈值。E5 单线程计时。",
+    "reported_metrics": "表 7 的 MWPM 错误率 4.3%、1.3%、0.4%、约 0%。表 9 逐位无位置 11.9%，按轮有位置 5.3%。图 7 末档两种序列模型 2.3%，匹配 1.4%。",
+    "observed_metrics": "四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。",
+    "remaining_differences": "含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。",
+    "core_conclusions": [
+     {
+      "claim": "表 3、7 的常数预测在低噪声下准确率超过 99%，却没有识别任何真实翻转。",
+      "consistent": true,
+      "runs": [
+       "qec-repetition-neural"
+      ]
+     },
+     {
+      "claim": "结论 1 和表 7、8 的四个码距上匹配平均胜过三个网络，差距随码距扩大，末档样本倍数大于 100。",
+      "consistent": true,
+      "runs": [
+       "qec-repetition-neural"
+      ]
+     },
+     {
+      "claim": "结论 2 的 d=11 MLP 接近常数预测，F1 接近零。",
+      "consistent": true,
+      "runs": [
+       "qec-repetition-neural"
+      ]
+     },
+     {
+      "claim": "结论 3 的按轮表示优于逐位无位置，影响超过两种按轮架构之间的差别。",
+      "consistent": true,
+      "runs": [
+       "qec-repetition-neural"
+      ]
+     },
+     {
+      "claim": "结论 4 和图 7 的扩大样本缩小差距，末档仍不及匹配。",
+      "consistent": true,
+      "runs": [
+       "qec-repetition-neural"
+      ]
+     },
+     {
+      "claim": "结论 4 和图 8 的测试噪声变化下错误率平缓上升，匹配仍最优。",
+      "consistent": true,
+      "runs": [
+       "qec-repetition-neural"
+      ]
+     },
+     {
+      "claim": "结论 5 和表 11 的单条 CPU 解码匹配最快。表 10 的批量排序仅在事先确定的五次均值下符合。",
+      "consistent": true,
+      "runs": [
+       "qec-repetition-neural"
+      ]
+     }
+    ]
+   }
   }
  ]
 }

@@ -1,0 +1,93 @@
+{
+  "experiment": {
+    "id": "qec-repetition-neural",
+    "direction": "qec",
+    "script": "scripts/repetition_report.py",
+    "environment": ".venv-repetition",
+    "scope": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。"
+  },
+  "paper_id": "ijsrcse:914",
+  "date": "2026-12-29",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": true,
+  "scope": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
+  "result": "四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。",
+  "limitations": "含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。",
+  "reproduction_guide": "REPETITION_NEURAL_COMPARISON.md",
+  "python": "3.11.15",
+  "platform": "Apple M6, macOS arm64, one CPU thread per process",
+  "environment": "requirements-repetition.txt",
+  "command": [
+    ".venv-repetition/bin/python",
+    "-B",
+    "scripts/repetition_report.py",
+    "--output",
+    "<empty-directory>/metrics.json"
+  ],
+  "executed_steps": [
+    [
+      "scripts/repetition_neural.py",
+      "--work",
+      "<work>",
+      "--workers",
+      "6"
+    ],
+    [
+      "scripts/repetition_exact.py",
+      "--archive",
+      "<same five d=3 records>",
+      "--output",
+      "results/repetition-neural-20261229/d3_exact.json"
+    ],
+    [
+      "scripts/repetition_report.py",
+      "--work",
+      "<work>",
+      "--output",
+      "results/repetition-neural-20261229/metrics.json"
+    ],
+    [
+      "repetition_report.latency",
+      "<work>",
+      5,
+      "<seed 0 record>",
+      {
+        "paired": true
+      }
+    ]
+  ],
+  "test_command": [
+    ".venv-repetition/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_repetition_neural.py"
+  ],
+  "paper_url": "https://ijsrcse.isroset.org/index.php/j/article/download/914/677/1747",
+  "paper_sha256": "0fc6cf9da6bb20cca884464fb41c3fb0cb48ba759723ca7a68dad6ce5ba34e48",
+  "script_sha256": "0a6bb7ce41fd4f81b129b6a2a29a9afb41f2c1f3fb117c57014362a7d7352690",
+  "metrics_sha256": "b73232324f3ab3b7e65e316b023e6cc79d9d70e557d2ede0c990bce4b75f05d4",
+  "comparison_sha256": "eebcb2a9e77e0da7c0e0ec96c04c23e401871d60dfcee262c6d63def7f04b6f4",
+  "input_sha256": {
+    "scripts/repetition_neural.py": "99cc89542125d64f77f13f2afcdbbb0030082e86f6c054fa849b0ae3a4b0baf8",
+    "references/repetition-neural.csv": "a1d832297655c763ac6ab8ba49dea9464f8cca1d9c06b0ec037668f73121b1b6",
+    "requirements-repetition.txt": "0e15c32471a4fae732e6d410b22c8f7a637ad7f7c95b8a757b234610313209b7"
+  },
+  "test_sha256": "86128b759829e710993931bddfcaab71a4da68aa393e2db307b5a351e9b22465",
+  "additional_checks": {
+    "d3_exact": "Replay of five d=3 fits per architecture, requiring identical validation curves and scores. Joint detector and observable probabilities from the undecomposed Stim DEM.",
+    "d5_batch": "200 paired calls, alternating order, same test set. Diagnostic subsequent to the initial five repetitions."
+  },
+  "extra_sha256": {
+    "scripts/repetition_exact.py": "1de554f162dff4766f4f5360b2e7e772d215e65c013ba466e607dae809e62cd3",
+    "results/repetition-neural-20261229/d3_exact.json": "2e8c49bb2f2fcfc5adab4c543bf002ffd3e959677ccb664d5e1bc2b71a7f0c06",
+    "results/repetition-neural-20261229/d5_batch.json": "ba3b00587fba8766a69dd9d91a0174345dec3af4825bc0a6cbe57be4a5d6fb93"
+  },
+  "notes": "训练使用项目 Python 环境，临时补入固定版本的 scikit-learn、joblib 和 threadpoolctl。首次启动时 OpenMP 无法访问共享内存，无结果，重启后全部完成。五次计时与追加的 200 组分开运行，复跑入口依次执行两者。"
+}

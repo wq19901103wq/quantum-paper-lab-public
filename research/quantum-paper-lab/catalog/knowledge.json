@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-28",
+ "updated_at": "2026-12-29",
  "path_base": ".",
  "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
  "catalogs": {
@@ -10326,6 +10326,18 @@
     "quantum-control",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "repetition-neural-comparison",
+   "path": "directions/qec/REPETITION_NEURAL_COMPARISON.md",
+   "title": "重复码的神经解码与最小权完美匹配",
+   "category": "implementation",
+   "summary": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
+   "topic_ids": [
+    "ai-quantum-papers",
+    "neural-decoding",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -11454,7 +11466,8 @@
    "document_ids": [
     "ai-quantum-bibliography",
     "ai-review-20261221",
-    "nonlocal-gates-comparison"
+    "nonlocal-gates-comparison",
+    "repetition-neural-comparison"
    ],
    "relations": [
     {
@@ -12987,6 +13000,24 @@
       "section": "哪些电路可以在末端筛选",
       "run_id": "control-nonlocal-gates"
      }
+    },
+    {
+     "catalog": "papers",
+     "id": "ijsrcse:914",
+     "reason": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
+     "document_ids": [
+      "repetition-neural-comparison"
+     ],
+     "task_ids": [
+      "neural-decoding"
+     ],
+     "answer": {
+      "question": "重复码把检测事件按轮输入，能否赶上最小权完美匹配？",
+      "page": 6,
+      "document_id": "repetition-neural-comparison",
+      "section": "码距与多数类预测",
+      "run_id": "qec-repetition-neural"
+     }
     }
    ]
   },
@@ -14179,7 +14210,8 @@
     "yan-lookup-comparison",
     "yan-mlp-scale-comparison",
     "yan-mlp-scale-d5-comparison",
-    "nbp-sectors-comparison"
+    "nbp-sectors-comparison",
+    "repetition-neural-comparison"
    ],
    "relations": [
     {
@@ -14506,6 +14538,14 @@
      "catalog": "runs",
      "id": "qec-nbp-sectors",
      "reason": "L=8、p=0.01，分层复算 25 轮 BP，区分单侧、双侧、等价恢复与未标记失败。"
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-repetition-neural",
+     "reason": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
+     "document_ids": [
+      "repetition-neural-comparison"
+     ]
     }
    ]
   },
@@ -18902,7 +18942,8 @@
     "browne-limit-comparison",
     "adesso-window-comparison",
     "ensemble-majority-comparison",
-    "nonlocal-gates-comparison"
+    "nonlocal-gates-comparison",
+    "repetition-neural-comparison"
    ],
    "relations": [
     {
@@ -21865,6 +21906,14 @@
      "reason": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。",
      "document_ids": [
       "nonlocal-gates-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-repetition-neural",
+     "reason": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
+     "document_ids": [
+      "repetition-neural-comparison"
      ]
     }
    ]
@@ -40924,6 +40973,26 @@
    "reading_date": "2026-12-28",
    "document_ids": [
     "nonlocal-gates-comparison"
+   ],
+   "workspace_cache_path": null
+  },
+  {
+   "id": "ijsrcse:914",
+   "paper_id": "ijsrcse:914",
+   "kind": "research-paper",
+   "title": "Neural Syndrome Decoding Versus Minimum-Weight Matching: A Controlled Benchmark for Quantum Repetition Codes",
+   "authors": [
+    "Swathi Jarapla",
+    "Srinivasa Rao Gundu"
+   ],
+   "url": "https://ijsrcse.isroset.org/index.php/j/article/view/914",
+   "version": "IJSRCSE 14(5), 34–45，2026-10-31",
+   "reading_url": "https://ijsrcse.isroset.org/index.php/j/article/download/914/677/1747",
+   "reading_level": "fulltext",
+   "read_scope": "期刊全文，§4.1–4.6 的电路、分层划分与选模，表 3–11 和图 1–9。",
+   "reading_date": "2026-12-29",
+   "document_ids": [
+    "repetition-neural-comparison"
    ],
    "workspace_cache_path": null
   }

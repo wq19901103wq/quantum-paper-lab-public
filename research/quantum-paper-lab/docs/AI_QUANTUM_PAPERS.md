@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 137 篇。其中 106 篇直接研究 AI 与量子计算的交叉问题，包括 94 篇用 AI 研究量子问题、12 篇研究量子机器学习。其余 31 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 42 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 138 篇。其中 107 篇直接研究 AI 与量子计算的交叉问题，包括 95 篇用 AI 研究量子问题、12 篇研究量子机器学习。其余 31 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 43 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -187,6 +187,7 @@ flowchart TD
 | 重复编码五次后，串行和并行量子模型都能稳定拟合五阶目标吗？ | [重复次数与末步误差](../directions/control/SCHULD_ENCODING_COMPARISON.md#重复次数与末步误差) · [原文图表](https://arxiv.org/pdf/2008.08605v2#page=6) | [Schuld 等的重复编码与量子模型频谱](../directions/control/results/schuld-encoding-20261227/metrics.json) · [脚本](../directions/control/scripts/schuld_encoding_compare.py) · [运行记录](../directions/control/results/schuld-encoding-20261227/run.json) |
 | 一个量子感知机能分辨十字图案和反色附近的哪些输入？ | [八个图案的测量结果](../directions/control/TACCHINO_PERCEPTRON_COMPARISON.md#八个图案的测量结果) · [原文图表](https://arxiv.org/pdf/1811.02266v1#page=6) | [Tacchino 等 v1 的量子感知机与二值图案识别](../directions/control/results/tacchino-perceptron-20261227/metrics.json) · [脚本](../directions/control/scripts/tacchino_perceptron.py) · [运行记录](../directions/control/results/tacchino-perceptron-20261227/run.json) |
 | PyTheus 设计的光子门可以等到电路末端再做符合筛选吗？ | [哪些电路可以在末端筛选](../directions/control/NONLOCAL_GATES_COMPARISON.md#哪些电路可以在末端筛选) · [原文图表](https://arxiv.org/pdf/2511.04648v1#page=2) | [Arlt 等的非局域光子门与延后符合计数](../directions/control/results/nonlocal-gates-20261228/metrics.json) · [脚本](../directions/control/scripts/nonlocal_gates.py) · [运行记录](../directions/control/results/nonlocal-gates-20261228/run.json) |
+| 重复码把检测事件按轮输入，能否赶上最小权完美匹配？ | [码距与多数类预测](../directions/qec/REPETITION_NEURAL_COMPARISON.md#码距与多数类预测) · [原文图表](https://ijsrcse.isroset.org/index.php/j/article/download/914/677/1747#page=6) | [重复码的神经解码与最小权完美匹配](../directions/qec/results/repetition-neural-20261229/metrics.json) · [脚本](../directions/qec/scripts/repetition_report.py) · [运行记录](../directions/qec/results/repetition-neural-20261229/run.json) |
 | 魔态蒸馏能容忍多大的输入错误？ | [定量对照](../directions/qec/BRAVYI_KITAEV_COMPARISON.md#定量对照) · [原文图表](https://arxiv.org/pdf/quant-ph/0403025v2#page=3) | [Bravyi 与 Kitaev 图 2、图 3 的魔态蒸馏](../directions/qec/results/bravyi-kitaev-20261213/metrics.json) · [脚本](../directions/qec/scripts/bravyi_kitaev_compare.py) |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
@@ -216,7 +217,7 @@ flowchart TD
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 | [QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction](https://arxiv.org/abs/2607.28422v3) | [〔10〕](https://arxiv.org/html/2607.28422v3#bib.bib10) [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |
 
-## AI × 量子计算论文（106 篇）
+## AI × 量子计算论文（107 篇）
 
 ### 神经解码
 
@@ -276,6 +277,9 @@ flowchart TD
 
 - [Learning to decode logical circuits](https://doi.org/10.1038/s43588-025-00897-4)。Zhou 等用 MCCD 解码含横向 CNOT 的逻辑电路，在模拟的镜像电路上比较不同深度的逻辑准确率与耗时。
   材料范围：正式版图 5、方法节和数据说明。图 5a、b 画含纠缠门的镜像电路在不同深度下的逻辑准确率。方法节和数据说明对训练深度的记载不同 · `arxiv:2504.16999`
+
+- [Neural Syndrome Decoding Versus Minimum-Weight Matching: A Controlled Benchmark for Quantum Repetition Codes](https://ijsrcse.isroset.org/index.php/j/article/view/914)。按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。
+  材料范围：全文 · `ijsrcse:914` · [实现登记](../directions/qec/PAPERS.md#neural-syndrome-decoding-versus-minimum-weight-matching-a-controlled-benchmark-for-quantum-repetition-codes) · [重复码的神经解码与最小权完美匹配](../directions/qec/REPETITION_NEURAL_COMPARISON.md)
 
 ### 冷原子优化器
 

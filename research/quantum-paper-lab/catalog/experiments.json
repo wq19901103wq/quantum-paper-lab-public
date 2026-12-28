@@ -5750,6 +5750,13 @@
    "environment": ".venv",
    "script": "scripts/nonlocal_gates.py",
    "scope": "用 PyTheus 和独立枚举计算图 1–4 的传态、交换、受控加法和三光子门，检验延后筛选的适用条件。"
+  },
+  {
+   "id": "qec-repetition-neural",
+   "direction": "qec",
+   "script": "scripts/repetition_report.py",
+   "environment": ".venv-repetition",
+   "scope": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。"
   }
  ]
 }
