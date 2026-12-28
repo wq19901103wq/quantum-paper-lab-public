@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-387 项运行记录；完整复现 15 篇。共享基线运行不代表论文方法已实现。
+388 项运行记录；完整复现 15 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`f2647e97e92daba1d3e7077738d6395b928b8b0828dd65c8bbaf372db66e9edb`
+清单 SHA256：`1ac477086a4a8a7e7677484ad8b9ba0937de2898ad2ad42e0b5d69456de2871d`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1277,3 +1277,31 @@
 来源与版本：
 
 - [IJSRCSE 14(5), 34–45，2026-10-31](https://ijsrcse.isroset.org/index.php/j/article/download/914/677/1747)：期刊全文，§4.1–4.6 的电路、分层划分与选模，表 3–11 和图 1–9。
+
+## Latency-Constrained Hardware-Aware Quantum Error Correction Co-Design with Adaptive Confidence-Gated Neural Decoding for the Rotated Surface Code
+
+[论文](https://arxiv.org/abs/2607.05814v2) · `arxiv:2607.05814`
+
+平台：旋转表面码、神经解码与 MWPM。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。部分复现。正文条件下五次训练都支持低置信度时转交能减少错误。主种子阈值 0.95 的准确率为 99.154%，转交 13.732%。固定转交 3,093 条时，五个模型各错 552–1,022 条，原表为 94 条。
+
+运行记录：
+
+- [旋转表面码按置信度转交匹配解码](results/confidence-gate-20261229/metrics.json)：正文条件下五次训练都支持低置信度时转交能减少错误。主种子阈值 0.95 的准确率为 99.154%，转交 13.732%。固定转交 3,093 条时，五个模型各错 552–1,022 条，原表为 94 条。 限制：含推断设置，作者未确认。正文和代码的读出噪声、训练标签、数据复用及噪声扫描不同。缺原检查点和原作业参数。尚未同时达到 99.812% 准确率和 6.19% 转交比例。
+
+可复用源码：
+
+- [Adaptive QEC Decoder](https://github.com/Sumitchongder/adaptive-qec-decoder/tree/0adace620dbceff9fa61023ab52698e1554b384e)（作者源码；许可：CC BY-SA 4.0 (README)）：直接复用 Trainer、SyndromeDecoder 和转交评估器。
+- [Stim](https://github.com/quantumlib/Stim)（可借用工具；许可：Apache-2.0）：生成旋转表面码电路和逻辑翻转。
+- [PyMatching](https://github.com/oscarhiggott/PyMatching)（可借用工具；许可：Apache-2.0）：为转交样本执行匹配，并全量运行基线。
+
+可实现部分：用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。
+
+缺少的条件：含推断设置，作者未确认。正文和代码的读出噪声、训练标签、数据复用及噪声扫描不同。缺原检查点和原作业参数。尚未同时达到 99.812% 准确率和 6.19% 转交比例。
+
+比较方式与限制：[旋转表面码按置信度转交匹配解码](CONFIDENCE_GATE_COMPARISON.md)。含推断设置，作者未确认。
+
+来源与版本：
+
+- [arXiv:2607.05814v2，2026-07-08](https://arxiv.org/pdf/2607.05814v2)：预印本 §3–8、算法 1–2、图 4–13、表 1–11 和附录 A–D。按作者代码区分标签、转交计分及纯匹配基线。

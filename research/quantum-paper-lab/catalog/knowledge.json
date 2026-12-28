@@ -10338,6 +10338,18 @@
     "neural-decoding",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "confidence-gate-comparison",
+   "path": "directions/qec/CONFIDENCE_GATE_COMPARISON.md",
+   "title": "旋转表面码按置信度转交匹配解码",
+   "category": "implementation",
+   "summary": "用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。",
+   "topic_ids": [
+    "ai-quantum-papers",
+    "neural-decoding",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -11467,7 +11479,8 @@
     "ai-quantum-bibliography",
     "ai-review-20261221",
     "nonlocal-gates-comparison",
-    "repetition-neural-comparison"
+    "repetition-neural-comparison",
+    "confidence-gate-comparison"
    ],
    "relations": [
     {
@@ -13018,6 +13031,24 @@
       "section": "码距与多数类预测",
       "run_id": "qec-repetition-neural"
      }
+    },
+    {
+     "catalog": "papers",
+     "id": "arxiv:2607.05814",
+     "reason": "用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。",
+     "document_ids": [
+      "confidence-gate-comparison"
+     ],
+     "task_ids": [
+      "neural-decoding"
+     ],
+     "answer": {
+      "question": "只把低置信度的综合征交给匹配，能以约 6% 的转交量达到 99.81% 准确率吗？",
+      "page": 12,
+      "document_id": "confidence-gate-comparison",
+      "section": "同一批样本改变转交阈值",
+      "run_id": "qec-confidence-gate"
+     }
     }
    ]
   },
@@ -14211,7 +14242,8 @@
     "yan-mlp-scale-comparison",
     "yan-mlp-scale-d5-comparison",
     "nbp-sectors-comparison",
-    "repetition-neural-comparison"
+    "repetition-neural-comparison",
+    "confidence-gate-comparison"
    ],
    "relations": [
     {
@@ -14545,6 +14577,14 @@
      "reason": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
      "document_ids": [
       "repetition-neural-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-confidence-gate",
+     "reason": "用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。",
+     "document_ids": [
+      "confidence-gate-comparison"
      ]
     }
    ]
@@ -18943,7 +18983,8 @@
     "adesso-window-comparison",
     "ensemble-majority-comparison",
     "nonlocal-gates-comparison",
-    "repetition-neural-comparison"
+    "repetition-neural-comparison",
+    "confidence-gate-comparison"
    ],
    "relations": [
     {
@@ -21914,6 +21955,14 @@
      "reason": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。",
      "document_ids": [
       "repetition-neural-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-confidence-gate",
+     "reason": "用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。",
+     "document_ids": [
+      "confidence-gate-comparison"
      ]
     }
    ]
@@ -40993,6 +41042,25 @@
    "reading_date": "2026-12-29",
    "document_ids": [
     "repetition-neural-comparison"
+   ],
+   "workspace_cache_path": null
+  },
+  {
+   "id": "arxiv:2607.05814",
+   "paper_id": "arxiv:2607.05814",
+   "kind": "research-paper",
+   "title": "Latency-Constrained Hardware-Aware Quantum Error Correction Co-Design with Adaptive Confidence-Gated Neural Decoding for the Rotated Surface Code",
+   "authors": [
+    "Sumit Chongder"
+   ],
+   "url": "https://arxiv.org/abs/2607.05814v2",
+   "version": "arXiv:2607.05814v2，2026-07-08",
+   "reading_url": "https://arxiv.org/pdf/2607.05814v2",
+   "reading_level": "fulltext-excerpts",
+   "read_scope": "预印本 §3–8、算法 1–2、图 4–13、表 1–11 和附录 A–D。按作者代码区分标签、转交计分及纯匹配基线。",
+   "reading_date": "2026-12-29",
+   "document_ids": [
+    "confidence-gate-comparison"
    ],
    "workspace_cache_path": null
   }

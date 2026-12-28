@@ -1,17 +1,17 @@
 # 论文仿真累计进度
 
-截至 2026-12-29 00:16（北京时间），五个方向共登记 **131 篇**，按论文去重，**105 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 50 篇**。当前部分复现 50 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-29 02:44（北京时间），五个方向共登记 **132 篇**，按论文去重，**106 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 51 篇**。当前部分复现 51 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 15 | 14 | 0 | 3 | 1 | 33 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 15 | 15 | 0 | 3 | 1 | 34 |
 | [控制与优化](../directions/control/PAPERS.md) | 40 | 31 | 0 | 8 | 0 | 79 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **55** | **50** | **0** | **24** | **2** | **131** |
+| **总计** | **55** | **51** | **0** | **24** | **2** | **132** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 126 篇共 [**922 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 127 篇共 [**923 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -75,10 +75,11 @@
 | [Tacchino 等 v1，量子感知机与二值图案识别](../directions/control/TACCHINO_PERCEPTRON_COMPARISON.md) | 2018 年 v1 核心仿真完整复现。图 4 八组采样均符合，穷举得 274 个正例。图 3d 的严格柱高只过 216/256，有 128 项取等反例。图 3d 的附加采样解释含推断设置，作者未确认。[逐格记录](../directions/control/results/tacchino-perceptron-20261227/fig3.csv) |
 | [Nakajima 等，空间复用量子储备池](../directions/control/NAKAJIMA_MULTIPLEXING_COMPARISON.md) | 完整仿真复现（含推断设置，作者未确认）。图 3B 三种 V 的记忆容量严格随阶数上升，V=1、V=5 各阶在 10–15% 内吻合原文，V=25 全部五阶偏高约 25–30%。图 5 的 NARMA 5/10/15/20 在全部 V 下随阶数下降，NARMA15 V=25 与 NARMA20 V=1 几乎逐点吻合；记忆函数形状与附录 B ESN 参照吻合。保留差异：V=25 记忆容量超差、NARMA2 高 V 略升、NARMA5 V=25 改进约 32 倍强于原文约 6–10 倍。附录 A 其余 τΔ 与图 6–11 未算。经 codex astra 评审修正下标、时序、数值秩与读数后确认。 [判据](../directions/control/NAKAJIMA_MULTIPLEXING_PROTOCOL.md) · [结果](../directions/control/results/nakajima-multiplexing-20261227/metrics.json) · [复跑](../directions/control/results/nakajima-multiplexing-20261227/run.json) |
 
-## 部分复现（50 篇）
+## 部分复现（51 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
+| [Chongder，置信度与转交解码](../directions/qec/CONFIDENCE_GATE_COMPARISON.md) | 按正文条件，阈值 0.95 下主种子的转交量为 13.732%，独立测试准确率为 99.154%。表 2 为 6.19% 和 99.812%。五个种子均支持转交有效，但未同时达到两项数值。作者代码与正文的噪声、标签和评估范围存在差异。 |
 | [Arlt 等，自动设计非局域光子门](../directions/control/NONLOCAL_GATES_COMPARISON.md) | 图 1–4 共 13 张图，在每路一个光子的条件下，714 个矩阵元素与目标的最大差为 0。逐路移位后可延后筛选。若只限制总数，图 3d 两门串联的扩展算例多出 01→00 和 11→10。一般串接未决。 |
 | [Schuld、Sweke 与 Meyer，数据编码及变分量子模型频谱](../directions/control/SCHULD_ENCODING_COMPARISON.md) | 图 3 的失配对照和图 5 五种电路的非零频率均符合。图 4 串行五次的 RMSE 中位数 0.15978，高于原图约 0.02221。五阶可达，训练停步与取例未确认。[逐种子结果](../directions/control/results/schuld-encoding-20261227/training.csv) [Schuld 等图 4 的串行编码](../directions/control/ENCODING_ORDER_COMPARISON.md)。按图中目标构造五次串行电路，RMSE 为 9.32×10⁻¹⁶。按字面图注，最低为 0.16577。 |
 | [Adesso、Serafini 与 Illuminati 的连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | 部分复现。图 9 的 421 个顶点全部吻合。两族在 p=3、4 换序，但 p=4 的内部态比两端高 0.000031355 nat。图 2 仅 26/106 通过。 [反例矩阵](../directions/control/results/entropy-inversion-20261226/counterexample.json) · [复跑](../directions/control/results/entropy-inversion-20261226/run.json) |
@@ -171,6 +172,12 @@ Yan 图 3a 码距 5 两档共六次训练已完成，仍列部分复现。
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-29 02:44（北京时间），新增一篇神经解码论文、一条运行。首次部分复现 1 篇，新增完整复现 0 篇。其余论文分类不变。
+
+[Chongder 的置信度转交解码](../directions/qec/CONFIDENCE_GATE_COMPARISON.md)用作者训练器训练 43 个模型，分开比较[预印本 v2](https://arxiv.org/pdf/2607.05814v2)和作者脚本。按正文条件，固定原表转交量后五万条独立测试错 552–1,022 条，原表为 94 条。原脚本计算与匹配教师的一致率，不能据此直接认定逻辑正确。含推断设置，作者未确认。[逐项对照](../directions/qec/results/confidence-gate-20261229/comparison.csv) · [运行记录](../directions/qec/results/confidence-gate-20261229/run.json)
+
+## 12 月 29 日的重复码
 
 2026-12-29 00:16（北京时间），新增一篇神经解码论文、一条运行。新增完整复现 1 篇，首次部分达标 0 篇。既有论文分类不变。
 

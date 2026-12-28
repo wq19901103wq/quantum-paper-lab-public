@@ -1155,6 +1155,27 @@
    "checkedAt": "2026-12-28",
    "mirrorUrl": null,
    "testedVersion": "845af31f7eb158afe544fe8a982a309f746a66e8"
+  },
+  {
+   "id": "adaptive-qec-decoder",
+   "name": "Adaptive QEC Decoder",
+   "repository": "Sumitchongder/adaptive-qec-decoder",
+   "category": "qec",
+   "scope": "direct",
+   "languages": "Python",
+   "license": "CC BY-SA 4.0 (README)",
+   "purpose": "置信度不足时将神经解码转交给匹配算法。",
+   "reason": "作者公开实现和表格来源。",
+   "start": "directions/qec/CONFIDENCE_GATE_COMPARISON.md",
+   "limits": "含推断设置，作者未确认。正文和代码的读出噪声、训练标签、数据复用及噪声扫描不同。缺原检查点和原作业参数。尚未同时达到 99.812% 准确率和 6.19% 转交比例。",
+   "sourceUrl": "https://github.com/Sumitchongder/adaptive-qec-decoder",
+   "docsUrl": "https://github.com/Sumitchongder/adaptive-qec-decoder/blob/0adace620dbceff9fa61023ab52698e1554b384e/README.md",
+   "exampleUrl": "https://github.com/Sumitchongder/adaptive-qec-decoder/blob/0adace620dbceff9fa61023ab52698e1554b384e/scripts/train_distance.py",
+   "licenseUrl": "https://github.com/Sumitchongder/adaptive-qec-decoder/blob/0adace620dbceff9fa61023ab52698e1554b384e/README.md#license",
+   "status": "已使用训练器、标签器和转交评估器。",
+   "checkedAt": "2026-12-29",
+   "mirrorUrl": null,
+   "testedVersion": "0adace620dbceff9fa61023ab52698e1554b384e"
   }
  ]
 }

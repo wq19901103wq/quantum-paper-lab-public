@@ -10150,6 +10150,126 @@ Run the authors' archived S15 fit on both sets of Concat-Matching counts.
 
 
 
+## [gate_budget.py](scripts/gate_budget.py)
+
+Post hoc. Freeze the trained d=7 models and compare at the published routed count.
+
+### `at_count(y, pred, conf, mwpm, k)`
+
+
+
+### `online(model, x, graph, pred, expected)`
+
+Single-shot public API loop with a prebuilt graph. Include the branch and prediction.
+
+### `run(work, archive, output)`
+
+
+
+## [gate_compare.py](scripts/gate_compare.py)
+
+Rebuild the table comparisons from archived counts without ML dependencies.
+
+### `scores(data, table, x, branch)`
+
+
+
+### `grid_stats(g, branch)`
+
+
+
+### `comparisons(data, references)`
+
+
+
+### `write(metrics, output)`
+
+
+
+## [gate_eval.py](scripts/gate_eval.py)
+
+Matched tests, teacher agreement, batch speed and the independent MWPM grid.
+
+### `load_model(folder, width, fit)`
+
+
+
+### `infer(model, x)`
+
+
+
+### `route(y, pred, confidence, fallback, threshold)`
+
+Always score real logical flips. Teacher agreement has a different denominator of errors.
+
+### `evaluate(model, mode, d, p, seed, stage=1)`
+
+
+
+### `throughput(model, x)`
+
+
+
+### `grid(mode, d, p, model=None)`
+
+
+
+### `run(work, output)`
+
+
+
+## [gate_run.py](scripts/gate_run.py)
+
+Run all five steps against a pinned upstream checkout from run_experiment.py.
+
+### `main()`
+
+
+
+## [gate_teacher.py](scripts/gate_teacher.py)
+
+Independently check the 50 teacher-agreement counts with the authors' own CSV evaluator.
+
+### `check(work, upstream, archive)`
+
+
+
+## [gate_train.py](scripts/gate_train.py)
+
+Chongder 2607.05814v2. Use the upstream Trainer from commit 0adace6 on PYTHONPATH.
+
+### `jobs()`
+
+
+
+### `key(mode, d, p, seed)`
+
+
+
+### `circuit(mode, d, p)`
+
+
+
+### `sample(c, n, seed)`
+
+
+
+### `stream(d, p, seed, stage)`
+
+
+
+### `digest(*arrays)`
+
+
+
+### `match(c, x, split=False)`
+
+
+
+### `fit(work, job)`
+
+
+
 ## [gkp_codewords.py](scripts/gkp_codewords.py)
 
 Gottesman, Kitaev & Preskill, PRA 64, 012310 (2001): finite-squeezed GKP codewords.

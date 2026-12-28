@@ -9385,6 +9385,16 @@
    "metrics_path": "directions/qec/results/repetition-neural-20261229/metrics.json",
    "run_path": "directions/qec/results/repetition-neural-20261229/run.json",
    "paper_reproduced": true
+  },
+  {
+   "id": "qec-confidence-gate",
+   "direction": "qec",
+   "title": "旋转表面码按置信度转交匹配解码",
+   "summary": "正文条件下五次训练都支持低置信度时转交能减少错误。主种子阈值 0.95 的准确率为 99.154%，转交 13.732%。固定转交 3,093 条时，五个模型各错 552–1,022 条，原表为 94 条。",
+   "limitations": "含推断设置，作者未确认。正文和代码的读出噪声、训练标签、数据复用及噪声扫描不同。缺原检查点和原作业参数。尚未同时达到 99.812% 准确率和 6.19% 转交比例。",
+   "metrics_path": "directions/qec/results/confidence-gate-20261229/metrics.json",
+   "run_path": "directions/qec/results/confidence-gate-20261229/run.json",
+   "paper_reproduced": false
   }
  ]
 }

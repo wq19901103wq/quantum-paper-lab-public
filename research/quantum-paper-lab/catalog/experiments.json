@@ -5757,6 +5757,18 @@
    "script": "scripts/repetition_report.py",
    "environment": ".venv-repetition",
    "scope": "按五轮重复码重训 MLP、LSTM、Transformer，对照匹配和常数预测，比较码距、输入表示、样本量、噪声偏移和单线程耗时。"
+  },
+  {
+   "id": "qec-confidence-gate",
+   "direction": "qec",
+   "script": "scripts/gate_run.py",
+   "environment": ".venv-gate",
+   "scope": "用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。",
+   "upstream": {
+    "url": "https://github.com/Sumitchongder/adaptive-qec-decoder.git",
+    "commit": "0adace620dbceff9fa61023ab52698e1554b384e",
+    "license": "CC BY-SA 4.0 (README)"
+   }
   }
  ]
 }

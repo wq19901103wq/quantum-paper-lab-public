@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **131 篇**，按论文去重，**105 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 50 篇**。当前部分复现 50 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。126 篇有过运行，共 922 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **132 篇**，按论文去重，**106 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 51 篇**。当前部分复现 51 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。127 篇有过运行，共 923 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Chongder 的旋转表面码神经解码](research/quantum-paper-lab/directions/qec/CONFIDENCE_GATE_COMPARISON.md)部分复现。五次重训均支持低置信度时转交能减少错误。固定到原文的 3,093 次转交后，五个模型在各自五万条独立测试上错 552–1,022 次，原表为 94 次。
 
 [Jarapla 与 Gundu 的重复码神经解码](research/quantum-paper-lab/directions/qec/REPETITION_NEURAL_COMPARISON.md)按五轮重复码重训 157 个模型，核心仿真完整复现（含推断设置，作者未确认）。四档码距下匹配平均都胜过三个网络。d=3 全分布复核也得到同一方向。批量计时在 d=5 不稳定。
 

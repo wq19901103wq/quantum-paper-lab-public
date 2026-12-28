@@ -4,9 +4,13 @@
 
 [仓库首页](README.md#公开范围)说明已收录的研究材料。Kimble 全文取得记录描述研究时的阅读档案；可从[来源清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)访问出版机构与作者链接。
 
+## 2026 年 12 月 29 日的置信度转交实验
+
+[旋转表面码的置信度转交实验](research/quantum-paper-lab/directions/qec/CONFIDENCE_GATE_COMPARISON.md)收录 43 个模型的训练轨迹、对照代码和各项结果。训练调用固定版本作者仓库，未分发原仓库或检查点。阈值提高后五次重训都能减少错误，但未同时复现表 2 的准确率和转交量。研究目录累计 132 篇，完整复现 55 篇，部分复现 51 篇，共 [923 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+
 ## 2026 年 12 月 29 日的收录范围
 
-[量子重复码的神经解码基准](research/quantum-paper-lab/directions/qec/REPETITION_NEURAL_COMPARISON.md)收录独立训练和评测代码、五组实验、原文参考点与全分布计算。四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。 含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。 研究目录累计 131 篇，完整复现 55 篇、部分复现 50 篇，共 [922 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+[量子重复码的神经解码基准](research/quantum-paper-lab/directions/qec/REPETITION_NEURAL_COMPARISON.md)收录独立训练和评测代码、五组实验、原文参考点与全分布计算。四个码距下，匹配的平均逻辑错误率为 4.12%、1.38%、0.34%、0.02%，12 组比较都低于神经网络。按轮输入和扩充样本有益。单条调用时匹配最快。 含推断设置，作者未确认。两种训练划分都保留。p=0.01 匹配错 3/30000，原文为 0。计时用 Apple M6，d=5 额外批量对照发生反转，未确认稳定的批量优势。 研究目录累计 131 篇，完整复现 55 篇、部分复现 50 篇，共 [922 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#12-月-29-日的重复码)
 
 ## 2026 年 12 月 28 日的收录范围
 
