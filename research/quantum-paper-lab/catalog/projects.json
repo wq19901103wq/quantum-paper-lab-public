@@ -1176,6 +1176,27 @@
    "checkedAt": "2026-12-29",
    "mirrorUrl": null,
    "testedVersion": "0adace620dbceff9fa61023ab52698e1554b384e"
+  },
+  {
+   "id": "quantum-neural-bp4-demo",
+   "name": "Quantum Neural BP4",
+   "repository": "kit-cel/Quantum-Neural-BP4-demo",
+   "category": "qec",
+   "scope": "direct",
+   "languages": "Python, C++",
+   "license": "MIT",
+   "purpose": "基于原始与冗余校验矩阵的四元置信传播。",
+   "reason": "作者公开了训练代码、纠错矩阵、译码器和部分权重。",
+   "start": "directions/qec/MIAO_BP4_COMPARISON.md",
+   "limits": "含推断设置，作者未确认。18 轮的优势在部分条件下反转。MWPM 的两分量合并方式、神经初值及图 10 的逐档样本数未逐项公布。转引曲线只读图。码距 10、4.5% 时，64 轮两套实现的 FER 相同，21 帧分类有差异。",
+   "sourceUrl": "https://github.com/kit-cel/Quantum-Neural-BP4-demo",
+   "docsUrl": "https://github.com/kit-cel/Quantum-Neural-BP4-demo/blob/801ccc34a92f013422a90a421e6ad4e2149db86e/README.md",
+   "exampleUrl": "https://github.com/kit-cel/Quantum-Neural-BP4-demo/blob/801ccc34a92f013422a90a421e6ad4e2149db86e/train_toric_L8.py",
+   "licenseUrl": "https://github.com/kit-cel/Quantum-Neural-BP4-demo/blob/801ccc34a92f013422a90a421e6ad4e2149db86e/LICENSE.md",
+   "status": "复用八组矩阵与 d=8 权重，运行原训练类及 C++ 译码器核对稀疏实现。",
+   "checkedAt": "2026-12-29",
+   "mirrorUrl": null,
+   "testedVersion": "801ccc34a92f013422a90a421e6ad4e2149db86e"
   }
  ]
 }

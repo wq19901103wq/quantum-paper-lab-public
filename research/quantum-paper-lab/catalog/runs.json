@@ -9395,6 +9395,16 @@
    "metrics_path": "directions/qec/results/confidence-gate-20261229/metrics.json",
    "run_path": "directions/qec/results/confidence-gate-20261229/run.json",
    "paper_reproduced": false
+  },
+  {
+   "id": "qec-miao-bp4",
+   "direction": "qec",
+   "title": "冗余校验与四元神经置信传播解码",
+   "summary": "冗余校验和利用简并性两项得到支持。码距 10、噪声 4.5% 时，18 轮 NOBP4 三次重训的帧错误率为 0.197%–0.207%，高于优化基线的 0.121%。64 轮降至 0.0457%。",
+   "limitations": "含推断设置，作者未确认。18 轮的优势在部分条件下反转。MWPM 的两分量合并方式、神经初值及图 10 的逐档样本数未逐项公布。转引曲线只读图。码距 10、4.5% 时，64 轮两套实现的 FER 相同，21 帧分类有差异。",
+   "metrics_path": "directions/qec/results/miao-20261229/metrics.json",
+   "run_path": "directions/qec/results/miao-20261229/run.json",
+   "paper_reproduced": false
   }
  ]
 }

@@ -4,9 +4,13 @@
 
 [仓库首页](README.md#公开范围)说明已收录的研究材料。Kimble 全文取得记录描述研究时的阅读档案；可从[来源清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)访问出版机构与作者链接。
 
+## 2026 年 12 月 29 日的四元神经解码
+
+[Miao 等的四元神经解码](research/quantum-paper-lab/directions/qec/MIAO_BP4_COMPARISON.md)收录图 6–10 的曲线读数、训练与评测实现、各类计数和对照。原作者代码、矩阵和权重由固定版本获取。冗余校验和利用简并性两项得到支持，18 轮模型相对优化基线的部分优势未能重现。累计登记 133 篇，完整复现 55 篇、部分复现 52 篇，共 [924 条运行](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+
 ## 2026 年 12 月 29 日的置信度转交实验
 
-[旋转表面码的置信度转交实验](research/quantum-paper-lab/directions/qec/CONFIDENCE_GATE_COMPARISON.md)收录 43 个模型的训练轨迹、对照代码和各项结果。训练调用固定版本作者仓库，未分发原仓库或检查点。阈值提高后五次重训都能减少错误，但未同时复现表 2 的准确率和转交量。研究目录累计 132 篇，完整复现 55 篇，部分复现 51 篇，共 [923 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+[旋转表面码的置信度转交实验](research/quantum-paper-lab/directions/qec/CONFIDENCE_GATE_COMPARISON.md)收录 43 个模型的训练轨迹、对照代码和各项结果。训练调用固定版本作者仓库，未分发原仓库或检查点。阈值提高后五次重训都能减少错误，但未同时复现表 2 的准确率和转交量。研究目录累计 132 篇，完整复现 55 篇，部分复现 51 篇，共 [923 条运行记录](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#12-月-29-日的置信度转交解码)
 
 ## 2026 年 12 月 29 日的收录范围
 

@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-388 项运行记录；完整复现 15 篇。共享基线运行不代表论文方法已实现。
+389 项运行记录；完整复现 15 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`1ac477086a4a8a7e7677484ad8b9ba0937de2898ad2ad42e0b5d69456de2871d`
+清单 SHA256：`ffe644f7dddb38cd3afa02bde9cc206885b8d72a0950fc35485456849d66b803`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1305,3 +1305,30 @@
 来源与版本：
 
 - [arXiv:2607.05814v2，2026-07-08](https://arxiv.org/pdf/2607.05814v2)：预印本 §3–8、算法 1–2、图 4–13、表 1–11 和附录 A–D。按作者代码区分标签、转交计分及纯匹配基线。
+
+## Quaternary Neural Belief Propagation Decoding of Quantum LDPC Codes with Overcomplete Check Matrices
+
+[论文](https://doi.org/10.1109/ACCESS.2025.3539475) · `arxiv:2308.08208`
+
+平台：GB 码和环面码的神经解码。材料：全文。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。部分复现。冗余校验和利用简并性两项得到支持。码距 10、噪声 4.5% 时，18 轮 NOBP4 三次重训的帧错误率为 0.197%–0.207%，高于优化基线的 0.121%。64 轮降至 0.0457%。
+
+运行记录：
+
+- [冗余校验与四元神经置信传播解码](results/miao-20261229/metrics.json)：冗余校验和利用简并性两项得到支持。码距 10、噪声 4.5% 时，18 轮 NOBP4 三次重训的帧错误率为 0.197%–0.207%，高于优化基线的 0.121%。64 轮降至 0.0457%。 限制：含推断设置，作者未确认。18 轮的优势在部分条件下反转。MWPM 的两分量合并方式、神经初值及图 10 的逐档样本数未逐项公布。转引曲线只读图。码距 10、4.5% 时，64 轮两套实现的 FER 相同，21 帧分类有差异。
+
+可复用源码：
+
+- [Quantum Neural BP4](https://github.com/kit-cel/Quantum-Neural-BP4-demo/tree/801ccc34a92f013422a90a421e6ad4e2149db86e)（作者源码；许可：MIT）：复用矩阵、公开权重，分别与作者训练类和 C++ 译码器比较。
+- [PyMatching](https://github.com/oscarhiggott/PyMatching)（可借用工具；许可：Apache-2.0）：环面码两分量独立匹配，另算合并帧错误率。
+
+可实现部分：按 2025 期刊版图 6–10 对照四种 GB 码和四种环面码。重训 9 个模型，复测作者 d=8 权重，比较整帧匹配和简并成功比例。
+
+缺少的条件：含推断设置，作者未确认。18 轮的优势在部分条件下反转。MWPM 的两分量合并方式、神经初值及图 10 的逐档样本数未逐项公布。转引曲线只读图。码距 10、4.5% 时，64 轮两套实现的 FER 相同，21 帧分类有差异。
+
+比较方式与限制：[冗余校验与四元神经置信传播解码](MIAO_BP4_COMPARISON.md)。含推断设置，作者未确认。
+
+来源与版本：
+
+- [IEEE Access 13, 25637–25649 (2025)，arXiv:2308.08208v2](https://arxiv.org/pdf/2308.08208v2)：期刊版 §II–VII、式 3 和 5–12、表 1–3、图 6–11 及附录 A。

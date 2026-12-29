@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **132 篇**，按论文去重，**106 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 51 篇**。当前部分复现 51 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。127 篇有过运行，共 923 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **133 篇**，按论文去重，**107 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 52 篇**。当前部分复现 52 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。128 篇有过运行，共 924 项。下表保留历次对照，最新状态见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Miao 等的四元神经解码](research/quantum-paper-lab/directions/qec/MIAO_BP4_COMPARISON.md)部分复现。1% 噪声下，两个短码增加校验后，用 6 轮达到普通 32 轮约 1/250 和 1/615 的帧错误率。训练能更好地利用简并性，但码距 10、4.5% 噪声下，18 轮神经解码的错误率高于优化基线。
 
 [Chongder 的旋转表面码神经解码](research/quantum-paper-lab/directions/qec/CONFIDENCE_GATE_COMPARISON.md)部分复现。五次重训均支持低置信度时转交能减少错误。固定到原文的 3,093 次转交后，五个模型在各自五万条独立测试上错 552–1,022 次，原表为 94 次。
 

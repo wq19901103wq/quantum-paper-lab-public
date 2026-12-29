@@ -11874,6 +11874,94 @@
      }
     ]
    }
+  },
+  {
+   "id": "arxiv:2308.08208",
+   "title": "Quaternary Neural Belief Propagation Decoding of Quantum LDPC Codes with Overcomplete Check Matrices",
+   "authors": [
+    "Sisi Miao",
+    "Alexander Schnerring",
+    "Haizheng Li",
+    "Laurent Schmalen"
+   ],
+   "doi": "10.1109/ACCESS.2025.3539475",
+   "paper_url": "https://doi.org/10.1109/ACCESS.2025.3539475",
+   "reading_url": "https://arxiv.org/pdf/2308.08208v2",
+   "reading_version": "IEEE Access 13, 25637–25649 (2025)，arXiv:2308.08208v2",
+   "direction": "qec",
+   "platform": "GB 码和环面码的神经解码",
+   "role": "method",
+   "collection_status": "reference",
+   "reading_scope": "fulltext",
+   "implementation_status": "author_partial",
+   "paper_reproduced": false,
+   "code": [
+    {
+     "project_id": "quantum-neural-bp4-demo",
+     "relationship": "author",
+     "reason": "复用矩阵、公开权重，分别与作者训练类和 C++ 译码器比较。",
+     "source_url": "https://github.com/kit-cel/Quantum-Neural-BP4-demo",
+     "code_url": "https://github.com/kit-cel/Quantum-Neural-BP4-demo/tree/801ccc34a92f013422a90a421e6ad4e2149db86e"
+    },
+    {
+     "project_id": "pymatching",
+     "relationship": "tool",
+     "reason": "环面码两分量独立匹配，另算合并帧错误率。",
+     "source_url": "https://github.com/oscarhiggott/PyMatching",
+     "code_url": "https://github.com/oscarhiggott/PyMatching"
+    }
+   ],
+   "author_code_status": "author_code_run",
+   "reusable_part": "按 2025 期刊版图 6–10 对照四种 GB 码和四种环面码。重训 9 个模型，复测作者 d=8 权重，比较整帧匹配和简并成功比例。",
+   "missing_conditions": "含推断设置，作者未确认。18 轮的优势在部分条件下反转。MWPM 的两分量合并方式、神经初值及图 10 的逐档样本数未逐项公布。转引曲线只读图。码距 10、4.5% 时，64 轮两套实现的 FER 相同，21 帧分类有差异。",
+   "comparison_notes": "[冗余校验与四元神经置信传播解码](MIAO_BP4_COMPARISON.md)。含推断设置，作者未确认。",
+   "sources": [
+    {
+     "id": "arxiv:2308.08208",
+     "type": "arxiv",
+     "url": "https://arxiv.org/pdf/2308.08208v2",
+     "version": "IEEE Access 13, 25637–25649 (2025)，arXiv:2308.08208v2",
+     "location": "期刊版 §II–VII、式 3 和 5–12、表 1–3、图 6–11 及附录 A。"
+    }
+   ],
+   "document_ids": [
+    "miao-bp4-comparison"
+   ],
+   "experiments": [
+    "qec-miao-bp4"
+   ],
+   "implementation_summary": "部分复现。冗余校验和利用简并性两项得到支持。码距 10、噪声 4.5% 时，18 轮 NOBP4 三次重训的帧错误率为 0.197%–0.207%，高于优化基线的 0.121%。64 轮降至 0.0457%。",
+   "reproduction_validation": {
+    "paper_version": "IEEE Access 13, 25637–25649 (2025)，arXiv:2308.08208v2",
+    "data_split": "训练用新生成的独立去极化错误，测试另取随机流。主 FER 每点恰好 300 错，图 10 每档 3000 帧。",
+    "protocol": "并行 BP4，SGD 每批 120 条。普通 25 轮 2000 批，冗余 18 或 64 轮 200 批。样本内最低损失，固定末批模型。",
+    "reported_metrics": "图 6 A3，1% 时 6 轮 FER 约 0.00000674。图 9 d=10，4.5% 时 18、64 轮分别约 0.000920、0.000435。图 10 重量 16，NOBP4 约 47.22%。",
+    "observed_metrics": "冗余校验和利用简并性两项得到支持。码距 10、噪声 4.5% 时，18 轮 NOBP4 三次重训的帧错误率为 0.197%–0.207%，高于优化基线的 0.121%。64 轮降至 0.0457%。",
+    "remaining_differences": "含推断设置，作者未确认。18 轮的优势在部分条件下反转。MWPM 的两分量合并方式、神经初值及图 10 的逐档样本数未逐项公布。转引曲线只读图。码距 10、4.5% 时，64 轮两套实现的 FER 相同，21 帧分类有差异。",
+    "core_conclusions": [
+     {
+      "claim": "图 6–8 的额外校验降低 FER，短 GB 码在低噪声用 6 轮即可比 32 轮 BP4 好一个数量级以上。",
+      "consistent": true,
+      "runs": [
+       "qec-miao-bp4"
+      ]
+     },
+     {
+      "claim": "图 9 的普通神经训练改善 BP4。18 轮冗余神经解码在 d=8、1.5% 时胜过匹配，在 d=10、4.5% 时优于图 8 的优化基线。前者的训练增益重现，后两项未重现。",
+      "consistent": false,
+      "runs": [
+       "qec-miao-bp4"
+      ]
+     },
+     {
+      "claim": "图 10 中两种神经解码均提高中高重量下 II 类成功占全部成功的比例。",
+      "consistent": true,
+      "runs": [
+       "qec-miao-bp4"
+      ]
+     }
+    ]
+   }
   }
  ]
 }

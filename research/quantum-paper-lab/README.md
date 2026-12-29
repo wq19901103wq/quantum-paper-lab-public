@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Miao 等的四元神经解码](directions/qec/MIAO_BP4_COMPARISON.md)部分复现。1% 噪声下，两个短码增加校验后，用 6 轮达到普通 32 轮约 1/250 和 1/615 的帧错误率。训练能更好地利用简并性，但码距 10、4.5% 噪声下，18 轮神经解码的错误率高于优化基线。
+
 [Chongder 的旋转表面码神经解码](directions/qec/CONFIDENCE_GATE_COMPARISON.md)部分复现。五次重训均支持低置信度时转交能减少错误。固定到原文的 3,093 次转交后，五个模型在各自五万条独立测试上错 552–1,022 次，原表为 94 次。
 
 [Jarapla 与 Gundu 的重复码神经解码](directions/qec/REPETITION_NEURAL_COMPARISON.md)按五轮重复码重训 157 个模型，核心仿真完整复现（含推断设置，作者未确认）。四档码距下匹配平均都胜过三个网络。d=3 全分布复核也得到同一方向。批量计时在 d=5 不稳定。
@@ -234,7 +236,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 **132 篇**，按论文去重，**106 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 51 篇**。当前部分复现 51 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
+五个方向共登记 **133 篇**，按论文去重，**107 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 52 篇**。当前部分复现 52 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。[累计进度与逐篇差异](docs/SIMULATION_PROGRESS.md)列出每篇的原文目标和剩余问题。
 
 [Sanders 初版](directions/control/SNAP_STUDENT_COMPARISON.md)按核心仿真结论计入完整复现，**含推断设置，作者未确认**。4 位首轮 0.010273，五次均值 0.008267。[Reinschmidt 磁光阱控制](directions/control/MOT_PAIRED_COMPARISON.md)列为部分复现。固定噪声分别比较反馈和转冷时机，[持续学习](directions/control/MOT_FIG5A_COMPARISON.md)未重现快漂移后的恢复。
 

@@ -10350,6 +10350,18 @@
     "neural-decoding",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "miao-bp4-comparison",
+   "path": "directions/qec/MIAO_BP4_COMPARISON.md",
+   "title": "冗余校验与四元神经置信传播解码",
+   "category": "implementation",
+   "summary": "按 2025 期刊版图 6–10 对照四种 GB 码和四种环面码。重训 9 个模型，复测作者 d=8 权重，比较整帧匹配和简并成功比例。",
+   "topic_ids": [
+    "ai-quantum-papers",
+    "neural-decoding",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -11480,7 +11492,8 @@
     "ai-review-20261221",
     "nonlocal-gates-comparison",
     "repetition-neural-comparison",
-    "confidence-gate-comparison"
+    "confidence-gate-comparison",
+    "miao-bp4-comparison"
    ],
    "relations": [
     {
@@ -13049,6 +13062,24 @@
       "section": "同一批样本改变转交阈值",
       "run_id": "qec-confidence-gate"
      }
+    },
+    {
+     "catalog": "papers",
+     "id": "arxiv:2308.08208",
+     "reason": "按 2025 期刊版图 6–10 对照四种 GB 码和四种环面码。重训 9 个模型，复测作者 d=8 权重，比较整帧匹配和简并成功比例。",
+     "document_ids": [
+      "miao-bp4-comparison"
+     ],
+     "task_ids": [
+      "neural-decoding"
+     ],
+     "answer": {
+      "question": "加冗余校验后，18 轮神经译码能胜过优化基线和匹配吗？",
+      "page": 10,
+      "document_id": "miao-bp4-comparison",
+      "section": "二、训练后能否用更少的迭代胜过基线",
+      "run_id": "qec-miao-bp4"
+     }
     }
    ]
   },
@@ -14243,7 +14274,8 @@
     "yan-mlp-scale-d5-comparison",
     "nbp-sectors-comparison",
     "repetition-neural-comparison",
-    "confidence-gate-comparison"
+    "confidence-gate-comparison",
+    "miao-bp4-comparison"
    ],
    "relations": [
     {
@@ -14585,6 +14617,14 @@
      "reason": "用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。",
      "document_ids": [
       "confidence-gate-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-miao-bp4",
+     "reason": "按 2025 期刊版图 6–10 对照四种 GB 码和四种环面码。重训 9 个模型，复测作者 d=8 权重，比较整帧匹配和简并成功比例。",
+     "document_ids": [
+      "miao-bp4-comparison"
      ]
     }
    ]
@@ -18984,7 +19024,8 @@
     "ensemble-majority-comparison",
     "nonlocal-gates-comparison",
     "repetition-neural-comparison",
-    "confidence-gate-comparison"
+    "confidence-gate-comparison",
+    "miao-bp4-comparison"
    ],
    "relations": [
     {
@@ -21963,6 +22004,14 @@
      "reason": "用作者训练器在旋转表面码上训练 43 个模型。比较五档阈值、五个码距、六档噪声、八种批量及独立测试和教师一致率。",
      "document_ids": [
       "confidence-gate-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "qec-miao-bp4",
+     "reason": "按 2025 期刊版图 6–10 对照四种 GB 码和四种环面码。重训 9 个模型，复测作者 d=8 权重，比较整帧匹配和简并成功比例。",
+     "document_ids": [
+      "miao-bp4-comparison"
      ]
     }
    ]
@@ -41061,6 +41110,28 @@
    "reading_date": "2026-12-29",
    "document_ids": [
     "confidence-gate-comparison"
+   ],
+   "workspace_cache_path": null
+  },
+  {
+   "id": "arxiv:2308.08208",
+   "paper_id": "arxiv:2308.08208",
+   "kind": "research-paper",
+   "title": "Quaternary Neural Belief Propagation Decoding of Quantum LDPC Codes with Overcomplete Check Matrices",
+   "authors": [
+    "Sisi Miao",
+    "Alexander Schnerring",
+    "Haizheng Li",
+    "Laurent Schmalen"
+   ],
+   "url": "https://doi.org/10.1109/ACCESS.2025.3539475",
+   "version": "IEEE Access 13, 25637–25649 (2025)，arXiv:2308.08208v2",
+   "reading_url": "https://arxiv.org/pdf/2308.08208v2",
+   "reading_level": "fulltext",
+   "read_scope": "期刊版 §II–VII、式 3 和 5–12、表 1–3、图 6–11 及附录 A。",
+   "reading_date": "2026-12-29",
+   "document_ids": [
+    "miao-bp4-comparison"
    ],
    "workspace_cache_path": null
   }
