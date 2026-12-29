@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Anteneh 的量子参数估计](directions/imaging-readout/ENSEMBLE_SEEDS_COMPARISON.md)仍为部分复现。图 5 重新选模八次，七次完成配对。四次集成在多数失谐点更准，七次的平均误差却都高于单网。另一次训练失败。
+
 [Miao 等的四元神经解码](directions/qec/MIAO_BP4_COMPARISON.md)部分复现。1% 噪声下，两个短码增加校验后，用 6 轮达到普通 32 轮约 1/250 和 1/615 的帧错误率。训练能更好地利用简并性，但码距 10、4.5% 噪声下，18 轮神经解码的错误率高于优化基线。
 
 [Chongder 的旋转表面码神经解码](directions/qec/CONFIDENCE_GATE_COMPARISON.md)部分复现。五次重训均支持低置信度时转交能减少错误。固定到原文的 3,093 次转交后，五个模型在各自五万条独立测试上错 552–1,022 次，原表为 94 次。

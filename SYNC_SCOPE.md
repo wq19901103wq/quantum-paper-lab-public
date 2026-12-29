@@ -4,9 +4,13 @@
 
 [仓库首页](README.md#公开范围)说明已收录的研究材料。Kimble 全文取得记录描述研究时的阅读档案；可从[来源清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)访问出版机构与作者链接。
 
+## 2026 年 12 月 29 日的光学参数估计
+
+[Anteneh 图 5 的八次重新选模](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_SEEDS_COMPARISON.md)收录训练和比较代码、全部搜索记录、两个异常的回放结果及七组逐档比较。原代码、权重和数据由作者仓库及 Zenodo 获取。七组中四组在多数档更准，平均误差均高于单网，整篇仍为部分复现。累计登记 133 篇，完整复现 55 篇、部分复现 52 篇，共 [925 条运行](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+
 ## 2026 年 12 月 29 日的四元神经解码
 
-[Miao 等的四元神经解码](research/quantum-paper-lab/directions/qec/MIAO_BP4_COMPARISON.md)收录图 6–10 的曲线读数、训练与评测实现、各类计数和对照。原作者代码、矩阵和权重由固定版本获取。冗余校验和利用简并性两项得到支持，18 轮模型相对优化基线的部分优势未能重现。累计登记 133 篇，完整复现 55 篇、部分复现 52 篇，共 [924 条运行](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#本次变更)
+[Miao 等的四元神经解码](research/quantum-paper-lab/directions/qec/MIAO_BP4_COMPARISON.md)收录图 6–10 的曲线读数、训练与评测实现、各类计数和对照。原作者代码、矩阵和权重由固定版本获取。冗余校验和利用简并性两项得到支持，18 轮模型相对优化基线的部分优势未能重现。累计登记 133 篇，完整复现 55 篇、部分复现 52 篇，共 [924 条运行](research/quantum-paper-lab/catalog/runs.json)。[逐篇进度](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md#12-月-29-日的四元神经解码)
 
 ## 2026 年 12 月 29 日的置信度转交实验
 

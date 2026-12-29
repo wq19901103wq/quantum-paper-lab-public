@@ -9405,6 +9405,16 @@
    "metrics_path": "directions/qec/results/miao-20261229/metrics.json",
    "run_path": "directions/qec/results/miao-20261229/run.json",
    "paper_reproduced": false
+  },
+  {
+   "id": "imaging-readout-ensemble-seeds",
+   "direction": "imaging-readout",
+   "title": "Anteneh 图 5 的八次重新选模",
+   "summary": "图 5 作者权重有 33/40 档更准、28/40 档方差更小。新八次重训中七次完成配对，集成精度与方差各有四次在多数档占优，三次两项各自过半。七次平均 RMSE 都高于单网。",
+   "limitations": "260124 失稳，260126 首个成员第 9 轮验证误差溢出，未配对。CPU 精度、随机顺序和加速算子会影响训练。含推断设置，作者未确认。",
+   "metrics_path": "directions/imaging-readout/results/ensemble-seeds-20261229/metrics.json",
+   "run_path": "directions/imaging-readout/results/ensemble-seeds-20261229/run.json",
+   "paper_reproduced": false
   }
  ]
 }

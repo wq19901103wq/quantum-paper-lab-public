@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-29 17:18（北京时间），五个方向共登记 **133 篇**，按论文去重，**107 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 52 篇**。当前部分复现 52 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-29 20:38（北京时间），五个方向共登记 **133 篇**，按论文去重，**107 篇已有仿真成果**。**累计完整复现 55 篇，部分复现 52 篇**。当前部分复现 52 篇、正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **55** | **52** | **0** | **24** | **2** | **133** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 128 篇共 [**924 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 128 篇共 [**925 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -113,7 +113,7 @@
 | [Kimble 等，量子无损干涉仪](../directions/control/QND_OPTICS_COMPARISON.md) | 表 II 四行及图 10、12–14 所比曲线通过。图 4 虚线的 PDF 抽样通过 14/101 点，[EPS 全部顶点](../directions/control/QND_DASHED_COMPARISON.md)通过 16/117 点，其余五线通过 197/197 点。允许源图顶点取整后，85 对同频点给出的共同压缩因子范围仍与虚线不相容。 [期刊图 4](../directions/control/QND_JOURNAL_COMPARISON.md)的虚线仍有 84/152 个位置在读图误差外超差。其余五线中心值通过 118/128，计入读图误差后没有明确超差点。 [图 4 的坐标缩放](../directions/control/QND_SCALES_COMPARISON.md)中，相邻两段的斜率比排除了此前未覆盖的极小和极大倍率。 |
 | [Boozer 等，单原子激光](../directions/control/BOOZER_LASER_COMPARISON.md) | 图 7、8 四能级布居吻合。图 13c、14c 的蓝线各有 1,995 个可读位置，分别通过 638、506 个。 [两窗交集](../directions/control/BOOZER_OVERLAP_COMPARISON.md)中，图 13、14 双模预测在各 201 个重叠时刻均未同时命中两窗。 <br> [图 12c、d 偏振权重](../directions/control/BOOZER_POLARIZATION_COMPARISON.md)显示，原双偏振平均只通过 2/99。两面板共用非负权重时，最小最大绝对误差约 0.00120958，达到原容差的 10.25 倍。限于归档常相位模型，不含偏振相干项。未确认原作者场参数和失谐设置。 <br> [图 12 双偏振相干项的可行性](../directions/control/BOOZER_COHERENCE_COMPARISON.md)　原双偏振平均通过 2/99。等权时两面板最难点需要的归一相干幅度分别为 0.74177 和 0.80428。逐点允许任意相干项时，共同权重可在 0.21175 至 0.80521 之间。 <br> [图 12 两偏振稳态的相干项与对称性](../directions/control/BOOZER_MODE_SYMMETRY_COMPARISON.md)　图 12c、d 原模型通过 2/99。即使逐点选择无损偏振投影，97 个非零点仍超差。两面板最大偏差处的理论最低光子数为 0.01545628、0.02157247，比原图高 0.01112501、0.01706211。 |
 | [Winklmann 等，原子检测](../directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 图 4、5 按推断背景得到的 72 个方差和 48 个误差率均通过。图 6–11 仍有偏差。 |
-| [Anteneh，光学参数估计](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md) | [图 5 新测试集](../directions/imaging-readout/ENSEMBLE_HOLDOUT_COMPARISON.md)上，作者集成在 33/40 档更准，重训只在 17、17、13 档更准。 [原测试集复核](AI_REVIEW_20261221.md)　图 5 三个种子分别有 40、40、37 档低于标签噪声，胜过单网的只有 16、16、12 档。 v4 图 9 用作者模型和代码取样通过 40/40。图 10 两面板为 38/39、36/38。独立重训图 5 三次均未重现集成的平均优势。图 11 统一误差后也未重现边界优势。 [图 5a 胜出档数](../directions/imaging-readout/ENSEMBLE_MAJORITY_COMPARISON.md)的留出结果为作者 33/40、三组重训 17/40、17/40、13/40。第三组的 95% 同时区间上界为 13 档。 |
+| [Anteneh，光学参数估计](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md) | [图 5 新八次选模](../directions/imaging-readout/ENSEMBLE_SEEDS_COMPARISON.md)中，七次完成，四次集成在多数点更准，七次平均误差都更高。一次失败。含推断设置，作者未确认。 [图 5 新测试集](../directions/imaging-readout/ENSEMBLE_HOLDOUT_COMPARISON.md)上，作者集成在 33/40 档更准，重训只在 17、17、13 档更准。 [原测试集复核](AI_REVIEW_20261221.md)　图 5 三个种子分别有 40、40、37 档低于标签噪声，胜过单网的只有 16、16、12 档。 v4 图 9 用作者模型和代码取样通过 40/40。图 10 两面板为 38/39、36/38。独立重训图 5 三次均未重现集成的平均优势。图 11 统一误差后也未重现边界优势。 [图 5a 胜出档数](../directions/imaging-readout/ENSEMBLE_MAJORITY_COMPARISON.md)的留出结果为作者 33/40、三组重训 17/40、17/40、13/40。第三组的 95% 同时区间上界为 13 档。 |
 | [Bausch 等，AlphaQubit](../directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183。按图注先验，后验读数 833/1,035。原解码器训练仍缺。 |
 | [Yan 等，神经解码基准](../directions/qec/NEURAL_DECODERS_COMPARISON.md) | [码距 5 两档训练](../directions/qec/YAN_MLP_SCALE_D5_COMPARISON.md)。码距 5 的 Large MLP 从十万条扩到五十万条，选模错误率均值从 8.86933% 降到 3.24400%，分别比原图高 1.35265、0.67611 个百分点。独立测试从 9.24200% 降至 3.38533%，仍高于匹配的 1.46800%。<br> [码距 3 整批训练](../directions/qec/YAN_MLP_SCALE_COMPARISON.md)。码距 3 从 10 万条扩到 50 万条，三次选模错误率均值由 1.83000% 降到 1.55267%，匹配为 1.67000%。独立测试由 1.78667% 降到 1.52867%，匹配为 1.59000%。按全信道加权，平均错误率由 1.82384% 降至 1.61314%，匹配为 1.71751%。结构化网络在千万级数据下的饱和和低位宽联合优势仍未决。<br> [历史 CPU 分段模型](../directions/qec/YAN_LOOKUP_COMPARISON.md)在未见输入上的错误贡献比匹配多 0.13941 个百分点。<br> [早期核心结论复核](AI_REVIEW_20261221.md)中，九个模型纠正的错误都少于新增错误。 图 3a 码距 3 大网络 MLP 均值 1.8200%，原图约 1.6767%，差 +0.1433 个百分点，在容差内。码距 5 均值 8.92800%，原图 7.51669%，差 +1.41131 个百分点。 [训练输入覆盖率](../directions/qec/YAN_COVERAGE_COMPARISON.md)在码距 3 和 5 分别为 94.92% 和 8.714%。 [表 2 双平台周期](../directions/qec/YAN_JOINT_CYCLES_COMPARISON.md)中，按表 6 的网格，码距 3、5、7 各有一组剪枝分配符合两平台周期和乘加数。码距 9 按表 6 多出 14,728,128 次乘加。只有放宽到 720 个位置才能同时吻合，无法组成完整时间层。 <br> [图 3a 的样本覆盖率](../directions/qec/YAN_COVERAGE_SHIFT_COMPARISON.md)显示，固定组内错率，码距 3、5 分别至少需再有 421、6,560 个已见输入，才使两项均值及三次 MLP 的范围约束同时成立。原选模集未改变。覆盖率反演只要求三次预测都落入原图范围，不能确认端点或作者的样本构成。 <br> [图 3a 逐轮选模](../directions/qec/YAN_SELECTION_BOUND_COMPARISON.md)。 <br> [表 18 拆分错误后的经典基线](../directions/qec/YAN_BP_EDGES_COMPARISON.md)　码距 3、5 的 BP 加 OSD 原文为 2.05%、1.59%，本次 1.73267%、1.35067%，差 −0.31733、−0.23933 个百分点。BP 也超差。 <br> [图 3a 大网络选模与测试两套样本的联合约束](../directions/qec/YAN_SHARED_COVERAGE_COMPARISON.md)　图 3a 码距 5 大网络选模均值 8.928%，比原文 7.516686% 高 1.411314 个百分点。固定组内错误率时，码距 3 和 5 的选模数据都找不到满足均值、两端和 MWPM 的共同已见比例。 <br> [表 2 的实际逐层剪枝与两种并行度的周期数](../directions/qec/YAN_LAYER_CLOCKS_COMPARISON.md)　表 2 码距 5 的周期数为 75 和 35，按表 6 的尺寸逐层算得 78.1 和 31.9，差 +3.1 和 −3.1。四个码距均无同时命中乘加数及两个周期数的位置数。 <br> [图 3a、3b 四个码距的 MWPM 基线](../directions/qec/YAN_FIGURE3_MWPM_COMPARISON.md)　图 3a 匹配基线 4/4 符合。码距 7、9 的原图约为 0.9300%、0.6400%，本次为 1.0480%、0.6400%，差 +0.1180、约 0 个百分点。 |
 | [Liu–Poulin，神经置信传播解码器](../directions/qec/NBP_DECODERS_COMPARISON.md) | [Liu–Poulin 图 2 的双侧解码](../directions/qec/NBP_SECTORS_COMPARISON.md)。图 2a 的 BP 约 6.958%，双侧实算 7.06619%，差 +0.108 个百分点。旧 NBP 双侧有标记失败已达 0.64571%，原图约 0.00528%。旧逻辑检查漏掉一个方向。原始残差缺失，旧权重与脚本不匹配，未按修正版重训，图 4、5 未算。 |
@@ -173,6 +173,12 @@ Yan 图 3a 码距 5 两档共六次训练已完成，仍列部分复现。
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-29 20:38（北京时间），[Anteneh 图 5](../directions/imaging-readout/ENSEMBLE_SEEDS_COMPARISON.md)新增 1 条仿真记录。新增登记、完整复现、首次部分达标、已完整复现论文新增图表和公开实验数据重算均为 0。整篇仍为部分复现。
+
+作者权重在 40 档中有 33 档更准，28 档方差更小，平均 RMSE 比单网低 0.013469。八次新搜索中，七次完成配对，精度和方差分别有四次在多数点占优，其中三次两项各自过半。平均 RMSE 却七次都更高。另一次集成首个成员训练失败。含推断设置，作者未确认。[逐档比较](../directions/imaging-readout/results/ensemble-seeds-20261229/comparison.csv) · [失败成员回放](../directions/imaging-readout/results/ensemble-seeds-20261229/failure.json)
+
+## 12 月 29 日的四元神经解码
 
 2026-12-29 17:18（北京时间），新增一篇神经解码论文、一条运行。新增部分复现 1 篇，新增完整复现 0 篇。其余论文分类不变。
 

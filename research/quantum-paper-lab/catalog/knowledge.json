@@ -10362,6 +10362,17 @@
     "neural-decoding",
     "reproduction-methods"
    ]
+  },
+  {
+   "id": "ensemble-seeds-comparison",
+   "path": "directions/imaging-readout/ENSEMBLE_SEEDS_COMPARISON.md",
+   "title": "Anteneh 图 5 的八次重新选模",
+   "category": "implementation",
+   "summary": "重做图 5 标签噪声下的八次独立搜索，分别比较抗噪、逐档精度和估计值方差。",
+   "topic_ids": [
+    "imaging-readout",
+    "reproduction-methods"
+   ]
   }
  ],
  "search_goal_groups": [
@@ -17276,7 +17287,8 @@
     "zhou-rabi-comparison",
     "ensemble-selection-comparison",
     "ensemble-holdout-comparison",
-    "ensemble-majority-comparison"
+    "ensemble-majority-comparison",
+    "ensemble-seeds-comparison"
    ],
    "relations": [
     {
@@ -17473,6 +17485,14 @@
      "reason": "按图 5a 比较 40 个失谐点的集成与单网 RMSE，对 160 项配对差同时估计测试抽样误差。",
      "document_ids": [
       "ensemble-majority-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "imaging-readout-ensemble-seeds",
+     "reason": "重做图 5 标签噪声下的八次独立搜索，分别比较抗噪、逐档精度和估计值方差。",
+     "document_ids": [
+      "ensemble-seeds-comparison"
      ]
     }
    ]
@@ -19025,7 +19045,8 @@
     "nonlocal-gates-comparison",
     "repetition-neural-comparison",
     "confidence-gate-comparison",
-    "miao-bp4-comparison"
+    "miao-bp4-comparison",
+    "ensemble-seeds-comparison"
    ],
    "relations": [
     {
@@ -22012,6 +22033,14 @@
      "reason": "按 2025 期刊版图 6–10 对照四种 GB 码和四种环面码。重训 9 个模型，复测作者 d=8 权重，比较整帧匹配和简并成功比例。",
      "document_ids": [
       "miao-bp4-comparison"
+     ]
+    },
+    {
+     "catalog": "runs",
+     "id": "imaging-readout-ensemble-seeds",
+     "reason": "重做图 5 标签噪声下的八次独立搜索，分别比较抗噪、逐档精度和估计值方差。",
+     "document_ids": [
+      "ensemble-seeds-comparison"
      ]
     }
    ]

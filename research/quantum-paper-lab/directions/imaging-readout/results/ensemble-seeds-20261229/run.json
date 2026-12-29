@@ -1,0 +1,94 @@
+{
+  "experiment": {
+    "id": "imaging-readout-ensemble-seeds",
+    "direction": "imaging-readout",
+    "environment": ".venv",
+    "script": "scripts/ensemble_seeds.py",
+    "scope": "重做图 5 标签噪声下的八次独立搜索，分别比较抗噪、逐档精度和估计值方差。"
+  },
+  "date": "2026-12-29",
+  "status": "passed",
+  "status_scope": "analysis complete, training failures retained",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1361-6455/aeb055",
+  "paper_reproduced": false,
+  "scope": "重做图 5 标签噪声下的八次独立搜索，分别比较抗噪、逐档精度和估计值方差。",
+  "result": "图 5 作者权重有 33/40 档更准、28/40 档方差更小。新八次重训中七次完成配对，集成精度与方差各有四次在多数档占优，三次两项各自过半。七次平均 RMSE 都高于单网。",
+  "limitations": "260124 失稳，260126 首个成员第 9 轮验证误差溢出，未配对。CPU 精度、随机顺序和加速算子会影响训练。含推断设置，作者未确认。",
+  "python": "3.11.15",
+  "reproduction_guide": "ENSEMBLE_SEEDS_COMPARISON.md",
+  "previous_runs": {
+    "imaging-readout-ensemble-selection": "611b57d48",
+    "imaging-readout-ensemble-holdout": "95a44f40b",
+    "imaging-readout-ensemble-majority": "4024fc46e"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/ensemble_seeds.py",
+    "--output",
+    "results/ensemble-seeds-20261229/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ensemble_seeds.py"
+  ],
+  "script_sha256": "cd333ee35b7cf388e98cf1107e3ad5a8cb7a40a2b8fb31591683f2fdf5c886e8",
+  "metrics_sha256": "2f6755630cdc80f78d105d1a26fa0c126a7f4e9cf53e106f0be3ae03c94028f0",
+  "input_sha256": {
+    "scripts/ensemble_seeds_train.py": "c51ff9c987fe0b552724963935372a27c2859a19f4631a901ed749fd15a2e008",
+    "tests/test_ensemble_seeds.py": "c8105525a961ec718579b41b8df263b952f40fad54867ffd14ef269a7db86179",
+    "scripts/ensemble_selection_train.py": "56c8809b6f45668140d2a733dfac6ef2eed1644dde81fdbfd739749fbf64d16a",
+    "scripts/ensemble_selection_eval.py": "c64e3f433bc5f9619d129c143a8558bc226ea79b5cea6faf8d8f00a8cec41a43",
+    "scripts/ensemble_holdout.py": "0783a2e9051dba4b3f7242800ecadf88d59f7440531f2dec2dfe2fbc610e7b89",
+    "scripts/ensemble_selection_native.py": "9e80b7db73033f2bd341920d7c3ffb11470e9ab34af90b73b623fd03b900d1af",
+    "scripts/ensemble_one_parameter.py": "7dc6c09877c2fa600eddaec192af5e65719124d12eb4687087443df4fc817c85",
+    "scripts/ensemble_two_parameter.py": "043d5626afcb1792ff25a0a25f09f32737e21bbf893bc19750ad90bf30c70d5d",
+    "scripts/ensemble_gaussian_histogram.c": "0f4075e0d205cb876bff90ae59671dd8595ee9dc58b16ddf710ee3e79ccec986",
+    "scripts/ensemble_author_inference.py": "26421718b163c77e64195bc377aae294f17204b9384f6729cc0ae68a7d731b90",
+    "results/ensemble-selection-20261221/source.json": "b830cd3de4ead6620d40a6f51cbe1a9932e3fd4d753fbaf90ce0d525e6d6e1c4",
+    "results/ensemble-selection-20261221/estimates.csv": "ee2914131cc05fbf34b2260ca10154e2e259a7b46901a96be9dd3ef6ae94c4fb",
+    "results/ensemble-author-test-20261102/run.json": "27ea564f56c7d109a8911386f82205198e65bd20f61e49e6ac83c31fda552957",
+    "results/ensemble-label-retrain-20261211/training-plan.json": "5dffc6830b232b8566b89f8ec831398cb1d34fde7f3e740cfcab96406cbc9157",
+    "results/ensemble-label-retrain-20261211/metrics.json": "f224051818ed07db85dd1956d294de0f1779ddb186df255a34c50b4f89f3f64e"
+  },
+  "extra_sha256": {
+    "results/ensemble-seeds-20261229/search.json": "e5be39753e44c23cfc88aeb9017a60798af4894806c38449f724a768e8f66e36",
+    "results/ensemble-seeds-20261229/scores.json": "fa8282643563b81b848ffae1386b6e9f7a0e25d9964938917c6ecba0a8e80144",
+    "results/ensemble-seeds-20261229/failure.json": "e1bfb736aef46783bb6b02bc17f77614efc0036e18a20f80e0c65c9e09bc616d",
+    "results/ensemble-seeds-20261229/native.json": "480b2b7889d59ab165be20e302c02d85185980aa4dae2af3f8e2fa2719b69cc1",
+    "results/ensemble-seeds-20261229/comparison.csv": "f2f315ccd86568bc81e214cdfd87b0472a9f0aa44ed218ecfe6ced1c3571caf2",
+    "results/ensemble-seeds-20261229/comparison.png": "a344e8416a893a16890af6f79bb9c34fb421f4defeb611a5d71ba6cb3af79ee8",
+    "results/ensemble-seeds-20261229/protocol.md": "106e5fe6d08685e483076ef84c9e46a6905b2e7511cfa52cef7744ad6e34b8e1"
+  },
+  "replay_from_root": [
+    "python -B directions/imaging-readout/scripts/ensemble_seeds_train.py \"$W/models\" --workers 8",
+    "python -B directions/imaging-readout/scripts/ensemble_seeds_train.py \"$W/models\" --diagnose \"$W/native.json\"",
+    "python -B directions/imaging-readout/scripts/ensemble_seeds_train.py \"$W/models\" --failure \"$W/failure.json\"",
+    "python -B directions/imaging-readout/scripts/ensemble_seeds_train.py \"$W/models\" --evaluate \"$W/fresh\""
+  ],
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "optuna": "4.5.0",
+    "matplotlib": "3.7.2",
+    "pyyaml": "6.0.1",
+    "cpu": "arm64 float32"
+  },
+  "training_failure": {
+    "label-260126": {
+      "model": "member-00",
+      "epoch": 9,
+      "loss": "inf"
+    }
+  }
+}

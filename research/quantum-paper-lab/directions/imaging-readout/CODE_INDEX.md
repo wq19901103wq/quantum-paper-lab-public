@@ -1501,6 +1501,66 @@ Compare with the untouched torch model on trajectories from every condition.
 
 
 
+## [ensemble_seeds.py](scripts/ensemble_seeds.py)
+
+Compare the released and retrained estimators on Anteneh v4, Fig. 5.
+
+### `compare(values, logged)`
+
+
+
+### `repeated(rows)`
+
+
+
+### `validate(study, scores)`
+
+
+
+### `failure_cost(study)`
+
+
+
+### `estimates(scores)`
+
+
+
+### `run(archive, output, plot=False)`
+
+
+
+### `draw(values, path)`
+
+
+
+## [ensemble_seeds_train.py](scripts/ensemble_seeds_train.py)
+
+Repeat Anteneh Fig. 5 selection only, using the archived trainer and test split.
+
+### `manifest()`
+
+
+
+### `write(path, data)`
+
+
+
+### `prepare(work, evaluate)`
+
+
+
+### `train(work, workers)`
+
+
+
+### `replay_failure(work)`
+
+Compare the two operators through the failed epoch, without saving new weights.
+
+### `evaluate(work, archive)`
+
+
+
 ## [ensemble_selection.py](scripts/ensemble_selection.py)
 
 Recompute Anteneh v4 comparisons from saved model statistics and figure measurements.
